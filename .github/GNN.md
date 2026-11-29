@@ -5,8 +5,8 @@ The [`gnn-conformance`](workflows/ci.yml) job has display name
 [`scripts/check_gnn_conformance.py`](../scripts/check_gnn_conformance.py).
 The canonical [`.github/gnn-pin.json`](gnn-pin.json) has schema
 `gnn-importer-pin/v1` and pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
-(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`).
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.1`
+(`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`).
 
 The job verifies the pin and installed parser, parses every `*.gnn.md` sketch
 in the repository, and type-checks them. When the repository has no sketch yet,
