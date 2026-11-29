@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # input/gnn_files/basics/static_perception.md. Pin changes require reviewing
 # and recording the new exemplar digest before offline verification is allowed.
 EXEMPLAR_SHA256 = {
+    "8db7dab691a9707854f7aa9622b3e2c269383332":
+        "1ddd0fbde8155e2083d586a368503278373f26f6aae11dd4a2b4adfdf5ea7b8c",
     "c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca":
         "1ddd0fbde8155e2083d586a368503278373f26f6aae11dd4a2b4adfdf5ea7b8c",
     "4a7cccce6d4d7cb483f00323ec5cdd79300f3464":
