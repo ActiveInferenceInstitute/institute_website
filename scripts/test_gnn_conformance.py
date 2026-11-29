@@ -89,7 +89,11 @@ class OfflineExemplarTests(unittest.TestCase):
                 f"        return {check_result}\n")
             if sketch:
                 (root / "m.gnn.md").write_text(UNRELATED_MODEL)
-            env = {"PATH": "/usr/bin:/bin", "PYTHONPATH": str(root / "stub")}
+            env = {
+                "PATH": "/usr/bin:/bin",
+                "PYTHONPATH": str(root / "stub"),
+                "TMPDIR": str(root),
+            }
             return subprocess.run([sys.executable, "-B", str(checker)], cwd=root, env=env,
                                   stdin=subprocess.DEVNULL, capture_output=True, text=True)
 
