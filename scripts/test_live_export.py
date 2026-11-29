@@ -81,6 +81,8 @@ class LiveExportTests(unittest.TestCase):
         receipt = self.readback(self.candidate)
         self.assertEqual(receipt["status"], "verified")
         self.assertEqual(receipt["commit"], self.commit)
+        self.assertEqual(receipt["transport"], "direct")
+        self.assertEqual(receipt["artifact_scope"], "site-release-artifacts")
         self.assertEqual(set(receipt["expected"]), self.candidate.keys())
 
     def test_stale_version_and_missing_or_mismatched_payloads_are_reported(self):
