@@ -94,7 +94,8 @@ python3 scripts/check_live_export.py --commit <40-character-sha> > /path/to/live
 
 The checker reads the version, manifest, Board page and payload hashes from
 Git. It compares the version and manifest before and after the bounded public
-HTTPS read. The JSON receipt records the SHA and expected file hashes. A stale
+HTTPS read. The JSON receipt records the SHA, direct transport, release artifact scope,
+and expected file hashes. A stale
 version, missing path, changed bytes or incomplete read exits nonzero.
 
 ## Research identity and links
