@@ -1,9 +1,9 @@
 {
-  "site_version": "4.0.4",
-  "built_at": "2026-11-23T18:57:08.657994+00:00",
-  "exported_at": "2026-11-23T18:57:08.657994+00:00",
-  "source_fingerprint": "9350401da9de",
-  "website_source_fingerprint": "8ff2666b4ef01242cd2c8b02709c4d665002d4834d1e760712839a23f845ba3e",
+  "site_version": "4.0.5",
+  "built_at": "2026-11-29T01:17:32.779761+00:00",
+  "exported_at": "2026-11-29T01:17:32.779761+00:00",
+  "source_fingerprint": "3c5138f75bc1",
+  "website_source_fingerprint": "b18947f5e5eac73e01a3d64bda0259fb2a40c94f91eeac049b0c3640573d8a5e",
   "pages": 902,
   "commit": null
 }
