@@ -40,8 +40,8 @@ separate: `npm run check:sources`.
 ## GNN pin and local environment
 
 The canonical [pin](../.github/gnn-pin.json) uses schema `gnn-importer-pin/v1`:
-`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.2.0`, revision
-`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`. The
+`ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v5.2.1`, revision
+`c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca`. The
 [`.github/GNN.md` pointer](../.github/GNN.md) records exactly what is parsed.
 The job key is `gnn-conformance`; its display name is `gnn conformance (pinned)`.
 
