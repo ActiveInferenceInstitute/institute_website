@@ -159,6 +159,8 @@ def verify(root: Path, commit: str, timeout: int, *, site: str = SITE) -> dict:
     return {
         "schema": 1,
         "site": site,
+        "transport": "direct",
+        "artifact_scope": "site-release-artifacts",
         "commit": commit,
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "status": "unverified" if failures else "verified",
