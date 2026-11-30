@@ -3,11 +3,13 @@
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
 from threading import Thread
 import unittest
+from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 
 from check_live_export import BOARD, MANIFEST_PATH, VERSION, expected_files, verify
@@ -15,9 +17,11 @@ from test_stage_public_assets import sample_exports, write_export
 
 
 @contextmanager
-def serve(files):
+def serve(files, request_urls=None):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
+            if request_urls is not None:
+                request_urls.append(self.path)
             route = unquote(urlsplit(self.path).path.lstrip("/"))
             if route not in files:
                 self.send_error(404)
@@ -104,6 +108,23 @@ class LiveExportTests(unittest.TestCase):
         (self.root / "data/projects.json").write_bytes(b"{}")
         with self.assertRaisesRegex(ValueError, "Committed bytes differ"):
             expected_files(self.root, self.record_commit())
+
+    def test_configured_transport_uses_proxy_and_direct_stays_separate(self):
+        requests = []
+        stale_origin = {**self.candidate, VERSION: b"{}"}
+        with serve(stale_origin) as origin, serve(self.candidate, requests) as proxy:
+            with patch.dict(os.environ, {"http_proxy": proxy, "no_proxy": "", "NO_PROXY": ""}):
+                configured = verify(self.root, self.commit, 10, site=origin, transport="configured")
+                direct = verify(self.root, self.commit, 10, site=origin)
+
+        self.assertEqual(configured["transport"], "configured")
+        self.assertEqual(configured["status"], "verified")
+        self.assertEqual(set(configured["expected"]), self.candidate.keys())
+        self.assertEqual(requests.count(f"{origin}/{VERSION}?release={self.commit}"), 2)
+        self.assertEqual(requests.count(f"{origin}/{MANIFEST_PATH}?release={self.commit}"), 2)
+        self.assertEqual(direct["transport"], "direct")
+        self.assertEqual(direct["status"], "unverified")
+        self.assertEqual([item["path"] for item in direct["failures"]], [VERSION])
 
 
 if __name__ == "__main__":

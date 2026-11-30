@@ -94,9 +94,14 @@ python3 scripts/check_live_export.py --commit <40-character-sha> > /path/to/live
 
 The checker reads the version, manifest, Board page and payload hashes from
 Git. It compares the version and manifest before and after the bounded public
-HTTPS read. The JSON receipt records the SHA, direct transport, release artifact scope,
-and expected file hashes. A stale
-version, missing path, changed bytes or incomplete read exits nonzero.
+HTTPS read. The JSON receipt records the SHA, selected transport, release
+artifact scope and expected file hashes. A stale version, missing path,
+changed bytes or incomplete read exits nonzero.
+
+The default `direct` transport connects without a proxy. To compare the same
+files through the runner's configured HTTPS route, pass `--transport configured`
+and save that receipt independently. A direct-network acceptance step requires
+a verified receipt labeled `direct`.
 
 ## Research identity and links
 
