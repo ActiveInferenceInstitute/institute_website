@@ -722,20 +722,22 @@ Google Calendar URLs and other resources with `@` characters are `%40`-encoded i
 **File:** `scripts/check_project_catalog_coverage.mjs`
 
 **What it enforces:**
-- Every public project page (any project in `data/projects.json` with `website_slug` set) is actually linked from the **built** `projects/index.html` -- the script reads the generated HTML directly, not the render function that produces it, so a refactor that narrows the catalog filter, breaks the search markup, or reintroduces a hand-curated subset fails here instead of silently degrading discoverability.
-- Checks the exact relative link form `href="<slug>/"` (the `website_slug` value with its `project-` prefix stripped) for every expected project.
+- Each locale in `src/i18n/locales.json` has a built project index. The default locale uses `projects/index.html` and the others use `<code>/projects/index.html`.
+- Every public project page with a `website_slug` in `data/projects.json` has an `href="<slug>/"` link in a built `data-catalog-row` for each locale. The slug is the value without its `project-` prefix.
 
 **Why it exists:** before the project catalog section existed, `/projects/index.html` only linked 21 of 61 public project pages -- the rest were hand-curated into narrative "sections" one at a time, reachable only via `/directory/` or another project's related-projects panel. This gate makes that class of silent regression fail CI.
 
 **How to run:**
 ```bash
-npm run build          # must run first -- the check reads projects/index.html
+npm run build          # regenerate every locale's project index
 npm run check:catalog
 # or directly:
 node scripts/check_project_catalog_coverage.mjs
 ```
 
-**To fix a failure:** the reported slugs are missing an `href="<slug>/"` anchor in the built catalog -- restore the project's card/link in whatever renders the `/projects/` catalog section, rebuild, and re-run the gate. This is a companion check to Gate 6 (`check:projects`): Gate 6 verifies a project *has* a page, this gate verifies that page is actually *linked* from the catalog index.
+If an index is missing, rebuild the site. For a reported slug, restore its
+catalog row link in the affected locale, rebuild, and run the gate again.
+Gate 6 (`check:projects`) verifies that each destination page exists.
 
 ## Gate 8: Translation Pipeline Helpers (`check:i18n`)
 
