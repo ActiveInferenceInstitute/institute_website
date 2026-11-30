@@ -27,6 +27,19 @@ class CurrentMembershipProjectionTests(unittest.TestCase):
     def project(self, person):
         return sanitize_entities({"entities": [person]})["people"][0]
 
+    def test_namespaced_private_roster_tags_never_cross_the_boundary(self):
+        person = self.person(
+            institute_roles=["Scientific Advisory Board"],
+            tags=["leadership", "crm-tag:2027 Scientific Advisory Board", "sab-status:onboarded", "future:x"],
+        )
+        projected = self.project(person)
+        self.assertEqual(projected["tags"], ["leadership"])
+        self.assertNotIn("2027", json.dumps(projected))
+        organization = sanitize_entities(
+            {"entities": [{"id": "org", "name": "Org", "entity_type": "organization", "tags": ["a:b", "open"]}]}
+        )["organizations"][0]
+        self.assertEqual(organization["tags"], ["open"])
+
     def test_current_positions_map_to_existing_public_labels_and_deduplicate(self):
         person = self.person(
             roles=["Director", "Scientific Advisor", "Secretary"],

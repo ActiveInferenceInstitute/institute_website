@@ -273,7 +273,8 @@
           "Board Member",
           "Director",
           "Unit Member",
-          "Board of Directors"
+          "Board of Directors",
+          "Project facilitator"
         ]
       },
       "href": "knowledge.html#member-ana-magdalena-hurtado"
@@ -603,6 +604,7 @@
         "roles": [
           "Scientific Advisor",
           "Unit Member",
+          "Project facilitator",
           "Scientific Advisory Board"
         ]
       },
@@ -680,8 +682,9 @@
       "meta": {
         "entity_type": "",
         "roles": [
+          "Scientific Advisor",
           "Member",
-          "Scientific Advisor"
+          "Scientific Advisory Board"
         ]
       },
       "href": "knowledge.html#member-karl-john-friston"
@@ -821,7 +824,8 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Unit Member"
+          "Unit Member",
+          "Project facilitator"
         ]
       },
       "href": "knowledge.html#member-anna-pereira"
@@ -833,7 +837,8 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Unit Member"
+          "Unit Member",
+          "Project facilitator"
         ]
       },
       "href": "knowledge.html#member-jeremy-cooper"
@@ -846,7 +851,8 @@
         "entity_type": "",
         "roles": [
           "Unit Member",
-          "Fellow"
+          "Fellow",
+          "Project facilitator"
         ]
       },
       "href": "knowledge.html#member-jean-francois-cloutier"
@@ -870,7 +876,8 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Unit Member"
+          "Unit Member",
+          "Project facilitator"
         ]
       },
       "href": "knowledge.html#member-fraser-paterson"
@@ -883,7 +890,8 @@
         "entity_type": "",
         "roles": [
           "Unit Member",
-          "Fellow"
+          "Fellow",
+          "Project facilitator"
         ]
       },
       "href": "knowledge.html#member-john-boik"
@@ -896,7 +904,8 @@
         "entity_type": "",
         "roles": [
           "Unit Member",
-          "Fellow"
+          "Fellow",
+          "Project facilitator"
         ]
       },
       "href": "knowledge.html#member-robert-worden"
