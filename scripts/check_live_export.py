@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 from time import monotonic
-from typing import NamedTuple
+from typing import Literal, NamedTuple
 from urllib.parse import quote
 
 from check_export_manifest import ENTRY_KEYS, MANIFEST_PATH, ROOT_KEYS, TARGETS, manifest_output_path
@@ -25,6 +25,7 @@ BOARD = "structure/board-of-directors/"
 MAX_FILE_BYTES = 32 * 1024 * 1024
 COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
+Transport = Literal["direct", "configured"]
 
 
 class FileIdentity(NamedTuple):
@@ -111,11 +112,14 @@ def expected_files(root: Path, commit: str) -> dict[str, FileIdentity]:
             **files, BOARD: identify(read(board_file))}
 
 
-def fetch(site: str, path: str, commit: str, size: int, timeout: float) -> FileIdentity:
+def fetch(
+    site: str, path: str, commit: str, size: int, timeout: float, *, transport: Transport = "direct"
+) -> FileIdentity:
     """Read one unauthenticated file with bounded transfer time and size."""
     url = f"{site}/{quote(path, safe='/')}?release={commit}"
+    routing = ("--noproxy", "*") if transport == "direct" else ()
     completed = subprocess.run(
-        ("curl", "--disable", "--silent", "--globoff", "--noproxy", "*", "--proto", "=http,https",
+        ("curl", "--disable", "--silent", "--globoff", *routing, "--proto", "=http,https",
          "--fail", "--max-time", str(timeout), "--connect-timeout", str(min(timeout, 10)),
          "--max-filesize", str(size), "--header", "Cache-Control: no-cache",
          "--write-out", "\n%{http_code}", "--url", url),
@@ -126,13 +130,19 @@ def fetch(site: str, path: str, commit: str, size: int, timeout: float) -> FileI
         raise ValueError("HTTP 404")
     if completed.returncode == 63:
         raise ValueError("response exceeds committed size")
+    if completed.returncode == 7:
+        raise ValueError("connection could not be established")
     if completed.returncode or not marker or status != b"200":
         raise ValueError("incomplete HTTP 200 read")
     return identify(body)
 
 
-def verify(root: Path, commit: str, timeout: int, *, site: str = SITE) -> dict:
+def verify(
+    root: Path, commit: str, timeout: int, *, site: str = SITE, transport: Transport = "direct"
+) -> dict:
     """Return a JSON-ready receipt. A pass requires an exact match for every file."""
+    if transport not in ("direct", "configured"):
+        raise ValueError("Unsupported readback transport")
     files = expected_files(root, commit)
     deadline = monotonic() + timeout
 
@@ -142,7 +152,7 @@ def verify(root: Path, commit: str, timeout: int, *, site: str = SITE) -> dict:
             return path, "network deadline exceeded"
         expected = files[path]
         try:
-            observed = fetch(site, path, commit, expected.size, min(remaining, 15))
+            observed = fetch(site, path, commit, expected.size, min(remaining, 15), transport=transport)
         except subprocess.TimeoutExpired:
             return path, "network deadline exceeded"
         except (OSError, ValueError) as error:
@@ -159,7 +169,7 @@ def verify(root: Path, commit: str, timeout: int, *, site: str = SITE) -> dict:
     return {
         "schema": 1,
         "site": site,
-        "transport": "direct",
+        "transport": transport,
         "artifact_scope": "site-release-artifacts",
         "commit": commit,
         "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -173,11 +183,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", required=True, help="Full Git SHA of the reviewed website build")
     parser.add_argument("--timeout", type=int, default=90, help="Shared network deadline in seconds")
+    parser.add_argument(
+        "--transport", choices=("direct", "configured"), default="direct",
+        help="Use direct HTTPS or the network environment's configured HTTPS route (default: direct)",
+    )
     args = parser.parse_args()
     if not 1 <= args.timeout <= 180:
         parser.error("--timeout must be between 1 and 180 seconds")
     try:
-        receipt = verify(Path(__file__).resolve().parents[1], args.commit, args.timeout)
+        receipt = verify(Path(__file__).resolve().parents[1], args.commit, args.timeout, transport=args.transport)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Cannot bind the reviewed release: {error}\n")
     print(json.dumps(receipt, indent=2, sort_keys=True))
