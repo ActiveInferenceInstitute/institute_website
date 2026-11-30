@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import { loadProjectsData, EXPORT_PROVENANCE } from "../src/data.mjs";
 import { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, formatNumber, setActiveLocale, tr } from "../src/i18n/index.mjs";
 import { escapeHtml } from "../src/lib/text.mjs";
 import { projectCatalogSection } from "../src/pages/projects.mjs";
 import { homeInstituteosGate, instituteosFeatureSections } from "../src/render/feature-sections.mjs";
+import { catalogCoverage } from "./check_project_catalog_coverage.mjs";
 import { projectCatalogFixture } from "./project_catalog_fixture.mjs";
 
 const data = loadProjectsData();
@@ -26,6 +30,38 @@ function containsText(html, source) {
   assert.notEqual(translated, source, `Missing Spanish UI translation: ${source}`);
   assert.ok(html.includes(escapeHtml(translated)), source);
 }
+
+test("built coverage requires a catalog row in every configured locale", t => {
+  const root = mkdtempSync(join(tmpdir(), "project-catalog-coverage-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (relative, contents) => {
+    const path = join(root, relative);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, contents);
+  };
+  write("data/projects.json", JSON.stringify({
+    projects: [{ website_slug: "project-fixture" }, { website_slug: "" }],
+  }));
+  write("src/i18n/locales.json", JSON.stringify({
+    defaultLocale: "en",
+    locales: [{ code: "en" }, { code: "es" }],
+  }));
+  const link = '<a href="fixture/">Project fixture</a>';
+  const row = '<tr data-catalog-row><th scope="row">' + link + "</th></tr>";
+  write("projects/index.html", "<table>" + row + "</table>");
+
+  assert.deepEqual(catalogCoverage(root).errors, [
+    "es/projects/index.html is missing. Run 'npm run build' first.",
+  ]);
+
+  write("es/projects/index.html", "<main>" + link + "<!--" + row + "--></main>");
+  assert.deepEqual(catalogCoverage(root).errors, [
+    "es/projects/index.html is missing 1 of 1 project links in its catalog rows: fixture",
+  ]);
+
+  write("es/projects/index.html", "<table>" + row + "</table>");
+  assert.deepEqual(catalogCoverage(root), { errors: [], projects: 1, locales: 2 });
+});
 
 test("Spanish catalog translates static labels, accessible names, captions and empty states", () => {
   setActiveLocale("es");
