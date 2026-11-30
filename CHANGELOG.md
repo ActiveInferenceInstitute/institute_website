@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Adopt the published GNN v5.4.0 pin, and state on the open-source page that
+  GNN licenses its tooling under Apache-2.0 and its specification and
+  documentation under CC BY 4.0 from v5.4.0.
 - Refresh the generated public narrative export and manifest.
 - Link the final 2026 Symposium book and recordings from the public site.
 - Stage each reviewed public export payload with an exact hash and restrict
