@@ -154,6 +154,20 @@ def normalize_text(value: str | None) -> str:
     return " ".join(str(value or "").split())
 
 
+def public_tags(entity: dict[str, Any]) -> list[str]:
+    """Return plain category tags; namespaced tags are private structured metadata.
+
+    InstituteOS stores private roster facts as namespaced tags, such as
+    ``crm-tag:<CRM cohort tag>`` and ``sab-status:<status>``. Any tag containing a
+    colon is withheld, so a new private namespace fails closed instead of leaking.
+    """
+    return [
+        public_text(tag)
+        for tag in entity.get("tags", [])
+        if isinstance(tag, str) and ":" not in tag and public_text(tag)
+    ]
+
+
 def public_text(value: str | None) -> str:
     text = normalize_text(value)
     replacements = {
@@ -578,7 +592,7 @@ def sanitize_entities(entities_data: dict[str, Any]) -> dict[str, Any]:
                 "website": public_website(entity),
                 "orgId": entity.get("org_id"),
                 "active": entity.get("active"),
-                "tags": [public_text(tag) for tag in entity.get("tags", []) if public_text(tag)],
+                "tags": public_tags(entity),
                 "policyRoles": policy_roles,
             }
             if (reason := record_public_unsafe_reason(record)) is None:
@@ -596,7 +610,7 @@ def sanitize_entities(entities_data: dict[str, Any]) -> dict[str, Any]:
                 "type": public_text(entity.get("type")),
                 "description": public_text(entity.get("description")),
                 "url": entity.get("url"),
-                "tags": [public_text(tag) for tag in entity.get("tags", []) if public_text(tag)],
+                "tags": public_tags(entity),
                 "memberIds": [member_id for member_id in entity.get("people", []) if member_id not in excluded_people],
                 "parentId": entity.get("parent_id"),
                 "ecosystem": bool(entity.get("ecosystem", False)),

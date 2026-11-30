@@ -630,7 +630,8 @@
           "id": "jeremy-cooper",
           "name": "Jeremy Cooper",
           "institute_roles": [
-            "Unit Member"
+            "Unit Member",
+            "Project facilitator"
           ],
           "active": true
         }
@@ -752,7 +753,8 @@
           "name": "John Boik",
           "institute_roles": [
             "Unit Member",
-            "Fellow"
+            "Fellow",
+            "Project facilitator"
           ],
           "active": true
         }
@@ -918,6 +920,7 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
+            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -938,7 +941,8 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors"
+            "Board of Directors",
+            "Project facilitator"
           ],
           "active": true
         },
@@ -1002,7 +1006,8 @@
           "id": "anna-pereira",
           "name": "Anna Pereira",
           "institute_roles": [
-            "Unit Member"
+            "Unit Member",
+            "Project facilitator"
           ],
           "active": true
         }
@@ -1703,6 +1708,7 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
+            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -1768,7 +1774,8 @@
           "name": "Robert Worden",
           "institute_roles": [
             "Unit Member",
-            "Fellow"
+            "Fellow",
+            "Project facilitator"
           ],
           "active": true
         }
@@ -2103,7 +2110,8 @@
           "id": "fraser-paterson",
           "name": "Fraser Paterson",
           "institute_roles": [
-            "Unit Member"
+            "Unit Member",
+            "Project facilitator"
           ],
           "active": true
         }
@@ -2282,7 +2290,8 @@
           "name": "Jean-François Cloutier",
           "institute_roles": [
             "Unit Member",
-            "Fellow"
+            "Fellow",
+            "Project facilitator"
           ],
           "active": true
         }
@@ -2533,6 +2542,7 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
+            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -2544,7 +2554,8 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors"
+            "Board of Directors",
+            "Project facilitator"
           ],
           "active": true
         }
@@ -2589,7 +2600,8 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors"
+            "Board of Directors",
+            "Project facilitator"
           ],
           "active": true
         },
@@ -2756,7 +2768,8 @@
           "name": "Robert Worden",
           "institute_roles": [
             "Unit Member",
-            "Fellow"
+            "Fellow",
+            "Project facilitator"
           ],
           "active": true
         }
