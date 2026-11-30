@@ -2704,31 +2704,31 @@
       "id": "working-groups-charter",
       "label": "Working Group Charter (draft)",
       "category": "Projects",
-      "url": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/working_group_charter.md",
+      "url": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/governance/working_group_charter.md",
       "sourceBasis": "Public Working_Groups repository in the ActiveInferenceInstitute GitHub namespace.",
       "statusCode": 200,
       "ok": true,
-      "checkedAt": "2026-11-02T16:46:09Z"
+      "checkedAt": "2026-11-30T08:32:58Z"
     },
     {
       "id": "working-groups-operating-procedures",
       "label": "Working Groups Operating Procedures (draft)",
       "category": "Projects",
-      "url": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/operating_procedures.md",
+      "url": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/governance/operating_procedures.md",
       "sourceBasis": "Public Working_Groups repository in the ActiveInferenceInstitute GitHub namespace.",
       "statusCode": 200,
       "ok": true,
-      "checkedAt": "2026-11-02T16:46:09Z"
+      "checkedAt": "2026-11-30T08:32:58Z"
     },
     {
       "id": "working-groups-predecessor-documents",
       "label": "Working Groups predecessor governance documents",
       "category": "Projects",
-      "url": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/predecessor_documents.md",
+      "url": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/reference/predecessor_documents.md",
       "sourceBasis": "Public Working_Groups repository in the ActiveInferenceInstitute GitHub namespace.",
       "statusCode": 200,
       "ok": true,
-      "checkedAt": "2026-11-02T16:46:09Z"
+      "checkedAt": "2026-11-30T08:32:58Z"
     },
     {
       "id": "working-groups-issues",
