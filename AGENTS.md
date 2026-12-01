@@ -271,3 +271,10 @@ GitHub Pages serves from `main` at `/`. After a verified commit is pushed to `or
 The custom apex domain `activeinference.institute` is configured via the `CNAME`
 file and `site.json` `baseUrl`. The cutover is complete; DNS and registrar updates remain administrator steps — see
 [docs/MIGRATION_AND_REDIRECTS.md](docs/MIGRATION_AND_REDIRECTS.md).
+
+## Merge gate
+
+Merges are gated by this repository's local checks, run on the exact commit
+being merged. GitHub Actions workflows run only when started by hand
+(`workflow_dispatch`) and are never a merge requirement. Re-enabling an
+automatic trigger is a deliberate, per-workflow decision.
