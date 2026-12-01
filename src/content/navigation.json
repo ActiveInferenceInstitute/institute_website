@@ -53,6 +53,10 @@
     "label": "Learn",
     "items": [
       {
+        "label": "Start here",
+        "sourceId": "newsletter-start-here"
+      },
+      {
         "label": "Active Inference",
         "slug": "active-inference"
       },
