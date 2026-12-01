@@ -1,10 +1,10 @@
 name: CI
 
+# Manual only: merges are gated by the local checks in AGENTS.md, never by
+# GitHub Actions. Re-enable an automatic trigger only by a deliberate,
+# per-workflow decision.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch: {}
   workflow_call:
     inputs:
       stage-pages:
