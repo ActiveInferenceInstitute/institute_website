@@ -51,3 +51,47 @@ export function buildSecurityTxt() {
     "",
   ].join("\n");
 }
+
+// /llms.txt (llmstxt.org): a short Markdown map for language-model readers,
+// pointing at the canonical entry pages. Internal targets come from the URL
+// taxonomy and external ones from registered live sources, so the file cannot
+// drift from the built site.
+export function buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }) {
+  const page = (label, slug, note) => `- [${label}](${absoluteUrl(hrefForSlug(slug, ""))}): ${note}`;
+  const source = (id, note) => {
+    const entry = sourceFor(id);
+    return entry ? `- [${entry.label}](${publicHrefForSource(entry)}): ${note}` : null;
+  };
+  const lines = [
+    `# ${siteData.site.name}`,
+    "",
+    `> ${siteData.site.description}`,
+    "",
+    "All learning materials are free. This website's own content is licensed CC BY 4.0 (see the site repository's LICENSE). Other Institute materials, such as courses, livestreams and textbook-group resources, are CC BY-NC-SA 4.0 unless a page says otherwise.",
+    "",
+    "## Start here",
+    "",
+    source("newsletter-start-here", "where newcomers begin: programs, learning paths and how to take part"),
+    page("Active Inference", "active-inference", "what Active Inference is, with domain overviews"),
+    page("Learning and Research", "learning", "learning pathways, courses and the textbook group"),
+    page("Get Involved", "get-involved", "volunteering, working groups and programs"),
+    "",
+    "## Projects and research",
+    "",
+    page("Projects", "projects", "every Institute project, with status and links"),
+    page("Bibliography", "bibliography", "publications and references"),
+    page("Annual Reports", "years", "year-by-year record of Institute activity"),
+    "",
+    "## Media and updates",
+    "",
+    page("Videos and Podcasts", "video", "livestream and course recordings"),
+    page("Newsletter", "newsletter", "archive of monthly newsletters"),
+    source("newsletter-substack", "subscribe to the free newsletter"),
+    "",
+    "## Optional",
+    "",
+    page("About the Institute", "about", "mission, history and structure"),
+    `- [Sitemap](${absoluteUrl("sitemap.xml")}): every public page`,
+  ];
+  return lines.filter((line) => line !== null).join("\n") + "\n";
+}

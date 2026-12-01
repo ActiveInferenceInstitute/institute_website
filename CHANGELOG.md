@@ -5,6 +5,18 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Search and discovery (DAF's 30 Nov 2026 Search Console audit):
+  - The homepage title and meta description lead with Active Inference and what
+    visitors get (free courses, livestreams, the textbook group, open research),
+    translated in every locale. A title that already starts with the brand no
+    longer gets the "| Active Inference Institute" suffix.
+  - The Organization `sameAs` and the footer gain the GitHub organization and the
+    Substack newsletter.
+  - The Learn menu opens with "Start here", which links to the newsletter's Start
+    here page. Navigation items can now name a registered live source.
+  - `/llms.txt` maps the entry pages for language-model readers. It states that
+    this site is CC BY 4.0 and that other Institute materials default to
+    CC BY-NC-SA 4.0.
 - State in the Open Source program summary that CC BY-NC-SA 4.0 is the
   default, and that GNN from v5.4.0 and GEO-INFER from v0.5.0 use their own
   licenses. Refresh the generated program catalog and export manifest.
