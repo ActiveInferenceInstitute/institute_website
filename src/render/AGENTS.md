@@ -70,8 +70,8 @@ add `linkAttrs()` (`target="_blank" rel="noopener noreferrer"`) for external hre
 - [`urls.mjs`](urls.mjs) — `relPrefix`, `absoluteUrl`, `externalHref`,
   `resolveInternalHref` (maps legacy `<slug>.html` and root-absolute `/dir/`
   references back through the slug taxonomy), and `isVerifiedExternalUrl`.
-- [`metadata.mjs`](metadata.mjs) — `buildManifest()` (PWA) and
-  `buildSecurityTxt()` root files.
+- [`metadata.mjs`](metadata.mjs) — `buildManifest()` (PWA),
+  `buildSecurityTxt()` and `buildLlmsTxt()` (`/llms.txt`) root files.
 
 ## Other modules
 

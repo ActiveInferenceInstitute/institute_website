@@ -26,5 +26,13 @@
   {
     "label": "LinkedIn",
     "sourceId": "linkedin"
+  },
+  {
+    "label": "GitHub",
+    "sourceId": "github-org"
+  },
+  {
+    "label": "Newsletter",
+    "sourceId": "newsletter-substack"
   }
 ]

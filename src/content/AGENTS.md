@@ -32,7 +32,7 @@ reachable public links should be promoted. Redirect targets are resolved live by
 | File | Drives |
 | --- | --- |
 | [`site.json`](site.json) | Site identity: `name`, `tagline`, `email`, and the canonical `baseUrl` `https://activeinference.institute/`. Never substitute the old `*.github.io/institute_website` URL. |
-| [`navigation.json`](navigation.json) | Header menus: an ordered array of `{label, items[]}`, each item `{label, slug, anchor?}`. Slugs resolve through `src/url-taxonomy.mjs`. |
+| [`navigation.json`](navigation.json) | Header menus: an ordered array of `{label, items[]}`, each item `{label, slug, anchor?}` or, for an external entry, `{label, sourceId}` naming a registered live source. Slugs resolve through `src/url-taxonomy.mjs`. |
 | [`live-sources.json`](live-sources.json) | The external-anchor allowlist (see above). Every `sourceId` used anywhere must exist here. |
 | [`official-pages.json`](official-pages.json) | Official Institute pages and subdomain shortlinks, keyed by `sourceId`, with `group`, `category`, `audience`, `priority`, and `promoted`/`shortlink` flags. |
 | [`resources.json`](resources.json) | The resource directory: `types`, `categories`, `audiences`, `popularTags`, and `resources[]` (each a `sourceId` with `type`/`category`/`audience`/`tags`/`featured`). Official pages and repositories are merged in at build time. |

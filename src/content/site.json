@@ -6,5 +6,7 @@
   "email": "blanket@activeinference.institute",
   "baseUrl": "https://activeinference.institute/",
   "repository": "https://github.com/ActiveInferenceInstitute/institute_website",
-  "resourcePolicy": "Public resource hub: institutional summaries are maintained as visitor-facing copy, and public links are checked through the live resource registry before publication."
+  "resourcePolicy": "Public resource hub: institutional summaries are maintained as visitor-facing copy, and public links are checked through the live resource registry before publication.",
+  "homeTitle": "Active Inference Institute: free courses, livestreams and open research",
+  "homeDescription": "Learn Active Inference for free: courses, weekly livestreams, the textbook group and open research from a participatory open science institute."
 }

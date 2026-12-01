@@ -98,8 +98,10 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   // missing a catalog entry, and the brand name is left untranslated (it is a
   // proper noun, not a UI string, so it is never keyed in the catalogs).
   const localizedTitle = tr(title);
-  const pageTitle =
-    localizedTitle === siteData.site.name ? localizedTitle : `${localizedTitle} | ${siteData.site.name}`;
+  // Titles that already lead with the brand (home) take no "| <site>" suffix.
+  const pageTitle = localizedTitle.startsWith(siteData.site.name)
+    ? localizedTitle
+    : `${localizedTitle} | ${siteData.site.name}`;
   // Social-card alt text (og:image:alt / twitter:image:alt): the bare page
   // title WITHOUT the "| <site>" suffix — the site name itself on home.
   const socialImageAlt = localizedTitle;

@@ -218,9 +218,11 @@ export function homePage() {
   </section>
   ${domainsSection(currentDir)}`;
   return layout({
-    title: siteData.site.name,
+    // A dedicated home title and description lead with "Active Inference" and
+    // what visitors get; the Organization description stays site.description.
+    title: siteData.site.homeTitle || siteData.site.name,
     currentDir,
-    description: siteData.site.description,
+    description: siteData.site.homeDescription || siteData.site.description,
     body,
     bodyClass: "home",
     slug: "index",

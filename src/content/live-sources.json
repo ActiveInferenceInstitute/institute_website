@@ -713,6 +713,28 @@
       "knownBotBlocked": true
     },
     {
+      "id": "newsletter-substack",
+      "label": "Newsletter (Substack)",
+      "category": "Updates",
+      "url": "https://activeinferenceinstitute.substack.com/",
+      "sourceBasis": "Official Institute newsletter on Substack, the canonical host behind newsletter.activeinference.institute (which 301-forwards here). Verified live in DAF's browser audit of 30 Nov 2026 (Search Console URL-prefix property verified, sitemap submitted). Substack challenges datacenter and CI IPs, so this is recorded as knownBotBlocked like official-newsletter.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-11-30T00:00:00Z",
+      "knownBotBlocked": true
+    },
+    {
+      "id": "newsletter-start-here",
+      "label": "Start here",
+      "category": "Updates",
+      "url": "https://activeinferenceinstitute.substack.com/p/start-here",
+      "sourceBasis": "The newsletter's Start here page, linked from the Substack navigation. Official Institute newsletter on Substack, the canonical host behind newsletter.activeinference.institute (which 301-forwards here). Verified live in DAF's browser audit of 30 Nov 2026 (Search Console URL-prefix property verified, sitemap submitted). Substack challenges datacenter and CI IPs, so this is recorded as knownBotBlocked like official-newsletter.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-11-30T00:00:00Z",
+      "knownBotBlocked": true
+    },
+    {
       "id": "official-projects-shortlink",
       "label": "Projects shortlink",
       "category": "Projects",
