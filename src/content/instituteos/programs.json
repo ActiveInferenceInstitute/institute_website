@@ -44,7 +44,7 @@
       "version": "0.1",
       "status": "active",
       "category": "open_source",
-      "summary": "Institute's open source software ecosystem, repositories, and collaborative development under CC BY-NC-SA 4.0 licensing.",
+      "summary": "Institute's open source software ecosystem, repositories, and collaborative development under CC BY-NC-SA 4.0 licensing by default; GNN from v5.4.0 and GEO-INFER from v0.5.0 use their own licenses.",
       "websiteSlug": "open-source",
       "topics": [
         "active-inference-ecosystem",

@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- State in the Open Source program summary that CC BY-NC-SA 4.0 is the
+  default, and that GNN from v5.4.0 and GEO-INFER from v0.5.0 use their own
+  licenses. Refresh the generated program catalog and export manifest.
 - Adopt the published GNN v5.4.0 pin, and state on the open-source page that
   GNN licenses its tooling under Apache-2.0 and its specification and
   documentation under CC BY 4.0 from v5.4.0.
