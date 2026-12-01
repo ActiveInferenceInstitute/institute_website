@@ -12,7 +12,15 @@ export function nav(currentDir = "") {
       // identical across locales; only the visible text is translated.
       const id = `nav-menu-${index}-${slugifyAnchor(group.label)}`;
       const items = (group.items || [])
-        .map((item) => `<a href="${escapeHtml(hrefForSlug(item.slug, currentDir, item.anchor || ""))}">${escapeHtml(tr(item.label))}</a>`)
+        .map((item) => {
+          // External nav entries are registered live sources (sourceId), never
+          // raw hrefs, so they pass the same link gates as content links.
+          if (item.sourceId) {
+            const link = resolveLink(item);
+            return link ? `<a href="${escapeHtml(link.href)}"${linkAttrs(link.href)}>${escapeHtml(tr(item.label))}</a>` : "";
+          }
+          return `<a href="${escapeHtml(hrefForSlug(item.slug, currentDir, item.anchor || ""))}">${escapeHtml(tr(item.label))}</a>`;
+        })
         .join("");
       return `<div class="nav-group">
         <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="${id}" data-nav-toggle>

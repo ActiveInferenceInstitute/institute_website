@@ -14,7 +14,8 @@ import { writeFile } from "./lib/output.mjs";
 import { absoluteUrl } from "./render/urls.mjs";
 import { layout } from "./render/layout.mjs";
 import { buildSearchIndex } from "./render/search.mjs";
-import { buildManifest, buildSecurityTxt } from "./render/metadata.mjs";
+import { buildLlmsTxt, buildManifest, buildSecurityTxt } from "./render/metadata.mjs";
+import { publicHrefForSource, sourceFor } from "./render/links.mjs";
 import { buildRssFeed, buildJsonFeed } from "./feeds.mjs";
 import { homePage, publicPage } from "./render/pages.mjs";
 import { knowledgePage } from "./render/knowledge.mjs";
@@ -183,6 +184,7 @@ function build() {
   writeFile("feed.json", buildJsonFeed());
   writeFile("manifest.webmanifest", buildManifest());
   writeFile(path.join(".well-known", "security.txt"), buildSecurityTxt());
+  writeFile("llms.txt", buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }));
   writeFile(path.join("assets", "js", "search-data.js"), buildSearchIndex());
   const simulationFiles = fs.readdirSync(path.join(root, "simulations")).filter(name => name.endsWith(".html") && name !== "index.html").map(name => `simulations/${name}`);
   writeFile("data/public-html-files.json", JSON.stringify([...new Set([...realFiles, "404.html", ...aliases.map(entry => entry.file), ...simulationFiles])].sort(), null, 2) + "\n");
