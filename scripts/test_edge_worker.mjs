@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createAssetWorker } from "../src/edge-worker.mjs";
 
 test("every generated legacy mapping takes one 308 hop across hosts, schemes, methods and slash variants", async () => {
@@ -17,7 +18,7 @@ test("every generated legacy mapping takes one 308 hop across hosts, schemes, me
 });
 
 test("real asset origin preserves unknown 404s and non-GET methods without a proxy loop", async () => {
-  const root = resolve(new URL("../", import.meta.url).pathname);
+  const root = resolve(fileURLToPath(new URL("../", import.meta.url)));
   const server = createServer(async (req, res) => {
     if (!["GET", "HEAD"].includes(req.method)) { res.writeHead(405); res.end(); return; }
     const name = new URL(req.url, "http://localhost").pathname;

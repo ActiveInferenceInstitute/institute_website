@@ -2,14 +2,15 @@
 
 Use this workflow after editing any source under [`src/`](../../../../src/) — content
 JSON, render templates, CSS, or page JS. The site is static and the built HTML at the
-repository root is committed, so every change is a two-step loop: rebuild, then run the
-offline gate suite.
+repository root is committed. Check the local runtime, rebuild, and run the
+offline gate suite before submitting a change.
 
-## The two commands
+## Local qualification
 
 ```bash
+./run.sh runtime     # verify the pinned Node and CPython
 ./run.sh build       # regenerate all HTML + crawler files from src/content/
-./run.sh full        # complete offline gate (same command as CI)
+./run.sh full        # complete offline gate
 ```
 
 Always run the build first. The gates read the generated `*/index.html`, the root

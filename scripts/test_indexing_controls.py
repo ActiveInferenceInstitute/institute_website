@@ -95,7 +95,7 @@ class IndexingControls(unittest.TestCase):
 
     def test_redirect_and_forward_negative_controls(self):
         source = Path(__file__).resolve().parents[1]
-        root = Path(tempfile.mkdtemp(prefix="website-stub-control-")).resolve()
+        root = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="website-stub-control-"))).resolve()
         shutil.copytree(source / "src/content/pages", root / "src/content/pages")
         paths = ["src/url-taxonomy.json", "src/i18n/locales.json", "src/content/site.json", "src/content/inbound-forwards.json", "data/redirects.json", "assets/js/redirects.js", "docs/MIGRATION_AND_REDIRECTS.md"]
         manifest = json.loads((source / "data/redirects.json").read_text())
@@ -134,7 +134,7 @@ class IndexingControls(unittest.TestCase):
         self.assertEqual(check_redirects(root), [])
 
     def test_locale_simulation_negative_control(self):
-        root = Path(tempfile.mkdtemp(prefix="website-link-control-")).resolve()
+        root = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="website-link-control-"))).resolve()
         landing = root / "ru/simulations/index.html"
         landing.parent.mkdir(parents=True)
         (root / "simulations").mkdir()
@@ -145,7 +145,7 @@ class IndexingControls(unittest.TestCase):
         self.assertEqual(check_links(root), 0)
 
     def test_domain_negative_controls(self):
-        root = Path(tempfile.mkdtemp(prefix="website-domain-control-")).resolve()
+        root = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="website-domain-control-"))).resolve()
         config = root / "src/content/site.json"
         config.parent.mkdir(parents=True)
         config.write_text(json.dumps({"baseUrl": "https://activeinference.institute/"}))
