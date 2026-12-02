@@ -11,7 +11,7 @@
 | Maturity | `released` |
 | Steward | Active Inference Institute |
 | Default branch | `main` |
-| Current release | v4.0.4 |
+| Current release | v4.0.5 |
 | License | `CC-BY-4.0` |
 | Citation | Active Inference Institute — institute_website. |
 
