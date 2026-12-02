@@ -182,6 +182,7 @@ The committed `package-lock.json` remains the npm metadata authority.
 
 ```bash
 ./run.sh                  # default: fast i18n helper tests, no build needed
+./run.sh runtime          # verify the selected local Node and CPython
 ./run.sh lint             # existing Node/Python syntax checks
 ./run.sh docs             # Markdown links, flat index, generated measurements
 ./run.sh build            # regenerate the static site
@@ -189,11 +190,10 @@ The committed `package-lock.json` remains the npm metadata authority.
 CHROME_BIN=/path/to/chrome ./run.sh browser
 ```
 
-CI calls these same arms through [`scripts/gates.mjs`](scripts/gates.mjs), which
-delegates to the canonical package commands rather than copying their bodies.
-The separate GNN arm, local setup and CI/deployment ownership are documented in
-the [run guide](docs/RUN_GUIDE.md). Timings and failures are recorded in the
-generated [gate measurements](docs/GATE_MEASUREMENTS.md).
+Run `runtime`, `build` and `full` for local merge qualification. The
+[run guide](docs/RUN_GUIDE.md) covers the pinned interpreters, optional hosted
+checks and separate GNN arm. The generated [gate measurements](docs/GATE_MEASUREMENTS.md)
+record timings and exit statuses.
 
 `npm run check` remains the full offline umbrella. Individual `check:*`
 commands remain available for targeted investigation.
