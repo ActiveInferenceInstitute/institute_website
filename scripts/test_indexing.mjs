@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -13,8 +13,9 @@ import { isVerifiedExternalUrl } from "../src/render/urls.mjs";
 import { escapeHtml } from "../src/lib/text.mjs";
 import { actionButtons } from "../src/render/page-sections.mjs";
 
-test("redirect guard rejects missing, stale and chained targets, and preserves real pages", () => {
+test("redirect guard rejects missing, stale and chained targets, and preserves real pages", (t) => {
   const root = mkdtempSync(join(tmpdir(), "website-redirect-control-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
   mkdirSync(join(root, "current"));
   writeFileSync(join(root, "current/index.html"), "<h1>Current page</h1>");
   const entry = { file: "old/index.html", to: "current/" };

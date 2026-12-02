@@ -1,14 +1,9 @@
 import {
-  copyFileSync,
   existsSync,
-  mkdtempSync,
-  mkdirSync,
   readFileSync,
   readdirSync,
   statSync,
-  writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -43,7 +38,7 @@ const errors = [];
 // Canonical token values come from the fresh export when the DS source is available,
 // otherwise from the committed instituteos-ds.css (which IS that export). Both yield
 // the same dark-theme :root values, so the fallback check is identical either way.
-let canonicalSourceCss = websiteCss;
+let canonicalSourceCss;
 let freshnessChecked = false;
 
 if (designSystemRoot) {
@@ -63,29 +58,18 @@ if (designSystemRoot) {
     "\n" +
     read(designSystemPath("src/styles/components.css"));
 
-  const tempDir = mkdtempSync(resolve(tmpdir(), "instituteos-ds-"));
-  const tempCss = resolve(tempDir, "instituteos-ds.css");
-  const tempFonts = resolve(tempDir, "fonts");
-  mkdirSync(tempFonts, { recursive: true });
-  writeFileSync(tempCss, combined);
-
-  for (const name of readdirSync(designSystemPath("src/styles/fonts"))) {
-    if (name.endsWith(".woff2")) {
-      copyFileSync(designSystemPath(`src/styles/fonts/${name}`), resolve(tempFonts, name));
-    }
-  }
-
-  if (!sameFile(tempCss, websiteCss)) {
+  if (!Buffer.from(combined).equals(readBuffer(websiteCss))) {
     errors.push(`Website design-system CSS is stale: ${websiteCss}`);
   }
 
-  const expectedFonts = fontFiles(tempFonts);
+  const sourceFonts = designSystemPath("src/styles/fonts");
+  const expectedFonts = fontFiles(sourceFonts);
   const actualFonts = fontFiles(websiteFonts);
   if (expectedFonts.join("\n") !== actualFonts.join("\n")) {
     errors.push(`Website design-system font list differs from export: ${websiteFonts}`);
   } else {
     for (const name of expectedFonts) {
-      const expected = resolve(tempFonts, name);
+      const expected = resolve(sourceFonts, name);
       const actual = resolve(websiteFonts, name);
       if (statSync(expected).size !== statSync(actual).size || !sameFile(expected, actual)) {
         errors.push(`Website design-system font is stale: ${actual}`);
@@ -93,9 +77,10 @@ if (designSystemRoot) {
     }
   }
 
-  canonicalSourceCss = tempCss;
+  canonicalSourceCss = combined;
   freshnessChecked = true;
 } else {
+  canonicalSourceCss = read(websiteCss);
   console.log(
     "NOTE: design-system source not found in checkout ancestors; skipping export " +
       `freshness check (standalone checkout). Validating styles.css fallbacks against ` +
@@ -162,7 +147,7 @@ const normalizeValue = (value) => value.replace(/\s+/g, "").replace(/["']/g, "")
 // validated by the byte-compare of instituteos-ds.css itself, not here.
 const fallbackSkip = new Set(["--ds-font-body", "--ds-font-display", "--ds-font-mono", "--ds-motion", "--ds-ease"]);
 
-const canonicalTokens = parseRootVars(read(canonicalSourceCss).toString());
+const canonicalTokens = parseRootVars(canonicalSourceCss);
 const styleCss = read(websiteStyles).toString();
 const reportedFallbacks = new Set();
 for (const { name, fallback } of findDsVarRefs(styleCss)) {

@@ -1,14 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { websiteSourceFingerprint } from "../src/build-identity.mjs";
 
-test("website identity follows source bytes and stays independent of build output and checkout path", () => {
+function fixtureDirectory(t, prefix) {
+  const directory = mkdtempSync(join(tmpdir(), prefix));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  return directory;
+}
+
+test("website identity follows source bytes and stays independent of build output and checkout path", (t) => {
   const make = () => {
-    const root = mkdtempSync(join(tmpdir(), "website-identity-"));
+    const root = fixtureDirectory(t, "website-identity-");
     mkdirSync(join(root, "src")); mkdirSync(join(root, "assets/js"), { recursive: true }); mkdirSync(join(root, "simulations"));
     writeFileSync(join(root, "src/page.mjs"), "public source"); writeFileSync(join(root, "package.json"), "{}");
     mkdirSync(join(root, "data"));
@@ -35,8 +42,8 @@ test("website identity follows source bytes and stays independent of build outpu
   assert.notEqual(before, websiteSourceFingerprint(one));
 });
 
-test("independent Python identity agrees for Unicode paths as well as ordinary source", () => {
-  const root = mkdtempSync(join(tmpdir(), "website-unicode-"));
+test("independent Python identity agrees for Unicode paths as well as ordinary source", (t) => {
+  const root = fixtureDirectory(t, "website-unicode-");
   mkdirSync(join(root, "src")); mkdirSync(join(root, "assets")); mkdirSync(join(root, "simulations"));
   writeFileSync(join(root, "package.json"), "{}");
   mkdirSync(join(root, "data"));
@@ -44,13 +51,13 @@ test("independent Python identity agrees for Unicode paths as well as ordinary s
   writeFileSync(join(root, "data/projects.json"), '{"projects":[{"title":"Café"}]}');
   for (const name of ["\uE000.mjs", "\u{10000}.mjs", "é.mjs"]) writeFileSync(join(root, "src", name), name);
   const script = "import sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]);from source_identity import website_source_fingerprint;print(website_source_fingerprint(Path(sys.argv[2])))";
-  const actual = execFileSync("python3", ["-c", script, new URL("./", import.meta.url).pathname, root], { encoding: "utf8" }).trim();
+  const actual = execFileSync("python3", ["-c", script, fileURLToPath(new URL("./", import.meta.url)), root], { encoding: "utf8" }).trim();
   assert.equal(actual, websiteSourceFingerprint(root));
 });
 
 // Vendored demos are authored inputs; the generated catalog is not.
-test("identity includes simulation source and excludes its generated catalog", () => {
-  const root = mkdtempSync(join(tmpdir(), "website-demo-"));
+test("identity includes simulation source and excludes its generated catalog", (t) => {
+  const root = fixtureDirectory(t, "website-demo-");
   for(const dir of ["src","assets","simulations"])mkdirSync(join(root,dir));
   writeFileSync(join(root,"package.json"),"{}");
   writeFileSync(join(root,"simulations/Ink.html"),"original demo");
