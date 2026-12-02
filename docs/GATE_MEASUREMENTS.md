@@ -7,8 +7,8 @@ Host: Darwin 27.0.0 arm64 (historical before); Linux 6.18.57 x86_64 (current lin
 
 One local run per phase/arm; seconds are wall time, including command startup but excluding dependency acquisition.
 Before/after failures are partial runs, not comparable full-suite timings. No speedup is claimed.
-The baseline build/full ran outside the governed sandbox with the default temporary directory;
-the other observations use the vault's governed execution and a canonical temporary directory.
+The historical baseline build/full used the default temporary directory.
+Current observations use the selected local environments listed above.
 The GNN before arm fetches the pinned exemplar itself, so its time includes that download.
 The GNN after arm fetches the pinned exemplar itself, so its time includes that download.
 Parser installation is excluded from the recorded GNN arms.
@@ -31,9 +31,8 @@ Lint/docs are independently runnable and included in full. Browser runs calendar
 governance, newsletter and project catalog checks; a first-step failure prevents later steps from running.
 There is no repository type-checker or manuscript directory; no type or manuscript arm is invented.
 
-Before: the complete build/full/browser sequence ran in every CI matrix entry.
-After: one build-and-check job owns that sequence; compatibility jobs run lint/fast only.
-Timing observations measure individual gate runs. The pull request records the hosted checks for its exact commit.
+Timing observations measure individual local gate runs. See the [run guide](RUN_GUIDE.md)
+for the pinned merge profile and separate optional compatibility checks.
 
 ## Verification boundary
 

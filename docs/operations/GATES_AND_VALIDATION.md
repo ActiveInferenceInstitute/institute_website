@@ -11,7 +11,7 @@ This document is a complete reference for all gates and guards enforcing the sta
 ## Quick Start: Running the Gates
 
 The composable entry point is [`../run.sh`](../../run.sh); see
-[RUN_GUIDE.md](../RUN_GUIDE.md) for arms, shared CI commands, GNN setup, deployment
+[RUN_GUIDE.md](../RUN_GUIDE.md) for arms, local runtime pins, GNN setup, deployment
 separation and measurement refresh. `./run.sh` defaults to the existing fast
 i18n selection. `./run.sh full` delegates to the complete `npm run check`.
 The Markdown arm also checks the generated measurements and flat docs index.
@@ -20,11 +20,12 @@ only scans the generated site.
 
 
 ```bash
-# Build first (always) — gates read generated HTML
-node src/build.mjs
+# Verify the local toolchain and build before running the offline gate
+./run.sh runtime
+./run.sh build
 
 # Run the deterministic offline gate suite declared in package.json's "check" script
-npm run check
+./run.sh full
 
 # Explicitly run a single gate
 npm run check:links        # check_internal_links.py

@@ -11,8 +11,8 @@ sync, and translate that source. Run gates with no network access.
 ## npm scripts ([`../package.json`](../package.json))
 
 Use [`../run.sh`](../run.sh) for composable arms; its default is the existing i18n
-helper selection. [`../docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md) documents CI parity
-and the measurement producer. No separate Python/JavaScript type checker exists.
+helper selection. [`../docs/RUN_GUIDE.md`](../docs/RUN_GUIDE.md) documents the
+local runtime pins and the measurement producer. No separate Python/JavaScript type checker exists.
 
 | Command | Runs |
 | --- | --- |
