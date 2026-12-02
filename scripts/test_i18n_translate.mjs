@@ -15,9 +15,12 @@ import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { fileURLToPath } from "node:url";
 
 test("strict CLI rejects real HTTP failures and truncated/empty responses without saving English", async (t) => {
-  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), "i18n-strict-")));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), "i18n-strict-"));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const root = await fs.realpath(directory);
   await fs.mkdir(path.join(root, "scripts"));
   await fs.mkdir(path.join(root, "src/content/i18n"), { recursive: true });
   await fs.mkdir(path.join(root, "src/i18n"));
@@ -287,7 +290,7 @@ test("collectTrLiterals derives the runtime-lookup extras from tr() call sites",
   // non-default-locale passes, so the extractor never records them — but the
   // literal scan of src/ must still find them, or prune could not reason about
   // them at all.
-  const lits = collectTrLiterals(new URL("../src/", import.meta.url).pathname);
+  const lits = collectTrLiterals(fileURLToPath(new URL("../src/", import.meta.url)));
   assert.ok(lits.has("This page was machine-translated from English."));
   assert.ok(lits.has("Navigation is machine-translated; the archived content remains in English."));
   assert.ok(lits.has("View the English original."));
