@@ -70,7 +70,11 @@ class IndexingControls(unittest.TestCase):
         try:
             if os.access(blocked, os.R_OK | os.X_OK):
                 if sys.platform != "linux":
-                    root.chmod(0o705)
+                    # The UID-drop path needs these disposable directories
+                    # traversable even when created under a restrictive umask.
+                    for directory in (root, *expected):
+                        if not directory.is_symlink() and directory.is_dir():
+                            directory.chmod(0o755)
                 child = get_context("fork").Process(target=unprivileged_probe)
                 child.start()
                 try:
