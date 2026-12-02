@@ -1,7 +1,7 @@
 # AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
 meta:
   sidecar_version: 1.2.1
-  updated: '2026-11-11'
+  updated: '2026-12-02'
 repo:
   name: institute_website
   slug: institute-website
@@ -50,7 +50,7 @@ artifacts:
   description: Changelog.
 provenance:
   license: CC-BY-4.0
-  current_release: v4.0.4
+  current_release: v4.0.5
   citation:
     text: Active Inference Institute — institute_website.
 instituteos:
