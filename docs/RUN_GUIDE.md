@@ -8,11 +8,11 @@ manuscript project: no type checker or `manuscript/` render path exists.
 ## One entry point
 
 [`../run.sh`](../run.sh) delegates to [`../scripts/gates.mjs`](../scripts/gates.mjs).
-CI calls the same arms; package commands remain the implementation authority.
 `./run.sh --list` prints the actual command arrays. No arguments selects `fast`.
 
 | Arm | Scope | Prerequisite |
 | --- | --- | --- |
+| `./run.sh runtime` | Exact local Node and CPython check with selected executables and npm version | Node, npm, CPython on `PATH` |
 | `./run.sh lint` | Node/Python syntax (`check:syntax`) | Node, Python |
 | `./run.sh fast` | Existing i18n helper/terminology test selection (`check:i18n`) | Node; no build |
 | `./run.sh full` | Complete offline `npm run check`, including lint and docs | Build first |
@@ -26,7 +26,20 @@ existing offline contract. Python discovery already covers the indexability and
 live-URL regression modules, so `check:indexability` no longer runs them a second
 time. Individual `npm run check:*` commands remain available.
 
+## Pinned local runtime
+
+Use Node `24.22.3` and CPython `3.14.10` for local merge qualification. The
+versions are tracked in [`.node-version`](../.node-version) and
+[`.python-version`](../.python-version). On Linux, put their installed `bin`
+directories first on `PATH`. npm runs the site checks with the `python3` resolved
+from that same `PATH`. The runtime check reports the selected npm version and
+fails when either pinned interpreter differs or a required command is missing.
+The gate does not install packages or contact any external service. The
+standalone gate arms remain available for other compatibility checks.
+
 ```sh
+export PATH="/outside/checkout/node-24.22.3/bin:/outside/checkout/python-3.14.10/bin:$PATH"
+./run.sh runtime
 ./run.sh build
 ./run.sh full
 CHROME_BIN=/path/to/chrome WEBSITE_AUDIT_OUTPUT=/outside/checkout/evidence ./run.sh browser
@@ -67,30 +80,19 @@ unknown revisions or unrelated valid models are rejected. A pin update requires
 reviewing the new immutable upstream exemplar and recording its digest in the
 checker. The default no-sketch path downloads from the pinned revision.
 
-## CI versus deployment
+## Local qualification and optional hosted checks
 
-[`ci.yml`](../.github/workflows/ci.yml) owns checks:
+Local runtime, build and full gates provide merge evidence for the exact commit.
+The optional [`ci.yml`](../.github/workflows/ci.yml) checks its separate hosted
+runtime combinations when manually dispatched. Its `build-and-check` job runs
+the build, full check, browser check and committed-output parity. Other runtime
+combinations run lint and fast checks, and `gnn-conformance` uses an isolated
+parser environment.
 
-- `build-and-check`: one Node/Python environment owns build, full, browser and
-  committed-output parity. Lint/docs are already included in full, not run twice.
-- `compatibility`: the other existing runtime combinations run lint/fast smoke
-  checks, not repeated full builds/browser suites. This deliberately narrows
-  cross-runtime validation; full generated-site checks run on the primary pair.
-- `gnn-conformance`: an isolated pinned parser environment and the same GNN arm.
-
-The npm environment is shared by each job's arms and governed by the existing
-`package-lock.json`; with no packages, redundant no-op npm installs are removed.
-These workflows use pinned `actions/setup-python`, not the
-`ActiveInferenceInstitute/.github/.github/actions/setup-python-uv` composite.
-Do not claim its pinned revision was used here.
-
-[`pages-manual.yml`](../.github/workflows/pages-manual.yml) has `build` call the
-reusable CI workflow with artifact staging enabled. Its separate `deploy` job
-needs the entire reusable check workflow, is main-only and owns Pages/OIDC
-permissions. Checks never deploy. No workflow dispatch or hosting cutover is
-part of this change: branch publishing remains the documented current mode.
-Use the pull request’s workflow runs to verify hosted checks for the exact commit.
-Local gate receipts record the corresponding local results.
+The website uses branch publishing. The optional
+[`pages-manual.yml`](../.github/workflows/pages-manual.yml) workflow has a
+separate main-only deployment job and requires the reusable checks before that
+job runs. The local commands require neither workflow.
 
 ## Reproducible measurement document
 
@@ -117,4 +119,3 @@ python3 scripts/measure_gates.py --refresh --after /outside/checkout/after.json
 source. `--check` verifies the generated document, command/test source binding
 and flat-index coverage without rerunning measurements. A failed/partial baseline
 and a passing full run are not comparable timing samples; no speedup is claimed.
-Use the vault's governed execution/leases when working in a managed collection.
