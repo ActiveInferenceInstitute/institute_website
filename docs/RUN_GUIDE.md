@@ -19,7 +19,7 @@ manuscript project: no type checker or `manuscript/` render path exists.
 | `./run.sh docs` | Markdown links, flat-index coverage and generated measurement freshness | Git, Python, Node |
 | `./run.sh gnn` | Pinned parser, syntax and type conformance | Isolated parser environment; see below |
 | `./run.sh build` | Static generation (`npm run build`) | Node |
-| `./run.sh browser` | Calendar, interaction, governance, newsletter, and project catalog checks | Build and real `CHROME_BIN` |
+| `./run.sh browser` | Calendar, interaction, governance, newsletter and project catalog checks (`check:browser:all`) | Build and real `CHROME_BIN` |
 
 The default is a focused smoke check, not release acceptance. `full` keeps the
 existing offline contract. Python discovery already covers the indexability and
@@ -45,7 +45,9 @@ export PATH="/outside/checkout/node-24.22.3/bin:/outside/checkout/python-3.14.10
 CHROME_BIN=/path/to/chrome WEBSITE_AUDIT_OUTPUT=/outside/checkout/evidence ./run.sh browser
 ```
 
-Keep browser evidence outside this public checkout. Missing prerequisites and
+The browser suite creates a fresh evidence directory for each run and records
+the steps that completed in `suite-result.json`. Keep that directory outside
+the public checkout. Missing prerequisites and
 nonzero checks fail explicitly. Do not disable the browser sandbox or remove
 scenarios to manufacture a pass. The live external-source network probe remains
 separate: `npm run check:sources`.

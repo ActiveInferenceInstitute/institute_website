@@ -20,7 +20,7 @@ local runtime pins and the measurement producer. No separate Python/JavaScript t
 | `npm run check` | Complete offline pipeline declared in `package.json:scripts.check` |
 | `npm run check:export` | Node regression controls declared in `package.json:scripts.check:export` |
 | `npm run check:browser` | [`check_calendar_browser.mjs`](check_calendar_browser.mjs) — actual Chrome calendar filters/counts in all locales; requires `CHROME_BIN`, runs separately in CI |
-| `npm run check:browser:all` | [`check_browser_suite.mjs`](check_browser_suite.mjs) — sequential calendar, interaction/contrast and archive checks; stops on failure and preserves separate evidence directories |
+| `npm run check:browser:all` | [`check_browser_suite.mjs`](check_browser_suite.mjs) — sequential calendar, interaction, governance, newsletter archive and project catalog checks |
 | `npm run check:browser:archive` | Newsletter search, URL/history state, adjacent-post navigation and no-JS rendering |
 | `npm run check:links` | [`check_internal_links.py`](check_internal_links.py) |
 | `npm run check:md-links` | [`check_markdown_links.py`](check_markdown_links.py) |
