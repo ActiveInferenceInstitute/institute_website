@@ -231,22 +231,15 @@ hosted-API setup are in **[INTERNATIONALIZATION.md](INTERNATIONALIZATION.md)**.
 
 ## Deployment
 
-GitHub Pages is configured to serve from `main` at the repository root. A release is published by committing generated output and pushing `main` to `origin`.
+GitHub Pages serves the repository root of `main`. Submit source and
+regenerated output in a pull request and record the pinned runtime, build
+and full gate results for the exact proposed commit. After merge, verify
+the deployment and the live files against the published commit.
+[Release checklist](RELEASING.md#release-checklist) ·
+[Live readback](GATING.md#live-release-readback)
 
-Before pushing, confirm:
-
-- `npm run build` has refreshed generated HTML, `robots.txt`, `sitemap.xml`, the
-  HTML sitemap at `/sitemap/`, `feed.xml`, `feed.json`, `manifest.webmanifest`,
-  `version.json`, and `.well-known/security.txt`.
-- `npm run check:instituteos` confirms sanitized Open Source Map tables and brand assets are current.
-- `npm run check` passes.
-- `npm run check:links` passes.
-- `npm run check:sources` has been run when network access is available, or the
-  offline manifest check has been recorded when it is not.
-- `npm run check:site` passes.
-- `npm run check:security` passes.
-- `npm run check:design-system` confirms the CSS stays aligned with the design-system tokens.
-- Browser checks cover desktop home, Resources, Directory, mobile navigation, Projects, Get Involved, and 404.
+Run the separate browser checks for interactive changes and `npm run check:sources`
+when external links need live verification. [Gate run guide](docs/RUN_GUIDE.md)
 
 ## Status
 
