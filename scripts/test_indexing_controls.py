@@ -1,4 +1,7 @@
+import errno
 import json
+from multiprocessing import get_context
+import os
 import shutil
 import sys
 import tempfile
@@ -13,9 +16,28 @@ from check_redirects import check_redirects
 from site_paths import site_paths
 
 
+def _drop_permission_bypass() -> None:
+    """Remove the child probe's ability to bypass normal mode bits."""
+    if sys.platform == "linux":
+        # Rootless containers can map only UID 0. Clear this child's Linux
+        # capability sets without requiring another mapped UID.
+        import ctypes
+
+        header = (ctypes.c_uint32 * 2)(0x20080522, 0)  # Linux capability ABI v3, self
+        masks = (ctypes.c_uint32 * 6)()  # Two sets of effective, permitted and inheritable masks
+        libc = ctypes.CDLL(None, use_errno=True)
+        if libc.capset(ctypes.byref(header), ctypes.byref(masks)) != 0:
+            error = ctypes.get_errno()
+            raise OSError(error, os.strerror(error))
+    else:
+        os.setgroups([])
+        os.setgid(65534)
+        os.setuid(65534)
+
+
 class IndexingControls(unittest.TestCase):
     def test_site_walk_preserves_inventory_and_prunes_before_descent(self):
-        root = Path(tempfile.mkdtemp(prefix="website-walk-control-")).resolve()
+        root = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="website-walk-control-"))).resolve()
         paths = ["index.html", "deep/pages/index.html", "assets/site.css", "simulations/index.html", "simulations/Ink.html", "ru/simulations/Ink.html", "src/source.json", ".cache/ignored/deep/index.html", "node_modules/ignored.html", "deep/.cache/ignored.html"]
         for relative in paths:
             file = root / relative
@@ -28,11 +50,44 @@ class IndexingControls(unittest.TestCase):
         expected = sorted(path for path in root.rglob("*") if not any(part in excluded for part in path.relative_to(root).parts))
         self.assertEqual(sorted(site_paths(root, excluded)), expected)
         blocked = root / ".cache"
+
+        def verify_permission_control(directory):
+            paths = sorted(path.relative_to(directory) for path in site_paths(directory, excluded))
+            self.assertEqual(paths, [path.relative_to(root) for path in expected])
+            with self.assertRaises(PermissionError) as denied:
+                list(site_paths(directory, {"node_modules"}))
+            self.assertEqual(denied.exception.errno, errno.EACCES)
+            self.assertEqual(Path(denied.exception.filename), directory / blocked.name)
+
+        def unprivileged_probe():
+            # Enter the synthetic fixture before dropping privilege so no
+            # private checkout or TMPDIR parent needs wider permissions.
+            os.chdir(root)
+            _drop_permission_bypass()
+            verify_permission_control(Path("."))
+
         blocked.chmod(0)
         try:
-            self.assertEqual(sorted(site_paths(root, excluded)), expected)
-            with self.assertRaises(PermissionError):
-                list(site_paths(root, {"node_modules"}))
+            if os.access(blocked, os.R_OK | os.X_OK):
+                if sys.platform != "linux":
+                    # The UID-drop path needs these disposable directories
+                    # traversable even when created under a restrictive umask.
+                    for directory in (root, *expected):
+                        if not directory.is_symlink() and directory.is_dir():
+                            directory.chmod(0o755)
+                child = get_context("fork").Process(target=unprivileged_probe)
+                child.start()
+                try:
+                    child.join(10)
+                    if child.is_alive():
+                        child.kill()
+                        child.join()
+                        self.fail("Permission control timed out")
+                    self.assertEqual(child.exitcode, 0, "Unprivileged permission control failed")
+                finally:
+                    child.close()
+            else:
+                verify_permission_control(root)
         finally:
             blocked.chmod(0o700)
         with self.assertRaises(FileNotFoundError):
