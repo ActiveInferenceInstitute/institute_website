@@ -86,10 +86,13 @@ bytes it stages. Unlisted source files stay outside the artifact.
 
 ## Live release readback
 
-Use the exact reviewed Git commit after a site deployment:
+Use the exact reviewed Git commit identified by the successful deployment.
+The commit and all its release artifact blobs must be available locally. An
+unfiltered shallow checkout of that commit provides these objects.
 
 ```bash
-python3 scripts/check_live_export.py --commit <40-character-sha> > /path/to/live-export.json
+reviewed_commit=FULL_REVIEWED_DEPLOYMENT_SHA
+python3 scripts/check_live_export.py --commit "$reviewed_commit" > /path/to/live-export-direct.json
 ```
 
 The checker reads the version, manifest, Board page and payload hashes from
@@ -97,6 +100,10 @@ Git. It compares the version and manifest before and after the bounded public
 HTTPS read. The JSON receipt records the SHA, selected transport, release
 artifact scope and expected file hashes. A stale version, missing path,
 changed bytes or incomplete read exits nonzero.
+
+The canonical site serves the current deployment. Later deployments can change
+artifact bytes while keeping the same site version. Save the readback for each
+reviewed deployment while its bytes are current.
 
 The default `direct` transport connects without a proxy. To compare the same
 files through the runner's configured HTTPS route, pass `--transport configured`

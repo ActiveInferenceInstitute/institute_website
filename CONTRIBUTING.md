@@ -45,13 +45,14 @@ If you would like to submit a change yourself:
 3. **Build and verify** before opening a pull request:
 
    ```bash
-   npm install
-   npm run build
-   npm run check
+   ./run.sh runtime
+   ./run.sh build
+   ./run.sh full
    ```
 
-   `npm run check` runs the link, contract, and security gates that every page
-   must pass. Please make sure it succeeds locally.
+   The full local gate includes link, site contract and static security checks.
+   Select the [pinned local runtime](docs/RUN_GUIDE.md#pinned-local-runtime)
+   before running the commands.
 4. **Open a pull request** against the default branch and describe what changed
    and why. Link any related issue.
 
