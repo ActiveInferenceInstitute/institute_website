@@ -1,6 +1,6 @@
 # INDEX.md — institute_website
 
-Static, zero-runtime-dependency site for the Active Inference Institute. `node src/build.mjs` renders JSON content into clean-URL HTML that is **committed at the repo root** and served by GitHub Pages. CI fails if committed HTML != `build(source)`.
+Static, zero-runtime-dependency site for the Active Inference Institute. `node src/build.mjs` renders JSON content into clean-URL HTML that is **committed at the repo root** and served by GitHub Pages. Local qualification rebuilds the committed site and runs the offline gate.
 
 > **Load-bearing invariant:** a page's output URL derives from its `slug`, **not** its source file path. Never hand-edit built `*.html` — edit `src/` and rebuild. See [docs/architecture/SLUG_AND_URL_TAXONOMY.md](docs/architecture/SLUG_AND_URL_TAXONOMY.md).
 
@@ -19,6 +19,7 @@ Static, zero-runtime-dependency site for the Active Inference Institute. `node s
 | **all other tracked root dirs** — `about/`, `active-inference/`, `activities/`, `bibliography/`, `calendar/`, `communications/`, `directory/`, `ecosystem/`, `eduactive/`, `get-involved/`, `grants/`, `history/`, `instituteos/`, `knowledge/`, `learning/`, `measure/`, `newsletter/`, `open-source/`, `prepare/`, `programs/`, `projects/`, `reinference/`, `resources/`, `search/`, `simulations/`, `sitemap/`, `strategy/`, `structure/`, `video/`, `volunteer/`, `weekly/`, `years/`, and locales `ar/ de/ es/ fr/ hi/ it/ ja/ ko/ pt/ ru/ zh/` | OUTPUT | **never** | **Generated, tracked HTML — regenerate via `node src/build.mjs`** |
 | `index.html` `404.html` `sitemap.xml` `feed.json` `feed.xml` `version.json` `manifest.webmanifest` `robots.txt` `.nojekyll` | OUTPUT | never | Generated root files |
 | `CNAME` `package.json` `package-lock.json` `.gitignore` `LICENSE` `CITATION.cff` | CONFIG | yes | Domain + npm/build config, license, citation metadata |
+| `run.sh` `.node-version` `.python-version` | TOOLING | yes | Local gate entry point and merge qualification runtime pins |
 | `README.md` `AGENTS.md` `INDEX.md` `CHANGELOG.md` `CONTRIBUTING.md` `CODE_OF_CONDUCT.md` `TODO.md` `RELEASING.md` `MIGRATION.md` `SWITCHOVER.md` `GATING.md` `DESIGN_SYSTEM.md` `INTERNATIONALIZATION.md` `SECURITY.md` | DOCS | yes | Root docs (see Doc map) |
 
 ## Build & gates
@@ -30,7 +31,7 @@ generates the 404 fallback script. On-site registrar forwards are pinned in
 [`src/content/inbound-forwards.json`](src/content/inbound-forwards.json).
 
 ```bash
-./run.sh                   # existing fast i18n helper selection
+./run.sh runtime           # verify the local Node and CPython pins
 ./run.sh build             # render content -> committed HTML
 ./run.sh full              # complete offline gate, including lint/docs
 ```
@@ -41,9 +42,8 @@ generates the 404 fallback script. On-site registrar forwards are pinned in
 `check:feeds`, `check:security`, `check:redirects`, `check:indexability`,
 `check:projects`, `check:catalog`, `check:i18n`, and `check:standalone`. See
 [the gate reference](docs/operations/GATES_AND_VALIDATION.md) for contracts and failures.
-`./run.sh browser` runs the original calendar/newsletter/quick-interaction
-sequence once in CI. Compatibility jobs run lint/fast rather than repeating the
-full build and browser work. See [the run guide](docs/RUN_GUIDE.md).
+`./run.sh browser` runs the separate browser checks. See
+[the run guide](docs/RUN_GUIDE.md) for the local runtime and optional hosted checks.
 Other commands: `npm run sync:instituteos`, `npm run check:sources`,
 `npm run i18n:extract`, `npm run i18n:translate`.
 

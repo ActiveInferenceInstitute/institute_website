@@ -20,13 +20,13 @@ private InstituteOS sources (see [GATING.md](GATING.md)).
 skill (task workflows) → the doc-map table below. Concepts live in
 [docs/README.md](docs/README.md).
 
-**The loop for any change:** edit `src/` (or docs) → `node src/build.mjs` →
-`npm run check` → commit source **and** regenerated HTML together → push.
+**The loop for any change:** edit `src/` (or docs) → `./run.sh runtime` →
+`./run.sh build` → `./run.sh full` → commit source **and** regenerated HTML together → push.
 Never commit private paths or internal tool names — every commit is public.
 
 Composable entry point: `./run.sh` defaults to the existing fast i18n selection.
-Use `./run.sh lint`, `docs`, `build`, `full`, `browser` or `gnn` independently.
-The [run guide](docs/RUN_GUIDE.md) defines prerequisites and shared CI ownership;
+Use `./run.sh runtime`, `lint`, `docs`, `build`, `full`, `browser` or `gnn` independently.
+The [run guide](docs/RUN_GUIDE.md) defines the local runtime pins and prerequisites;
 measured wall times live in generated [gate measurements](docs/GATE_MEASUREMENTS.md).
 
 **Canonical commands (verbatim from `package.json`):**
@@ -275,6 +275,7 @@ file and `site.json` `baseUrl`. The cutover is complete; DNS and registrar updat
 ## Merge gate
 
 Merges are gated by this repository's local checks, run on the exact commit
-being merged. GitHub Actions workflows run only when started by hand
+being merged using the [pinned local runtime](docs/RUN_GUIDE.md#pinned-local-runtime).
+GitHub Actions workflows run only when started by hand
 (`workflow_dispatch`) and are never a merge requirement. Re-enabling an
 automatic trigger is a deliberate, per-workflow decision.

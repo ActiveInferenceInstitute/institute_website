@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const python = process.env.GNN_PYTHON || "python3";
 const arms = {
+  runtime: [[process.execPath, "scripts/check_local_runtime.mjs"]],
   lint: [["npm", "run", "check:syntax"]],
   fast: [["npm", "run", "check:i18n"]],
   full: [["npm", "run", "check"]],
