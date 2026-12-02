@@ -11,11 +11,7 @@ const arms = {
   docs: [["npm", "run", "check:md-links"]],
   gnn: [[python, "scripts/check_gnn_conformance.py"]],
   build: [["npm", "run", "build"]],
-  browser: [
-    ["npm", "run", "check:browser"],
-    ["npm", "run", "check:browser:archive"],
-    ["node", "scripts/check_audit_browser.mjs", "--quick"],
-  ],
+  browser: [["npm", "run", "check:browser:all"]],
 };
 const [arm = "fast", ...args] = process.argv.slice(2);
 if (arm === "--list") {

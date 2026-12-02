@@ -13,6 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class GateRuntimeTests(unittest.TestCase):
+    def test_browser_arm_runs_the_complete_suite_and_returns_its_status(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            npm = Path(temporary) / "npm"
+            npm.write_text('#!/bin/sh\nprintf "%s\\n" "$PWD" "$@"\nexit 7\n')
+            npm.chmod(0o700)
+            env = {**os.environ, "PATH": temporary + os.pathsep + os.environ["PATH"]}
+
+            result = subprocess.run([str(ROOT / "run.sh"), "browser"], env=env, capture_output=True, text=True)
+
+            self.assertEqual(result.returncode, 7, result.stderr)
+            self.assertEqual(result.stdout.splitlines(), [str(ROOT), "run", "check:browser:all"])
+
     def test_runtime_reports_match_and_rejects_python_path_drift(self):
         with tempfile.TemporaryDirectory() as temporary:
             fixture = Path(temporary)

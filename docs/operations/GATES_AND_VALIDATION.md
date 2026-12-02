@@ -45,7 +45,7 @@ npm run check:i18n         # test_i18n_translate.mjs + test_i18n_terminology.mjs
 npm run check:standalone   # check_standalone_payloads.py (CI-only sync branch)
 # Separate real-browser check; CHROME_BIN must name a Chrome/Chromium executable
 npm run check:browser      # calendar filters/counts in all locales + runtime-error control
-npm run check:browser:all  # sequential calendar, interaction/contrast and newsletter checks
+./run.sh browser          # calendar, interactions, governance, newsletter and project catalog
 ```
 
 ---
@@ -951,8 +951,8 @@ check:i18n (validates translation-helper logic via node --test)
 check:standalone (validates the CI-only fallback branch of the sync check)
 ```
 
-`check:browser` is separate from the dependency-free offline chain and runs in
-CI after it on both Node versions. With `CHROME_BIN` set, it starts a loopback
+`check:browser` runs the focused calendar control separately from the offline
+merge gate. With `CHROME_BIN` set, it starts a loopback
 server and uses headless Chrome on the actual built calendar pages in every
 locale. It checks initial/upcoming/past/all counts, zero results, one past-event
 search result, clearing the search and group visibility, while capturing runtime
@@ -964,10 +964,11 @@ killed, signalled or incomplete processes fail even if their exit code is zero.
 Timeouts and driver failures first request termination, then force termination
 after a one-second grace period; either path remains a failed check.
 
-For interactive asset or newsletter changes, run `npm run check:browser:all`
+For interactive asset or newsletter changes, run `./run.sh browser`
 with `CHROME_BIN` set and `WEBSITE_AUDIT_OUTPUT` outside the public checkout.
-It runs calendar, general interaction and newsletter scenarios sequentially,
-keeping each run in a new evidence directory. Newsletter checks cover full-text
+It delegates to `npm run check:browser:all` for calendar, interaction, governance,
+newsletter and project catalog checks. Each run creates a new evidence
+directory. Newsletter checks cover full-text
 search, year/format filters, URL restoration, reset, empty results, localized
 counts, Arabic layout, adjacent-post navigation and the complete archive with
 JavaScript disabled. Accent measurements cover seven palettes in both themes
@@ -975,8 +976,8 @@ on selected solid surfaces and primary-button hover; restoring the previous
 white-on-bright-fill pairing must fail. These measurements are scoped checks,
 not whole-site accessibility certification. `check:browser:archive` runs only
 the newsletter scenarios while developing that surface.
-CI runs the newsletter scenarios and focused contrast/interaction checks after
-the calendar regression in every runtime-matrix job.
+The optional hosted primary job calls this same browser suite after its full
+offline gate. Compatibility jobs run lint and fast tests.
 
 The optional `check:sources` probe is deliberately outside this deterministic
 chain: network outages must not make a reproducible local build hang or fail.
