@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Search and discovery (8 Dec 2026 Search Console review): drop the WebSite
+  `SearchAction` from the structured data on the root and locale homepages.
+  Google retired the sitelinks search box, and the `?q={search_term_string}`
+  template was being fetched literally, which produced placeholder `/search/`
+  URLs in the Excluded by 'noindex' report. The `/search/` page itself and its
+  `noindex` policy are unchanged.
 - Search and discovery (DAF's 30 Nov 2026 Search Console audit):
   - The homepage title and meta description lead with Active Inference and what
     visitors get (free courses, livestreams, the textbook group, open research),
