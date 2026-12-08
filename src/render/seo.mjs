@@ -194,7 +194,7 @@ export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", de
   // a section. Section crumb URLs are resolved through the locale-aware taxonomy.
   const localeHome = absoluteUrl(localeOutputPathForSlug("index"));
   // A locale home (/es/, /fr/, …) is the same page as the root home, only
-  // localized: emit the same org/WebSite/SearchAction graph with locale-correct
+  // localized: emit the same org/WebSite graph with locale-correct
   // URLs and NO BreadcrumbList — a 2-item list whose items share one URL is
   // degenerate. In the default locale canonicalUrl === localeHome too, so this
   // single branch covers both homes.
@@ -210,11 +210,9 @@ export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", de
           url: websiteUrl,
           name: siteData.site.name,
           publisher: { "@id": `${base}#org` },
-          potentialAction: {
-            "@type": "SearchAction",
-            target: { "@type": "EntryPoint", urlTemplate: `${absoluteUrl(localeOutputPathForSlug("search"))}?q={search_term_string}` },
-            "query-input": "required name=search_term_string",
-          },
+          // No SearchAction: Google retired the sitelinks search box, and the
+          // `?q={search_term_string}` URL template was being fetched literally,
+          // producing placeholder URLs in Search Console's noindex report.
         },
       ],
     });
