@@ -111,6 +111,32 @@ fingerprints. Adoption requires selecting Actions as the Pages source and
 retiring concurrent branch publishing. It has not been dispatched here.
 Managed-workflow runtime warnings are distinct from a deployment failure.
 
+## Search Console review, 8 December 2026
+
+A full read of the Page indexing, Sitemaps, HTTPS, Security, Manual actions,
+Core Web Vitals, Breadcrumbs and Video indexing reports found one source fix
+(the `SearchAction` placeholder, #58). The rest is expected behavior; do not
+re-chase it from the repo:
+
+- **Server error (5xx)** came from Squarespace subdomain forwards pointing at
+  Working_Groups files that had moved to `docs/governance/`. The forwards were
+  repointed at the new paths; the apex site was not involved. Check shortlink
+  targets whenever files in a linked repository move.
+- **Blocked by robots.txt / indexed though blocked** (shortlink subdomains that
+  forward to Coda/Superhuman forms) depend on the destination host's robots
+  policy, which this repository cannot change.
+- **Not found (404)** lists are stale; the redirect stubs return HTTP 200 with
+  `noindex` and are intentional.
+- **Alternate page with proper canonical**, **Crawled - currently not indexed**
+  and **Video isn't on a watch page** are almost entirely localized archives
+  (`/<locale>/video/`, `/projects/`, `/years/`) that canonicalize to English by
+  design. Translating them is an offline `npm run i18n:translate` decision; it
+  is not a defect.
+- **Fourthwall shop pages** (`shop.activeinference.institute`) are served by
+  Fourthwall; their indexing is outside this repository.
+- Sitemaps, HTTPS, Security, Manual actions and Breadcrumbs showed no issues.
+  Core Web Vitals has too little field data to report.
+
 ## Reproduce
 
 ```bash
