@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Document the 8 Dec 2026 Search Console review in the indexing follow-up
+  runbook: which report reasons are expected and which sit outside the repo.
 - Search and discovery (8 Dec 2026 Search Console review): drop the WebSite
   `SearchAction` from the structured data on the root and locale homepages.
   Google retired the sitelinks search box, and the `?q={search_term_string}`
