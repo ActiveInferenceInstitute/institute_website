@@ -2914,6 +2914,56 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-11-17T01:08:52Z"
+    },
+    {
+      "id": "official-newsletter-archive",
+      "label": "Newsletter archive",
+      "category": "Updates",
+      "url": "https://www.activeinference.institute/newsletter/",
+      "sourceBasis": "Verified official Institute public page; opened in a browser on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "official-working-groups-page",
+      "label": "Working Groups page",
+      "category": "Programs",
+      "url": "https://activeinference.institute/working-groups/",
+      "sourceBasis": "Verified official Institute public page; opened in a browser on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "official-working-groups-public",
+      "label": "Working Groups public hub",
+      "category": "Programs",
+      "url": "https://workinggroupspublic.activeinference.institute/",
+      "sourceBasis": "Verified official Institute public subdomain; opened in a browser on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "working-groups-issues-new",
+      "label": "Working Groups new issue chooser",
+      "category": "Participate",
+      "url": "https://github.com/ActiveInferenceInstitute/Working_Groups/issues/new/choose",
+      "sourceBasis": "Public repository issue template chooser; opened in a browser on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "youtube-quarterly-roundtables-playlist",
+      "label": "Quarterly Roundtables playlist",
+      "category": "Media",
+      "url": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdo8Qyqv2osSRw5yasvIxc-Y",
+      "sourceBasis": "Public playlist verified directly on YouTube on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
     }
   ]
 }
