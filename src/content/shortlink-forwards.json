@@ -1,40 +1,77 @@
 {
   "owner": "Institute website maintainers",
   "forwards": {
+    "2022symposium": {
+      "lastCheckedAt": "2026-12-10"
+    },
+    "2023symposium": {
+      "lastCheckedAt": "2026-12-10"
+    },
+    "2024symposium": {
+      "lastCheckedAt": "2026-12-10"
+    },
+    "2025symposium": {
+      "lastCheckedAt": "2026-12-10"
+    },
+    "2026present": {
+      "lastCheckedAt": "2026-12-10"
+    },
+    "2026symposium": {},
     "bodform": {
-      "knownBotBlocked": true
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2026-12-10"
     },
     "chat": {
-      "knownBotBlocked": true
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2026-12-10"
     },
-    "discord": {},
+    "discord": {
+      "lastCheckedAt": "2026-12-10"
+    },
     "donate": {
-      "knownBotBlocked": true
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2026-12-10"
     },
     "internform": {
-      "knownBotBlocked": true
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2026-12-10"
     },
     "measureform": {
-      "knownBotBlocked": true
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2026-12-10"
     },
     "newsletter": {},
-    "obsidian": {},
+    "obsidian": {
+      "lastCheckedAt": "2026-12-10"
+    },
     "paypal": {
       "knownBotBlocked": true
     },
     "prepareform": {
-      "knownBotBlocked": true
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2026-12-10"
     },
-    "resnei": {},
+    "registersymposium2026": {
+      "lastCheckedAt": "2026-12-10"
+    },
+    "resnei": {
+      "lastCheckedAt": "2026-12-10"
+    },
     "sabform": {
-      "knownBotBlocked": true
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2026-12-10"
     },
-    "start": {},
+    "start": {
+      "lastCheckedAt": "2026-12-10"
+    },
     "support": {
       "knownBotBlocked": true
     },
     "symposiumsponsor": {
       "knownBotBlocked": true
+    },
+    "textbookregister": {
+      "lastCheckedAt": "2026-12-10"
     },
     "workinggroupscharter": {
       "destination": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/governance/working_group_charter.md",
@@ -47,7 +84,8 @@
       "lastCheckedAt": "2026-12-10"
     },
     "zoom": {
-      "knownBotBlocked": true
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2026-12-10"
     }
   }
 }
