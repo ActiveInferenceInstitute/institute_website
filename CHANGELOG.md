@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Symposium page: register the always-open Symposium get-involved form short
+  link (`official-symposium-involved-shortlink`, `ok: false` until the new
+  subdomain's certificate is live) and reference it from the Symposium project
+  page. Links to a source with `ok: false` are not rendered, so this change
+  publishes nothing visible until the live check passes and `ok` is set to true.
+
 - Document the 8 Dec 2026 Search Console review in the indexing follow-up
   runbook: which report reasons are expected and which sit outside the repo.
 - Search and discovery (8 Dec 2026 Search Console review): drop the WebSite
