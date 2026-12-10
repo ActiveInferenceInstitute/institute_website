@@ -759,10 +759,10 @@
       "label": "Get involved in the Symposium (open form)",
       "category": "Activities",
       "url": "https://symposiuminvolved.activeinference.institute/",
-      "sourceBasis": "Institute subdomain shortlink forwarding to the always-open Symposium get-involved form (participate, present or sponsor); created 2026-12-10. Not yet verified reachable: its certificate was still being issued, so ok stays false until a live check passes.",
-      "statusCode": 0,
-      "ok": false,
-      "checkedAt": "2026-12-10T21:15:00Z"
+      "sourceBasis": "Institute subdomain shortlink forwarding to the always-open Symposium get-involved form (participate, present or sponsor); created 2026-12-10; opened in a browser on 2026-12-10 and it shows the form with no certificate error.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T22:30:00Z"
     },
     {
       "id": "official-textbook-group-shortlink",
@@ -2924,6 +2924,56 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-11-17T01:08:52Z"
+    },
+    {
+      "id": "official-newsletter-archive",
+      "label": "Newsletter archive",
+      "category": "Updates",
+      "url": "https://www.activeinference.institute/newsletter/",
+      "sourceBasis": "Verified official Institute public page; opened in a browser on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "official-working-groups-page",
+      "label": "Working Groups page",
+      "category": "Programs",
+      "url": "https://activeinference.institute/working-groups/",
+      "sourceBasis": "Verified official Institute public page; opened in a browser on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "official-working-groups-public",
+      "label": "Working Groups public hub",
+      "category": "Programs",
+      "url": "https://workinggroupspublic.activeinference.institute/",
+      "sourceBasis": "Verified official Institute public subdomain; opened in a browser on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "working-groups-issues-new",
+      "label": "Working Groups new issue chooser",
+      "category": "Participate",
+      "url": "https://github.com/ActiveInferenceInstitute/Working_Groups/issues/new/choose",
+      "sourceBasis": "Public repository issue template chooser; opened in a browser on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "youtube-quarterly-roundtables-playlist",
+      "label": "Quarterly Roundtables playlist",
+      "category": "Media",
+      "url": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdo8Qyqv2osSRw5yasvIxc-Y",
+      "sourceBasis": "Public playlist verified directly on YouTube on 10 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-10T21:58:00Z"
     }
   ]
 }
