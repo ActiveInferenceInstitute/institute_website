@@ -755,6 +755,16 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "official-symposium-involved-shortlink",
+      "label": "Get involved in the Symposium (open form)",
+      "category": "Activities",
+      "url": "https://symposiuminvolved.activeinference.institute/",
+      "sourceBasis": "Institute subdomain shortlink forwarding to the always-open Symposium get-involved form (participate, present or sponsor); created 2026-12-10. Not yet verified reachable: its certificate was still being issued, so ok stays false until a live check passes.",
+      "statusCode": 0,
+      "ok": false,
+      "checkedAt": "2026-12-10T21:15:00Z"
+    },
+    {
       "id": "official-textbook-group-shortlink",
       "label": "Textbook Group shortlink",
       "category": "Learning",

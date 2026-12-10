@@ -6,6 +6,10 @@
   "lede": "The Applied Active Inference Symposium is a yearly online gathering of the global Active Inference community. The 6th Applied Active Inference Symposium took place online on 12–13 November 2026. Explore the program, read the book of abstracts, and watch the recordings from both days.",
   "primaryActions": [
     {
+      "sourceId": "official-symposium-involved-shortlink",
+      "label": "Present, participate or sponsor (open form)"
+    },
+    {
       "sourceId": "symposium-2026-presenter-program",
       "label": "Read the 2026 Presenter Program"
     },
@@ -181,6 +185,10 @@
       "body": "Sponsoring the Applied Active Inference Symposium supports open-source scientific innovation, global open-science collaboration through a 501(c)(3) non-profit, broad interdisciplinary impact, and visibility to talent and partners at the frontier of AI and cognitive science. Sponsorship is offered across three escalating levels: Level 1 lists sponsors in the program and materials and acknowledges them in livestreams; Level 2 adds a logo in the Adventure space, a short pre-recorded video on the livestream, and introductions to presenters, co-organizers, fellows, officers, and advisors; Level 3 adds consideration of a session, speaker, or theme in the program, an arranged private session, and an optional custom hand-drawn Active Inference artwork.\n\nOrganizations can contribute financially, offer in-kind support, or provide additional resources such as presenters and materials. Email blanket@activeinference.institute with any inquiries about future Symposium editions.",
       "links": [
         {
+          "sourceId": "official-symposium-involved-shortlink",
+          "label": "Open Symposium form"
+        },
+        {
           "href": "mailto:blanket@activeinference.institute",
           "label": "Email blanket@activeinference.institute"
         },
@@ -193,6 +201,10 @@
       "heading": "Participate",
       "body": "The Symposium is open to researchers, practitioners, students, and curious community members, with pathways for deeper involvement in ongoing research and projects across the ecosystem. The 2026 organizing team includes Alexandra Mikhailova, Andrew Pashea, Antonio Lucas-Alba, Bradly Alicea, Daniel Friedman, Hector Manrique, Ian Tennant, Jana Lumi, Janaki Nagesh, Justin Mo, Nina Edgley, and PabloFM.\n\nMaterials are translated into other languages where possible, and content remains posted on YouTube for asynchronous viewing. Presenters, session organizers, sponsors, and volunteers are all welcome — reach out through the Symposium hub or contact blanket@activeinference.institute.",
       "links": [
+        {
+          "sourceId": "official-symposium-involved-shortlink",
+          "label": "Open Symposium form"
+        },
         {
           "sourceId": "official-symposium-shortlink"
         }
@@ -259,6 +271,7 @@
   ],
   "externalSourceIds": [
     "official-symposium-shortlink",
+    "official-symposium-involved-shortlink",
     "symposium-2021-transcript",
     "symposium-2022-transcript",
     "symposium-2022-program",
