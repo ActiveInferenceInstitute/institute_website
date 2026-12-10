@@ -190,6 +190,26 @@ class LiveSourcesTests(unittest.TestCase):
                 result = self.run_cli({"sources": [self.source(path)]})
                 self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
 
+    def test_shortlink_checks_first_redirect_and_final_status(self):
+        source = self.base + "/redirect?to=%2Fstatus%2F404"
+        observed = probe_sources(
+            [Source("local", source, True, 200, False, self.base + "/status/404", 302)],
+            timeout=3, workers=1, total_timeout=3,
+        )[0]
+        unexpected = probe_sources(
+            [Source("local", source, True, 200, False, self.base + "/other", 302)],
+            timeout=3, workers=1, total_timeout=3,
+        )[0]
+        self.assertEqual((observed.status, observed.error), (404, ""))
+        self.assertEqual((unexpected.status, unexpected.error), (302, "first redirect differs from inventory"))
+
+    def test_shortlink_inventory_rejects_duplicate_on_site_forward(self):
+        result = self.run_cli(
+            {"owner": "Website maintainers", "forwards": {"2026": {}}}, "--shortlinks", "--offline"
+        )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("on-site duplicate", result.stderr)
+
     def test_http_404_is_preserved_in_report(self):
         # Given an expected-live 404, when checked, then it fails with the actual HTTP status.
         report = Path(self.temp.name) / "report.json"

@@ -1,0 +1,53 @@
+{
+  "owner": "Institute website maintainers",
+  "forwards": {
+    "bodform": {
+      "knownBotBlocked": true
+    },
+    "chat": {
+      "knownBotBlocked": true
+    },
+    "discord": {},
+    "donate": {
+      "knownBotBlocked": true
+    },
+    "internform": {
+      "knownBotBlocked": true
+    },
+    "measureform": {
+      "knownBotBlocked": true
+    },
+    "newsletter": {},
+    "obsidian": {},
+    "paypal": {
+      "knownBotBlocked": true
+    },
+    "prepareform": {
+      "knownBotBlocked": true
+    },
+    "resnei": {},
+    "sabform": {
+      "knownBotBlocked": true
+    },
+    "start": {},
+    "support": {
+      "knownBotBlocked": true
+    },
+    "symposiumsponsor": {
+      "knownBotBlocked": true
+    },
+    "workinggroupscharter": {
+      "destination": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/governance/working_group_charter.md",
+      "redirectStatus": 302,
+      "lastCheckedAt": "2026-12-10"
+    },
+    "workinggroupsprocedures": {
+      "destination": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/governance/operating_procedures.md",
+      "redirectStatus": 302,
+      "lastCheckedAt": "2026-12-10"
+    },
+    "zoom": {
+      "knownBotBlocked": true
+    }
+  }
+}

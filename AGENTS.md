@@ -41,6 +41,7 @@ measured wall times live in generated [gate measurements](docs/GATE_MEASUREMENTS
 | `npm run i18n:translate` | `node scripts/i18n_translate.mjs` — offline translation (Ollama/hosted API) |
 | `npm run i18n:check-terms` | `node scripts/i18n_check_terminology.mjs` — terminology QA report over the committed catalogs (`--fix` re-translates findings offline) |
 | `npm run check:sources` | `python3 scripts/check_live_sources.py src/content/live-sources.json` — **networked**, outside the offline `check` chain |
+| `npm run check:shortlinks` | Verify public domain forwards and report broken destinations. Runs separately from the offline gate |
 | `npm run sync:instituteos` / `check:instituteos` | write / `--check` sanitized public data (`scripts/sync_instituteos_public_data.py`) |
 | `npm run sync:transcripts` / `check:transcripts` | write / `--check` video transcript excerpts (`scripts/sync_video_transcripts.py`) |
 
