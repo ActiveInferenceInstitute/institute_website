@@ -1,7 +1,7 @@
 {
-  "host": "Darwin 27.0.0 arm64 (historical before); Linux 6.18.57 x86_64 (current lint/fast/docs/full); Linux 6.18.44-fc-v880 x86_64 (current gnn)",
-  "node": "v26.13.0 (historical before); v24.22.3 (current lint/fast/docs/full); v22.23.5 (current gnn)",
-  "python": "3.15.2 (historical before); 3.12.14 (current lint/fast/docs/full); 3.13.18 (gate runner, current gnn)",
+  "host": "Darwin 27.0.0 arm64 (historical before); Linux 6.18.57 x86_64 (current lint/fast/docs/full); Linux 6.18.44-fc-v880 x86_64 (current gnn); Linux 6.18.64 x86_64 (current build/lint/docs/full)",
+  "node": "v26.13.0 (historical before); v24.22.3 (current lint/fast/docs/full); v22.23.5 (current gnn); v24.22.3 (current build/lint/docs/full)",
+  "python": "3.15.2 (historical before); 3.12.14 (current lint/fast/docs/full); 3.13.18 (gate runner, current gnn); 3.14.10 (current build/lint/docs/full)",
   "before": {
     "lint": {
       "seconds": 0.539,
@@ -39,11 +39,11 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-07T04:13:36.744241+00:00",
-  "command_source_sha256": "5410487226be730b71c9c2235207af2326b1d441b7ea3899bf862d003962d6ca",
+  "refreshed_at": "2026-12-10T17:51:04.134499+00:00",
+  "command_source_sha256": "e54d039212509524b15611575b3476e41942c312e759e5b331854cf8a1784fc7",
   "after": {
     "lint": {
-      "seconds": 0.65,
+      "seconds": 0.288,
       "exit_code": 0,
       "command": "./run.sh lint"
     },
@@ -53,12 +53,12 @@
       "command": "./run.sh fast"
     },
     "full": {
-      "seconds": 789.43,
+      "seconds": 526.345,
       "exit_code": 0,
       "command": "./run.sh full"
     },
     "docs": {
-      "seconds": 0.761,
+      "seconds": 0.474,
       "exit_code": 0,
       "command": "./run.sh docs"
     },
@@ -66,6 +66,11 @@
       "seconds": 0.803,
       "exit_code": 0,
       "command": "./run.sh gnn"
+    },
+    "build": {
+      "seconds": 17.269,
+      "exit_code": 0,
+      "command": "./run.sh build"
     }
   }
 }

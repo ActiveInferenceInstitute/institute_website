@@ -23,7 +23,12 @@ from typing import TypeAlias
 from urllib.parse import unquote, urldefrag, urljoin, urlsplit
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MANIFEST = PROJECT_ROOT / "src" / "content" / "live-sources.json"
+CONTENT = PROJECT_ROOT / "src" / "content"
+DEFAULT_MANIFEST = CONTENT / "live-sources.json"
+SHORTLINK_MANIFEST = CONTENT / "shortlink-forwards.json"
+INBOUND_MANIFEST = CONTENT / "inbound-forwards.json"
+INSTITUTE_ORIGIN = "https://activeinference.institute"
+REDIRECT_STATUSES = {301, 302, 303, 307, 308}
 USER_AGENT = "ActiveInferenceInstituteWebsiteCheck/1.0 (+https://github.com/ActiveInferenceInstitute/institute_website)"
 BODY_LIMIT = 2 * 1024 * 1024
 REDIRECT_LIMIT = 10
@@ -42,6 +47,8 @@ class Source:
     ok: bool
     status: int
     bot_blocked: bool
+    destination: str | None = None
+    redirect_status: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -144,6 +151,50 @@ def load_manifest(path: Path) -> tuple[dict[str, JSONValue], list[Source]]:
     return data, sources
 
 
+def load_shortlink_manifest(path: Path) -> tuple[dict[str, JSONValue], list[Source]]:
+    inbound = json.loads(INBOUND_MANIFEST.read_text(encoding="utf-8"))
+    external = json.loads(path.read_text(encoding="utf-8"))
+    if (
+        not isinstance(inbound, dict)
+        or not isinstance(inbound.get("forwards"), dict)
+        or not inbound["forwards"]
+        or not isinstance(external, dict)
+        or not isinstance(external.get("owner"), str)
+        or not external["owner"].strip()
+        or not isinstance(external.get("forwards"), dict)
+        or not external["forwards"]
+    ):
+        raise ManifestError("shortlink inventories must contain nonempty forward maps and an external owner")
+
+    rows: list[Source] = []
+    for subdomain, destination in inbound["forwards"].items():
+        if not isinstance(destination, str) or not destination.startswith("/") or destination.startswith("//"):
+            raise ManifestError("on-site shortlink destination must be a site-relative path")
+        url = INSTITUTE_ORIGIN + destination
+        validate_url(url)
+        rows.append(Source(subdomain, shortlink_url(subdomain), True, 200, False, url))
+    for subdomain, record in external["forwards"].items():
+        if subdomain in inbound["forwards"] or not isinstance(record, dict):
+            raise ManifestError("external shortlink must have one record and no on-site duplicate")
+        destination = record.get("destination")
+        status = record.get("redirectStatus")
+        bot_blocked = record.get("knownBotBlocked", False)
+        if type(bot_blocked) is not bool or (status is not None and (type(status) is not int or status not in REDIRECT_STATUSES)):
+            raise ManifestError("shortlink bot or redirect metadata is invalid")
+        if destination is not None:
+            if not isinstance(destination, str) or not destination.startswith("https://"):
+                raise ManifestError("explicit shortlink destination must be a public HTTPS URL")
+            validate_url(destination)
+        rows.append(Source(subdomain, shortlink_url(subdomain), True, 200, bot_blocked, destination, status))
+    return external, sorted(rows, key=lambda row: row.id)
+
+
+def shortlink_url(subdomain: str) -> str:
+    if re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", subdomain) is None:
+        raise ManifestError("shortlink names must be individual lowercase DNS labels")
+    return f"https://{subdomain}.{urlsplit(INSTITUTE_ORIGIN).hostname}/"
+
+
 class Anchors(HTMLParser):
     def __init__(self, fragment: str):
         super().__init__(convert_charrefs=True)
@@ -178,11 +229,13 @@ class Anchors(HTMLParser):
         )
 
 
-def check_url(url: str, deadline: float) -> Probe:
+def check_url(
+    url: str, deadline: float, destination: str | None = None, redirect_status: int | None = None
+) -> Probe:
     try:
         with tempfile.TemporaryDirectory(prefix="live-source-") as directory:
             headers_path, body_path = Path(directory) / "headers", Path(directory) / "body"
-            for _ in range(REDIRECT_LIMIT + 1):
+            for hop in range(REDIRECT_LIMIT + 1):
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     return Probe(error="network deadline exceeded")
@@ -228,7 +281,7 @@ def check_url(url: str, deadline: float) -> Probe:
                     return Probe(status, "response headers exceed limit")
                 header_block = header_bytes.decode("iso-8859-1").replace("\r\n", "\n").strip().split("\n\n")[-1]
                 headers = Parser().parsestr(header_block.partition("\n")[2])
-                if status in {301, 302, 303, 307, 308}:
+                if status in REDIRECT_STATUSES:
                     location = headers.get("Location")
                     if not location:
                         return Probe(status, "redirect has no Location")
@@ -238,8 +291,15 @@ def check_url(url: str, deadline: float) -> Probe:
                     if "#" not in location and "#" in url:
                         target = urldefrag(target)[0] + "#" + fragment
                     validate_url(target, registered=False)
+                    if hop == 0 and (
+                        (destination is not None and target != destination)
+                        or (redirect_status is not None and status != redirect_status)
+                    ):
+                        return Probe(status, "first redirect differs from inventory")
                     url = target
                     continue
+                if hop == 0 and 200 <= status < 300 and (destination is not None or redirect_status is not None):
+                    return Probe(status, "expected first redirect is missing")
                 if 300 <= status < 400:
                     return Probe(status, "unresolved HTTP redirect")
                 if not 200 <= status < 300 or not fragment:
@@ -285,7 +345,9 @@ def probe_sources(sources: list[Source], timeout: float, workers: int, total_tim
                 index = next_index
                 next_index += 1
                 per_source_deadline = min(deadline, time.monotonic() + timeout)
-                pending[pool.submit(check_url, sources[index].url, per_source_deadline)] = index
+                source = sources[index]
+                future = pool.submit(check_url, source.url, per_source_deadline, source.destination, source.redirect_status)
+                pending[future] = index
             remaining = deadline - time.monotonic()
             if remaining <= 0 or not pending:
                 break
@@ -309,15 +371,19 @@ def verify(
     total_timeout: float = 90,
     offline: bool = False,
     report: Path | None = None,
+    shortlinks: bool = False,
 ) -> int:
     try:
         if not all(math.isfinite(value) and value > 0 for value in (timeout, total_timeout)) or not 1 <= workers <= 32:
             raise ManifestError("timeouts must be finite and positive; workers must be between 1 and 32")
-        if report is not None and (
-            report.resolve() == manifest_path.resolve() or (report.exists() and report.samefile(manifest_path))
+        manifests = (manifest_path, INBOUND_MANIFEST) if shortlinks else (manifest_path,)
+        if report is not None and any(
+            report.resolve() == source.resolve() or (report.exists() and report.samefile(source)) for source in manifests
         ):
             raise ManifestError("report path must differ from manifest path")
-        manifest, sources = load_manifest(manifest_path)
+        if shortlinks and write:
+            raise ManifestError("the shortlink inventory is read-only")
+        manifest, sources = load_shortlink_manifest(manifest_path) if shortlinks else load_manifest(manifest_path)
     except (OSError, UnicodeError, ValueError) as exc:
         reason = str(exc) if isinstance(exc, ManifestError) else "cannot read or decode JSON manifest"
         print(f"Live-source manifest is invalid: {reason}", file=sys.stderr)
@@ -359,7 +425,9 @@ def verify(
     }
     try:
         if report is not None:
-            report.write_text(json.dumps({"counts": counts, "sources": rows}, indent=2) + "\n", encoding="utf-8")
+            checked_at = None if offline else datetime.now(UTC).isoformat(timespec="seconds")
+            payload = {"counts": counts, "sources": rows, "checkedAt": checked_at}
+            report.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         if write and not errors and not offline:
             checked_at = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
             for entry, row in zip(manifest["sources"], rows, strict=True):
@@ -380,7 +448,8 @@ def verify(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("manifest", nargs="?", default=str(DEFAULT_MANIFEST))
+    parser.add_argument("manifest", nargs="?", type=Path)
+    parser.add_argument("--shortlinks", action="store_true", help="Monitor documented Institute domain forwards")
     parser.add_argument("--timeout", type=float, default=10)
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--total-timeout", type=float, default=90)
@@ -391,13 +460,14 @@ def main() -> int:
     parser.add_argument("--report", type=Path, help="Write safe per-source JSON results (registered URLs only)")
     args = parser.parse_args()
     return verify(
-        Path(args.manifest).resolve(),
+        (args.manifest or (SHORTLINK_MANIFEST if args.shortlinks else DEFAULT_MANIFEST)).resolve(),
         timeout=args.timeout,
         write=args.write,
         workers=args.workers,
         total_timeout=args.total_timeout,
         offline=args.offline,
         report=args.report,
+        shortlinks=args.shortlinks,
     )
 
 

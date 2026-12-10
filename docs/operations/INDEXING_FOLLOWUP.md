@@ -120,8 +120,10 @@ re-chase it from the repo:
 
 - **Server error (5xx)** came from Squarespace subdomain forwards pointing at
   Working_Groups files that had moved to `docs/governance/`. The forwards were
-  repointed at the new paths; the apex site was not involved. Check shortlink
-  targets whenever files in a linked repository move.
+  repointed at the new paths. Run `npm run check:shortlinks` first for a 5xx on
+  a shortlink host. A first-hop mismatch on either Working Groups shortlink
+  indicates a registrar configuration difference. A matching hop followed by
+  a non-2xx result points to the destination or a subsequent hop.
 - **Blocked by robots.txt / indexed though blocked** (shortlink subdomains that
   forward to Coda/Superhuman forms) depend on the destination host's robots
   policy, which this repository cannot change.
@@ -136,6 +138,26 @@ re-chase it from the repo:
   Fourthwall; their indexing is outside this repository.
 - Sitemaps, HTTPS, Security, Manual actions and Breadcrumbs showed no issues.
   Core Web Vitals has too little field data to report.
+
+## Shortlink monitoring
+
+The monitor combines the [on-site mapping](../../src/content/inbound-forwards.json)
+with the [public external inventory](../../src/content/shortlink-forwards.json).
+The Institute website maintainers own this inventory. The external registrar
+configuration remains the source of truth for all configured forwards. Keep
+private or opaque redirect targets out of the inventory and reports.
+
+```bash
+npm run check:shortlinks -- --report /outside/checkout/shortlinks.json
+```
+
+The checker follows each forward and requires an HTTP 2xx final response.
+Responses of 403, 429 or 999 on explicitly marked bot-blocked forward records
+remain unverified and require human confirmation. The JSON report contains the
+public shortlink, status, result and check time. Record confirmed registrar
+repairs in the inventory and rerun the check. A failed
+[shortlink workflow](../../.github/workflows/shortlink-monitor.yml) calls for
+triage in its job log. It runs weekly and can be dispatched manually.
 
 ## Reproduce
 
