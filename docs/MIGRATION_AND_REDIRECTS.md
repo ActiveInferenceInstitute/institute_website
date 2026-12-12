@@ -198,6 +198,11 @@ header on every `*.activeinference.institute` shortlink). They are independent
 of the static-site hosting on GitHub Pages, and no file in this repository can
 change them. They remain unchanged through the cutover.
 
+For a Search Console 5xx on a shortlink, run `npm run check:shortlinks` first.
+Check the public host's first redirect and the final response separately.
+The [monitor runbook](operations/INDEXING_FOLLOWUP.md#shortlink-monitoring)
+explains which results need a registrar repair or a manual check.
+
 Squarespace forwarding emits only a bare `301`/`302` — it cannot set an
 `X-Robots-Tag` header, and it cannot serve a per-subdomain `robots.txt`
 (a request to `<sub>.activeinference.institute/robots.txt` is itself

@@ -1,5 +1,6 @@
 {
-  "observedAt": "2026-10-12",
+  "observedAt": "2026-12-12",
+  "redirectStatus": 301,
   "knownExternalHosts": ["www.activeinference.org", "symposiumsponsor.activeinference.institute", "zoom.activeinference.institute"],
   "forwards": {
     "2025": "/years/2025/",
