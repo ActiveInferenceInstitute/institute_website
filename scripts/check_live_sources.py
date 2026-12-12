@@ -15,7 +15,7 @@ import tempfile
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from email.parser import Parser
 from html.parser import HTMLParser
 from pathlib import Path
@@ -152,6 +152,23 @@ def load_manifest(path: Path) -> tuple[dict[str, JSONValue], list[Source]]:
     return data, sources
 
 
+def observation_date(value: JSONValue) -> date:
+    """Require a calendar date, not a timestamp or a compact/ISO week date."""
+    if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        try:
+            return date.fromisoformat(value)
+        except ValueError:
+            pass
+    raise ManifestError("shortlink observation must be a valid YYYY-MM-DD date")
+
+
+def shortlink_annotation(subdomain: str, outcome: str, status: int) -> str:
+    """Emit only the validated public hostname and status, never a resolved target."""
+    level = "error" if outcome == "error" else "warning"
+    code = f"HTTP {status}" if status else "no HTTP response"
+    return f"::{level} title=Shortlink {subdomain}::Check {shortlink_url(subdomain)} ({code})"
+
+
 def load_shortlink_manifest(path: Path) -> tuple[dict[str, JSONValue], list[Source]]:
     inbound = json.loads(INBOUND_MANIFEST.read_text(encoding="utf-8"))
     external = json.loads(path.read_text(encoding="utf-8"))
@@ -167,20 +184,28 @@ def load_shortlink_manifest(path: Path) -> tuple[dict[str, JSONValue], list[Sour
     ):
         raise ManifestError("shortlink inventories must contain nonempty forward maps and an external owner")
 
+    observed = observation_date(external.get("observedAt"))
+    observation_date(inbound.get("observedAt"))
+    inbound_status = inbound.get("redirectStatus")
+    if type(inbound_status) is not int or inbound_status not in REDIRECT_STATUSES:
+        raise ManifestError("on-site shortlink redirect status is invalid")
+
     rows: list[Source] = []
     for subdomain, destination in inbound["forwards"].items():
         if not isinstance(destination, str) or not destination.startswith("/") or destination.startswith("//"):
             raise ManifestError("on-site shortlink destination must be a site-relative path")
         url = INSTITUTE_ORIGIN + destination
         validate_url(url)
-        rows.append(Source(subdomain, shortlink_url(subdomain), True, 200, False, url))
+        rows.append(Source(subdomain, shortlink_url(subdomain), True, 200, False, url, inbound_status))
     for subdomain, record in external["forwards"].items():
         if subdomain in inbound["forwards"] or not isinstance(record, dict):
             raise ManifestError("external shortlink must have one record and no on-site duplicate")
         destination = record.get("destination")
         status = record.get("redirectStatus")
         bot_blocked = record.get("knownBotBlocked", False)
-        if type(bot_blocked) is not bool or (status is not None and (type(status) is not int or status not in REDIRECT_STATUSES)):
+        if "lastCheckedAt" in record and observation_date(record["lastCheckedAt"]) > observed:
+            raise ManifestError("shortlink lastCheckedAt exceeds the inventory observation date")
+        if type(bot_blocked) is not bool or type(status) is not int or status not in REDIRECT_STATUSES:
             raise ManifestError("shortlink bot or redirect metadata is invalid")
         if destination is not None:
             if not isinstance(destination, str) or not destination.startswith("https://"):
@@ -434,6 +459,8 @@ def verify(
             "result": outcome, "error": error, "category": category or None,
         })
         if error:
+            if shortlinks and os.environ.get("GITHUB_ACTIONS") == "true":
+                print(shortlink_annotation(source.id, outcome, probe.status))
             print(
                 f"{outcome}: {source.id} {source.url} HTTP {probe.status}: {error}",
                 file=sys.stderr if outcome == "error" else sys.stdout,
