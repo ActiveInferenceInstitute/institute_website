@@ -277,6 +277,6 @@ file and `site.json` `baseUrl`. The cutover is complete; DNS and registrar updat
 
 Merges are gated by this repository's local checks, run on the exact commit
 being merged using the [pinned local runtime](docs/RUN_GUIDE.md#pinned-local-runtime).
-GitHub Actions workflows run only when started by hand
-(`workflow_dispatch`) and are never a merge requirement. Re-enabling an
-automatic trigger is a deliberate, per-workflow decision.
+CI and manual Pages workflows use `workflow_dispatch`. The shortlink monitor
+also runs weekly. Hosted jobs are optional for merging. The [source check](GATING.md#checking-just-the-sources-in-a-content-change)
+can target registered IDs while preserving the full periodic audit.

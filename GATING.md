@@ -133,6 +133,33 @@ URLs, statuses and outcomes without resolved redirect URLs or response bodies.
 `--write` updates evidence only after a successful run and never refreshes
 unverified bot records.
 
+### Checking just the sources in a content change
+
+Run the native verifier from the repository root and use one `--id` for
+each changed source. Store reports outside the public tree.
+
+```sh
+report_dir="$(mktemp -d)"
+npm run check:sources -- --id learning-active-inference-skills \
+  --id repo-aii-active-inference-skills --report "$report_dir/selected.json"
+```
+
+The checker validates the entire registry first, including historical URL
+replacements. It requests only the selected entries and reports them in
+registry order. A duplicate or unknown ID fails before any request. Selection
+is read-only and incompatible with `--write` and `--shortlinks`. For the
+periodic audit, omit the IDs and keep the full report. Compare IDs across
+networks before changing the registry.
+
+The report includes `scope` (`selected` or `full`) and a per-source `category`.
+A `transport` error means verification did not finish, even if a partial
+response had a 200 status. An `http` error records an unexpected complete
+HTTP response. Either error still fails the command. A repeated 403 alone
+cannot establish a moved destination. Inspect the public link independently.
+Known bot responses (`bot`) and client-rendered anchors (`fragment`) require
+manual verification. Other probe errors use `validation`. Offline and
+verified entries have a null category. Redirect checks apply in both modes.
+
 ## Independent checks
 
 `npm run check` runs source-control regressions, citation identity tests,
