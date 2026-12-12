@@ -14,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from check_live_sources import Source, probe_sources
+from check_live_sources import ManifestError, Source, probe_sources, shortlink_annotation
 
 CHECKER = Path(__file__).with_name("check_live_sources.py")
 
@@ -253,10 +253,47 @@ class LiveSourcesTests(unittest.TestCase):
 
     def test_shortlink_inventory_rejects_duplicate_on_site_forward(self):
         result = self.run_cli(
-            {"owner": "Website maintainers", "forwards": {"2026": {}}}, "--shortlinks", "--offline"
+            {"owner": "Website maintainers", "observedAt": "2026-12-10", "forwards": {"2026": {}}}, "--shortlinks", "--offline"
         )
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("on-site duplicate", result.stderr)
+
+    def test_shortlinks_reject_missing_and_changed_redirects_without_disclosing_targets(self):
+        results = probe_sources(
+            [
+                Source("direct", self.base + "/", True, 200, False, redirect_status=301),
+                Source("changed", self.base + "/redirect?to=%2Fprivate-coda.io-token", True, 200, False, redirect_status=301),
+                Source("expected", self.base + "/redirect?to=%2F", True, 200, False, redirect_status=302),
+            ],
+            timeout=3, workers=3, total_timeout=5,
+        )
+        self.assertEqual((results[0].status, results[0].error), (200, "expected first redirect is missing"))
+        self.assertEqual((results[1].status, results[1].error), (302, "first redirect differs from inventory"))
+        self.assertEqual((results[2].status, results[2].error), (200, ""))
+        self.assertNotIn("private", repr(results))
+
+    def test_shortlink_inventory_requires_redirect_and_valid_observation_dates(self):
+        payload = {"owner": "Maintainers", "observedAt": "2026-12-10", "forwards": {}}
+        for record in ({}, {"redirectStatus": 200}, {"redirectStatus": True},
+                       {"redirectStatus": 301, "lastCheckedAt": "2026-02-29"},
+                       {"redirectStatus": 302, "lastCheckedAt": "2026-12-11"}):
+            with self.subTest(record=record):
+                payload["forwards"]["local"] = record
+                result = self.run_cli(payload, "--shortlinks", "--offline")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        payload["forwards"]["local"] = {"redirectStatus": 302}
+        result = self.run_cli(payload, "--shortlinks", "--offline")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_shortlink_annotations_limit_details_to_public_host_and_status(self):
+        self.assertEqual(
+            shortlink_annotation("projects", "error", 404),
+            "::error title=Shortlink projects::Check https://projects.activeinference.institute/ (HTTP 404)",
+        )
+        self.assertTrue(shortlink_annotation("support", "unverified", 403).startswith("::warning "))
+        self.assertIn("no HTTP response", shortlink_annotation("projects", "error", 0))
+        with self.assertRaises(ManifestError):
+            shortlink_annotation("invalid\n::notice", "error", 500)
 
     def test_http_404_is_preserved_in_report(self):
         # Given an expected-live 404, when checked, then it fails with the actual HTTP status.

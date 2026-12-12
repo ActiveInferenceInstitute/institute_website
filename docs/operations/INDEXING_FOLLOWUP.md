@@ -143,11 +143,17 @@ re-chase it from the repo:
   policy, which this repository cannot change.
 - **Not found (404)** lists are stale; the redirect stubs return HTTP 200 with
   `noindex` and are intentional.
-- **Alternate page with proper canonical**, **Crawled - currently not indexed**
-  and **Video isn't on a watch page** are almost entirely localized archives
-  (`/<locale>/video/`, `/projects/`, `/years/`) that canonicalize to English by
-  design. Translating them is an offline `npm run i18n:translate` decision; it
-  is not a defect.
+- **Alternate page with proper canonical** and **Crawled - currently not
+  indexed** need a route-level check. In the generated site, localized
+  `projects`, `strategy`, `grants`, `video`, `years` and `ecosystem` section
+  indexes point to their own localized URLs. Project and year detail pages
+  do the same. Localized video detail pages point to the English video page.
+  Check `rel="canonical"` on the reported URL and run `npm run check:indexability`
+  before diagnosing a mismatch. A locale prefix alone does not identify an
+  alternate. Any change to translation coverage or redirects needs a section
+  and language decision and [translation review](../authoring/INTERNATIONALIZATION.md).
+- **Video isn't on a watch page** concerns the viewing experience. A valid
+  canonical alone does not establish watch-page eligibility.
 - **Fourthwall shop pages** (`shop.activeinference.institute`) are served by
   Fourthwall; their indexing is outside this repository.
 - Sitemaps, HTTPS, Security, Manual actions and Breadcrumbs showed no issues.
@@ -165,13 +171,28 @@ private or opaque redirect targets out of the inventory and reports.
 npm run check:shortlinks -- --report /outside/checkout/shortlinks.json
 ```
 
-The checker follows each forward and requires an HTTP 2xx final response.
+Start here if Search Console reports a server error on a forwarding host.
+The checker requires the recorded first redirect status even for private
+destinations. This catches a forwarding rule replaced by a generic HTTP 200
+page. It also checks exact public destinations when recorded and follows
+each chain to require an HTTP 2xx final response. A changed private target
+that keeps the same status and reaches a working page still needs manual review.
+
+The on-site inventory shares one `redirectStatus` across its hosts. External
+records carry individual statuses. `observedAt` dates the first-hop survey.
+An external `lastCheckedAt` records the latest confirmed end-to-end check
+retained for that host. Leave it unchanged or absent after an inconclusive
+probe. Compare any changed status with the registrar before updating either
+inventory. Never store a private resolved URL in the repository.
 Responses of 403, 429 or 999 on explicitly marked bot-blocked forward records
 remain unverified and require human confirmation. The JSON report contains the
 public shortlink, status, result and check time. Record confirmed registrar
 repairs in the inventory and rerun the check. A failed
 [shortlink workflow](../../.github/workflows/shortlink-monitor.yml) calls for
 triage in its job log. It runs weekly and can be dispatched manually.
+GitHub Actions also annotates failed hosts as errors and inconclusive hosts
+as warnings. The annotations use only the public shortlink and response
+status. A queued run with no jobs supplies no live evidence.
 
 ## Reproduce
 

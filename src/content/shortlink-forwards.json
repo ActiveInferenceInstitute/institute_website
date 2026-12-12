@@ -1,92 +1,123 @@
 {
   "owner": "Institute website maintainers",
+  "observedAt": "2026-12-12",
   "forwards": {
     "2022symposium": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 302,
+      "lastCheckedAt": "2026-12-12"
     },
     "2023symposium": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 302,
+      "lastCheckedAt": "2026-12-12"
     },
     "2024symposium": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 302,
+      "lastCheckedAt": "2026-12-12"
     },
     "2025symposium": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 302,
+      "lastCheckedAt": "2026-12-12"
     },
     "2026present": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 302,
+      "lastCheckedAt": "2026-12-12"
     },
-    "2026symposium": {},
+    "2026symposium": {
+      "redirectStatus": 301
+    },
     "bodform": {
+      "redirectStatus": 302,
       "knownBotBlocked": true,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     },
     "chat": {
+      "redirectStatus": 301,
       "knownBotBlocked": true,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     },
     "discord": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 301,
+      "lastCheckedAt": "2026-12-12"
     },
     "donate": {
+      "redirectStatus": 301,
       "knownBotBlocked": true,
       "lastCheckedAt": "2026-12-10"
     },
     "internform": {
+      "redirectStatus": 302,
       "knownBotBlocked": true,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     },
     "measureform": {
+      "redirectStatus": 301,
       "knownBotBlocked": true,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     },
-    "newsletter": {},
+    "newsletter": {
+      "redirectStatus": 301,
+      "lastCheckedAt": "2026-12-12"
+    },
     "obsidian": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 301,
+      "lastCheckedAt": "2026-12-12"
     },
     "paypal": {
+      "redirectStatus": 301,
       "knownBotBlocked": true
     },
     "prepareform": {
+      "redirectStatus": 301,
       "knownBotBlocked": true,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     },
     "registersymposium2026": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 301,
+      "lastCheckedAt": "2026-12-12"
     },
     "resnei": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 301,
+      "lastCheckedAt": "2026-12-12"
     },
     "sabform": {
+      "redirectStatus": 302,
       "knownBotBlocked": true,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     },
     "start": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 301,
+      "lastCheckedAt": "2026-12-12"
     },
     "support": {
+      "redirectStatus": 301,
       "knownBotBlocked": true
     },
-    "symposiuminvolved": {},
+    "symposiuminvolved": {
+      "redirectStatus": 301,
+      "lastCheckedAt": "2026-12-12"
+    },
     "symposiumsponsor": {
+      "redirectStatus": 301,
       "knownBotBlocked": true
     },
     "textbookregister": {
-      "lastCheckedAt": "2026-12-10"
+      "redirectStatus": 301,
+      "lastCheckedAt": "2026-12-12"
     },
     "workinggroupscharter": {
       "destination": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/governance/working_group_charter.md",
       "redirectStatus": 302,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     },
     "workinggroupsprocedures": {
       "destination": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/governance/operating_procedures.md",
       "redirectStatus": 302,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     },
     "zoom": {
+      "redirectStatus": 302,
       "knownBotBlocked": true,
-      "lastCheckedAt": "2026-12-10"
+      "lastCheckedAt": "2026-12-12"
     }
   }
 }
