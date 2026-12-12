@@ -2,7 +2,7 @@
 // generate-cards.mjs — render a unique 1200x630 social-share card PNG per content page.
 //
 // Reads every src/content/pages/**/*.json to get {slug, title}, builds a brand SVG
-// (dark #0a0a0a, 8px #ef4444 top rule, concentric-ring mark, wrapped white Helvetica
+// (dark #0a0a0a, 8px #ef4444 top rule, measured pi mark (logo kit geometry, on-dark red #E01A3C), wrapped white Helvetica
 // bold title, "Act. Infer. Serve." tagline in #ef4444), then rasterizes each via
 // rsvg-convert -w 1200 -h 630 to assets/img/cards/<slug>.png.
 //
@@ -106,11 +106,7 @@ function buildSvg(title) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#0a0a0a"/>
   <rect x="0" y="0" width="1200" height="8" fill="#ef4444"/>
-  <g transform="translate(150 315)" fill="#ef4444">
-    <rect x="-118" y="-104" width="236" height="40" rx="9"/>
-    <rect x="-82" y="-64" width="40" height="156" rx="8"/>
-    <rect x="42" y="-64" width="40" height="156" rx="8"/>
-  </g>
+  <path fill="#E01A3C" d="M32,218.2 L268,218.2 L268,260 L229.8,260 L229.8,411.8 L191.8,411.8 L191.8,260 L108,260 L108,411.8 L70,411.8 L70,260 L32,260 Z"/>
 ${titleTspans}
   <text x="${textX + 2}" y="${taglineY}" fill="#ef4444" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="2">Act. Infer. Serve.</text>
 </svg>
