@@ -110,6 +110,54 @@ class LiveSourcesTests(unittest.TestCase):
             env={**os.environ, "NO_PROXY": "*", "no_proxy": "*", **(env or {})},
         )
 
+    def test_selected_ids_probe_only_requested_rows_in_registry_order(self):
+        # Given a valid registry, selection limits requests and preserves report order.
+        report = Path(self.temp.name) / "report.json"
+        payload = {"sources": [
+            self.source("/first", id="first"), self.source("/skip", id="skip"),
+            self.source("/status/403", id="blocked", knownBotBlocked=True),
+        ]}
+        before = len(self.server.requests)
+        result = self.run_cli(payload, "--id", "blocked", "--id", "first", "--report", str(report))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertCountEqual(self.server.requests[before:], ["/first", "/status/403"])
+        data = json.loads(report.read_text())
+        self.assertEqual(data["scope"], "selected")
+        self.assertEqual([r["id"] for r in data["sources"]], ["first", "blocked"])
+        self.assertEqual([r["category"] for r in data["sources"]], [None, "bot"])
+        self.assertEqual(data["counts"]["unverified"], 1)
+        self.assertEqual(json.loads(self.manifest.read_text()), payload)
+
+    def test_selection_rejects_unknown_duplicate_and_write_before_network(self):
+        # Bad selections cannot refresh evidence or silently fall back to a full scan.
+        report = Path(self.temp.name) / "report.json"
+        payload = {"sources": [self.source()]}
+        before = len(self.server.requests)
+        for args in (("--id", "bad"), ("--id", "local", "--id", "local"), ("--id", "local", "--write")):
+            with self.subTest(args=args):
+                result = self.run_cli(payload, *args, "--report", str(report))
+                self.assertEqual(result.returncode, 1)
+                self.assertFalse(report.exists())
+                self.assertEqual(json.loads(self.manifest.read_text()), payload)
+        self.assertEqual(len(self.server.requests), before)
+
+    def test_selection_validates_omitted_rows_before_network(self):
+        # A malformed unselected row still invalidates the registry.
+        before = len(self.server.requests)
+        result = self.run_cli({"sources": [self.source(), None]}, "--id", "local")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(len(self.server.requests), before)
+
+    def test_selected_incomplete_response_is_transport_error(self):
+        # A real truncated response retains its HTTP status but cannot be counted as verified.
+        report = Path(self.temp.name) / "report.json"
+        payload = {"sources": [self.source("/partial#present"), self.source("/status/404", id="missing")]}
+        result = self.run_cli(payload, "--id", "local", "--id", "missing", "--report", str(report))
+        self.assertEqual(result.returncode, 1)
+        rows = json.loads(report.read_text())["sources"]
+        self.assertEqual([(r["statusCode"], r["category"]) for r in rows], [(200, "transport"), (404, "http")])
+        self.assertTrue(all(r["result"] == "error" for r in rows))
+
     def test_malformed_offline_record_fails_cleanly(self):
         # Given a malformed entry, when offline validation runs, then it fails without a traceback.
         result = self.run_cli({"sources": [None]}, "--offline")
