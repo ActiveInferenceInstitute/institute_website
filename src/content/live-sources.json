@@ -569,6 +569,16 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "learning-active-inference-skills",
+      "label": "Active Inference Skills learning paths",
+      "category": "Learning",
+      "url": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/v0.2.0/docs/guides/learning-paths.md",
+      "sourceBasis": "Released v0.2.0 learning guide verified on GitHub.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-12T00:59:55Z"
+    },
+    {
       "id": "learning-tumiel-spinning-up",
       "label": "Spinning Up in Active Inference and the Free Energy Principle",
       "category": "Research",
@@ -1838,6 +1848,16 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-11-02T16:46:09Z"
+    },
+    {
+      "id": "repo-aii-active-inference-skills",
+      "label": "Active Inference Skills repository",
+      "category": "Repository",
+      "url": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills",
+      "sourceBasis": "Public repository verified from the ActiveInferenceInstitute GitHub namespace.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-12T00:59:55Z"
     },
     {
       "id": "repo-fundamentals",

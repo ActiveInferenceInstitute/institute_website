@@ -63,6 +63,9 @@
           "sourceId": "repo-generalizednotationnotation"
         },
         {
+          "sourceId": "repo-aii-active-inference-skills"
+        },
+        {
           "sourceId": "repo-parr-et-al-2022-actinf-textbook"
         },
         {
@@ -172,6 +175,7 @@
     "repo-active-inference-ontology",
     "repo-aeos",
     "repo-generalizednotationnotation",
+    "repo-aii-active-inference-skills",
     "repo-parr-et-al-2022-actinf-textbook",
     "repo-symposium",
     "repo-cerebrum",
