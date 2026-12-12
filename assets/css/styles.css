@@ -1,3 +1,22 @@
+/* Pi Modular: the Institute's display letters, built from the module of the
+   pi mark (6 x 5 grid). Latin capitals, unicase lowercase, digits, basic
+   punctuation and pi only, so it is scoped to English headlines and numerals.
+   Source: Drive > "pi mark ~ Logo kit" (Fonts), version 1.0, 2026-12-10. */
+@font-face {
+  font-family: "Pi Modular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/PiModular-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pi Modular";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/PiModular-Bold.woff2") format("woff2");
+}
+
 /* Site-only, metric-compatible local fallbacks. The canonical brand export is
    unchanged. Ratios were measured from the shipped font advances/hhea tables
    against Arial and Times New Roman; see docs/INDEXING_FOLLOWUP.md. */
@@ -2016,3 +2035,21 @@ body{transition:background-color 200ms,color 200ms}
 }
 .score-detail { margin-top: 0.3rem; font-size: 0.8rem; color: var(--muted); }
 .category-count { font-size: 0.82rem; color: var(--muted); margin-top: 0.75rem; }
+
+/* Pi Modular display headlines (English pages only: the face has no accented,
+   Cyrillic, Arabic, Devanagari or CJK glyphs). Other locales keep Fraunces. */
+html[lang="en"] .hero h1,
+html[lang="en"] .page-hero h1 {
+  font-family: "Pi Modular", "Fraunces", "Fraunces Metric Fallback", var(--ds-font-display, "Fraunces", Georgia, serif);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+/* Headline numerals use Pi Modular in every locale (digits are universal). */
+.metrics-band strong,
+.gate-metric strong {
+  font-family: "Pi Modular", "Fraunces", "Fraunces Metric Fallback", var(--ds-font-display, "Fraunces", Georgia, serif);
+  font-weight: 700;
+  letter-spacing: 0;
+}
