@@ -21,7 +21,11 @@ These files are committed source. Edit them here, **never** in built
 | `instituteos-ds.css` | Canonical design-system token export. **Byte-pinned** and verified by `check:design-system` — do not hand-edit. Defines the token surface (`--ds-red`, `--ds-red-light`, `--ds-red-dark`, `--ds-primary`, `--ds-accent`, light-theme block keyed on `html.theme-light`, …). |
 | `styles.css` | Site CSS (layout, components, nav, cards) built on the DS tokens. |
 | `graphs.css` | Styling for the `graphs.js` node-link renderer (all graph styling lives here — the renderer emits no inline styles). |
-| `fonts/` | Self-hosted web fonts. |
+| `fonts/` | Self-hosted web fonts from the design-system export (checked by `check:design-system`). |
+
+## `fonts/`
+
+Site-only display fonts outside the design-system export: `PiModular-Regular.woff2` and `PiModular-Bold.woff2`, the Institute's modular display letters built from the π mark's grid (Latin, digits, basic punctuation, π). `styles.css` uses them for English hero headlines and headline numerals only; every other locale keeps Fraunces. Source: the Institute's "π mark ~ Logo kit" (Fonts), version 1.0.
 
 Re-tinting and theming flow through DS tokens, so `accent.js`/`theme.js` can
 override on `<html>` without touching the pinned `instituteos-ds.css`.
