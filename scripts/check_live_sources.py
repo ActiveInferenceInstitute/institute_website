@@ -55,6 +55,7 @@ class Source:
 class Probe:
     status: int = 0
     error: str = ""
+    category: str = ""
 
 
 class ManifestError(ValueError):
@@ -238,7 +239,7 @@ def check_url(
             for hop in range(REDIRECT_LIMIT + 1):
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    return Probe(error="network deadline exceeded")
+                    return Probe(error="network deadline exceeded", category="transport")
                 request_url, fragment = urldefrag(url)
                 command = [
                     "curl",
@@ -269,12 +270,12 @@ def check_url(
                 try:
                     completed = subprocess.run(command, capture_output=True, text=True, check=False, timeout=remaining)
                 except subprocess.TimeoutExpired:
-                    return Probe(error="network deadline exceeded")
+                    return Probe(error="network deadline exceeded", category="transport")
                 status = int(completed.stdout) if re.fullmatch(r"\d{3}", completed.stdout) else 0
                 if completed.returncode != 0:
-                    return Probe(status, f"incomplete curl transfer (exit {completed.returncode})")
+                    return Probe(status, f"incomplete curl transfer (exit {completed.returncode})", "transport")
                 if status == 0:
-                    return Probe(error="missing HTTP status")
+                    return Probe(error="missing HTTP status", category="transport")
                 with headers_path.open("rb") as stream:
                     header_bytes = stream.read(256 * 1024 + 1)
                 if len(header_bytes) > 256 * 1024:
@@ -335,7 +336,7 @@ def check_url(
 
 def probe_sources(sources: list[Source], timeout: float, workers: int, total_timeout: float) -> list[Probe]:
     deadline = time.monotonic() + total_timeout
-    results = [Probe(error="batch deadline exceeded before verification") for _ in sources]
+    results = [Probe(error="batch deadline exceeded before verification", category="transport") for _ in sources]
     pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="live-source")
     pending = {}
     next_index = 0
@@ -372,6 +373,7 @@ def verify(
     offline: bool = False,
     report: Path | None = None,
     shortlinks: bool = False,
+    source_ids: list[str] | None = None,
 ) -> int:
     try:
         if not all(math.isfinite(value) and value > 0 for value in (timeout, total_timeout)) or not 1 <= workers <= 32:
@@ -384,6 +386,16 @@ def verify(
         if shortlinks and write:
             raise ManifestError("the shortlink inventory is read-only")
         manifest, sources = load_shortlink_manifest(manifest_path) if shortlinks else load_manifest(manifest_path)
+        # Apply selection only after checking the entire registry and all replacements.
+        if source_ids is not None:
+            if shortlinks or write:
+                raise ManifestError("--id requires the source registry and cannot be combined with --write or --shortlinks")
+            selected = set(source_ids)
+            if not selected or len(selected) != len(source_ids):
+                raise ManifestError("select each source id exactly once")
+            if selected.difference(source.id for source in sources):
+                raise ManifestError("unknown source id")
+            sources = [source for source in sources if source.id in selected]
     except (OSError, UnicodeError, ValueError) as exc:
         reason = str(exc) if isinstance(exc, ManifestError) else "cannot read or decode JSON manifest"
         print(f"Live-source manifest is invalid: {reason}", file=sys.stderr)
@@ -394,12 +406,15 @@ def verify(
     errors = 0
     for source, probe in zip(sources, probes, strict=True):
         outcome, error = "verified", probe.error
+        category = probe.category
         live_ok = 200 <= probe.status < 300
         if offline:
             outcome = "offline"
         elif not error and source.bot_blocked and probe.status in BOT_STATUSES:
+            category = "bot"
             outcome, error = "unverified", "plausible bot response; human verification required"
         elif error == FRAGMENT_UNVERIFIED_JS and live_ok and source.ok:
+            category = "fragment"
             outcome = "unverified"
         else:
             if not error and not live_ok and probe.status >= 500:
@@ -411,9 +426,13 @@ def verify(
             if not error and probe.status == 0:
                 error = "incomplete HTTP verification"
             if error:
+                category = category or ("validation" if probe.error else "http")
                 outcome = "error"
                 errors += 1
-        rows.append({"id": source.id, "url": source.url, "statusCode": probe.status, "result": outcome, "error": error})
+        rows.append({
+            "id": source.id, "url": source.url, "statusCode": probe.status,
+            "result": outcome, "error": error, "category": category or None,
+        })
         if error:
             print(
                 f"{outcome}: {source.id} {source.url} HTTP {probe.status}: {error}",
@@ -426,7 +445,8 @@ def verify(
     try:
         if report is not None:
             checked_at = None if offline else datetime.now(UTC).isoformat(timespec="seconds")
-            payload = {"counts": counts, "sources": rows, "checkedAt": checked_at}
+            scope = "selected" if source_ids is not None else "full"
+            payload = {"counts": counts, "sources": rows, "checkedAt": checked_at, "scope": scope}
             report.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         if write and not errors and not offline:
             checked_at = datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -450,6 +470,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", nargs="?", type=Path)
     parser.add_argument("--shortlinks", action="store_true", help="Monitor documented Institute domain forwards")
+    parser.add_argument("--id", action="append", dest="source_ids", help="Probe one registered ID (repeatable, read-only)")
     parser.add_argument("--timeout", type=float, default=10)
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--total-timeout", type=float, default=90)
@@ -468,6 +489,7 @@ def main() -> int:
         offline=args.offline,
         report=args.report,
         shortlinks=args.shortlinks,
+        source_ids=args.source_ids,
     )
 
 

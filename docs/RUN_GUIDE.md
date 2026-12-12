@@ -50,7 +50,8 @@ the steps that completed in `suite-result.json`. Keep that directory outside
 the public checkout. Missing prerequisites and
 nonzero checks fail explicitly. Do not disable the browser sandbox or remove
 scenarios to manufacture a pass. The live external-source network probe remains
-separate: `npm run check:sources`.
+separate. Use `npm run check:sources` for the full registry or check
+[selected registered IDs](../GATING.md#checking-just-the-sources-in-a-content-change) for a content change.
 
 ## GNN pin and local environment
 
