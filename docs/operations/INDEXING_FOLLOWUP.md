@@ -45,6 +45,20 @@ canonicals remain. Restoring rich-result markup requires authentic publication
 timestamps, verified representative thumbnails and a deliberate watch-page
 experience; metadata alone cannot establish eligibility or Google indexing.
 
+The public export may supply `youtubePublication` on a `videos.json` record
+after the publisher confirms the exact `youtubeId`, original `uploadDate`
+(timestamp with seconds and a UTC offset or `Z`), and a representative
+`thumbnailUrl` (HTTPS `i.ytimg.com/vi/<same-id>/<size>.jpg`). Omit the whole
+object until all three fields are confirmed. Do not edit the generated registry
+or infer a URL from the video ID. The transcript projection preserves the
+reviewed object even for sessions without a Journal transcript.
+
+`npm run check:transcripts` detects stale or partial evidence. After a build,
+`npm run check:indexability` checks each JSON-LD VideoObject against the public
+registry for that route, including localized archives. These offline checks
+cannot verify the publisher's timestamp or thumbnail availability. Supplying
+the object alone leaves the archive renderer and watch-page policy unchanged.
+
 ## Current participation information
 
 The [current public Symposium program](https://2026symposium.activeinference.institute/)
