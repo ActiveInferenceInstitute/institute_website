@@ -32,6 +32,9 @@
           "sourceId": "start-repo"
         },
         {
+          "sourceId": "learning-active-inference-skills"
+        },
+        {
           "sourceId": "youtube"
         },
         {
@@ -163,6 +166,7 @@
   ],
   "externalSourceIds": [
     "start-repo",
+    "learning-active-inference-skills",
     "youtube",
     "youtube-handle",
     "video",

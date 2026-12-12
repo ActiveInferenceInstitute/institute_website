@@ -17,13 +17,13 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "President",
-          "Treasurer",
           "Board Member",
           "Unit Member",
           "Board of Directors",
           "Member",
-          "Officer"
+          "Officer",
+          "President",
+          "Treasurer"
         ]
       },
       "href": "knowledge.html#member-daniel-friedman"
@@ -342,9 +342,10 @@
         "entity_type": "",
         "roles": [
           "Vice President",
-          "Secretary",
           "Board Member",
-          "Officer"
+          "Officer",
+          "Secretary",
+          "Vice-President"
         ]
       },
       "href": "knowledge.html#member-alexandra-mikhailova"
@@ -381,8 +382,7 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Scientific Advisor",
-          "Scientific Advisory Board"
+          "Scientific Advisor"
         ]
       },
       "href": "knowledge.html#member-mike-smith"
@@ -524,8 +524,7 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Scientific Advisor",
-          "Scientific Advisory Board"
+          "Scientific Advisor"
         ]
       },
       "href": "knowledge.html#member-candice-pattisapu"
@@ -537,8 +536,7 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Scientific Advisor",
-          "Scientific Advisory Board"
+          "Scientific Advisor"
         ]
       },
       "href": "knowledge.html#member-chris-fields"
@@ -656,8 +654,7 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Scientific Advisor",
-          "Scientific Advisory Board"
+          "Scientific Advisor"
         ]
       },
       "href": "knowledge.html#member-joel-dietz"
@@ -722,8 +719,7 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Scientific Advisor",
-          "Scientific Advisory Board"
+          "Scientific Advisor"
         ]
       },
       "href": "knowledge.html#member-maxwell-j-d-ramstead"
@@ -787,8 +783,7 @@
       "meta": {
         "entity_type": "",
         "roles": [
-          "Scientific Advisor",
-          "Scientific Advisory Board"
+          "Scientific Advisor"
         ]
       },
       "href": "knowledge.html#member-thomas-kehler"
