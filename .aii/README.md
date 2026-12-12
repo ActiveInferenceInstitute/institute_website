@@ -1,7 +1,7 @@
 # .aii — InstituteOS sidecar
 
-This folder is the committed [InstituteOS](https://github.com/ActiveInferenceInstitute/InstituteOS)
-sidecar for **`ActiveInferenceInstitute/institute_website`**. It records curated institutional metadata that the GitHub
+This folder is the committed InstituteOS sidecar for **`ActiveInferenceInstitute/institute_website`**.
+It records curated institutional metadata that the GitHub
 API cannot provide — identity, category, maturity, ecosystem relations, key artifacts,
 provenance, and portable tasks — so InstituteOS can federate a unified view across
 Institute repositories without touching this project's own content. The schema is
@@ -26,7 +26,7 @@ Institute repositories without touching this project's own content. The schema i
 | Maturity | `released` |
 | License | `CC-BY-4.0` |
 | Default branch | `main` |
-| Homepage | https://activeinference.institute |
+| Homepage | <https://activeinference.institute> |
 | Tags | `institute-website`, `website`, `static-site`, `github-pages` |
 
 ## Capabilities
@@ -46,8 +46,8 @@ Institute repositories without touching this project's own content. The schema i
 
 ## Links
 
-- **github:** https://github.com/ActiveInferenceInstitute/institute_website
-- **website:** https://activeinference.institute
+- **github:** <https://github.com/ActiveInferenceInstitute/institute_website>
+- **website:** <https://activeinference.institute>
 
 ## Validate
 
