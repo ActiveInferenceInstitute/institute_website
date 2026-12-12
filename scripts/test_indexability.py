@@ -45,6 +45,48 @@ class IndexabilityTests(unittest.TestCase):
         self.assertIn("not exported", text)
         self.assertIn("index-public-canonical", text)
 
+    def test_video_objects_require_matching_publication_evidence_for_the_route(self):
+        video = {"id": "demo", "youtubeUrl": "https://youtu.be/synthetic01", "date": "2024-04-05"}
+        publication = {
+            "youtubeId": "synthetic01",
+            "uploadDate": "2024-04-06T12:00:00Z",
+            "thumbnailUrl": "https://i.ytimg.com/vi/synthetic01/hqdefault.jpg",
+        }
+        node = {
+            "@type": ["Thing", "https://schema.org/VideoObject"],
+            "uploadDate": publication["uploadDate"],
+            "thumbnailUrl": publication["thumbnailUrl"],
+        }
+        registry = "src/content/instituteos/videos.json"
+
+        def check(payload):
+            script = f'<script type="application/ld+json; charset=utf-8">{json.dumps(payload)}</script>'
+            self.write("es/video/demo/index.html", self.page("es/video/demo/", script, "es"))
+            return [e for e in audit(self.root).errors if "VideoObject" in e]
+
+        self.assertTrue(check(node))
+        self.write(registry, json.dumps({"videos": [video]}))
+        self.assertTrue(check([{"@graph": [node]}]))
+        video["youtubePublication"] = {**publication, "uploadDate": video["date"]}
+        self.write(registry, json.dumps({"videos": [video]}))
+        self.assertTrue(check(node))
+        video["youtubePublication"] = publication
+        self.write(registry, json.dumps({"videos": [video]}))
+        self.assertEqual(check([{"@graph": [node]}]), [])
+        for invalid in (
+            {"@type": "VideoObject"},
+            {"@type": "schema:VideoObject"},
+            {**node, "uploadDate": video["date"]},
+            {**node, "thumbnailUrl": "https://example.org/card.jpg"},
+        ):
+            with self.subTest(node=invalid):
+                self.assertTrue(check({"@graph": [node, {"subjectOf": invalid}]}))
+
+    def test_unreadable_structured_data_cannot_skip_audit(self):
+        for extra in ('<script type="application/ld+json">{</script>', '<script type="application/ld+json">'):
+            self.write("about/index.html", self.page("about/", self.cluster + extra))
+            self.assertTrue(any("JSON-LD" in e for e in audit(self.root).errors))
+
     def test_vendored_simulation_metadata_is_not_exempt(self):
         self.write("simulations/Ink.html", '<html><head><title>Ink</title></head><body></body></html>')
         self.assertTrue(any("simulation needs" in e for e in audit(self.root).errors))

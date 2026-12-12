@@ -64,6 +64,66 @@ class TranscriptProjectionTest(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertIsNone(sync.extract_youtube_id(url))
 
+    def test_publication_is_independent_of_session_date_and_journal_coverage(self):
+        self.video["date"] = "2024-04-05"
+        plain = sync.project_record(self.video, self.journal, {})
+        self.assertNotIn("youtubePublication", plain)
+        for field in ("uploadDate", "thumbnailUrl", "youtubePublication"):
+            self.assertFalse(sync.validate_record({**plain, field: None}, self.video))
+        pair = {
+            "youtubeId": VIDEO_ID,
+            "uploadDate": "2024-05-20T12:30:00+02:00",
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{VIDEO_ID}/hqdefault.jpg",
+        }
+        self.video["youtubePublication"] = pair
+        projected = sync.project_record(self.video, self.journal, {})
+        self.assertEqual(projected["youtubePublication"], pair)
+        self.assertTrue(sync.validate_record(projected, self.video))
+        self.assertFalse(sync.validate_record(plain, self.video))
+        pair["uploadDate"] = "2024-05-20T11:00:00Z"
+        self.assertFalse(sync.validate_record(projected, self.video))
+
+    def test_standalone_check_detects_publication_drift_without_journal(self):
+        self.set_index(ROW)
+        self.set_transcript("A public session.")
+        self.video["youtubePublication"] = {
+            "youtubeId": VIDEO_ID,
+            "uploadDate": "2024-05-20T12:30:00Z",
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{VIDEO_ID}/default.jpg",
+        }
+        sync.VIDEOS_JSON.write_text(json.dumps({"videos": [self.video]}))
+        self.assertEqual(self.run_projection("--journal-root", str(self.journal)), 0)
+        self.assertEqual(self.run_projection("--check"), 0)
+        record = self.output / "session-1.json"
+        payload = json.loads(record.read_text())
+        self.assertTrue(payload["hasTranscript"])
+        self.assertEqual(payload["youtubePublication"], self.video["youtubePublication"])
+        payload["youtubePublication"]["uploadDate"] = "2024-05-21T12:30:00Z"
+        record.write_text(json.dumps(payload))
+        self.assertEqual(self.run_projection("--check"), 1)
+        self.assertEqual(json.loads(record.read_text()), payload)
+
+    def test_rejects_partial_mismatched_or_invented_publication_fields(self):
+        pair = {
+            "youtubeId": VIDEO_ID,
+            "uploadDate": "2024-04-06T12:30:00Z",
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{VIDEO_ID}/hqdefault.jpg",
+        }
+        for invalid in (
+            None, {}, {"youtubeId": VIDEO_ID, "uploadDate": pair["uploadDate"]},
+            {**pair, "youtubeId": "anothervid1"},
+            {**pair, "private": True},
+            {**pair, "uploadDate": "2024-04-05"},
+            {**pair, "uploadDate": "2024-04-05T12:30:00"},
+            {**pair, "uploadDate": "2024-02-30T12:30:00Z"},
+            {**pair, "uploadDate": "2024-02-20T12:30:00+01:65"},
+            {**pair, "thumbnailUrl": "https://i.ytimg.com/vi/anothervid1/default.jpg"},
+            {**pair, "thumbnailUrl": pair["thumbnailUrl"] + "?key=private"},
+            {**pair, "thumbnailUrl": "https://example.org/social-card.jpg"},
+        ):
+            with self.subTest(evidence=invalid), self.assertRaises(ValueError):
+                sync.project_record({**self.video, "youtubePublication": invalid}, self.journal, {})
+
     def test_check_reports_explicit_source_drift_without_rewriting(self):
         self.set_index(ROW)
         self.set_transcript("## video id\nA source-backed example.")

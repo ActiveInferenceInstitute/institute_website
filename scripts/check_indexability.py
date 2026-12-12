@@ -12,6 +12,7 @@ import csv
 import json
 import re
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import date
 from html.parser import HTMLParser
@@ -21,6 +22,22 @@ from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
 from site_paths import site_paths
+from sync_video_transcripts import load_videos, publication_evidence
+
+
+def video_objects(value: object) -> Iterator[dict]:
+    """Yield nested VideoObject nodes including JSON-LD graphs and type arrays."""
+    if isinstance(value, list):
+        for child in value:
+            yield from video_objects(child)
+    elif isinstance(value, dict):
+        types = value.get("@type", [])
+        for name in types if isinstance(types, list) else [types]:
+            if name in ("VideoObject", "schema:VideoObject", "https://schema.org/VideoObject", "http://schema.org/VideoObject"):
+                yield value
+                break
+        for child in value.values():
+            yield from video_objects(child)
 
 
 class Page(HTMLParser):
@@ -40,10 +57,15 @@ class Page(HTMLParser):
         self.missing_alt = 0
         self.title = ""
         self.description = ""
+        self.json_ld: list[str] | None = None
+        self.invalid_json_ld = False
+        self.videos: list[dict] = []
         self.in_title = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = dict(attrs)
+        if tag == "script" and (a.get("type") or "").partition(";")[0].strip().lower() == "application/ld+json":
+            self.json_ld = []
         if tag == "html":
             self.lang = a.get("lang") or ""
         if tag == "title":
@@ -75,12 +97,20 @@ class Page(HTMLParser):
                 self.refresh.append(a.get("content") or "")
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self.json_ld is not None:
+            try:
+                self.videos.extend(video_objects(json.loads("".join(self.json_ld))))
+            except json.JSONDecodeError:
+                self.invalid_json_ld = True
+            self.json_ld = None
         if tag == "title":
             self.in_title = False
         if tag == "h1":
             self.in_h1 = False
 
     def handle_data(self, data: str) -> None:
+        if self.json_ld is not None:
+            self.json_ld.append(data)
         if self.in_title:
             self.title += data
         if self.in_h1:
@@ -130,13 +160,36 @@ def audit(root: Path) -> Audit:
         url = page_url(relative, base)
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
+        page.close()
         result.pages[url] = page
         result.files[url] = relative
+    videos = None
     for url, page in result.pages.items():
         relative = result.files[url]
         parts = relative.split("/")
         localized = parts[0] in codes - {default}
         route = "/".join(parts[1:] if localized else parts)
+        if page.invalid_json_ld or page.json_ld is not None:
+            result.errors.append(f"{relative}: invalid or unclosed JSON-LD")
+        if page.videos:
+            if videos is None:
+                try:
+                    videos = load_videos(root / "src/content/instituteos/videos.json")
+                except (OSError, ValueError) as error:
+                    result.errors.append(f"VideoObject registry unavailable: {error}")
+                    videos = {}
+            match = re.fullmatch(r"video/([^/]+)/index\.html", route)
+            video = videos.get(match[1]) if match else None
+            try:
+                evidence = publication_evidence(video) if video else None
+            except ValueError as error:
+                result.errors.append(f"{relative}: invalid VideoObject evidence: {error}")
+                evidence = None
+            for node in page.videos:
+                if not evidence or any(
+                    node.get(key) != evidence[key] for key in ("uploadDate", "thumbnailUrl")
+                ):
+                    result.errors.append(f"{relative}: VideoObject lacks matching YouTube publication evidence")
         simulation = relative.startswith("simulations/") and not relative.endswith("/index.html")
         canonical = page.canonicals[0] if len(page.canonicals) == 1 else ""
         if page.stub:
