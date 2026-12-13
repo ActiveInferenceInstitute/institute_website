@@ -55,9 +55,8 @@ export function allVideoSlugs() {
 }
 
 // These pages are transcript/reference archives linking to an external watch
-// page. The current projection contains session dates, not authenticated upload
-// timestamps or verified representative thumbnails. Keep normal page metadata;
-// do not manufacture VideoObject rich-result eligibility from those fields.
+// page. Session dates only describe the recording. The SEO renderer separately
+// checks publisher-reviewed metadata against the corresponding public record.
 
 /**
  * Build a deterministic meta description from the record's structured fields.
@@ -203,5 +202,6 @@ export function videoDetailPage(record) {
     body,
     slug,
     ogType: "video.other",
+    video: record,
   });
 }

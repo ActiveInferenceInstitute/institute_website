@@ -56,8 +56,20 @@ reviewed object even for sessions without a Journal transcript.
 `npm run check:transcripts` detects stale or partial evidence. After a build,
 `npm run check:indexability` checks each JSON-LD VideoObject against the public
 registry for that route, including localized archives. These offline checks
-cannot verify the publisher's timestamp or thumbnail availability. Supplying
-the object alone leaves the archive renderer and watch-page policy unchanged.
+cannot verify the publisher's timestamp or thumbnail availability.
+
+The renderer adds a video description to the existing JSON-LD graph only
+when the registry and transcript projection agree on the reviewed fields,
+the session has a title and the HTTPS watch link identifies that video.
+The graph uses the public watch URL. The watch link remains prominent in
+the page header. The site embeds no player and supplies no direct media URL.
+The archive retains its English canonical across locales.
+
+Run `node --test scripts/test_video_metadata.mjs` to exercise both outcomes
+in memory. The synthetic pair checks the renderer without adding examples
+to the public export. Before publication, review each real date and image
+at the source, rebuild, run the offline gates and inspect the rendered page.
+Assess watch-page eligibility separately after deployment.
 
 ## Current participation information
 

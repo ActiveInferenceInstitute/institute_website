@@ -54,6 +54,7 @@ class IndexabilityTests(unittest.TestCase):
         }
         node = {
             "@type": ["Thing", "https://schema.org/VideoObject"],
+            "url": video["youtubeUrl"],
             "uploadDate": publication["uploadDate"],
             "thumbnailUrl": publication["thumbnailUrl"],
         }
@@ -78,6 +79,7 @@ class IndexabilityTests(unittest.TestCase):
             {"@type": "schema:VideoObject"},
             {**node, "uploadDate": video["date"]},
             {**node, "thumbnailUrl": "https://example.org/card.jpg"},
+            {**node, "url": "https://youtu.be/synthetic02"},
         ):
             with self.subTest(node=invalid):
                 self.assertTrue(check({"@graph": [node, {"subjectOf": invalid}]}))
