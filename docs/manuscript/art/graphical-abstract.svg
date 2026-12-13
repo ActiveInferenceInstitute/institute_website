@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1200" height="1390" viewBox="0 0 1200 1390">
+<title id="title">A source move need not break a URL</title>
+<desc id="desc">This example holds the slug and locale constant.</desc>
+<defs>
+<marker id="tip161616" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="18" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L13 7L1 13Z" fill="#161616"/></marker>
+<marker id="tipad2122" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="18" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L13 7L1 13Z" fill="#ad2122"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="1390" fill="#ffffff" stroke="none" stroke-width="2"/>
+<path d="M10 10H1190" stroke="#161616" stroke-width="5" fill="none"/>
+<text x="14" y="60" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="2" font-size="25" fill="#161616">GRAPHICAL ABSTRACT</text>
+<text x="1184" y="60" text-anchor="end" font-family="Arial" font-weight="700" letter-spacing="2" font-size="24" fill="#ad2122">ROUTE IDENTITY</text>
+<text x="15" y="158" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="57" fill="#161616">A source move need not break a URL</text>
+<text x="16" y="218" text-anchor="start" font-family="Arial" font-weight="400" letter-spacing="0" font-size="32" fill="#565656">This example holds the slug and locale constant.</text>
+<path d="M12 260H1188" stroke="#161616" stroke-width="3" fill="none"/>
+<text x="57" y="350" text-anchor="middle" font-family="Arial" font-weight="700" letter-spacing="0" font-size="32" fill="#ad2122">01</text>
+<text x="122" y="351" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="40" fill="#161616">Discover the page record</text>
+<text x="126" y="435" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="31" fill="#565656">Current path</text>
+<text x="450" y="435" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="34" fill="#161616">pages/institute/about.json</text>
+<text x="126" y="511" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="31" fill="#ad2122">Example move</text>
+<text x="450" y="511" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="34" fill="#161616">pages/profile/about.json</text>
+<text x="126" y="573" text-anchor="start" font-family="Arial" font-weight="400" letter-spacing="0" font-size="30" fill="#565656">Both paths are relative to src/content. Only one is needed.</text>
+<path d="M10 625H1190" stroke="#d2d2d2" stroke-width="2" fill="none"/>
+<text x="57" y="711" text-anchor="middle" font-family="Arial" font-weight="700" letter-spacing="0" font-size="32" fill="#ad2122">02</text>
+<text x="122" y="712" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="40" fill="#161616">Use the slug to choose a route</text>
+<text x="126" y="798" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="2" font-size="26" fill="#565656">SLUG</text>
+<text x="126" y="858" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="36" fill="#161616">about</text>
+<text x="464" y="798" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="2" font-size="26" fill="#565656">LOCALE</text>
+<text x="464" y="858" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="36" fill="#161616">es</text>
+<text x="816" y="798" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="2" font-size="26" fill="#ad2122">ADDRESS</text>
+<text x="816" y="858" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="36" fill="#161616">/es/about/</text>
+<path d="M308 844H405" stroke="#ad2122" stroke-width="4" fill="none" marker-end="url(#tipad2122)"/>
+<path d="M600 844H751" stroke="#ad2122" stroke-width="4" fill="none" marker-end="url(#tipad2122)"/>
+<text x="126" y="937" text-anchor="start" font-family="Arial" font-weight="400" letter-spacing="0" font-size="30" fill="#161616">A slug change can require a redirect from the former address.</text>
+<path d="M10 997H1190" stroke="#d2d2d2" stroke-width="2" fill="none"/>
+<text x="57" y="1086" text-anchor="middle" font-family="Arial" font-weight="700" letter-spacing="0" font-size="32" fill="#ad2122">03</text>
+<text x="122" y="1087" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="40" fill="#161616">Check the release at two boundaries</text>
+<text x="126" y="1154" text-anchor="start" font-family="Arial" font-weight="400" letter-spacing="0" font-size="31" fill="#161616">Locally, inspect the generated links and redirects.</text>
+<text x="126" y="1204" text-anchor="start" font-family="Arial" font-weight="400" letter-spacing="0" font-size="31" fill="#161616">On the public site, compare the served bytes to the build.</text>
+<path d="M10 1242H1190" stroke="#161616" stroke-width="4" fill="none"/>
+<text x="16" y="1302" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="2" font-size="26" fill="#ad2122">READOUT</text>
+<text x="16" y="1364" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="33" fill="#161616">A successful build cannot establish search engine indexing.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1200" height="718" viewBox="0 0 1200 718">
+<title id="title">A page can move without changing its URL</title>
+<desc id="desc">The about slug identifies a page in the default locale and in Spanish and French. File placement and public routes are independent.</desc>
+<defs>
+<marker id="tip161616" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="18" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L13 7L1 13Z" fill="#161616"/></marker>
+<marker id="tipad2122" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="18" markerHeight="18" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L13 7L1 13Z" fill="#ad2122"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="718" fill="#ffffff" stroke="none" stroke-width="2"/>
+<path d="M10 10H1190" stroke="#161616" stroke-width="5" fill="none"/>
+<text x="14" y="60" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="2" font-size="25" fill="#161616">A STABLE PAGE ADDRESS</text>
+<text x="1184" y="60" text-anchor="end" font-family="Arial" font-weight="700" letter-spacing="2" font-size="24" fill="#ad2122">ONE SLUG</text>
+<path d="M79 233h92l37 37v119h-129Z" stroke="#161616" stroke-width="4" fill="#ffffff"/>
+<path d="M171 233v37h37" stroke="#161616" stroke-width="3" fill="none"/>
+<path d="M100 297h86" stroke="#161616" stroke-width="5" fill="none"/>
+<path d="M100 318h68" stroke="#ad2122" stroke-width="5" fill="none"/>
+<path d="M100 339h86" stroke="#161616" stroke-width="5" fill="none"/>
+<path d="M100 360h68" stroke="#161616" stroke-width="5" fill="none"/>
+<text x="144" y="451" text-anchor="middle" font-family="Arial" font-weight="700" letter-spacing="0" font-size="33" fill="#161616">about.json</text>
+<text x="144" y="493" text-anchor="middle" font-family="Arial" font-weight="400" letter-spacing="0" font-size="28" fill="#565656">Source record</text>
+<path d="M242 307H410" stroke="#161616" stroke-width="4" fill="none" marker-end="url(#tip161616)"/>
+<circle cx="534" cy="307" r="98" stroke="#ad2122" stroke-width="4" fill="#ffffff"/>
+<text x="534" y="320" text-anchor="middle" font-family="Arial" font-weight="700" letter-spacing="0" font-size="46" fill="#ad2122">about</text>
+<text x="534" y="460" text-anchor="middle" font-family="Arial" font-weight="700" letter-spacing="0" font-size="32" fill="#161616">Page slug</text>
+<path d="M643 307C758 307 710 143 838 143" stroke="#ad2122" stroke-width="4" fill="none" marker-end="url(#tipad2122)"/>
+<text x="880" y="132" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="27" fill="#565656">Default</text>
+<text x="880" y="182" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="40" fill="#ad2122">/about/</text>
+<path d="M643 307C758 307 710 312 838 312" stroke="#161616" stroke-width="4" fill="none" marker-end="url(#tip161616)"/>
+<text x="880" y="301" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="27" fill="#565656">Spanish</text>
+<text x="880" y="351" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="40" fill="#161616">/es/about/</text>
+<path d="M643 307C758 307 710 481 838 481" stroke="#161616" stroke-width="4" fill="none" marker-end="url(#tip161616)"/>
+<text x="880" y="470" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="27" fill="#565656">French</text>
+<text x="880" y="520" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="40" fill="#161616">/fr/about/</text>
+<path d="M815 225H1180M815 398H1180" stroke="#d2d2d2" stroke-width="2" fill="none"/>
+<path d="M10 618H1190" stroke="#d2d2d2" stroke-width="2" fill="none"/>
+<circle cx="32" cy="663" r="10" stroke="none" stroke-width="2" fill="#ad2122"/>
+<text x="61" y="673" text-anchor="start" font-family="Arial" font-weight="700" letter-spacing="0" font-size="31" fill="#161616">The slug and locale determine the route for this page.</text>
+</svg>
