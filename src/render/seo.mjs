@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import path from "node:path";
 import { loadProjectsData, pageBySlug, siteData } from "../data.mjs";
 import { out } from "../lib/paths.mjs";
@@ -162,7 +163,49 @@ export function faqStructuredNode(canonicalUrl, qanda) {
   };
 }
 
-export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", description = "", minimalSeo = false, lang = "") {
+// The public export owns the publisher review. Require an exact copy in
+// the transcript projection before using it on that session's archive page.
+function videoStructuredNode(record, description) {
+  const evidence = record.youtubePublication;
+  if (!evidence || !record.title?.trim()) return null;
+  const source = siteData.instituteos.videos.videos.find(video => video.id === record.id);
+  if (!source || source.youtubeUrl !== record.youtubeUrl ||
+      !isDeepStrictEqual(source.youtubePublication, evidence)) return null;
+
+  const { youtubeId, uploadDate, thumbnailUrl } = evidence;
+  if (Object.keys(evidence).length !== 3 || typeof youtubeId !== "string" ||
+      !/^[\w-]{11}$/.test(youtubeId) || record.youtubeId !== youtubeId ||
+      !matchesWatchUrl(record.youtubeUrl, youtubeId)) return null;
+  const thumbnail = typeof thumbnailUrl === "string" &&
+    /^https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\/(?:default|mqdefault|hqdefault|sddefault|maxresdefault)\.jpg$/.exec(thumbnailUrl);
+  if (!thumbnail || thumbnail[1] !== youtubeId) return null;
+
+  // Date.parse alone accepts rollover dates such as 30 February.
+  if (typeof uploadDate !== "string" ||
+      !/^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(uploadDate)) return null;
+  const day = uploadDate.slice(0, 10);
+  if (!Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day) return null;
+
+  // This is an external watch page, never an embed or a direct media URL.
+  return {
+    "@type": "VideoObject", name: record.title, description, url: record.youtubeUrl,
+    uploadDate, thumbnailUrl,
+  };
+}
+
+function matchesWatchUrl(value, id) {
+  if (!URL.canParse(value)) return false;
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.username || url.password || url.port) return false;
+  const route = url.pathname.replace(/\/$/, "");
+  if (url.hostname === "youtu.be") return route === "/" + id;
+  if (!["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname)) return false;
+  const videos = url.searchParams.getAll("v");
+  if (route === "/watch") return videos.length === 1 && videos[0] === id;
+  return ["live", "shorts", "embed"].some(kind => route === "/" + kind + "/" + id);
+}
+
+export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", description = "", minimalSeo = false, lang = "", video) {
   const base = absoluteUrl("index.html");
   // Soft-error pages (404) carry no entity markup and must not seed the graph.
   if (minimalSeo) {
@@ -238,6 +281,10 @@ export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", de
   }
   items.push({ "@type": "ListItem", position, name: rawTitle, item: canonicalUrl });
   const breadcrumb = { "@type": "BreadcrumbList", "@id": `${canonicalUrl}#breadcrumb`, itemListElement: items };
+  if (video && slug === `video-${video.id}`) {
+    const node = videoStructuredNode(video, description);
+    if (node) return jsonLdScript({ "@context": "https://schema.org", "@graph": [breadcrumb, node, orgNode] });
+  }
   // On project pages, merge a SoftwareSourceCode/CreativeWork node into a single
   // @graph alongside the breadcrumb. Other pages keep the lone BreadcrumbList.
   if (slug.startsWith("project-")) {

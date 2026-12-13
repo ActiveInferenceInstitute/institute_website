@@ -186,8 +186,10 @@ def audit(root: Path) -> Audit:
                 result.errors.append(f"{relative}: invalid VideoObject evidence: {error}")
                 evidence = None
             for node in page.videos:
-                if not evidence or any(
-                    node.get(key) != evidence[key] for key in ("uploadDate", "thumbnailUrl")
+                if (
+                    not evidence
+                    or node.get("url") != video["youtubeUrl"]
+                    or any(node.get(key) != evidence[key] for key in ("uploadDate", "thumbnailUrl"))
                 ):
                     result.errors.append(f"{relative}: VideoObject lacks matching YouTube publication evidence")
         simulation = relative.startswith("simulations/") and not relative.endswith("/index.html")
