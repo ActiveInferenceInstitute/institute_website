@@ -1,14 +1,14 @@
 {
   "slug": "2026",
   "title": "2026",
-  "subtitle": "Month-by-month overview of the Active Inference Institute's ongoing year, 2026, with hyperlinks to newsletters, projects, programs, and events.",
-  "audience": "Members, participants, collaborators, and the public who want a consolidated, month-by-month view of the Institute's ongoing year in 2026.",
-  "lede": "2026 is the Active Inference Institute's ongoing year — a consolidated, month-by-month entry point to the activities, programs, events, and newsletters that ran across the organization, under the motto Act. Infer. Serve. Every month links to its archived newsletter, and project, program, and governance entries link to their own pages. The Activities page and Calendar remain the most reliable way to see what is happening week to week. The detailed record continues to be maintained on the 2026 hub.",
+  "subtitle": "Month-by-month overview of the Active Inference Institute's year, 2026, with hyperlinks to newsletters, projects, programs, and events.",
+  "audience": "Members, participants, collaborators, and the public who want a consolidated, month-by-month view of the Institute's year in 2026.",
+  "lede": "2026 was the Active Inference Institute's year under the motto Act. Infer. Serve.: four Quarterly Roundtables, monthly newsletters, the new public website, the first cohort on the 2026 textbook, the 6th Applied Active Inference Symposium (12–13 November), the founding of the Working Groups, and the selection of the Board of Directors and Scientific Advisory Board for 2027. This page is a consolidated, month-by-month entry point: every month links to its newsletter where one is archived, and project, program, and governance entries link to their own pages. The Activities page and Calendar remain the most reliable way to see what is happening week to week. The detailed record continues to be maintained on the 2026 hub.",
   "order": 88,
   "sections": [
     {
-      "heading": "The Year So Far",
-      "body": "Through August 2026: two of four Quarterly Roundtables have livestreamed (March 27 and June 26), seven monthly newsletters have been published (January through July, plus the August issue in preparation), and the year opened with Institute Structure clarification alongside the new Board of Directors and Scientific Advisory Board. InstituteOS — the Institute's open operating system — continues to grow across its registries and public repositories.\n\nThe 6th Applied Active Inference Symposium took place online on 12–13 November 2026. The final 2026 Presenter Program (v3.4.0) was published on November 21, 2026.\n\nThis page grows month by month as the year unfolds; each month links to its archived newsletter and to the projects and programs it touches. For the completed prior year, see the 2025 annual overview.",
+      "heading": "The Year in Review",
+      "body": "Through mid-December 2026: all four Quarterly Roundtables have livestreamed (March 27, June 29, September 30 and December 4), monthly newsletters have been published every month, and the year opened with Institute Structure clarification alongside the new Board of Directors and Scientific Advisory Board. InstituteOS — the Institute's open operating system — continued to grow across its registries and public repositories, and this public website, hosted on GitHub Pages, launched in 2026.\n\nThe 6th Applied Active Inference Symposium took place online on 12–13 November 2026, and the final 2026 Presenter Program (v3.4.0) was published on November 21, 2026. Working Groups began at the Symposium and continue into 2027. The Board of Directors for 2027–2029 and the 2027 Scientific Advisory Board were selected in the fall. The final week of 2026 activities is December 14–18.\n\nFor the completed prior year, see the 2025 annual overview.",
       "links": [
         {
           "label": "Activities",
@@ -75,6 +75,9 @@
         {
           "label": "Activities",
           "href": "/activities/"
+        },
+        {
+          "sourceId": "youtube-quarterly-roundtables-playlist"
         }
       ]
     },
@@ -108,7 +111,7 @@
     },
     {
       "heading": "June",
-      "body": "June 26 — 2026 Quarterly Roundtable #2, livestreamed with quarterly expectations and results. The June newsletter is also published.",
+      "body": "June 29 — 2026 Quarterly Roundtable #2, livestreamed with quarterly expectations and results. The June newsletter is also published.",
       "links": [
         {
           "label": "June newsletter",
@@ -117,6 +120,9 @@
         {
           "label": "Activities",
           "href": "/activities/"
+        },
+        {
+          "sourceId": "youtube-quarterly-roundtables-playlist"
         }
       ]
     },
@@ -136,11 +142,11 @@
     },
     {
       "heading": "August",
-      "body": "Summer period: open participation meetings and learning groups continue, project work proceeds toward the Symposium cycle, and the August newsletter is in preparation. The Institute's open-source catalog — including InstituteOS itself — is updated continuously.",
+      "body": "Summer period: open participation meetings and learning groups continue and project work proceeds toward the Symposium cycle. The August newsletter announces this public website, hosted on GitHub Pages, and invites feedback. The Institute and Open Earth Foundation announce NEST (Nested Energy System Transitions), funded as one of the inaugural Schmidt Sciences Decarbonization and Energy Virtual Institute projects. The Institute's open-source catalog — including InstituteOS itself — is updated continuously.",
       "links": [
         {
-          "label": "Newsletter archive",
-          "href": "/newsletter/"
+          "label": "August newsletter",
+          "href": "/newsletter/2026-august/"
         },
         {
           "label": "Open Source Map",
@@ -153,8 +159,43 @@
       ]
     },
     {
+      "heading": "September",
+      "body": "September 30 — 2026 Quarterly Roundtable #3, livestreamed with the quarter's updates, alongside the September newsletter. The newsletter opens applications for the 2027–2029 Board of Directors and the 2027 Scientific Advisory Board, and calls for presenters and sponsors for the November Symposium. The Textbook Group is meeting weekly on the 2026 textbook, Fundamentals of Active Inference.",
+      "links": [
+        {
+          "label": "September newsletter",
+          "href": "/newsletter/2026-september/"
+        },
+        {
+          "label": "Board of Directors",
+          "href": "/board-of-directors/"
+        },
+        {
+          "label": "Scientific Advisory Board",
+          "href": "/scientific-advisory-board/"
+        },
+        {
+          "label": "Textbook Group",
+          "href": "/projects/textbook-group/"
+        }
+      ]
+    },
+    {
+      "heading": "October",
+      "body": "The October newsletter is published on the Institute's Substack. Applications for the Board of Directors, the Scientific Advisory Board and the November Symposium stay open through the month, and Symposium preparation moves into program-building, with registration open (online, free).",
+      "links": [
+        {
+          "sourceId": "official-newsletter"
+        },
+        {
+          "label": "6th Applied Active Inference Symposium",
+          "href": "/projects/symposium/"
+        }
+      ]
+    },
+    {
       "heading": "November",
-      "body": "The 6th Applied Active Inference Symposium took place online on 12–13 November 2026. The final 2026 Presenter Program (v3.4.0) was published on November 21, 2026.",
+      "body": "The 6th Applied Active Inference Symposium took place online on 12–13 November 2026, with both days livestreamed. The final 2026 Presenter Program (v3.4.0) was published on November 21, 2026. The Institute moved its newsletter fully to Substack in November. Directors for the 2027–2029 term were selected and announced, and applications for the 2027 Scientific Advisory Board closed on November 30. Working Groups began taking shape at the Symposium, with the draft Charter and Operating Procedures open for public review on GitHub.",
       "links": [
         {
           "label": "6th Applied Active Inference Symposium",
@@ -165,12 +206,45 @@
         },
         {
           "sourceId": "symposium-2026-program-explorer"
+        },
+        {
+          "label": "Working Groups",
+          "href": "/working-groups/"
+        },
+        {
+          "label": "Board of Directors",
+          "href": "/board-of-directors/"
+        }
+      ]
+    },
+    {
+      "heading": "December",
+      "body": "December 4 — 2026 Quarterly Roundtable #4, the year's last. The Working Groups open for participation, with members joining the groups that fit their interests. The Scientific Advisory Board for 2027 is confirmed, and the 2027–2029 Board prepares to begin its term on January 1, 2027. The final week of 2026 activities, December 14–18, includes two GuestStreams (Andrew Owens on December 15 and Jack Hopkins on December 16) and the last 2026 sessions of the Textbook Group. The December newsletter is scheduled for the end of the month.",
+      "links": [
+        {
+          "label": "Working Groups",
+          "href": "/working-groups/"
+        },
+        {
+          "label": "Scientific Advisory Board",
+          "href": "/scientific-advisory-board/"
+        },
+        {
+          "label": "This Week",
+          "href": "/weekly/"
+        },
+        {
+          "label": "Textbook Group",
+          "href": "/projects/textbook-group/"
+        },
+        {
+          "sourceId": "youtube-quarterly-roundtables-playlist"
         }
       ]
     },
     {
       "heading": "Full materials",
-      "body": "The live, continuously updated record of 2026 goals, milestones, and events is maintained on the 2026 hub; entries land on this page as months complete.",
+      "body": "The live, continuously updated record of 2026 goals, milestones, and events is maintained on the 2026 hub; entries land on this page as months complete, and the 2026 hub remains the place for the year's detailed record.",
       "links": [
         {
           "sourceId": "shortlink-2026"
@@ -181,21 +255,27 @@
   "cards": [
     {
       "title": "Quarterly Roundtables",
-      "text": "Two of the year's four 2026 Quarterly Roundtables have livestreamed so far — March 27 (#1) and June 26 (#2).",
+      "text": "All four 2026 Quarterly Roundtables have livestreamed: March 27 (#1), June 29 (#2), September 30 (#3) and December 4 (#4).",
       "links": [
         {
           "label": "Activities",
           "href": "/activities/"
+        },
+        {
+          "sourceId": "youtube-quarterly-roundtables-playlist"
         }
       ]
     },
     {
       "title": "Newsletters",
-      "text": "Seven monthly newsletters published through July, archived on this site with full content.",
+      "text": "Monthly newsletters were published through the year; January through September are archived on this site with full content, and later issues are on the Institute's Substack.",
       "links": [
         {
           "label": "Newsletter archive",
           "href": "/newsletter/"
+        },
+        {
+          "sourceId": "official-newsletter"
         }
       ]
     },
@@ -213,12 +293,36 @@
       ]
     },
     {
-      "title": "Governance for 2026",
-      "text": "January brought Institute Structure clarification and continued work with the Board of Directors and Scientific Advisory Board.",
+      "title": "Working Groups",
+      "text": "Open community working groups began at the Symposium: a Field Working Group and domain groups, with a public Charter and Operating Procedures.",
       "links": [
         {
-          "label": "Institute structure",
-          "href": "/structure/"
+          "label": "Working Groups",
+          "href": "/working-groups/"
+        }
+      ]
+    },
+    {
+      "title": "Textbook Group",
+      "text": "The first cohort on the 2026 textbook, Fundamentals of Active Inference, meets weekly and holds its final 2026 sessions December 15–18.",
+      "links": [
+        {
+          "label": "Textbook Group",
+          "href": "/projects/textbook-group/"
+        }
+      ]
+    },
+    {
+      "title": "Governance for 2027",
+      "text": "The Board of Directors for 2027–2029 and the 2027 Scientific Advisory Board are in place, following January's Institute Structure clarification and a year of continued work.",
+      "links": [
+        {
+          "label": "Board of Directors",
+          "href": "/board-of-directors/"
+        },
+        {
+          "label": "Scientific Advisory Board",
+          "href": "/scientific-advisory-board/"
         }
       ]
     }
@@ -235,7 +339,8 @@
   "relatedSlugs": [
     "2025",
     "activities",
-    "structure"
+    "structure",
+    "working-groups"
   ],
   "resourceGroups": [
     "institute"
@@ -245,6 +350,7 @@
     "official-newsletter",
     "ecosystem",
     "symposium-2026-presenter-program",
-    "symposium-2026-program-explorer"
+    "symposium-2026-program-explorer",
+    "youtube-quarterly-roundtables-playlist"
   ]
 }
