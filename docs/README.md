@@ -91,3 +91,12 @@ and deferred authenticated checks, read [Indexing repair and browser-agent hando
 - [Build and content architecture](architecture/README.md)
 - [Content and presentation](authoring/README.md)
 - [Validation and migration](operations/README.md)
+
+## When does moving a page change its URL?
+
+Follow a page from its JSON record through the
+[locale render loop](manuscript/02_methods.md). Move the record between
+content directories in a test copy, preserving its slug. Then change the
+slug and compare the generated routes. The
+[routing results](manuscript/03_results_and_limitations.md) explain which
+change needs a migration entry and what the local checks can establish.
