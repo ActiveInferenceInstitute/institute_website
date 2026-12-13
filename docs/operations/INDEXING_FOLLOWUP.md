@@ -192,7 +192,18 @@ repairs in the inventory and rerun the check. A failed
 triage in its job log. It runs weekly and can be dispatched manually.
 GitHub Actions also annotates failed hosts as errors and inconclusive hosts
 as warnings. The annotations use only the public shortlink and response
-status. A queued run with no jobs supplies no live evidence.
+status. The job summary lists every public host label, its matched first
+redirect, the stage that supplied the last observation, HTTP status, outcome
+and category. It omits destination URLs and response bodies. A queued run
+with no jobs supplies no live evidence.
+
+In a shortlink JSON report, `matchedRedirect` records the first status only
+after the configured status and any public destination match. A null value
+means that no matching redirect was confirmed, including in offline mode.
+A destination transport error after a matched redirect leaves destination
+availability unresolved. Recheck from an independent network before asking
+for a forwarding change. A matched redirect alone cannot establish that a
+private target is correct.
 
 ## Reproduce
 
