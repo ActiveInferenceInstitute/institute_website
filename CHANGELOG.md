@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- 2026 year page (`/years/2026/`): bring the month-by-month overview up to mid-December 2026.
+  Add September, October and December, extend November (Symposium, Working Groups, Board
+  2027–2029, SAB 2027, Substack newsletter), list all four Quarterly Roundtables, and correct the
+  Roundtable #2 date to June 29. Refresh the Annual Reports index summary and the generated pages.
+
 - Symposium page: register the always-open Symposium get-involved form short
   link (`official-symposium-involved-shortlink`, `ok: false` until the new
   subdomain's certificate is live) and reference it from the Symposium project
