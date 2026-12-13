@@ -1,5 +1,7 @@
 # Stable URLs in a Multilingual Static Research Website
 
+**[Daniel Ari Friedman](https://orcid.org/0000-0001-6232-9096)** · Active Inference Institute
+
 A source review of the Active Inference Institute site build. [Pinned source tree](https://github.com/ActiveInferenceInstitute/institute_website/tree/8db1162807ac009f86b18e3753a2fd1322b3a817).
 
 - [Abstract](00_abstract.md)
