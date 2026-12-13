@@ -1,7 +1,11 @@
 {
   "paper": {
     "title": "Stable URLs in a Multilingual Static Research Website",
-    "subtitle": "A source review of the Active Inference Institute site build"
+    "subtitle": "A source review of the Active Inference Institute site build",
+    "cover": {
+      "image": "art/cover.png",
+      "alt": "The about slug identifies a page in the default locale and in Spanish and French. File placement and public routes are independent."
+    }
   },
   "authors": [
     {
@@ -32,5 +36,8 @@
       "docx": false,
       "epub": false
     }
+  },
+  "rendering": {
+    "cover_height_fraction": 0.43
   }
 }
