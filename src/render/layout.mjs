@@ -57,7 +57,7 @@ function ogLocaleAlternatesFor(currentLang) {
     .join(" ");
 }
 
-export function layout({ title, description, currentDir = "", canonicalPath, body, bodyClass = "", slug = "", robots = "", ogType, redirects = false, hreflang = true, refreshPath } = {}) {
+export function layout({ title, description, currentDir = "", canonicalPath, body, bodyClass = "", slug = "", robots = "", ogType, redirects = false, hreflang = true, refreshPath, video } = {}) {
   const prefix = relPrefix(currentDir);
   const lang = activeLocale();
   body = normalizePublicAnchors(body);
@@ -186,7 +186,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}">
   <meta name="generator" content="institute_website v${SITE_VERSION}">
   <link rel="stylesheet" href="${prefix}assets/css/instituteos-ds.css">
-  <link rel="stylesheet" href="${prefix}assets/css/styles.css">${graphStyle}${structuredData(localizedTitle, currentDir, canonicalUrl, slug, pageDescription, /noindex/.test(robots || ""), lang)}
+  <link rel="stylesheet" href="${prefix}assets/css/styles.css">${graphStyle}${structuredData(localizedTitle, currentDir, canonicalUrl, slug, pageDescription, /noindex/.test(robots || ""), lang, video)}
 </head>
 <body class="${bodyClass}" data-backtotop-label="${escapeHtml(tr("Back to top"))}">
   <a class="skip-link" href="#main">${escapeHtml(tr("Skip to content"))}</a>
