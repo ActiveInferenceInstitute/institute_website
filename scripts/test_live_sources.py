@@ -251,6 +251,36 @@ class LiveSourcesTests(unittest.TestCase):
         self.assertEqual((observed.status, observed.error), (404, ""))
         self.assertEqual((unexpected.status, unexpected.error), (302, "first redirect differs from inventory"))
 
+    def test_forward_evidence_survives_destination_transfer_failure(self):
+        source = self.base + "/redirect?to=%2Fpartial%23present"
+        expected = self.base + "/partial#present"
+        observed, mismatch = probe_sources(
+            [Source(name, source, True, 200, False, expected, code)
+             for name, code in [("matched", 302), ("mismatch", 301)]],
+            timeout=3, workers=2, total_timeout=5,
+        )
+        self.assertEqual(observed.category, "transport")
+        self.assertEqual(observed.matched_redirect, 302)
+        self.assertIsNone(mismatch.matched_redirect)
+        self.assertEqual(mismatch.error, "first redirect differs from inventory")
+
+    def test_shortlink_summary_omits_destinations_and_response_text(self):
+        from check_live_sources import shortlink_summary
+
+        rows = [
+            {"id": "external", "result": "error", "category": "transport", "url": "PRIVATE",
+             "error": "PRIVATE", "statusCode": 0, "matchedRedirect": 301},
+            {"id": "local", "result": "error", "category": "validation", "statusCode": 302,
+             "matchedRedirect": None},
+            {"id": "other", "result": "verified", "category": None, "statusCode": 200, "matchedRedirect": 302},
+        ]
+        summary = shortlink_summary(rows)
+        self.assertNotIn("PRIVATE", summary)
+        self.assertIn("external | 301 | destination |", summary)
+        self.assertIn("local | — | forward |", summary)
+        self.assertIn("other | 302 | destination | 200", summary)
+        self.assertIn("transport", summary)
+
     def test_shortlink_inventory_rejects_duplicate_on_site_forward(self):
         result = self.run_cli(
             {"owner": "Website maintainers", "observedAt": "2026-12-10", "forwards": {"2026": {}}}, "--shortlinks", "--offline"

@@ -56,6 +56,7 @@ class Probe:
     status: int = 0
     error: str = ""
     category: str = ""
+    matched_redirect: int | None = None
 
 
 class ManifestError(ValueError):
@@ -169,6 +170,27 @@ def shortlink_annotation(subdomain: str, outcome: str, status: int) -> str:
     return f"::{level} title=Shortlink {subdomain}::Check {shortlink_url(subdomain)} ({code})"
 
 
+def shortlink_summary(rows: list[dict]) -> str:
+    """Record the monitored hop and outcome without rendering URLs or error details."""
+    lines = [
+        "## Shortlink checks",
+        "",
+        "A matched first hop verifies only the redirect constraints recorded in the inventory.",
+        "",
+        "| Host label | Matched redirect | Last stage | HTTP | Result | Category |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for row in rows:
+        shortlink_url(row["id"])  # Validate the public DNS label before writing Markdown.
+        matched = row["matchedRedirect"]
+        stage = "destination" if matched is not None else "forward"
+        lines.append(
+            f"| {row['id']} | {matched or '—'} | {stage} | {row['statusCode'] or '—'} "
+            f"| {row['result']} | {row['category'] or '—'} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def load_shortlink_manifest(path: Path) -> tuple[dict[str, JSONValue], list[Source]]:
     inbound = json.loads(INBOUND_MANIFEST.read_text(encoding="utf-8"))
     external = json.loads(path.read_text(encoding="utf-8"))
@@ -258,13 +280,18 @@ class Anchors(HTMLParser):
 def check_url(
     url: str, deadline: float, destination: str | None = None, redirect_status: int | None = None
 ) -> Probe:
+    matched_redirect = None
+
+    def result(status: int = 0, error: str = "", category: str = "") -> Probe:
+        return Probe(status, error, category, matched_redirect)
+
     try:
         with tempfile.TemporaryDirectory(prefix="live-source-") as directory:
             headers_path, body_path = Path(directory) / "headers", Path(directory) / "body"
             for hop in range(REDIRECT_LIMIT + 1):
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
-                    return Probe(error="network deadline exceeded", category="transport")
+                    return result(error="network deadline exceeded", category="transport")
                 request_url, fragment = urldefrag(url)
                 command = [
                     "curl",
@@ -295,24 +322,24 @@ def check_url(
                 try:
                     completed = subprocess.run(command, capture_output=True, text=True, check=False, timeout=remaining)
                 except subprocess.TimeoutExpired:
-                    return Probe(error="network deadline exceeded", category="transport")
+                    return result(error="network deadline exceeded", category="transport")
                 status = int(completed.stdout) if re.fullmatch(r"\d{3}", completed.stdout) else 0
                 if completed.returncode != 0:
-                    return Probe(status, f"incomplete curl transfer (exit {completed.returncode})", "transport")
+                    return result(status, f"incomplete curl transfer (exit {completed.returncode})", "transport")
                 if status == 0:
-                    return Probe(error="missing HTTP status", category="transport")
+                    return result(error="missing HTTP status", category="transport")
                 with headers_path.open("rb") as stream:
                     header_bytes = stream.read(256 * 1024 + 1)
                 if len(header_bytes) > 256 * 1024:
-                    return Probe(status, "response headers exceed limit")
+                    return result(status, "response headers exceed limit")
                 header_block = header_bytes.decode("iso-8859-1").replace("\r\n", "\n").strip().split("\n\n")[-1]
                 headers = Parser().parsestr(header_block.partition("\n")[2])
                 if status in REDIRECT_STATUSES:
                     location = headers.get("Location")
                     if not location:
-                        return Probe(status, "redirect has no Location")
+                        return result(status, "redirect has no Location")
                     if any(c.isspace() or ord(c) < 32 or 127 <= ord(c) <= 159 for c in location) or "\\" in location:
-                        return Probe(status, "unsafe or malformed redirect URL")
+                        return result(status, "unsafe or malformed redirect URL")
                     target = urljoin(url, location)
                     if "#" not in location and "#" in url:
                         target = urldefrag(target)[0] + "#" + fragment
@@ -321,42 +348,44 @@ def check_url(
                         (destination is not None and target != destination)
                         or (redirect_status is not None and status != redirect_status)
                     ):
-                        return Probe(status, "first redirect differs from inventory")
+                        return result(status, "first redirect differs from inventory")
+                    if hop == 0 and (destination is not None or redirect_status is not None):
+                        matched_redirect = status
                     url = target
                     continue
                 if hop == 0 and 200 <= status < 300 and (destination is not None or redirect_status is not None):
-                    return Probe(status, "expected first redirect is missing")
+                    return result(status, "expected first redirect is missing")
                 if 300 <= status < 400:
-                    return Probe(status, "unresolved HTTP redirect")
+                    return result(status, "unresolved HTTP redirect")
                 if not 200 <= status < 300 or not fragment:
-                    return Probe(status)
+                    return result(status)
                 if headers.get_content_type() not in {"text/html", "application/xhtml+xml"}:
-                    return Probe(status, "fragment unverified: response is not HTML (including PDF)")
+                    return result(status, "fragment unverified: response is not HTML (including PDF)")
                 with body_path.open("rb") as stream:
                     body = stream.read(BODY_LIMIT + 1)
                 if len(body) > BODY_LIMIT:
-                    return Probe(status, "fragment unverified: response body exceeds limit")
+                    return result(status, "fragment unverified: response body exceeds limit")
                 parser = Anchors(unquote(fragment, errors="strict"))
                 document = body.decode(headers.get_content_charset() or "utf-8", errors="replace")
                 for start in range(0, len(document), 1024):
                     if time.monotonic() >= deadline:
-                        return Probe(status, "fragment parsing deadline exceeded")
+                        return result(status, "fragment parsing deadline exceeded")
                     parser.feed(document[start : start + 1024])
                     if parser.found:
                         break
                 if time.monotonic() >= deadline:
-                    return Probe(status, "fragment parsing deadline exceeded")
+                    return result(status, "fragment parsing deadline exceeded")
                 parser.close()
                 if parser.found:
-                    return Probe(status, "")
+                    return result(status, "")
                 if parser.client_rendered:
-                    return Probe(status, FRAGMENT_UNVERIFIED_JS)
-                return Probe(status, "fragment not found in HTML id/name anchors")
-            return Probe(status, "redirect limit exceeded")
+                    return result(status, FRAGMENT_UNVERIFIED_JS)
+                return result(status, "fragment not found in HTML id/name anchors")
+            return result(status, "redirect limit exceeded")
     except ManifestError:
-        return Probe(error="unsafe or malformed redirect URL")
+        return result(error="unsafe or malformed redirect URL")
     except (OSError, UnicodeError, LookupError):
-        return Probe(error="probe I/O or decoding failure")
+        return result(error="probe I/O or decoding failure")
 
 
 def probe_sources(sources: list[Source], timeout: float, workers: int, total_timeout: float) -> list[Probe]:
@@ -458,6 +487,8 @@ def verify(
             "id": source.id, "url": source.url, "statusCode": probe.status,
             "result": outcome, "error": error, "category": category or None,
         })
+        if shortlinks:
+            rows[-1]["matchedRedirect"] = probe.matched_redirect
         if error:
             if shortlinks and os.environ.get("GITHUB_ACTIONS") == "true":
                 print(shortlink_annotation(source.id, outcome, probe.status))
@@ -470,6 +501,10 @@ def verify(
         kind: sum(row["result"] == kind for row in rows) for kind in ("verified", "unverified", "error", "offline")
     }
     try:
+        summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+        if shortlinks and not offline and os.environ.get("GITHUB_ACTIONS") == "true" and summary_path:
+            with Path(summary_path).open("a", encoding="utf-8") as summary:
+                summary.write(shortlink_summary(rows))
         if report is not None:
             checked_at = None if offline else datetime.now(UTC).isoformat(timespec="seconds")
             scope = "selected" if source_ids is not None else "full"
