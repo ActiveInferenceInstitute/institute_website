@@ -6,6 +6,49 @@ untranslated archives, exact simulation filename case and independent shortlinks
 Local checks establish source/build behavior; deployment and search-engine
 recrawl remain separate evidence.
 
+## Offline archive review
+
+After a build, use the committed public registries and generated pages to
+compare the section indexes with individual archive records. Keep the summary
+outside the public checkout.
+
+```sh
+npm run check:indexability -- --archives --summary ../archive-audit.json
+```
+
+Read `archives.groups` by section, level and locale. These rows cover
+projects, strategy, grants, years, ecosystem, video and newsletter. Each
+page contributes to one canonical category. The `self` count means the
+canonical URL matches the page. The `default_language` count requires the
+same route in the default locale. The `other` count includes missing,
+ambiguous and unexpected targets. Review the main audit errors alongside
+these counts.
+
+The `sitemap_loc` field counts direct sitemap locations. The `hreflang`
+field counts pages that declare alternates in their HTML. A translated
+page can appear in a sitemap cluster through an alternate link without an
+individual location. A localized URL or canonical tag alone does not
+establish translation quality.
+
+For video and newsletter details, `archives.coverage` reports matched
+records, missing routes and unlisted routes in every configured locale.
+Redirects remain visible in the page totals and cannot satisfy registry
+coverage. Gaps are observations for review. The optional report does not
+change which routes are built, translated or retained.
+
+- `archives.video.publication_pairs` counts public records containing an
+  admitted upload timestamp and thumbnail for the same video ID. Compare
+  that record count with `pages_with_video_object`, which counts rendered
+  detail pages across locales. Session dates and local images alone do not
+  meet the publication contract.
+- `archives.newsletter.snapshot_date` dates the public snapshot.
+  `latest_by_type` separates the most recent newsletter from announcements.
+  The number of tagged records describes the snapshot contents. Check for
+  missing issues through the approved export workflow before changing links.
+
+The report uses no live publisher, indexing or HTTP data. Keep the existing
+publication and localization decisions separate from these measurements.
+
 ## Redirects and hosting
 
 HTML aliases load the shared generated redirect runtime synchronously. A

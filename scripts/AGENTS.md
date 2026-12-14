@@ -30,6 +30,7 @@ local runtime pins and the measurement producer. No separate Python/JavaScript t
 | `npm run check:feeds` | [`check_feeds.py`](check_feeds.py) — `feed.xml`/`feed.json` structure + dates + guid uniqueness, and `feed`/`sitemap.xml` link targets |
 | `npm run check:security` | [`check_static_security.py`](check_static_security.py) |
 | `npm run check:redirects` | [`check_redirects.py`](check_redirects.py) |
+| `npm run check:indexability -- --archives` | [Offline archive review](../docs/operations/INDEXING_FOLLOWUP.md#offline-archive-review) by section, route depth, locale and publisher evidence |
 | `npm run check:indexability` | [`check_indexability.py`](check_indexability.py); regression modules run once in `check:source-controls` |
 | `npm run check:sources` | [`check_live_sources.py`](check_live_sources.py) — **network; NOT part of `check`** |
 | `npm run check:sources:offline` | Source manifest shape and URL validation without network |
