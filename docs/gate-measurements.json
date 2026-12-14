@@ -39,8 +39,8 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-13T21:53:58.242083+00:00",
-  "command_source_sha256": "cfbef343163896cb57c237047d2ac5eeafb36b0b862f45417cf30a614e3bfd20",
+  "refreshed_at": "2026-12-14T23:10:02.686122+00:00",
+  "command_source_sha256": "ae6e59109a8b0ac2c112009a033c5bef2cdf14c0046814fcfde4060357b85179",
   "after": {
     "lint": {
       "seconds": 0.209,
@@ -53,12 +53,12 @@
       "command": "./run.sh fast"
     },
     "full": {
-      "seconds": 266.298,
+      "seconds": 619.769,
       "exit_code": 0,
       "command": "./run.sh full"
     },
     "docs": {
-      "seconds": 0.212,
+      "seconds": 0.738,
       "exit_code": 0,
       "command": "./run.sh docs"
     },
