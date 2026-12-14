@@ -395,11 +395,111 @@ def write_inventory(result: Audit, destination: Path) -> None:
             )
 
 
+def _newsletter_evidence(path: Path) -> tuple[set[str], dict]:
+    """Distinguish a public snapshot boundary from the issue dates inside it."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    snapshot = date.fromisoformat(payload["snapshot_date"])
+    routes: set[str] = set()
+    latest: dict[str, str] = {}
+    counts: Counter = Counter()
+    tagged = 0
+    for item in payload["records"]:
+        route = item["route"]
+        kind = item["type"]
+        published = date.fromisoformat(item["date"])
+        if not re.fullmatch(r"[a-z0-9-]+", route) or route in routes:
+            raise ValueError("Invalid or repeated public newsletter route")
+        if not isinstance(kind, str) or not kind or published > snapshot:
+            raise ValueError(f"Invalid newsletter type or snapshot boundary for {route}")
+        tags = item.get("tags", [])
+        if not isinstance(tags, list):
+            raise ValueError(f"Invalid newsletter tags for {route}")
+        routes.add(route)
+        counts[kind] += 1
+        latest[kind] = max(latest.get(kind, ""), published.isoformat())
+        tagged += bool(tags)
+    if not routes:
+        raise ValueError("Public newsletter snapshot has no records")
+    return routes, {
+        "snapshot_date": snapshot.isoformat(), "records": len(routes),
+        "by_type": dict(sorted(counts.items())), "latest_by_type": dict(sorted(latest.items())),
+        "tagged_records": tagged,
+    }
+
+
+def archive_summary(root: Path, result: Audit) -> dict:
+    """Group generated archive pages independently from publisher evidence."""
+    source = root / "src/content"
+    base = json.loads((source / "site.json").read_text())["baseUrl"]
+    config = json.loads((root / "src/i18n/locales.json").read_text())
+    default = config["defaultLocale"]
+    locales = {item["code"] for item in config["locales"]}
+    registry = source / "instituteos"
+    videos = load_videos(registry / "videos.json")
+    pairs = sum(publication_evidence(video) is not None for video in videos.values())
+    posts, newsletter = _newsletter_evidence(registry / "newsletter.json")
+    expected = {"video": set(videos), "newsletter": posts}
+    sections = {"projects", "strategy", "grants", "years", "ecosystem", *expected}
+    observed: dict[tuple[str, str], set[str]] = defaultdict(set)
+    groups: dict[tuple[str, str, str], Counter] = defaultdict(Counter)
+    video_pages = 0
+    for url, page in result.pages.items():
+        parts = result.files[url].split("/")
+        locale = parts.pop(0) if parts[0] in locales - {default} else default
+        if len(parts) not in (2, 3) or parts[-1] != "index.html" or parts[0] not in sections:
+            continue
+        section = parts[0]
+        level = "detail" if len(parts) == 3 else "index"
+        row = groups[section, level, locale]
+        row["pages"] += 1
+        if page.canonicals == [url]:
+            row["self"] += 1
+        elif locale != default and page.canonicals == [page_url("/".join(parts), base)]:
+            row["default_language"] += 1
+        else:
+            row["other"] += 1
+        row["sitemap_loc"] += url in result.sitemap
+        row["hreflang"] += bool(page.alternates)
+        row["redirects"] += page.stub
+        row["noindex"] += page.noindex
+        if level == "detail" and not page.stub:
+            observed[section, locale].add(parts[1])
+            if section == "video":
+                video_pages += bool(page.videos)
+
+    rows = []
+    for (section, level, locale), counts in sorted(groups.items()):
+        rows.append({
+            "section": section, "level": level, "locale": locale,
+            **{key: counts[key] for key in ("self", "default_language", "other")}, **counts,
+        })
+    coverage = {}
+    for section, keys in expected.items():
+        coverage[section] = {}
+        for locale in sorted(locales):
+            seen = observed[section, locale]
+            coverage[section][locale] = {
+                "matched": len(seen & keys), "missing": sorted(keys - seen),
+                "unlisted": sorted(seen - keys),
+            }
+    return {
+        "schema_version": 1, "default_locale": default,
+        "pages": sum(row["pages"] for row in rows), "groups": rows,
+        "coverage": coverage, "newsletter": newsletter,
+        "video": {
+            "records": len(videos), "publication_pairs": pairs,
+            "pages_with_video_object": video_pages,
+        },
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--inventory", type=Path)
     parser.add_argument("--summary", type=Path)
+    parser.add_argument("--archives", action="store_true",
+                        help="Include public archive coverage by route, locale and evidence")
     args = parser.parse_args()
     result = audit(args.root)
     if args.inventory:
@@ -412,6 +512,11 @@ def main() -> int:
         "errors": result.errors,
         "evidence_scope": "generated files; no HTTP or Search Console claims",
     }
+    if args.archives:
+        try:
+            summary["archives"] = archive_summary(args.root, result)
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            result.errors.append(f"Archive evidence unavailable: {error}")
     if args.summary:
         args.summary.parent.mkdir(parents=True, exist_ok=True)
         args.summary.write_text(json.dumps(summary, indent=2) + "\n")
