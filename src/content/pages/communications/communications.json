@@ -25,7 +25,7 @@
   "sections": [
     {
       "heading": "Newsletter",
-      "body": "The June 2026 Newsletter, dated June 30, 2026, is the most recent issue in the monthly newsletter series. Browse the newsletter archive for the full catalogue.",
+      "body": "The archive includes monthly newsletters and announcements. Choose an issue to read it on this site or subscribe to receive new posts.",
       "links": [
         {
           "label": "Open the archive",
@@ -62,9 +62,13 @@
   ],
   "cards": [
     {
-      "title": "Active Inference Institute — June 2026 Newsletter",
-      "text": "Monthly newsletter, dated June 30, 2026.",
+      "title": "November 2026 newsletter",
+      "text": "Published on December 1, 2026.",
       "links": [
+        {
+          "label": "November newsletter",
+          "href": "/newsletter/2026-november/"
+        },
         {
           "label": "Open the archive",
           "href": "/newsletter/"
