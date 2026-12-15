@@ -18,7 +18,8 @@ local runtime pins and the measurement producer. No separate Python/JavaScript t
 | --- | --- |
 | `npm run build` | `node src/build.mjs` — render HTML + crawler files |
 | `npm run check` | Complete offline pipeline declared in `package.json:scripts.check` |
-| `npm run check:export` | Node regression controls declared in `package.json:scripts.check:export` |
+| `npm run check:export` | Python indexing controls followed by `check:export:node` |
+| `npm run check:export:node` | Node export tests used by the full gate after Python discovery |
 | `npm run check:browser` | [`check_calendar_browser.mjs`](check_calendar_browser.mjs) — actual Chrome calendar filters/counts in all locales; requires `CHROME_BIN`, runs separately in CI |
 | `npm run check:browser:all` | [`check_browser_suite.mjs`](check_browser_suite.mjs) — sequential calendar, interaction, governance, newsletter archive and project catalog checks |
 | `npm run check:browser:archive` | Newsletter search, URL/history state, adjacent-post navigation and no-JS rendering |
@@ -134,7 +135,8 @@ checks static stubs, real destinations and generated runtime-map parity. Pins
 all on-site registrar destinations, rejects rendered forwarding shortlinks,
 and checks the generated documentation table. `test_indexing.mjs` exercises
 preservation, missing/chain targets, HTTPS/dead-host normalization, canonical
-policy, link/domain negative controls and ICU-independent ICS stamps.
+policy and ICU-independent ICS stamps. Python discovery runs the link and
+domain negative controls in `test_indexing_controls.py` once per full gate.
 
 ### [`check_design_system_export.mjs`](check_design_system_export.mjs) (`check:design-system`)
 Validates `assets/css/styles.css` token fallbacks against the committed

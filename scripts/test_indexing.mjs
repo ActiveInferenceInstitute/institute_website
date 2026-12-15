@@ -129,11 +129,6 @@ console.log(JSON.stringify(extractedStrings()));`;
   assert.deepEqual(JSON.parse(result.stdout).sort(), actions.map(({ label }) => label).sort());
 });
 
-test("link and domain gates fail on real negative-control files", () => {
-  const run = spawnSync("python3", ["-m", "unittest", "scripts.test_indexing_controls"], { encoding: "utf8" });
-  assert.equal(run.status, 0, run.stdout + run.stderr);
-});
-
 test("ICS UTC stamps remain absolute when ICU returns bare GMT", () => {
   assert.equal(icalStamp("2026-10-12T16:00:00", false, { timeZone: "UTC" }), "20261012T160000Z");
   assert.equal(icalStamp("2026-10-12T16:00:00", false, { timeZone: "Etc/GMT" }), "20261012T160000Z");
