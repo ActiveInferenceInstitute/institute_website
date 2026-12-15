@@ -9,6 +9,13 @@ and obsolete keys, placeholder mismatches, and changed paragraph counts.
 Use `npm run i18n:audit -- --json` to review the source keys per locale.
 Findings are review inputs. The audit writes no translations.
 
+During a build, `tr()` falls back to the English source for any translation
+whose interpolation slots differ in name or multiplicity. Their order may
+change. This guard also applies to plain source strings, so an unrecovered
+model mask such as `{K1}` cannot appear in a translated link label. The
+original catalog entry remains available for language review. Correct it in
+the source catalog, then rebuild and check the generated pages.
+
 
 ## Overview
 
