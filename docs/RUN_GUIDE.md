@@ -24,7 +24,13 @@ manuscript project: no type checker or `manuscript/` render path exists.
 The default is a focused smoke check, not release acceptance. `full` keeps the
 existing offline contract. Python discovery already covers the indexability and
 live-URL regression modules, so `check:indexability` no longer runs them a second
-time. Individual `npm run check:*` commands remain available.
+time. Python discovery also owns the indexing controls in the full gate.
+The full gate runs the Node export tests through `check:export:node`.
+For the same indexing coverage in isolation, use `npm run check:export`.
+It runs the Python indexing cases followed by the Node suite, including
+the comparison of Python and JavaScript URL normalization. To focus on
+the file fixtures alone, run `python3 -m unittest scripts.test_indexing_controls`.
+Individual `npm run check:*` commands remain available.
 
 ## Pinned local runtime
 
