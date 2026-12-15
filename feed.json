@@ -7,6 +7,56 @@
   "language": "en",
   "items": [
     {
+      "id": "https://activeinference.institute/newsletter/2026-november/",
+      "title": "November 2026 Newsletter ⏭⚖⛰ Active Inference Institute",
+      "content_text": "newsletter: November 2026 Newsletter ⏭⚖⛰ Active Inference Institute",
+      "date_published": "2026-12-01T00:00:00.000Z",
+      "url": "https://activeinference.institute/newsletter/2026-november/",
+      "tags": [
+        "newsletter"
+      ]
+    },
+    {
+      "id": "https://activeinference.institute/newsletter/2026-november-start-here/",
+      "title": "Start here",
+      "content_text": "announcement: Start here",
+      "date_published": "2026-11-12T00:00:00.000Z",
+      "url": "https://activeinference.institute/newsletter/2026-november-start-here/",
+      "tags": [
+        "announcement"
+      ]
+    },
+    {
+      "id": "https://activeinference.institute/newsletter/2026-november-next-week-6th-applied-active-inference/",
+      "title": "6th Applied Active Inference Symposium (Nov 12–13, 2026): recordings and abstracts",
+      "content_text": "announcement: 6th Applied Active Inference Symposium (Nov 12–13, 2026): recordings and abstracts",
+      "date_published": "2026-11-05T00:00:00.000Z",
+      "url": "https://activeinference.institute/newsletter/2026-november-next-week-6th-applied-active-inference/",
+      "tags": [
+        "announcement"
+      ]
+    },
+    {
+      "id": "https://activeinference.institute/newsletter/2026-october/",
+      "title": "October 2026 Newsletter ⏭⚖⛰ Active Inference Institute",
+      "content_text": "newsletter: October 2026 Newsletter ⏭⚖⛰ Active Inference Institute",
+      "date_published": "2026-11-01T00:00:00.000Z",
+      "url": "https://activeinference.institute/newsletter/2026-october/",
+      "tags": [
+        "newsletter"
+      ]
+    },
+    {
+      "id": "https://activeinference.institute/newsletter/2026-october-help-shape-the-active-inference-institute/",
+      "title": "Help shape the Active Inference Institute in 2027!",
+      "content_text": "announcement: Help shape the Active Inference Institute in 2027!",
+      "date_published": "2026-10-27T00:00:00.000Z",
+      "url": "https://activeinference.institute/newsletter/2026-october-help-shape-the-active-inference-institute/",
+      "tags": [
+        "announcement"
+      ]
+    },
+    {
       "id": "https://activeinference.institute/newsletter/2026-september/",
       "title": "September 2026 Newsletter ☂⚜❣ Active Inference Institute",
       "content_text": "newsletter: September 2026 Newsletter ☂⚜❣ Active Inference Institute",

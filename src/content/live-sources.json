@@ -2994,6 +2994,86 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "official-working-groups-link-overview",
+      "label": "Working Groups overview",
+      "category": "Programs",
+      "url": "https://workinggroups.activeinference.institute/",
+      "sourceBasis": "Official link from the November 2026 newsletter. Verified over HTTPS on 15 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-15T23:15:59Z"
+    },
+    {
+      "id": "official-working-groups-link-background",
+      "label": "Working Groups position paper",
+      "category": "Programs",
+      "url": "https://workinggroupsbackground.activeinference.institute/",
+      "sourceBasis": "Official link from the November 2026 newsletter. Verified over HTTPS on 15 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-15T23:16:00Z"
+    },
+    {
+      "id": "official-working-groups-link-charter",
+      "label": "Working Groups charter",
+      "category": "Programs",
+      "url": "https://workinggroupscharter.activeinference.institute/",
+      "sourceBasis": "Official link from the November 2026 newsletter. Verified over HTTPS on 15 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-15T23:15:59Z"
+    },
+    {
+      "id": "official-working-groups-link-ip",
+      "label": "Working Groups IP handbook",
+      "category": "Programs",
+      "url": "https://workinggroupsip.activeinference.institute/",
+      "sourceBasis": "Official link from the November 2026 newsletter. Verified over HTTPS on 15 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-15T23:16:00Z"
+    },
+    {
+      "id": "official-working-groups-link-join",
+      "label": "Working Groups membership request",
+      "category": "Participate",
+      "url": "https://workinggroupsjoin.activeinference.institute/",
+      "sourceBasis": "Official link from the November 2026 newsletter. Verified over HTTPS on 15 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-15T23:16:00Z"
+    },
+    {
+      "id": "official-working-groups-link-procedures",
+      "label": "Working Groups operating procedures",
+      "category": "Programs",
+      "url": "https://workinggroupsprocedures.activeinference.institute/",
+      "sourceBasis": "Official link from the November 2026 newsletter. Verified over HTTPS on 15 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-15T23:16:01Z"
+    },
+    {
+      "id": "official-working-groups-link-propose",
+      "label": "Working Groups proposal form",
+      "category": "Participate",
+      "url": "https://workinggroupspropose.activeinference.institute/",
+      "sourceBasis": "Official link from the November 2026 newsletter. Verified over HTTPS on 15 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-15T23:16:01Z"
+    },
+    {
+      "id": "official-working-groups-link-updates",
+      "label": "Working Groups updates",
+      "category": "Participate",
+      "url": "https://workinggroupsupdates.activeinference.institute/",
+      "sourceBasis": "Official link from the November 2026 newsletter. Verified over HTTPS on 15 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-15T23:16:01Z"
     }
   ]
 }

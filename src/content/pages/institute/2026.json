@@ -182,10 +182,11 @@
     },
     {
       "heading": "October",
-      "body": "The October newsletter is published on the Institute's Substack. Applications for the Board of Directors, the Scientific Advisory Board and the November Symposium stay open through the month, and Symposium preparation moves into program-building, with registration open (online, free).",
+      "body": "The October newsletter covered applications for the Board of Directors and the Scientific Advisory Board, along with preparations for the November symposium. Registration for the online event was free.",
       "links": [
         {
-          "sourceId": "official-newsletter"
+          "label": "October newsletter",
+          "href": "/newsletter/2026-october/"
         },
         {
           "label": "6th Applied Active Inference Symposium",
@@ -197,6 +198,10 @@
       "heading": "November",
       "body": "The 6th Applied Active Inference Symposium took place online on 12–13 November 2026, with both days livestreamed. The final 2026 Presenter Program (v3.4.0) was published on November 21, 2026. The Institute moved its newsletter fully to Substack in November. Directors for the 2027–2029 term were selected and announced, and applications for the 2027 Scientific Advisory Board closed on November 30. Working Groups began taking shape at the Symposium, with the draft Charter and Operating Procedures open for public review on GitHub.",
       "links": [
+        {
+          "label": "November newsletter",
+          "href": "/newsletter/2026-november/"
+        },
         {
           "label": "6th Applied Active Inference Symposium",
           "href": "/projects/symposium/"
@@ -268,8 +273,16 @@
     },
     {
       "title": "Newsletters",
-      "text": "Monthly newsletters were published through the year; January through September are archived on this site with full content, and later issues are on the Institute's Substack.",
+      "text": "Read the January through November 2026 issues in the archive. The November issue was published on December 1.",
       "links": [
+        {
+          "label": "October newsletter",
+          "href": "/newsletter/2026-october/"
+        },
+        {
+          "label": "November newsletter",
+          "href": "/newsletter/2026-november/"
+        },
         {
           "label": "Newsletter archive",
           "href": "/newsletter/"
