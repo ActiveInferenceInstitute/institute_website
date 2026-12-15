@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Leave invalid translations for review and show the English source when a
+  translation adds, removes or duplicates interpolation slots. This removes
+  a visible translation mask from both watch links on 692 Chinese video pages.
+
 - 2026 year page (`/years/2026/`): bring the month-by-month overview up to mid-December 2026.
   Add September, October and December, extend November (Symposium, Working Groups, Board
   2027–2029, SAB 2027, Substack newsletter), list all four Quarterly Roundtables, and correct the
