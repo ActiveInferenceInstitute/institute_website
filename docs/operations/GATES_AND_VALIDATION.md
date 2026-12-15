@@ -887,7 +887,9 @@ python3 scripts/check_feeds.py
 including agent guides. It rejects relative targets that do not exist and leaves
 external URLs to separate network verification.
 
-`check:export` runs the Node test files declared in `package.json`.
+The standalone `check:export` runs the Python indexing cases followed by
+`check:export:node`. In the full gate, `check:source-controls` discovers those
+Python cases and `check:export:node` runs the JavaScript suite once.
 Real temporary files exercise manifest hashes,
 inventories, public-data safety, redirects, internal links, domain configuration,
 sitemap dates and indexing policy. The suite also checks UTC ICS stamps and the
@@ -928,7 +930,7 @@ check:citations (validates citation/DOI identity + rendered bibliography)
   ↓
 check:instituteos (validates public data sync)
   ↓
-check:export (validates export provenance, indexing controls and calendar markup)
+check:export:node (validates export provenance, indexing policy and calendar markup)
   ↓
 check:design-system (validates CSS exports)
   ↓
