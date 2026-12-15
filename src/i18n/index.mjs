@@ -37,6 +37,13 @@ export function isDefaultLocale(code) {
 const catalogDir = path.join(_dir, "..", "content", "i18n");
 const _catalogCache = new Map();
 
+// Compare multisets so a translation can reorder slots but never add, drop
+// or duplicate them. Include plain source strings in this check, since an
+// unrecovered translation mask such as {K1} can appear only in the output.
+function slots(text) {
+  return (text.match(/\{[A-Za-z]\w*\}/gu) || []).sort().join("\n");
+}
+
 function catalogFor(code) {
   if (_catalogCache.has(code)) {
     return _catalogCache.get(code);
@@ -45,7 +52,11 @@ function catalogFor(code) {
   const file = path.join(catalogDir, `${code}.json`);
   if (fs.existsSync(file)) {
     try {
-      catalog = JSON.parse(fs.readFileSync(file, "utf8"));
+      const entries = JSON.parse(fs.readFileSync(file, "utf8"));
+      // Filter once in memory and keep the original file available for review.
+      catalog = Object.fromEntries(Object.entries(entries).filter(([source, value]) =>
+        typeof value === "string" && slots(source) === slots(value)
+      ));
     } catch {
       catalog = {};
     }

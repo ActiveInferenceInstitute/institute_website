@@ -5,7 +5,7 @@ import { projectCatalogFixture } from "./project_catalog_fixture.mjs";
 
 // Capture real renderer requests in memory; never invoke the build or write extraction output.
 process.env.I18N_EXTRACT = "1";
-const { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, extractedStrings, setActiveLocale } = await import("../src/i18n/index.mjs");
+const { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, extractedStrings, setActiveLocale, tr } = await import("../src/i18n/index.mjs");
 const { loadProjectsData } = await import("../src/data.mjs");
 const { projectCatalogSection } = await import("../src/pages/projects.mjs");
 const { homeInstituteosGate, instituteosFeatureSections } = await import("../src/render/feature-sections.mjs");
@@ -35,6 +35,19 @@ for (const { code } of NON_DEFAULT_LOCALES) {
     for (const source of requiredKeys) {
       assert.equal(typeof catalog[source], "string", `${code}: absent key ${source}`);
       assert.ok(catalog[source].trim(), `${code}: empty key ${source}`);
+    }
+  });
+  test(`${code}: translation cannot introduce slots into plain text`, () => {
+    const catalog = readJson(`../src/content/i18n/${code}.json`);
+    try {
+      setActiveLocale(code);
+      for (const source of requiredKeys) {
+        if (source.includes("{")) continue;
+        const value = catalog[source];
+        assert.equal(tr(source), placeholders(value).length ? source : value, source);
+      }
+    } finally {
+      setActiveLocale(DEFAULT_LOCALE);
     }
   });
   test(`${code}: all multiline passages and UI placeholders preserve source structure`, () => {
