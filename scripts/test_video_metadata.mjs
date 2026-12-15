@@ -73,3 +73,18 @@ test("incomplete or inconsistent pairs never appear in the graph", () => {
     assert.deepEqual(render({ ...record, youtubePublication: { ...publication, ...changes } }), []);
   }
 });
+
+test("Chinese watch links keep their URL and never display an unrestored translation mask", () => {
+  try {
+    setActiveLocale("zh");
+    const html = videoDetailPage(record);
+    const labels = [...html.matchAll(/<a [^>]*href="https:\/\/youtu\.be\/synthetic01"[^>]*>([^<]*)<\/a>/gu)];
+    assert.equal(labels.length, 2);
+    for (const [, label] of labels) {
+      assert.ok(label.trim());
+      assert.doesNotMatch(label, /\{[A-Za-z]\w*\}/u);
+    }
+  } finally {
+    setActiveLocale(DEFAULT_LOCALE);
+  }
+});

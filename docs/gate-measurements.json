@@ -1,7 +1,7 @@
 {
-  "host": "Darwin 27.0.0 arm64 (historical before); Linux 6.18.57 x86_64 (current fast); Linux 6.18.44-fc-v880 x86_64 (current gnn); Linux 6.18.64 x86_64 (current build); Darwin 27.0.0 arm64 (current lint/docs/full)",
-  "node": "v26.13.0 (historical before); v24.22.3 (current fast); v22.23.5 (current gnn); v24.22.3 (current build); v24.22.3 (current lint/docs/full)",
-  "python": "3.15.2 (historical before); 3.12.14 (current fast); 3.13.18 (gate runner, current gnn); 3.14.10 (current build); 3.14.10 (current lint/docs/full)",
+  "host": "Darwin 27.0.0 arm64 (historical before); Darwin 27.3.0 arm64 (current measurements)",
+  "node": "v26.13.0 (historical before); v24.22.3 (current measurements)",
+  "python": "3.15.2 (historical before); 3.14.10 (current measurements)",
   "before": {
     "lint": {
       "seconds": 0.539,
@@ -39,38 +39,33 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-14T23:10:02.686122+00:00",
-  "command_source_sha256": "ae6e59109a8b0ac2c112009a033c5bef2cdf14c0046814fcfde4060357b85179",
+  "refreshed_at": "2026-12-15T15:02:50.176182+00:00",
+  "command_source_sha256": "96dd2535328d569e1852c1f7a1f51389d985f36d2e3a2811e41c65fae480e861",
   "after": {
     "lint": {
-      "seconds": 0.209,
+      "seconds": 0.3,
       "exit_code": 0,
       "command": "./run.sh lint"
     },
     "fast": {
-      "seconds": 3.036,
+      "seconds": 1.89,
       "exit_code": 0,
       "command": "./run.sh fast"
     },
-    "full": {
-      "seconds": 619.769,
-      "exit_code": 0,
-      "command": "./run.sh full"
-    },
-    "docs": {
-      "seconds": 0.738,
-      "exit_code": 0,
-      "command": "./run.sh docs"
-    },
     "gnn": {
-      "seconds": 0.803,
+      "seconds": 1.639,
       "exit_code": 0,
-      "command": "./run.sh gnn"
+      "command": "./run.sh gnn --exemplar PINNED_FILE"
     },
     "build": {
-      "seconds": 17.269,
+      "seconds": 12.822,
       "exit_code": 0,
       "command": "./run.sh build"
+    },
+    "docs": {
+      "seconds": 0.397,
+      "exit_code": 0,
+      "command": "./run.sh docs"
     }
   }
 }
