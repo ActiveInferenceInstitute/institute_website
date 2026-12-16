@@ -1,9 +1,9 @@
 {
   "slug": "project-symbolic-robotics",
   "title": "Symbolic Cognitive Robotics",
-  "subtitle": "Exploring symbolic and embodied cognitive robotics through Active Inference and Bayesian reasoning.",
+  "subtitle": "The project asks \"How does an autonomous robot learn to survive in a world it knows initially nothing about?\" and proposes an answer that combines concepts of society of mind, subjective experience, semiosis, active inference and unsupervised, symbolic machine learning.",
   "audience": "Roboticists, AI researchers, and cognitive scientists interested in symbolic reasoning, embodied cognition, and robotics.",
-  "lede": "Symbolic Cognitive Robotics is an Ecosystem project applying Active Inference to robotic systems that combine symbolic reasoning with embodied action. Work draws on papers in robotics and embodied cognition, and includes implementation on physical robot platforms.",
+  "lede": "This cognitive robotics project explores the joint problem space of active inference, collective intelligence, phenomenology, semiosis and mortal computing, with an emphasis on unsupervised machine learning inspired by Immanuel Kant’s epistemology. Using symbolic processing, as opposed to a probabilistic approach, I am building a rudimentary, but fully autonomous, artificial semiotic agent embodied as a LEGO rover robot. The robot learns to survive in a nourishing but dissipative habitat by actively engaging with it and making sense, entirely on its own, of its experiences. If successful, the robot would fulfill the requirements of Active Inference understood as an as-if framework.",
   "primaryActions": [
     {
       "label": "Ecosystem",
