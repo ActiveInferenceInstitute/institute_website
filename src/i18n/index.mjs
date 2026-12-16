@@ -36,6 +36,12 @@ export function isDefaultLocale(code) {
 // ── Catalog loading (lazy, cached per locale) ────────────────────────────────
 const catalogDir = path.join(_dir, "..", "content", "i18n");
 const _catalogCache = new Map();
+// Keep wording about appointments together for cross-language review.
+const governance = JSON.parse(fs.readFileSync(path.join(catalogDir, "_governance.json"), "utf8"));
+
+export function governanceCopy(code) {
+  return Object.fromEntries(Object.entries(governance).map(([source, translations]) => [source, translations[code]]));
+}
 
 // Compare multisets so a translation can reorder slots but never add, drop
 // or duplicate them. Include plain source strings in this check, since an
@@ -52,7 +58,7 @@ function catalogFor(code) {
   const file = path.join(catalogDir, `${code}.json`);
   if (fs.existsSync(file)) {
     try {
-      const entries = JSON.parse(fs.readFileSync(file, "utf8"));
+      const entries = { ...JSON.parse(fs.readFileSync(file, "utf8")), ...governanceCopy(code) };
       // Filter once in memory and keep the original file available for review.
       catalog = Object.fromEntries(Object.entries(entries).filter(([source, value]) =>
         typeof value === "string" && slots(source) === slots(value)

@@ -16,6 +16,7 @@ and relative links. Historical archive entries are explicitly labeled.
 | [CONTENT_AUTHORING.md](authoring/CONTENT_AUTHORING.md) | Page authoring contract |
 | [REGISTRIES.md](architecture/REGISTRIES.md) | Registry schemas |
 | [GATES_AND_VALIDATION.md](operations/GATES_AND_VALIDATION.md) | Detailed gate/failure reference |
+| [PUBLICATION_AND_VERSIONING.md](operations/PUBLICATION_AND_VERSIONING.md) | P3IF publication checks, roster changes, revision evidence and recovery |
 | [DESIGN_SYSTEM.md](authoring/DESIGN_SYSTEM.md) | Design-system concepts |
 | [INTERNATIONALIZATION.md](authoring/INTERNATIONALIZATION.md) | Offline localization |
 | [MIGRATION_AND_REDIRECTS.md](MIGRATION_AND_REDIRECTS.md) | Hosting and redirects |

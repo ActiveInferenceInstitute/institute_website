@@ -12,9 +12,9 @@ import {
 import { publicationRows } from "../lib/instituteos.mjs";
 import { linkAttrs } from "../render/links.mjs";
 import { actionButtons } from "../render/page-sections.mjs";
-import { sectionHeading, cardGrid } from "../render/components.mjs";
+import { PROFILE_NOTE, sectionHeading, cardGrid } from "../render/components.mjs";
 import { layout } from "../render/layout.mjs";
-import { knowledgeDirectoryRows } from "../render/knowledge.mjs";
+import { governanceLinks, knowledgeDirectoryRows } from "../render/knowledge.mjs";
 import { ecosystemTopics } from "./ecosystem.mjs";
 import { dataTable } from "../render/tables.mjs";
 import { slugToHref } from "../render/urls.mjs";
@@ -130,7 +130,7 @@ export function directoryPage() {
       { title: `Repositories (${siteData.instituteos.projects.records.length})`, text: "Public repository rows derived from the ActiveInferenceInstitute GitHub namespace.", links: [{ label: "Open repository table", href: "knowledge.html#projects-table" }] },
       { title: `Ideas (${siteData.instituteos.ideas.records.length})`, text: "Concept, method, tool, value, and application rows from the concept graph.", links: [{ label: "Open ideas table", href: "knowledge.html#ideas-table" }] },
       { title: `Ontology (${siteData.instituteos.ontology.edges.length})`, text: "Directed relationship rows from the concept graph.", links: [{ label: "Open ontology table", href: "knowledge.html#ontology-table" }] },
-      { title: `Governance Members (${(siteData.instituteos.entities.people || []).length})`, text: "Public governance members including board, officers, and registered organizational roles.", links: [{ label: "Open governance table", href: "knowledge.html#members-table" }] },
+      { title: `Governance Members (${(siteData.instituteos.entities.people || []).length})`, text: PROFILE_NOTE, links: [{ label: "Open governance table", href: "knowledge.html#members-table" }, ...governanceLinks()] },
       { title: `Publications (${publicationRows().length})`, text: "Approved public communications including reports, announcements, and newsletters.", links: [{ label: "Open publications table", href: "knowledge.html#publications-table" }] },
       { title: `Governance Policies (${(siteData.instituteos.policies.records || []).length})`, text: "Public governance policy registry with category, status, version, and description.", links: [{ label: "Open policies table", href: "knowledge.html#policies-table" }] },
       { title: `Programs (${(siteData.instituteos.programs.records || []).length})`, text: "Public participation and support pathways for volunteers, interns, fellows, mentors, partners, and supporters.", links: [{ label: "Open programs table", href: "knowledge.html#programs-table" }] },

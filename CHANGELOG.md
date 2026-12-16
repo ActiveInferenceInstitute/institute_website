@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Label Board and Scientific Advisory Board profile cards as directory selections
+  across all locales. Link to dated appointments from both directories. Compare
+  the annual advisory list across sources and rendered locales in the offline
+  tests. Group the new wording in a single cross-language catalog for review.
+  Add the [P3IF publication and versioning guide](docs/operations/PUBLICATION_AND_VERSIONING.md).
+
 - Leave invalid translations for review and show the English source when a
   translation adds, removes or duplicates interpolation slots. This removes
   a visible translation mask from both watch links on 692 Chinese video pages.
