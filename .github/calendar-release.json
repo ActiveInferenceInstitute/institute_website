@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/institute_website",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "README.md",
+    "package.json",
+    "package-lock.json",
+    "RELEASING.md",
+    "docs/operations/PUBLICATION_AND_VERSIONING.md",
+    ".github/workflows/pages-manual.yml"
+  ],
+  "rationale": "The public site keeps semantic route compatibility and the reviewed deployment process for website releases."
+}
