@@ -11,11 +11,12 @@ on a truthy `website_slug`) even though their pages worked fine standalone.
 
 This gate is deliberately advisory-only for "project has no website page" (many
 backend projects — internal working groups, generic program descriptions — are
-legitimately data-only and never need a dedicated page) but HARD-fails on the
-two mistakes that are never correct:
+legitimately data-only and never need a dedicated page) but rejects these errors.
   1. website_slug set but the page doesn't exist on disk (a typo or deleted page).
   2. website_slug set to a slug that doesn't match any page's own `slug` field
      (the field the build actually keys pages by, not the filename).
+  3. Repeated feed IDs or two projects sharing an explicit website_slug. The
+     detail page and related projects must resolve the same registry record.
 
 Run via `npm run check:projects`, and wired into the main `check` gate so this
 class of drift fails CI instead of silently degrading cross-linking again.
@@ -66,9 +67,15 @@ def main() -> int:
 
     errors: list[str] = []
     missing_page_notes: list[str] = []
+    seen_ids: set[str] = set()
+    slug_owners: dict[str, str] = {}
 
     for project in projects:
         project_id = project["id"]
+        if project_id in seen_ids:
+            errors.append(f"Duplicate project ID '{project_id}' in data/projects.json")
+        seen_ids.add(project_id)
+
         slug = project.get("website_slug")
         if not slug:
             if project_id not in NO_PAGE_EXPECTED:
@@ -78,13 +85,16 @@ def main() -> int:
                     f"allowlist in this script with a one-line reason"
                 )
             continue
+        owner = slug_owners.setdefault(slug, project_id)
+        if owner != project_id:
+            errors.append(f"Projects '{owner}' and '{project_id}' share website_slug '{slug}'")
         if slug not in page_slugs:
             errors.append(
                 f"{project_id}: website_slug '{slug}' does not match any page's slug field "
                 f"under src/content/pages/projects/ -- typo, or the page was renamed/deleted"
             )
 
-    stale_allowlist = [pid for pid in NO_PAGE_EXPECTED if pid not in {p["id"] for p in projects}]
+    stale_allowlist = [pid for pid in NO_PAGE_EXPECTED if pid not in seen_ids]
     for pid in stale_allowlist:
         errors.append(f"NO_PAGE_EXPECTED lists '{pid}', which no longer exists in data/projects.json -- remove it")
 
