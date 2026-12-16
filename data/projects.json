@@ -514,7 +514,7 @@
     {
       "id": "artificial-sentience",
       "title": "Artificial Sentience",
-      "description": "Artificial Sentience is an Ecosystem project examining the theoretical conditions for sentience in artificial systems. Drawing on Active Inference, it explores what it would mean for a machine to be sentient, using the free energy principle as a framework for understanding experience and self-organization.",
+      "description": "The Artificial Sentience project explores artificial sentience and what Active Inference can contribute to understanding it, as part of the Institute's ReInference research program.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -531,12 +531,13 @@
         "philosophy-of-mind",
         "reinference"
       ],
-      "summary": "Exploring the conditions for and implications of sentience in artificial systems through an Active Inference lens.",
+      "summary": "Explores artificial sentience and what Active Inference can say about it.",
       "website_slug": "project-artificial-sentience",
       "links": {
         "website": "project-artificial-sentience.html",
         "ecosystem": "https://ecosystem.activeinference.institute/",
-        "discord": "https://discord.activeinference.institute"
+        "discord": "https://discord.activeinference.institute",
+        "project": "https://artificial-sentience.blogspot.com/2025/05/artificial-sentience.html"
       },
       "tasks": [],
       "affiliation": "ecosystem",
@@ -2256,11 +2257,11 @@
     {
       "id": "symbolic-robotics",
       "title": "Symbolic Cognitive Robotics",
-      "description": "Symbolic Cognitive Robotics is an Ecosystem project applying Active Inference to robotic systems that combine symbolic reasoning with embodied action. Work draws on papers in robotics and embodied cognition, and includes implementation on physical robot platforms.",
+      "description": "This cognitive robotics project explores the joint problem space of active inference, collective intelligence, phenomenology, semiosis and mortal computing, with an emphasis on unsupervised machine learning inspired by Immanuel Kant’s epistemology. Using symbolic processing, as opposed to a probabilistic approach, I am building a rudimentary, but fully autonomous, artificial semiotic agent embodied as a LEGO rover robot. The robot learns to survive in a nourishing but dissipative habitat by actively engaging with it and making sense, entirely on its own, of its experiences. If successful, the robot would fulfill the requirements of Active Inference understood as an as-if framework.",
       "version": "0.1",
       "status": "active",
       "category": "research",
-      "repository_url": null,
+      "repository_url": "https://github.com/jfcloutier/karma_system",
       "start_date": null,
       "end_date": null,
       "topics": [
@@ -2273,12 +2274,14 @@
         "robotics",
         "symbolic-reasoning"
       ],
-      "summary": "Symbolic Cognitive Robotics is an Ecosystem project applying Active Inference to robotic systems that combine symbolic reasoning with embodied action.",
+      "summary": "The project asks \"How does an autonomous robot learn to survive in a world it knows initially nothing about?\" and proposes an answer that combines concepts of society of mind, subjective experience, semiosis, active inference and unsupervised, symbolic machine learning.",
       "website_slug": "project-symbolic-robotics",
       "links": {
         "website": "project-symbolic-robotics.html",
         "ecosystem": "https://ecosystem.activeinference.institute/",
-        "discord": "https://discord.activeinference.institute"
+        "discord": "https://discord.activeinference.institute",
+        "project": "https://activeinference.institute/projects/symbolic-robotics/",
+        "github": "https://github.com/jfcloutier/karma_system"
       },
       "tasks": [],
       "affiliation": "ecosystem",
