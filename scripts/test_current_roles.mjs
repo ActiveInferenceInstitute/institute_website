@@ -57,7 +57,7 @@ test("the current officer roster requires the canonical Officer membership", () 
   }
 });
 
-test("the current advisory roster accepts the public canonical label only", () => {
+test("the advisory directory accepts the public canonical label only", () => {
   siteData.instituteos.entities.people = [
     person("current-advisor", "Current Advisor Person", ["SAB membership"]),
     person("prior-advisor", "Prior Advisor Person", ["Scientific Advisor"]),
@@ -67,6 +67,16 @@ test("the current advisory roster accepts the public canonical label only", () =
   assert.match(html, /Current Advisor Person/);
   assert.ok(!html.includes("Prior Advisor Person"));
   assert.ok(!html.includes("Unmapped Advisor Person"));
+});
+
+test("profile subsets link to dated appointments without asserting a current count", () => {
+  for (const [slug, role] of [["scientific-advisory-board", "SAB membership"], ["board-of-directors", "Board of Directors"]]) {
+    siteData.instituteos.entities.people = [person("example", "Example Profile", [role])];
+    const html = instituteosFeatureSections({ slug }, `structure/${slug}`);
+    assert.match(html, /These are selected public profiles/);
+    assert.ok(html.includes(`href="../#${slug}"`));
+    assert.doesNotMatch(html, /Current Board of Directors|Current Scientific Advisory Board|\d+ current member/);
+  }
 });
 
 test("the fellowship section links explicitly associated projects within the active locale", () => {

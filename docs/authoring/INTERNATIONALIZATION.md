@@ -84,6 +84,19 @@ src/content/i18n/
 
 ### Catalog Format
 
+### Governance wording
+
+Maintain the distinction between directory profiles and appointments in
+[`_governance.json`](../../src/content/i18n/_governance.json). Each exact English
+key groups all its translations for side-by-side review in one change. The
+offline translator skips these keys even with `--force`. The build uses the
+same `tr()` lookup and placeholder checks for both catalogs. Keep each key
+in one place. When adding a language, supply its wording here as well.
+Run `npm run i18n:extract`, `npm run check:i18n` and rebuild. The review tests
+reject missing translations, unused keys and duplicates in locale files.
+
+### General catalog entries
+
 Each locale catalog (e.g., `es.json`) is a flat JSON object mapping English source strings to translations:
 
 ```json

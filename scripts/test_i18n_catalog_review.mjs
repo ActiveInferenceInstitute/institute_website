@@ -5,7 +5,7 @@ import { projectCatalogFixture } from "./project_catalog_fixture.mjs";
 
 // Capture real renderer requests in memory; never invoke the build or write extraction output.
 process.env.I18N_EXTRACT = "1";
-const { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, extractedStrings, setActiveLocale, tr } = await import("../src/i18n/index.mjs");
+const { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, extractedStrings, governanceCopy, setActiveLocale, tr } = await import("../src/i18n/index.mjs");
 const { loadProjectsData } = await import("../src/data.mjs");
 const { projectCatalogSection } = await import("../src/pages/projects.mjs");
 const { homeInstituteosGate, instituteosFeatureSections } = await import("../src/render/feature-sections.mjs");
@@ -29,16 +29,27 @@ const placeholders = text => (text.match(/\{[A-Za-z]\w*\}/gu) || []).sort();
 const paragraphs = text => text.trim().split(/\n\s*\n/u);
 const listItems = text => (renderNarrativeBody(text).match(/<li>/gu) || []).length;
 
+function reviewedCatalog(code) {
+  const catalog = readJson(`../src/content/i18n/${code}.json`);
+  const copy = governanceCopy(code);
+  for (const [source, translation] of Object.entries(copy)) {
+    assert.ok(extracted.includes(source), `${code}: unused governance key ${source}`);
+    assert.ok(!Object.hasOwn(catalog, source), `${code}: duplicate governance key ${source}`);
+    assert.ok(typeof translation === "string" && translation.trim() && translation !== source, `${code}: governance translation required`);
+  }
+  return { ...catalog, ...copy };
+}
+
 for (const { code } of NON_DEFAULT_LOCALES) {
   test(`${code}: every current extracted and rendered UI key has committed copy`, () => {
-    const catalog = readJson(`../src/content/i18n/${code}.json`);
+    const catalog = reviewedCatalog(code);
     for (const source of requiredKeys) {
       assert.equal(typeof catalog[source], "string", `${code}: absent key ${source}`);
       assert.ok(catalog[source].trim(), `${code}: empty key ${source}`);
     }
   });
   test(`${code}: translation cannot introduce slots into plain text`, () => {
-    const catalog = readJson(`../src/content/i18n/${code}.json`);
+    const catalog = reviewedCatalog(code);
     try {
       setActiveLocale(code);
       for (const source of requiredKeys) {
@@ -51,7 +62,7 @@ for (const { code } of NON_DEFAULT_LOCALES) {
     }
   });
   test(`${code}: all multiline passages and UI placeholders preserve source structure`, () => {
-    const catalog = readJson(`../src/content/i18n/${code}.json`);
+    const catalog = reviewedCatalog(code);
     for (const source of requiredKeys) {
       if (!source.includes("\n") && !source.includes("{")) continue;
       const translated = catalog[source];

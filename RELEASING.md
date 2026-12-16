@@ -4,6 +4,9 @@ How and where this site is versioned, and the exact steps to cut a release. See
 also [INDEX.md](INDEX.md) (How to version & improve) and
 [CHANGELOG.md](CHANGELOG.md).
 
+Use the [publication and verification guide](docs/operations/PUBLICATION_AND_VERSIONING.md)
+for changes spanning multiple sites, annual rosters, translation checks and recovery.
+
 ## Where the version lives and flows
 
 `package.json` `version` is the **single source of truth**. From there:
