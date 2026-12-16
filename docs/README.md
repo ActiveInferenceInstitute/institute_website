@@ -23,6 +23,7 @@ only in the generated [GATE_MEASUREMENTS.md](GATE_MEASUREMENTS.md).
 | Understand how the build works | [ARCHITECTURE.md](architecture/ARCHITECTURE.md) |
 | Know how a page becomes a URL (**load-bearing**) | [SLUG_AND_URL_TAXONOMY.md](architecture/SLUG_AND_URL_TAXONOMY.md) |
 | Add or edit a content page | [CONTENT_AUTHORING.md](authoring/CONTENT_AUTHORING.md) |
+| Publish a change, verify a roster or roll back a release | [PUBLICATION_AND_VERSIONING.md](operations/PUBLICATION_AND_VERSIONING.md) |
 | Add or update a language | [INTERNATIONALIZATION.md](authoring/INTERNATIONALIZATION.md) |
 | Pass `npm run check` | [GATES_AND_VALIDATION.md](operations/GATES_AND_VALIDATION.md) |
 | Use the design system / tokens | [DESIGN_SYSTEM.md](authoring/DESIGN_SYSTEM.md) |

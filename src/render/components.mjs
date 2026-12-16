@@ -4,6 +4,9 @@ import { tr } from "../i18n/index.mjs";
 import { linkChips, linkList } from "./page-sections.mjs";
 import { cardIcon } from "./icons.mjs";
 
+// Public directory profiles and dated appointments have separate sources.
+export const PROFILE_NOTE = "These are selected public profiles. See Institute Structure for membership lists and term dates.";
+
 // These shared components translate their text inputs centrally, so every call
 // site across the site (dozens of literal eyebrows/titles) becomes localized
 // from a single place. Each input is the English source string; tr() returns the

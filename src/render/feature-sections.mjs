@@ -8,7 +8,7 @@ import { ecosystemTopicsSection, TOPIC_NARRATIVE_SECTION } from "../pages/ecosys
 import { EXPORT_PROVENANCE, siteData, loadProjectsData } from "../data.mjs";
 import { escapeHtml, sanitizePublicProse } from "../lib/text.mjs";
 import { hrefForSlug } from "../url-taxonomy.mjs";
-import { sectionHeading } from "./components.mjs";
+import { PROFILE_NOTE, sectionHeading } from "./components.mjs";
 import { relPrefix, isVerifiedExternalUrl } from "./urls.mjs";
 import { sourceAnchor } from "./sources.mjs";
 import { formatNumber, tr } from "../i18n/index.mjs";
@@ -291,18 +291,17 @@ function activitiesFeatureSection(currentDir = "") {
   return calendarBlock + projectsBlock;
 }
 
-// Governance roster pages: a filtered, stable list of the people currently in an
-// affiliation (Board of Directors, Officers, Scientific Advisory Board), each
+// Directory profiles are a subset of people with a public role record, each
 // linked to its knowledge-page member row. Role-slot placeholder entities (whose
 // name is composed entirely of role words, e.g. "Board Secretary") are excluded
 // so only real members appear.
 const GOVERNANCE_ROSTERS = {
-  "board-of-directors": { roles: ["Board of Directors"], title: "Current Board of Directors" },
+  "board-of-directors": { roles: ["Board of Directors"], title: "Board of Directors" },
   officers: { roles: ["Officer"], title: "Current Officers" },
   // The producer maps exact current Position Names to these public labels.
   "scientific-advisory-board": {
     roles: ["SAB membership"],
-    title: "Current Scientific Advisory Board",
+    title: "Scientific Advisory Board",
   },
 };
 const ROLE_WORDS = new Set(
@@ -353,11 +352,14 @@ function governanceRosterSection(slug, currentDir = "") {
       return `<li class="roster-member"><a href="${href}">${escapeHtml(person.name)}</a>${role}${link}</li>`;
     })
     .join("");
-  // The blurb counts the members who also carry a public page of their own, so
-  // the sentence stays true as the registry gains or loses website contacts
-  // instead of promising a link next to every name.
-  const linked = members.filter((person) => person.website && isVerifiedExternalUrl(person.website)).length;
-  const linkNote = linked ? ` ${linked} link to their own public page.` : "";
+  // Preserve existing fragment links. Only the dated articles establish who serves.
+  const profiles = slug !== "officers";
+  const heading = profiles
+    ? { eyebrow: config.title, title: "Directory", text: PROFILE_NOTE }
+    : { eyebrow: "Members", title: config.title, text: `${members.length} current ${members.length === 1 ? "member" : "members"}, each linked to the public directory.` };
+  const structureLink = profiles
+    ? `<p class="section-link"><a href="${hrefForSlug("structure", currentDir, slug)}">${escapeHtml(tr("Institute Structure"))}</a></p>`
+    : "";
   const bylaws = slug === "board-of-directors" && (siteData.instituteos.policies.records || [])
     .find((policy) => policy.id === "bylaws" && policy.status === "accepted");
   const bylawsLink = bylaws
@@ -365,16 +367,15 @@ function governanceRosterSection(slug, currentDir = "") {
     : "";
 
   return `<section class="content-band" id="current-members">
-    ${sectionHeading({ eyebrow: "Members", title: config.title, text: `${members.length} current ${members.length === 1 ? "member" : "members"}, each linked to the public directory.${linkNote}` })}
+    ${sectionHeading(heading)}${structureLink}
     <ul class="roster-grid">${cards}</ul>${bylawsLink ? `\n    ${bylawsLink}` : ""}
   </section>`;
 }
 
 // Past Scientific Advisory Board cohorts. The SAB is re-formed each year, so its
 // history is a set of year-scoped rosters rather than a property of any one
-// person: they come from the sab_cohorts registry, while who serves TODAY stays
-// derived from the entity role above. A past member is never presented as a
-// current one. Members link to their public directory entry when the registry
+// person. They come from the sab_cohorts registry. The dated article above
+// names the annual cohort. Members link to their public directory entry when the registry
 // knows them, and out to their own page when that URL is a verified live source.
 function sabCohortHistorySection(slug, currentDir = "") {
   if (slug !== "scientific-advisory-board") {
