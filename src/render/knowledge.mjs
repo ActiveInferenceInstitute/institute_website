@@ -12,7 +12,7 @@ import {
 } from "../lib/instituteos.mjs";
 import { rowAnchor } from "./text.mjs";
 import { relPrefix } from "./urls.mjs";
-import { sectionHeading, cardGrid } from "./components.mjs";
+import { PROFILE_NOTE, sectionHeading, cardGrid } from "./components.mjs";
 import { actionButtons, linkChips } from "./page-sections.mjs";
 import {
   tableSection,
@@ -29,6 +29,14 @@ import { ontologyGraphSection } from "./graphs.mjs";
 import { layout } from "./layout.mjs";
 import { domainsSection } from "./domains.mjs";
 import { tr } from "../i18n/index.mjs";
+
+export function governanceLinks() {
+  return [
+    { label: tr("Institute Structure"), href: "/structure/" },
+    { label: tr("Board of Directors"), href: "/structure/board-of-directors/" },
+    { label: tr("Scientific Advisory Board"), href: "/structure/scientific-advisory-board/" },
+  ];
+}
 
 export function knowledgePreview(page, currentDir = "") {
   const previewConfig = {
@@ -146,7 +154,7 @@ export function knowledgePage() {
       { title: "Repositories", text: "Public ActiveInferenceInstitute repositories with project family, type, language, stars, and updated date.", links: [{ label: tr("Repository table"), href: "#projects-table" }] },
       { title: "Ideas", text: "Concept, method, tool, value, and publication nodes from public-safe tech-tree metadata.", links: [{ label: tr("Ideas table"), href: "#ideas-table" }] },
       { title: "Ontology", text: "Directed relationships between public ideas, methods, values, tools, and applications.", links: [{ label: tr("Ontology table"), href: "#ontology-table" }] },
-      { title: "Governance", text: "Public governance members including board, officers, and registered organizational roles.", links: [{ label: tr("Governance table"), href: "#members-table" }] },
+      { title: "Governance", text: PROFILE_NOTE, links: [{ label: tr("Governance table"), href: "#members-table" }, ...governanceLinks()] },
       { title: "Publications", text: "Approved public communications including reports, announcements, and newsletters.", links: [{ label: tr("Publications table"), href: "#publications-table" }] },
       { title: "Policies", text: "Public governance policy registry with category, status, version, and description.", links: [{ label: tr("Policies table"), href: "#policies-table" }] },
       { title: "Programs", text: "Public participation, learning, research, and support pathways for contributors.", links: [{ label: tr("Programs table"), href: "#programs-table" }] },
@@ -207,10 +215,10 @@ export function knowledgePage() {
     id: "members-table",
     eyebrow: "Governance",
     title: `${counts.members} governance member rows`,
-    text: "Public governance members including board, officers, and registered organizational roles.",
+    text: PROFILE_NOTE,
     countLabel: tr("{n} governance members shown").replace("{n}", String(counts.members)),
     countPattern: tr("{n} governance members shown"),
-    tableHtml: governanceMembersTable(),
+    tableHtml: linkChips(governanceLinks(), currentDir) + governanceMembersTable(),
   })}
   ${tableSection({
     id: "publications-table",

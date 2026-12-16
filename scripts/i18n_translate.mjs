@@ -570,6 +570,12 @@ async function main() {
     }
     sources = [...new Set(selected)];
   }
+  // Appointment wording is maintained for all languages in a single review.
+  const governanceFile = path.join(I18N_DIR, "_governance.json");
+  if (fs.existsSync(governanceFile)) {
+    const copy = JSON.parse(fs.readFileSync(governanceFile, "utf8"));
+    sources = sources.filter(key => !Object.hasOwn(copy, key));
+  }
   const sourceSet = new Set([...sources, ...collectTrLiterals(path.join(ROOT, "src"))]);
   console.log(`Loaded ${sources.length} source strings; target locales: ${opts.locales.join(", ")}`);
   for (const code of opts.locales) {

@@ -111,12 +111,13 @@ Public governance members and organizations.
 
 ### `sab_cohorts.json`
 Past Scientific Advisory Board cohort rosters, newest year first, transcribed from
-the Institute's public SAB roster. Past cohorts only: who serves on the CURRENT
-board is derived from the `Scientific Advisory Board` institute role on person
-records in `entities.json`, which stays the single source of truth for the live
-roster — listing it in both places would create two records of one fact that can
-disagree. `url` is the member's own public page and is always an absolute
-`http(s)` URL; a contact address is never published as a link. `entityId` is set
+the Institute's public SAB roster. For annual appointments, compare the
+[dated article](../pages/institute/scientific-advisory-board.json) with the
+[Structure summary](../pages/institute/structure.json). The `SAB membership`
+role in `entities.json` selects directory profiles. That selection can cover
+only part of a cohort. See the [annual changeover checks](../../../docs/operations/PUBLICATION_AND_VERSIONING.md#example-for-an-annual-roster).
+When present, `url` is the member's own absolute public web address. A contact
+address is never published as a link. `entityId` is set
 when the member is on record in `entities.json`, so the rendered roster can link
 to their directory entry.
 
