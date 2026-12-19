@@ -3,14 +3,14 @@
   "title": "Working Groups",
   "subtitle": "Open, chartered community working groups for comparison, assessment, and domain development in Active Inference.",
   "audience": "Implementers, domain practitioners, researchers, and community members who want to shape the Working Groups.",
-  "lede": "The Active Inference Institute proposes a system of open community working groups: one Field Working Group for field-level comparison and a shared assessment method, and domain working groups that pair active-inference experts with domain practitioners. The draft Charter and Operating Procedures are open for public review on GitHub now. The founding proposal was scheduled for discussion at the Charter Development Session of the 6th Applied Active Inference Symposium, held online on 12–13 November 2026.",
+  "lede": "The Active Inference Institute proposes a system of open community working groups: one Field Working Group for field-level comparison and a shared assessment method, and domain working groups that pair active-inference experts with domain practitioners. The Charter and Operating Procedures were provisionally adopted on 13 November 2026 at the Charter Development Session of the 6th Applied Active Inference Symposium (online, 12–13 November 2026). A 90-day ratification period runs to 11 February 2027, and the documents remain open for public comment on GitHub.",
   "primaryActions": [
     {
       "label": "Read the position paper",
       "sourceId": "working-groups-position-paper"
     },
     {
-      "label": "Read the draft Charter",
+      "label": "Read the Charter",
       "sourceId": "working-groups-charter"
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "heading": "The Field Working Group",
-      "body": "The Field Working Group addresses field-level comparability and a shared assessment method. Its proposed year-one products are:\n\n1. A terminology correspondence matrix for a defined set of core terms as used in at least SPM/DEM, pymdp, and RxInfer.jl.\n2. A public comparison protocol for a small set of standard problems, stratified into conceptual, algorithmic, and numerical correspondence, with version pins, a stated equivalence rule, and at least one worked example across two implementations.\n3. A shared domain-assessment framework, reviewed and agreed with constituted domain groups.\n4. External review of the matrix and the protocol by at least two reviewers who are not Institute Board members and were not drafters.\n\nThe Field group is constituted when at least five individuals commit in writing to that object, including at least one person who maintains or actively uses an implementation in the initial comparison set. Implementers and users of SPM, pymdp, RxInfer.jl, or another implementation are invited.",
+      "body": "The Field Working Group addresses field-level comparability and a shared assessment method. Its proposed year-one products are:\n\n1. A terminology correspondence matrix for a defined set of core terms as used in at least SPM/DEM, pymdp, and RxInfer.jl.\n2. A public comparison protocol for a small set of standard problems, stratified into conceptual, algorithmic, and numerical correspondence, with version pins, a stated equivalence rule, and at least one worked example across two implementations.\n3. A shared domain-assessment framework, reviewed and agreed with constituted domain groups.\n4. External review of the matrix and the protocol by at least two reviewers who are not Institute Board members and were not drafters.\n\nThe Field group is constituted when at least three individuals commit in writing to that object, including at least one person who maintains or actively uses an implementation in the initial comparison set. Implementers and users of SPM, pymdp, RxInfer.jl, or another implementation are invited.",
       "links": [
         {
           "label": "Active Inference Ontology",
@@ -44,7 +44,7 @@
     },
     {
       "heading": "Domain Working Groups",
-      "body": "Domain working groups each address a single field of application: whether Active Inference can be introduced to that domain in the domain's own terms, and where the domain currently stands under a shared rubric. Proposed year-one products are an audience and use-case note; one literacy or adaptation module designed jointly by active-inference experts and domain practitioners; participation in the Field group's framework series with an initial domain assessment; and a published go/no-go on the group's continuation.\n\nA domain group is constituted when at least five individuals commit in writing to its year-one product, including at least one active-inference expert and at least one domain practitioner actively working in the domain. Scientific Advisory Board members may volunteer to supply the expert role. There is no cap on the number of domain groups.\n\nThe paper's suggestion list of candidate domains:\n\n- Healthcare and clinical medicine\n- Neuroscience\n- Mental health and psychiatry\n- Education and learning science\n- Artificial intelligence and AGI\n- Robotics, drones, and autonomous systems\n- Finance and economic decision-making\n- Climate and environmental science\n- Cybersecurity\n- Logistics\n\nDefense and national security applications are deferred from the pilot year pending appropriate ethics review procedures.\n\nThe Active Inference and X pages on this site collect existing resources for many domains. They are not constituted working groups; domain groups form only when they meet the conditions above.",
+      "body": "Domain working groups each address a single field of application: whether Active Inference can be introduced to that domain in the domain's own terms, and where the domain currently stands under a shared rubric. Proposed year-one products are an audience and use-case note; one literacy or adaptation module designed jointly by active-inference experts and domain practitioners; participation in the Field group's framework series with an initial domain assessment; and a published go/no-go on the group's continuation.\n\nA domain group is constituted when at least three individuals commit in writing to its year-one product, including at least one active-inference expert and at least one domain practitioner actively working in the domain. Scientific Advisory Board members may volunteer to supply the expert role. A group keeps operating while it has at least three active members. There is no cap on the number of domain groups.\n\nThe paper's suggestion list of candidate domains:\n\n- Healthcare and clinical medicine\n- Neuroscience\n- Mental health and psychiatry\n- Education and learning science\n- Artificial intelligence and AGI\n- Robotics, drones, and autonomous systems\n- Finance and economic decision-making\n- Climate and environmental science\n- Cybersecurity\n- Logistics\n\nDefense and national security applications are deferred from the pilot year pending appropriate ethics review procedures.\n\nThe Active Inference and X pages on this site collect existing resources for many domains. They are not constituted working groups; domain groups form only when they meet the conditions above.",
       "links": [
         {
           "label": "Active Inference and X",
@@ -59,28 +59,32 @@
     },
     {
       "heading": "Founding Timeline",
-      "body": "**Now through November 2026.** Public review of the draft Charter and Operating Procedures on GitHub.\n\n**Phase 1, at the Symposium (12–13 November 2026).** Provisional adoption of the Charter and Operating Procedures for a 90-day ratification period; constitution of the Field Working Group and of every non-deferred domain that meets the formation floor and participation conditions; election of interim Chairs and Vice Chairs; a 90-day calendar for Phase 2; and provisional adoption of the seven-stage framework as starting text.\n\n**Phase 2, within 90 days.** Ratification of the final Charter and Operating Procedures by a two-thirds supermajority of the combined active membership; confirmation of the framework starting text; Year One Work Plans; and officer elections under the ratified Charter.\n\n**After year one.** A twelve-month pilot evaluation with a stop rule: a group that has not produced its named year-one products is paused. A five-year sunset review of the whole system follows, due no later than November 2031.",
+      "body": "**Before the Symposium.** Public review of the draft Charter and Operating Procedures on GitHub.\n\n**Phase 1, at the Symposium (12–13 November 2026).** The Charter and Operating Procedures were provisionally adopted on 13 November 2026 for a 90-day ratification period. The plan for this phase also covers constitution of the Field Working Group and of every non-deferred domain that meets the formation floor and participation conditions; election of interim Chairs and Vice Chairs; a 90-day calendar for Phase 2; and provisional adoption of the seven-stage framework as starting text. The live Working Groups directory shows each group's current status.\n\n**Phase 2, the 90 days to 11 February 2027.** Ratification of the final Charter and Operating Procedures by a two-thirds supermajority of the combined active membership; confirmation of the framework starting text; Year One Work Plans; and officer elections under the ratified Charter.\n\n**After year one.** A twelve-month pilot evaluation with a stop rule: a group that has not produced its named year-one products is paused. A five-year sunset review of the whole system follows, due no later than November 2031.",
       "links": [
         {
           "label": "Applied Active Inference Symposium",
           "href": "/projects/symposium/"
+        },
+        {
+          "label": "Working Groups public hub",
+          "sourceId": "official-working-groups-public"
         }
       ]
     },
     {
       "heading": "Founding Documents",
-      "body": "The draft Charter (Appendix A of the position paper) and Operating Procedures (Appendix B) are maintained as living documents in the Working_Groups repository, alongside the predecessor governance documents they draw on: IEEE Technical Committees, the IETF working-group process (RFC 2418), the W3C Process Document, the IRS Form 1023 sample conflict-of-interest policy, and the ANSI Essential Requirements. Footnotes in each document give the predecessor source or design rationale for every provision.\n\nThe position paper is archived on Zenodo with the appendices as published; the repository versions carry any later changes.",
+      "body": "The Charter (Appendix A of the position paper, now version 1.0.2) and Operating Procedures (Appendix B, version 1.0.0) were provisionally adopted on 13 November 2026 and are maintained as living documents in the Working_Groups repository, alongside the predecessor governance documents they draw on: IEEE Technical Committees, the IETF working-group process (RFC 2418), the W3C Process Document, the IRS Form 1023 sample conflict-of-interest policy, and the ANSI Essential Requirements. Footnotes in each document give the predecessor source or design rationale for every provision.\n\nThe position paper is archived on Zenodo with the appendices as published; the repository versions carry any later changes.",
       "links": [
         {
           "label": "Position paper (Zenodo)",
           "sourceId": "working-groups-position-paper"
         },
         {
-          "label": "Working Group Charter (draft)",
+          "label": "Working Group Charter",
           "sourceId": "working-groups-charter"
         },
         {
-          "label": "Operating Procedures (draft)",
+          "label": "Operating Procedures",
           "sourceId": "working-groups-operating-procedures"
         },
         {
@@ -119,7 +123,7 @@
       ]
     },
     {
-      "title": "Draft founding documents",
+      "title": "Founding documents",
       "text": "The Charter covers membership, officers, decisions, deliverables, IP, conflict of interest, amendment, and the stop rule; the Operating Procedures cover how groups run day to day.",
       "links": [
         {
@@ -146,7 +150,7 @@
   "qanda": {
     "heading": "Common questions",
     "eyebrow": "Q&A",
-    "intro": "Short answers drawn from the position paper and the draft Charter.",
+    "intro": "Short answers drawn from the position paper and the Charter.",
     "items": [
       {
         "title": "Do I need to be an Active Inference expert to join?",
@@ -165,7 +169,7 @@
       },
       {
         "title": "What happens if a group does not deliver?",
-        "body": "Under the proposed stop rule, a group that has not produced its named year-one products is paused, and the Institute suspends facilitation and publication for it. The Institute may not dissolve the group; a group may dissolve itself.",
+        "body": "Under the Charter's stop rule, a group that has not produced its named year-one products is paused, and the Institute suspends facilitation and publication for it. The Institute may not dissolve the group; a group may dissolve itself.",
         "links": []
       }
     ]
@@ -186,6 +190,7 @@
     "working-groups-operating-procedures",
     "working-groups-predecessor-documents",
     "working-groups-issues",
+    "official-working-groups-public",
     "symposium-2026-program-explorer"
   ],
   "resourceGroups": [
