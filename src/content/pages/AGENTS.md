@@ -12,7 +12,7 @@ regenerated and your hand edits will be lost. After editing, run
 
 For copyable skeletons see [`_TEMPLATES.md`](./_TEMPLATES.md). For the full
 add/edit procedure see
-[`../../../.claude/skills/institute-website/Workflows/AddOrEditPage.md`](../../../.claude/skills/institute-website/Workflows/AddOrEditPage.md).
+[`../../../.agents/skills/institute-website/Workflows/AddOrEditPage.md`](../../../.agents/skills/institute-website/Workflows/AddOrEditPage.md).
 
 ## Folder groupings (organizational only)
 
