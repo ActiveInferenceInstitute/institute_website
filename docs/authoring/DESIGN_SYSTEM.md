@@ -427,4 +427,4 @@ All generated artifacts (HTML, `robots.txt`, `sitemap.xml`, social cards, search
 - **Content Authoring:** [CONTENT_AUTHORING.md](CONTENT_AUTHORING.md), [`../src/content/pages/AGENTS.md`](../../src/content/pages/AGENTS.md), [`../src/content/pages/_TEMPLATES.md`](../../src/content/pages/_TEMPLATES.md)
 - **Internationalization:** [INTERNATIONALIZATION.md](INTERNATIONALIZATION.md)
 - **Deployment & Gates:** [GATES_AND_VALIDATION.md](../operations/GATES_AND_VALIDATION.md), [`../AGENTS.md`](../../AGENTS.md), [`../scripts/AGENTS.md`](../../scripts/AGENTS.md)
-- **Agent Skill:** `.claude/skills/institute-website/SKILL.md`
+- **Agent Skill:** `.agents/skills/institute-website/SKILL.md`

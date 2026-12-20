@@ -13,7 +13,7 @@ Static, zero-runtime-dependency site for the Active Inference Institute. `node s
 | `assets/` | SOURCE | yes | CSS / JS / images (`css/styles.css`, `css/graphs.css`, `js/site.js`). See [assets/AGENTS.md](assets/AGENTS.md) |
 | `data/` | CONFIG | yes | Build provenance (`export-manifest.json`) + `projects.json` feed. See [data/README.md](data/README.md) |
 | `docs/` | DOCS | yes | Conceptual guides — **start at [docs/README.md](docs/README.md)**; flat inventory in [documentation-index.md](docs/documentation-index.md) |
-| `.claude/` | TOOLING | yes | `skills/institute-website/` skill + Workflows |
+| `.agents/` | TOOLING | yes | `skills/institute-website/` skill + Workflows |
 | `.github/` | CONFIG | yes | CI (builds, runs `npm run check`, asserts committed HTML parity) |
 | `node_modules/` | TOOLING | never | npm-managed, gitignored — not build output |
 | **all other tracked root dirs** — `about/`, `active-inference/`, `activities/`, `bibliography/`, `calendar/`, `communications/`, `directory/`, `ecosystem/`, `eduactive/`, `get-involved/`, `grants/`, `history/`, `instituteos/`, `knowledge/`, `learning/`, `measure/`, `newsletter/`, `open-source/`, `prepare/`, `programs/`, `projects/`, `reinference/`, `resources/`, `search/`, `simulations/`, `sitemap/`, `strategy/`, `structure/`, `video/`, `volunteer/`, `weekly/`, `years/`, and locales `ar/ de/ es/ fr/ hi/ it/ ja/ ko/ pt/ ru/ zh/` | OUTPUT | **never** | **Generated, tracked HTML — regenerate via `node src/build.mjs`** |
@@ -52,7 +52,7 @@ Other commands: `npm run sync:instituteos`, `npm run check:sources`,
 - **Start here for concepts:** [docs/README.md](docs/README.md) → ARCHITECTURE, SLUG_AND_URL_TAXONOMY (load-bearing), CONTENT_AUTHORING, REGISTRIES, GATES_AND_VALIDATION, MIGRATION_AND_REDIRECTS, INTERNATIONALIZATION, DESIGN_SYSTEM, GETTING_STARTED, TROUBLESHOOTING.
 - **Operating contracts:** per-folder `AGENTS.md` in root, `src/`, `src/render/`, `src/lib/`, `src/content/`, `src/content/pages/`, `scripts/`, `assets/`.
 - **Root longform:** [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), [TODO.md](TODO.md), [RELEASING.md](RELEASING.md), [GATING.md](GATING.md).
-- **Skill:** `.claude/skills/institute-website/SKILL.md` + Workflows.
+- **Skill:** `.agents/skills/institute-website/SKILL.md` + Workflows.
 - **Doc precedence:** per-folder `AGENTS.md` = enforced contract · root longform = canonical narrative · `docs/` = conceptual guide.
 
 ## Gated public-release relationship
