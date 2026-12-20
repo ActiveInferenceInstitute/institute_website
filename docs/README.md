@@ -63,7 +63,7 @@ repo map), [README.md](../README.md), [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md),
 [INTERNATIONALIZATION.md](../INTERNATIONALIZATION.md), [MIGRATION_AND_REDIRECTS.md](MIGRATION_AND_REDIRECTS.md), [GATING.md](../GATING.md) (public-projection
 gating contract), [RELEASING.md](../RELEASING.md), [CONTRIBUTING.md](../CONTRIBUTING.md),
 [CHANGELOG.md](../CHANGELOG.md), [TODO.md](../TODO.md). The
-`.claude/skills/institute-website/` skill and its `Workflows/` are the step-by-step
+`.agents/skills/institute-website/` skill and its `Workflows/` are the step-by-step
 task runbooks.
 
 ## Quick command reference

@@ -16,7 +16,7 @@ hand-edited — edit `src/`, rebuild. The repo is a gated public projection of
 private InstituteOS sources (see [GATING.md](GATING.md)).
 
 **Read order:** this section → [INDEX.md](INDEX.md) (full repo map) → the
-[`.claude/skills/institute-website/SKILL.md`](.claude/skills/institute-website/SKILL.md)
+[`.agents/skills/institute-website/SKILL.md`](.agents/skills/institute-website/SKILL.md)
 skill (task workflows) → the doc-map table below. Concepts live in
 [docs/README.md](docs/README.md).
 
@@ -79,7 +79,7 @@ Start here, then open the most specific doc for your task:
 
 | Doc | Use it for |
 | --- | --- |
-| **[`.claude/skills/institute-website/SKILL.md`](.claude/skills/institute-website/SKILL.md)** | The invokable agent skill — golden rules + task workflows. Read this first for any change. |
+| **[`.agents/skills/institute-website/SKILL.md`](.agents/skills/institute-website/SKILL.md)** | The invokable agent skill — golden rules + task workflows. Read this first for any change. |
 | **[`INDEX.md`](INDEX.md)** | Top-level repository map: every entry tagged source/output/config/docs, build+gate commands, doc map, gating, versioning. The fastest orientation. |
 | This file (`AGENTS.md`) | Operating contract, build/content/design model, gates. |
 | [`README.md`](README.md) | Human-facing overview. |
