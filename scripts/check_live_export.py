@@ -16,7 +16,9 @@ from time import monotonic
 from typing import Literal, NamedTuple
 from urllib.parse import quote
 
-from check_export_manifest import ENTRY_KEYS, MANIFEST_PATH, ROOT_KEYS, TARGETS, manifest_output_path
+from check_export_manifest import (
+    ENTRY_KEYS, MANIFEST_PATH, ROOT_KEYS, TARGETS, decode_export_json, manifest_output_path, payload_errors,
+)
 from sync_instituteos_public_data import PRODUCER2_PUBLIC_JSON_FILES
 
 SITE = "https://activeinference.institute"
@@ -75,9 +77,9 @@ def expected_files(root: Path, commit: str) -> dict[str, FileIdentity]:
         return data
 
     version_bytes = read(VERSION)
-    version = json.loads(version_bytes)
+    version = decode_export_json(version_bytes)
     manifest_bytes = read(MANIFEST_PATH)
-    manifest = json.loads(manifest_bytes.decode("utf-8"))
+    manifest = decode_export_json(manifest_bytes)
     if not isinstance(manifest, dict) or set(manifest) != ROOT_KEYS or manifest["gate_version"] != "1.0.0":
         raise ValueError("Unsupported committed export manifest")
     entries = manifest["files"]
@@ -89,6 +91,7 @@ def expected_files(root: Path, commit: str) -> dict[str, FileIdentity]:
         (TARGETS["pages_domains"] + "/", TARGETS["newsletter_assets"] + "/")
     ))
     files: dict[str, FileIdentity] = {}
+    names: set[str] = set()
     for entry in entries:
         if (not isinstance(entry, dict) or set(entry) != ENTRY_KEYS
                 or any(not isinstance(entry[key], str) for key in ("name", "output_path", "sha256", "target"))
@@ -97,10 +100,16 @@ def expected_files(root: Path, commit: str) -> dict[str, FileIdentity]:
         path = manifest_output_path(entry, PRODUCER2_PUBLIC_JSON_FILES)
         if path is None or path.as_posix() in files:
             raise ValueError("Unapproved or duplicate committed export path")
+        if entry["name"] in names:
+            raise ValueError("Duplicate committed export name")
+        names.add(entry["name"])
         name = path.as_posix()
-        identity = identify(read(name))
+        content = read(name)
+        identity = identify(content)
         if identity.sha256 != entry["sha256"]:
             raise ValueError(f"Committed bytes differ from the manifest: {name}")
+        if errors := payload_errors(entry, content):
+            raise ValueError("; ".join(errors))
         files[name] = identity
     if required - files.keys():
         raise ValueError("The committed manifest omits required exports")

@@ -109,6 +109,18 @@ class LiveExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Committed bytes differ"):
             expected_files(self.root, self.record_commit())
 
+    def test_committed_reference_requires_unique_keys_and_correct_record_counts(self):
+        manifest = self.root / MANIFEST_PATH
+        original = manifest.read_text()
+        for invalid, cause in (
+            (original.replace('"files":', '"files": [], "files":', 1), "duplicate JSON key"),
+            (original.replace('"record_count": 1', '"record_count": 3', 1), "record_count mismatch"),
+        ):
+            with self.subTest(cause=cause):
+                manifest.write_text(invalid)
+                with self.assertRaisesRegex(ValueError, cause):
+                    expected_files(self.root, self.record_commit())
+
     def test_configured_transport_uses_proxy_and_direct_stays_separate(self):
         requests = []
         stale_origin = {**self.candidate, VERSION: b"{}"}

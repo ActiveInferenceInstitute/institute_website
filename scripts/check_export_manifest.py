@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from datetime import datetime
 from pathlib import Path, PurePosixPath
@@ -50,6 +51,56 @@ def manifest_output_path(entry: dict, content_names: tuple[str, ...]) -> PurePos
     return path
 
 
+def decode_export_json(content: bytes):
+    """Read only unambiguous UTF-8 JSON, including every nested member."""
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("duplicate JSON key")
+        return result
+
+    def finite(token):
+        number = float(token)
+        if not math.isfinite(number):
+            raise ValueError("non-finite JSON number")
+        return number
+
+    return json.loads(content.decode("utf-8"), object_pairs_hook=unique, parse_float=finite, parse_constant=finite)
+
+
+def payload_errors(entry: dict, content: bytes) -> list[str]:
+    """Check the same approved payload bytes for staging and Git readback."""
+    output = entry["output_path"]
+    target = entry["target"]
+    path = PurePosixPath(output)
+    if type(entry["record_count"]) is not int or entry["record_count"] < 0:
+        return [f"export manifest invalid record_count: {output}"]
+    errors = []
+    if target != "newsletter_assets":
+        payload = decode_export_json(content)
+        if not isinstance(payload, dict):
+            errors.append(f"export payload must be an object: {output}")
+            return errors
+        count = 1
+        for key in ("records", "nodes", "domains", "narratives", "videos", "projects"):
+            if key in payload:
+                if not isinstance(payload[key], list):
+                    errors.append(f"export payload {key} must be a list: {output}")
+                else:
+                    count = len(payload[key])
+                break
+        if entry["record_count"] != count:
+            errors.append(f"export manifest record_count mismatch: {output}")
+    else:
+        raster = content.startswith(RASTER_HEADERS[path.suffix])
+        raster = raster and (path.suffix != ".webp" or content[8:12] == b"WEBP")
+        if not raster:
+            errors.append(f"export manifest asset has an invalid raster signature: {output}")
+        if entry["record_count"] != 1:
+            errors.append(f"export asset record_count must be 1: {output}")
+    return errors
+
+
 def check_export_manifest(
     root: Path, content_names: tuple[str, ...], *, export_files: dict[str, bytes] | None = None,
 ) -> list[str]:
@@ -62,7 +113,7 @@ def check_export_manifest(
         return ["export manifest must not be a symlink"]
     try:
         manifest_bytes = manifest_path.read_bytes()
-        manifest = json.loads(manifest_bytes.decode("utf-8"))
+        manifest = decode_export_json(manifest_bytes)
     except (OSError, ValueError) as exc:
         return [f"export manifest could not be read: {exc}"]
     if not isinstance(manifest, dict) or set(manifest) != ROOT_KEYS:
@@ -101,6 +152,7 @@ def check_export_manifest(
             if target != "content":
                 required.add(str(path.relative_to(root)))
     seen: set[str] = set()
+    seen_names: set[str] = set()
     digests: list[str] = []
     for entry in entries:
         if not isinstance(entry, dict) or set(entry) != ENTRY_KEYS:
@@ -110,7 +162,6 @@ def check_export_manifest(
             errors.append("export manifest entry string fields have invalid types")
             continue
         output = entry["output_path"]
-        target = entry["target"]
         path = manifest_output_path(entry, content_names)
         if path is None:
             errors.append("export manifest contains an unapproved output path or name")
@@ -118,12 +169,12 @@ def check_export_manifest(
         if output in seen:
             errors.append(f"export manifest duplicate output: {output}")
         seen.add(output)
+        if entry["name"] in seen_names:
+            errors.append(f"export manifest duplicate name: {entry['name']}")
+        seen_names.add(entry["name"])
         destination = root / output
         if any(part.is_symlink() for part in (destination, *destination.parents)):
             errors.append(f"export manifest output uses a symlink: {output}")
-            continue
-        if type(entry["record_count"]) is not int or entry["record_count"] < 0:
-            errors.append(f"export manifest invalid record_count: {output}")
             continue
         if not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"]):
             errors.append(f"export manifest invalid sha256: {output}")
@@ -135,28 +186,7 @@ def check_export_manifest(
                 checked_files[output] = content
             if hashlib.sha256(content).hexdigest() != entry["sha256"]:
                 errors.append(f"export manifest sha256 mismatch: {output}")
-            if target != "newsletter_assets":
-                payload = json.loads(content)
-                if not isinstance(payload, dict):
-                    errors.append(f"export payload must be an object: {output}")
-                    continue
-                count = 1
-                for key in ("records", "nodes", "domains", "narratives", "videos", "projects"):
-                    if key in payload:
-                        if not isinstance(payload[key], list):
-                            errors.append(f"export payload {key} must be a list: {output}")
-                        else:
-                            count = len(payload[key])
-                        break
-                if entry["record_count"] != count:
-                    errors.append(f"export manifest record_count mismatch: {output}")
-            else:
-                raster = content.startswith(RASTER_HEADERS[path.suffix])
-                raster = raster and (path.suffix != ".webp" or content[8:12] == b"WEBP")
-                if not raster:
-                    errors.append(f"export manifest asset has an invalid raster signature: {output}")
-                if entry["record_count"] != 1:
-                    errors.append(f"export asset record_count must be 1: {output}")
+            errors.extend(payload_errors(entry, content))
         except (OSError, ValueError) as exc:
             errors.append(f"export manifest output cannot be read: {output}: {exc}")
     fingerprint = hashlib.sha256("\n".join(sorted(digests)).encode()).hexdigest()[:12]
