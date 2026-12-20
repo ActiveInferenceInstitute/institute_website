@@ -61,4 +61,4 @@ git add -A && git commit -m "feat: <describe change>"
 
 If `npm run check` fails, see [TROUBLESHOOTING.md](../operations/TROUBLESHOOTING.md). For task-specific
 runbooks (add a page, add a project, register a link, add a locale, edit redirects), use
-the `.claude/skills/institute-website/Workflows/` guides.
+the `.agents/skills/institute-website/Workflows/` guides.
