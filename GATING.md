@@ -80,6 +80,11 @@ numbers and explicit phone/tel contexts are blocked; unlabeled numeric
 identifiers are not classified as phone numbers solely by length.
 Denylist matching cannot infer the meaning of arbitrary innocuously named prose.
 
+Staging and release readback require unique artifact names and paths. Both
+check the payload record counts and media signatures. Every export JSON file
+must use UTF-8 with unique keys in each object and finite numbers, including
+nested values. Matching hashes alone cannot establish those properties.
+
 The [Pages artifact stager](scripts/stage_public_assets.py) includes every
 manifested export at its declared path. It verifies hashes and privacy on the
 bytes it stages. Unlisted source files stay outside the artifact.

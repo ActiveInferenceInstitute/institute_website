@@ -13,7 +13,7 @@ import re
 import shutil
 from pathlib import Path
 
-from check_export_manifest import MANIFEST_PATH, check_export_manifest
+from check_export_manifest import MANIFEST_PATH, check_export_manifest, decode_export_json
 from source_identity import website_source_fingerprint
 from sync_instituteos_public_data import PRODUCER2_PUBLIC_JSON_FILES, validate_public_prose_payload
 
@@ -28,7 +28,7 @@ def stage(root: Path, destination: Path, *, commit: str | None = None, run_url: 
         raise ValueError("Deployment commit and run URL must be supplied together")
     if commit is not None and (not re.fullmatch(r"[0-9a-f]{40}", commit) or not re.fullmatch(r"https://github\.com/ActiveInferenceInstitute/institute_website/actions/runs/[1-9][0-9]*", run_url or "")):
         raise ValueError("Deployment identity must name the exact public repository commit and Actions run")
-    version = json.loads((root / "version.json").read_text())
+    version = decode_export_json((root / "version.json").read_bytes())
     if version.get("website_source_fingerprint") != website_source_fingerprint(root):
         raise ValueError("Stale website build; rebuild and check before staging")
     export_files: dict[str, bytes] = {}
