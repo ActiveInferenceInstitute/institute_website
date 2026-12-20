@@ -236,6 +236,14 @@ I18N_PROVIDER=openai \
   I18N_API_KEY=$OPENROUTER_KEY \
   I18N_API_MODEL=anthropic/claude-3.5-sonnet \
   npm run i18n:translate -- --all
+
+# Anthropic's OpenAI-compatible endpoint (newer Claude models reject temperature below 1)
+I18N_PROVIDER=openai \
+  I18N_API_BASE=https://api.anthropic.com/v1/ \
+  I18N_API_KEY=$ANTHROPIC_API_KEY \
+  I18N_API_MODEL=claude-sonnet-5-5 \
+  I18N_API_OMIT_TEMPERATURE=1 \
+  npm run i18n:translate -- --all
 ```
 
 Configuration environment variables:
@@ -243,6 +251,9 @@ Configuration environment variables:
 - `I18N_API_BASE`: API endpoint (default `https://api.openai.com/v1`)
 - `I18N_API_KEY`: Required for hosted APIs
 - `I18N_API_MODEL`: Model identifier (default `gpt-4o-mini`)
+- `I18N_API_OMIT_TEMPERATURE`: set to `1` to leave `temperature` out of the request, for models that reject
+  `temperature: 0` (default: unset, requests send `temperature: 0`). Anthropic describes its OpenAI-compatible
+  endpoint as meant for testing and comparison rather than long-term production use.
 
 ### Translation Process
 
