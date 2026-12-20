@@ -125,6 +125,42 @@ class StageTests(unittest.TestCase):
             stage(self.root, out)
         self.assertFalse(out.exists())
 
+    def test_ambiguous_json_fails_before_staging_even_with_matching_hashes(self):
+        out = self.parent / "artifact"
+        for invalid in (
+            b'{"nested":{"title":"discarded sentinel","title":"public"}}',
+            b'{"n":NaN}', b'{"n":Infinity}', b'{"n":1e999}',
+        ):
+            with self.subTest(payload=invalid):
+                self.fingerprint = write_export(self.root, [
+                    (name, target, invalid if target == "pages_domains" else content)
+                    for name, target, content in self.files
+                ])
+                self.version()
+                with self.assertRaisesRegex(ValueError, "duplicate JSON key|non-finite") as error:
+                    stage(self.root, out)
+                self.assertNotIn("sentinel", str(error.exception))
+                self.assertFalse(out.exists())
+
+    def test_duplicate_manifest_keys_cannot_be_staged(self):
+        manifest = self.root / "data/export-manifest.json"
+        manifest.write_text(manifest.read_text().replace('"files":', '"files": [], "files":', 1))
+        self.version()
+        out = self.parent / "artifact"
+        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+            stage(self.root, out)
+        self.assertFalse(out.exists())
+
+    def test_duplicate_export_names_in_distinct_targets_are_rejected(self):
+        self.fingerprint = write_export(self.root, self.files + [
+            ("src/content/pages/domains/projects.json", "pages_domains", b"{}"),
+        ])
+        self.version()
+        out = self.parent / "artifact"
+        with self.assertRaisesRegex(ValueError, "duplicate name"):
+            stage(self.root, out)
+        self.assertFalse(out.exists())
+
     def test_malformed_release_identity_does_not_create_an_artifact(self):
         with self.assertRaises(ValueError):
             stage(self.root, self.parent / "artifact", commit="invalid", run_url="https://example.org/run")
