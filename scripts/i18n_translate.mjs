@@ -26,6 +26,10 @@
 //   I18N_PROVIDER=openai I18N_API_BASE=https://openrouter.ai/api/v1 \
 //     I18N_API_KEY=$OPENROUTER_KEY I18N_API_MODEL=anthropic/claude-3.5-sonnet \
 //     node scripts/i18n_translate.mjs --all
+//   # Anthropic's OpenAI-compatible endpoint (newer Claude models reject temperature 0):
+//   I18N_PROVIDER=openai I18N_API_BASE=https://api.anthropic.com/v1/ \
+//     I18N_API_KEY=$ANTHROPIC_API_KEY I18N_API_MODEL=claude-sonnet-5-5 \
+//     I18N_API_OMIT_TEMPERATURE=1 node scripts/i18n_translate.mjs --all
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,7 +44,8 @@ const LOCALES = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "i18n", "local
 //   "ollama" (default) — local model via Ollama. Free, private, no key.
 //   "openai"           — any OpenAI-compatible /chat/completions endpoint
 //                        (OpenAI, OpenRouter, Together, a local vLLM, …). Set
-//                        I18N_API_BASE, I18N_API_KEY, I18N_API_MODEL.
+//                        I18N_API_BASE, I18N_API_KEY, I18N_API_MODEL. Set
+//                        I18N_API_OMIT_TEMPERATURE=1 for models that reject temperature 0.
 // Both backends share the same prompt and output cleanup, so swapping providers
 // never changes catalog semantics. See docs/i18n.md for the hosted-API recipe.
 const PROVIDER = process.env.I18N_PROVIDER || "ollama";
@@ -48,6 +53,10 @@ const OLLAMA_URL = process.env.OLLAMA_URL || "http://localhost:11434";
 const API_BASE = process.env.I18N_API_BASE || "https://api.openai.com/v1";
 const API_KEY = process.env.I18N_API_KEY || "";
 const API_MODEL = process.env.I18N_API_MODEL || "gpt-4o-mini";
+// Some hosted models (for example Claude 4.7 and later on Anthropic's OpenAI-compatible
+// endpoint) reject any temperature below 1 with HTTP 400. Set I18N_API_OMIT_TEMPERATURE=1
+// to leave the field out of the request. Unset, requests keep sending temperature 0.
+const API_OMIT_TEMPERATURE = /^(1|true|yes)$/i.test(process.env.I18N_API_OMIT_TEMPERATURE || "");
 
 // Per-locale default Ollama model. qwen2.5 is notably stronger on CJK scripts;
 // gemma3 is a solid multilingual generalist for everything else. Override with
@@ -350,7 +359,7 @@ async function openaiTranslate(text, languageName, model, strict = false) {
   }
   const body = JSON.stringify({
     model,
-    temperature: 0,
+    ...(API_OMIT_TEMPERATURE ? {} : { temperature: 0 }),
     max_tokens: strict ? 2048 : 512,
     messages: [
       { role: "system", content: systemPrompt(languageName, text) },

@@ -111,6 +111,12 @@ test("strict CLI rejects real HTTP failures and truncated/empty responses withou
   await hosted();
   assert.equal(JSON.parse(await fs.readFile(catalogPath, "utf8"))["Current page"], "Aktuelle Seite");
   assert.equal(requests.at(-1).max_tokens, 2048);
+  assert.equal(requests.at(-1).temperature, 0);
+  await fs.writeFile(path.join(root, "src/content/i18n/_strings.json"), JSON.stringify(["Second current page"]));
+  response = { status: 200, body: { choices: [{ finish_reason: "stop", message: { content: "Zweite aktuelle Seite" } }] } };
+  await promisify(execFile)(process.execPath, [path.join(root, "scripts/i18n_translate.mjs"), "--locale", "de", "--strict"], { env: { ...hostedEnv, I18N_API_OMIT_TEMPERATURE: "1" } });
+  assert.equal(JSON.parse(await fs.readFile(catalogPath, "utf8"))["Second current page"], "Zweite aktuelle Seite");
+  assert.equal("temperature" in requests.at(-1), false);
   const sentences = "First sentence.  Second sentence.";
   await fs.writeFile(path.join(root, "src/content/i18n/_strings.json"), JSON.stringify([sentences]));
   response = { status: 200, segmentTranslations: { "First sentence.": "Erster Satz.", "Second sentence.": "Zweiter Satz." } };
