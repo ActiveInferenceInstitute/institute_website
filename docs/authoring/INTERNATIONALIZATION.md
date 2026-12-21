@@ -16,9 +16,19 @@ body is absent from the last extraction. Each locale groups landing pages
 and details separately. `different` means the lookup differs from English,
 `identical` means the catalog explicitly repeats English and `fallback`
 identifies missing, empty or filtered entries. Review the route and heading
-for each fallback. This measures text coverage only. For generated video
-and newsletter detail routes and their canonical policy, use the
-[archive inventory](../operations/INDEXING_FOLLOWUP.md#offline-archive-review).
+for each fallback. This measures text coverage only. Check generated routes
+against the [localized archive policy](../operations/INDEXING_FOLLOWUP.md#localized-archive-policy).
+
+The 21 December 2026 audit found 15 English fallbacks among 2,673 curated
+section bodies. These text gaps do not change which URL is canonical.
+
+- The October paragraph in the [2026 report](../../src/content/pages/institute/2026.json)
+  changed. The extracted keys and all 11 non-English catalogs still contain
+  the earlier wording and lack the revised key. Review the new text before
+  reusing any translation.
+- Four translations added placeholders absent from the English source.
+  They cover January in Chinese and Korean, May in Korean (all in the 2026
+  report), and the Survival and Flourishing Fund grant on `/pt/projects/aicacp/`.
 
 During a build, `tr()` falls back to the English source for any translation
 whose interpolation slots differ in name or multiplicity. Their order may
@@ -32,7 +42,7 @@ the source catalog, then rebuild and check the generated pages.
 
 The institute_website is a fully multilingual static site built at compile time. English is the canonical source; every other language is pre-rendered at build time into its own URL subtree (`/<code>/…`), with a language switcher on every page. This design ensures:
 
-- **Proper SEO**: Full `hreflang` alternates, `<html lang>` attributes per locale, correct canonical URLs
+- **Language metadata** includes `<html lang>`, canonical URLs and `hreflang` links for eligible pages.
 - **Instant, offline-ready**: No runtime translation or API calls (CSP forbids `connect-src` entirely)
 - **Reviewable translations**: All translation catalogs are committed JSON, reviewable in pull requests
 - **Deterministic builds**: The build process is pure—no model runs during `npm run build`
@@ -446,34 +456,16 @@ Non-default locales: `/<code>/<path>/`
 
 ### Sitemap & SEO
 
-The sitemap (`sitemap.xml`) includes one entry per routed page **per locale**:
-
-```xml
-<urlset>
-  <url>
-    <loc>https://activeinference.org/</loc>
-    <priority>1.0</priority>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://activeinference.org/es/</loc>
-    …
-  </url>
-  <url>
-    <loc>https://activeinference.org/about/</loc>
-    …
-  </url>
-  <url>
-    <loc>https://activeinference.org/es/about/</loc>
-    …
-  </url>
-  …
-</urlset>
-```
+The [build](../../src/build.mjs) writes one English `<loc>` per included
+route in `sitemap.xml`. For example, the `/video/` entry lists `/es/video/`
+as an `xhtml:link` alternate. Video and newsletter detail entries list only
+the English URL. The language switcher still links to the localized routes.
 
 ### Per-Page Alternate Links
 
-Each page's `<head>` includes `hreflang` alternates for all locales, plus `x-default`:
+Pages that advertise translations include all locales and `x-default` in
+the `<head>`. The [renderer](../../src/render/layout.mjs) omits these links
+on video and newsletter details, including the English originals.
 
 ```html
 <link rel="alternate" hreflang="en" href="https://…/about/">
