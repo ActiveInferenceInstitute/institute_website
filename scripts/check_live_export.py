@@ -141,17 +141,22 @@ def fetch(
         raise ValueError("response exceeds committed size")
     if completed.returncode == 7:
         raise ValueError("connection could not be established")
+    if completed.returncode == 28:
+        raise TimeoutError("request deadline exceeded")
     if completed.returncode or not marker or status != b"200":
         raise ValueError("incomplete HTTP 200 read")
     return identify(body)
 
 
 def verify(
-    root: Path, commit: str, timeout: int, *, site: str = SITE, transport: Transport = "direct"
+    root: Path, commit: str, timeout: int, *, site: str = SITE, transport: Transport = "direct",
+    request_timeout: int = 15,
 ) -> dict:
     """Return a JSON-ready receipt. A pass requires an exact match for every file."""
     if transport not in ("direct", "configured"):
         raise ValueError("Unsupported readback transport")
+    if not 1 <= request_timeout <= 180:
+        raise ValueError("The request timeout must be between 1 and 180 seconds")
     files = expected_files(root, commit)
     deadline = monotonic() + timeout
 
@@ -161,9 +166,9 @@ def verify(
             return path, "network deadline exceeded"
         expected = files[path]
         try:
-            observed = fetch(site, path, commit, expected.size, min(remaining, 15), transport=transport)
-        except subprocess.TimeoutExpired:
-            return path, "network deadline exceeded"
+            observed = fetch(site, path, commit, expected.size, min(remaining, request_timeout), transport=transport)
+        except (subprocess.TimeoutExpired, TimeoutError):
+            return path, "network deadline exceeded" if monotonic() >= deadline else "request deadline exceeded"
         except (OSError, ValueError) as error:
             return path, str(error)
         return None if observed == expected else (path, "bytes differ from the reviewed commit")
@@ -179,6 +184,8 @@ def verify(
         "schema": 1,
         "site": site,
         "transport": transport,
+        "network_timeout_seconds": timeout,
+        "request_timeout_seconds": request_timeout,
         "artifact_scope": "site-release-artifacts",
         "commit": commit,
         "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -192,6 +199,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", required=True, help="Full Git SHA of the reviewed website build")
     parser.add_argument("--timeout", type=int, default=90, help="Shared network deadline in seconds")
+    parser.add_argument("--request-timeout", type=int, default=15,
+                        help="Per-file deadline in seconds, capped by the remaining shared deadline (default: 15)")
     parser.add_argument(
         "--transport", choices=("direct", "configured"), default="direct",
         help="Use direct HTTPS or the network environment's configured HTTPS route (default: direct)",
@@ -200,7 +209,8 @@ def main() -> int:
     if not 1 <= args.timeout <= 180:
         parser.error("--timeout must be between 1 and 180 seconds")
     try:
-        receipt = verify(Path(__file__).resolve().parents[1], args.commit, args.timeout, transport=args.transport)
+        receipt = verify(Path(__file__).resolve().parents[1], args.commit, args.timeout,
+                         transport=args.transport, request_timeout=args.request_timeout)
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Cannot bind the reviewed release: {error}\n")
     print(json.dumps(receipt, indent=2, sort_keys=True))

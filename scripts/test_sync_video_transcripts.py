@@ -59,6 +59,8 @@ class TranscriptProjectionTest(unittest.TestCase):
             f"https://youtube.com.example.test/watch?v={VIDEO_ID}",
             f"https://www.youtube.com/playlist?v={VIDEO_ID}",
             f"https://www.youtube.com/watch?v={VIDEO_ID}&v=anothervid1",
+            f"https://www.youtube.com/watch?v={VIDEO_ID}&v=",
+            f"https://www.youtube.com/watch?v&v={VIDEO_ID}",
             "https://www.youtube.com/watch?v=short",
         ):
             with self.subTest(url=url):
@@ -102,6 +104,19 @@ class TranscriptProjectionTest(unittest.TestCase):
         record.write_text(json.dumps(payload))
         self.assertEqual(self.run_projection("--check"), 1)
         self.assertEqual(json.loads(record.read_text()), payload)
+
+    def test_publication_requires_an_unambiguous_https_watch_url(self):
+        pair = {
+            "youtubeId": VIDEO_ID,
+            "uploadDate": "2024-04-06T12:30:00Z",
+            "thumbnailUrl": f"https://i.ytimg.com/vi/{VIDEO_ID}/hqdefault.jpg",
+        }
+        # Older HTTP links can still identify a transcript without qualifying for markup.
+        legacy = f"http://youtu.be/{VIDEO_ID}"
+        self.assertEqual(sync.extract_youtube_id(legacy), VIDEO_ID)
+        for url in (legacy, URL + "&v=", URL + "&v", URL + "&%76="):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                sync.publication_evidence({**self.video, "youtubeUrl": url, "youtubePublication": pair})
 
     def test_rejects_partial_mismatched_or_invented_publication_fields(self):
         pair = {
