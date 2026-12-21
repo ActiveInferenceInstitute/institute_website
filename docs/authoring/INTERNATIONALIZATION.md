@@ -236,6 +236,14 @@ I18N_PROVIDER=openai \
   I18N_API_KEY=$OPENROUTER_KEY \
   I18N_API_MODEL=anthropic/claude-3.5-sonnet \
   npm run i18n:translate -- --all
+
+# Anthropic's OpenAI-compatible endpoint (newer Claude models reject temperature below 1)
+I18N_PROVIDER=openai \
+  I18N_API_BASE=https://api.anthropic.com/v1/ \
+  I18N_API_KEY=$ANTHROPIC_API_KEY \
+  I18N_API_MODEL="${ANTHROPIC_MODEL:?Choose a Claude model available to your account}" \
+  I18N_API_OMIT_TEMPERATURE=1 \
+  npm run i18n:translate -- --all
 ```
 
 Configuration environment variables:
@@ -243,6 +251,9 @@ Configuration environment variables:
 - `I18N_API_BASE`: API endpoint (default `https://api.openai.com/v1`)
 - `I18N_API_KEY`: Required for hosted APIs
 - `I18N_API_MODEL`: Model identifier (default `gpt-4o-mini`)
+- `I18N_API_OMIT_TEMPERATURE` applies only to hosted requests. Set it to `1`, `true` or `yes`
+  (case-insensitive) to omit the field. Unset it or use `0` to send the default `temperature: 0`.
+  Local Ollama requests always keep their temperature setting.
 
 ### Translation Process
 

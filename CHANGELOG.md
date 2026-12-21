@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Translation script: add `I18N_API_OMIT_TEMPERATURE=1` so hosted models that reject
+  `temperature: 0` (newer Claude models on Anthropic's OpenAI-compatible endpoint) can be
+  used. Default behaviour is unchanged. Covered by the offline translator test and the
+  hosted-API recipe in the internationalization guide.
+
 - Label Board and Scientific Advisory Board profile cards as directory selections
   across all locales. Link to dated appointments from both directories. Compare
   the annual advisory list across sources and rendered locales in the offline
