@@ -410,7 +410,7 @@ If the upstream design system adds new tokens or changes:
 
 ## Version & Provenance
 
-- **Current Version:** v4.0.0 (from `package.json`; re-check at each release per [`../RELEASING.md`](../../RELEASING.md))
+- **Current Version:** the `version` field in [`package.json`](../../package.json); see [`RELEASING.md`](../../RELEASING.md) for the release process
 - **Export Fingerprint:** Recorded in `data/export-manifest.json` (public data snapshot)
 - **Deploy:** Committed to `main` and served by GitHub Pages from the repo root
 - **Design-System Source:** Upstream `@instituteos/design-system` (byte-pinned via `check:design-system`)
