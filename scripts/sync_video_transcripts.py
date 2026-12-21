@@ -56,7 +56,8 @@ def extract_youtube_id(url: str) -> str | None:
     ):
         candidate = parts[1]
     elif parsed.hostname in YOUTUBE_HOSTS and parts == ["watch"]:
-        ids = parse_qs(parsed.query).get("v", [])
+        # Count blank parameters too, as URLSearchParams.getAll does in the renderer.
+        ids = parse_qs(parsed.query, keep_blank_values=True).get("v", [])
         candidate = ids[0] if len(ids) == 1 else ""
     else:
         return None
@@ -75,6 +76,7 @@ def publication_evidence(video: dict) -> dict | None:
     youtube_id = extract_youtube_id(video.get("youtubeUrl", ""))
     if (
         not youtube_id
+        or urlsplit(video["youtubeUrl"]).scheme != "https"
         or not isinstance(evidence, dict)
         or evidence.keys() != {"youtubeId", "uploadDate", "thumbnailUrl"}
         or evidence["youtubeId"] != youtube_id

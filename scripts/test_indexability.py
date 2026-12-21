@@ -74,6 +74,11 @@ class IndexabilityTests(unittest.TestCase):
         video["youtubePublication"] = publication
         self.write(registry, json.dumps({"videos": [video]}))
         self.assertEqual(check([{"@graph": [node]}]), [])
+        for url in ("http://youtu.be/synthetic01", "https://www.youtube.com/watch?v=synthetic01&v="):
+            with self.subTest(url=url):
+                self.write(registry, json.dumps({"videos": [{**video, "youtubeUrl": url}]}))
+                self.assertTrue(check({**node, "url": url}))
+        self.write(registry, json.dumps({"videos": [video]}))
         for invalid in (
             {"@type": "VideoObject"},
             {"@type": "schema:VideoObject"},

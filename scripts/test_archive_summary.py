@@ -95,6 +95,29 @@ class ArchiveSummaryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             archive_summary(self.root, self.result)
 
+    def test_publisher_review_groups_ids_without_copying_evidence_or_guessing_urls(self):
+        pair = {
+            "youtubeId": "abcdefghijk", "uploadDate": "2025-07-01T08:00:00Z",
+            "thumbnailUrl": "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
+        }
+        rows = [
+            self.video, {"id": "other", "youtubeUrl": "https://youtu.be/abcdefghijk", "youtubePublication": pair},
+            {"id": "solo", "youtubeUrl": "https://youtu.be/synthetic01"}, {"id": "absent"},
+            {"id": "empty", "youtubeUrl": ""}, {"id": "long", "youtubeUrl": "https://youtu.be/abcdefghijkl"},
+            {"id": "ambiguous", "youtubeUrl": self.video["youtubeUrl"] + "&v="},
+        ]
+        path = "src/content/instituteos/videos.json"
+        for order in (rows, list(reversed(rows))):
+            self.write(path, {"videos": order})
+            report = archive_summary(self.root, self.result)["video"]
+            self.assertEqual(report["records"], 7)
+            self.assertEqual(report["publication_pairs"], 1)
+            self.assertEqual(report["identity"], {
+                "matched_records": 3, "distinct_ids": 2,
+                "shared_ids": {"abcdefghijk": ["other", "session"]},
+                "missing_url": ["absent", "empty"], "unsupported_url": ["ambiguous", "long"],
+            })
+
     def test_duplicate_or_invalid_newsletter_routes_do_not_count_as_evidence(self):
         for route in ("september", "../outside"):
             with self.subTest(route=route):

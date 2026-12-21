@@ -3,7 +3,7 @@ import { createServer } from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { browserSession } from "./browser_session.mjs";
+import { browserSession, documentReadyTimeout } from "./browser_session.mjs";
 import { measureAccentContrast } from "./accent_contrast.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -29,7 +29,7 @@ const tabletOnly = process.argv.includes("--tablet");
 const archiveOnly = process.argv.includes("--archive");
 const governanceOnly = process.argv.includes("--governance");
 const focused = quick || controlsOnly || zoomOnly || tabletOnly || archiveOnly || governanceOnly;
-const boardNames = [
+const boardDirectoryNames = [
   "Alexander Sabine", "Alianna J. Maren", "Ana Magdalena Hurtado", "Ann Stapleton",
   "Austin Cook", "Daniel Friedman", "Edward Ober", "Ellynne Dec", "V. Bleu Knight", "Vladimir Baulin",
 ];
@@ -54,12 +54,18 @@ await new Promise(done => server.listen(0, "127.0.0.1", done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 const receipts = [];
 const pause = ms => new Promise(done => setTimeout(done, ms));
-async function settle(evaluate) {
-  for (let n = 0; n < 100; n++) {
-    if (await evaluate('document.readyState === "complete"')) return;
-    await pause(50);
-  }
-  throw new Error("Page did not finish loading");
+async function settle(evaluate, path, width) {
+  const timeoutMs = documentReadyTimeout(path);
+  const started = performance.now();
+  let readyState;
+  do {
+    readyState = await evaluate("document.readyState");
+    const elapsed = performance.now() - started;
+    if (elapsed >= timeoutMs) break;
+    if (readyState === "complete") return { elapsedMs: Math.round(elapsed), timeoutMs };
+    await pause(Math.min(50, timeoutMs - elapsed));
+  } while (performance.now() - started < timeoutMs);
+  throw new Error(`Page did not finish loading at ${path} (${width}px, ${timeoutMs}ms, readyState=${readyState})`);
 }
 const observe = `window.__auditShifts=[];window.__auditLcp=null;new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__auditShifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>s.node?.id||s.node?.tagName)})}).observe({type:'layout-shift',buffered:true});new PerformanceObserver(list=>{window.__auditLcp=list.getEntries().at(-1)?.startTime}).observe({type:'largest-contentful-paint',buffered:true});`;
 async function browse(path, width, extra = {}) {
@@ -67,10 +73,12 @@ async function browse(path, width, extra = {}) {
     await command("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: extra.pixelRatio || 1, mobile: extra.desktop ? false : width < 768 });
     if (extra.noJs) await command("Emulation.setScriptExecutionDisabled", { value: true });
     await command("Page.addScriptToEvaluateOnNewDocument", { source: observe });
-    await command("Page.navigate", { url: origin + path }); await settle(evaluate);
+    await command("Page.navigate", { url: origin + path });
+    const documentReady = await settle(evaluate, path, width);
     await evaluate("document.fonts.ready.then(()=>true)"); await pause(extra.performance ? 900 : 100);
     if(extra.pageScale)await command("Emulation.setPageScaleFactor",{pageScaleFactor:extra.pageScale});
     const state = await evaluate(`(()=>{const s=document.querySelector('.build-stamp');return {url:location.href,width:innerWidth,scroll:document.documentElement.scrollWidth,title:document.title,shifts:window.__auditShifts||[],fontStatus:document.fonts.status,stamp:s?{color:getComputedStyle(s).color,opacity:getComputedStyle(s).opacity,background:getComputedStyle(document.body).backgroundColor}:null,controls:[...document.querySelectorAll('button,input,select')].map(e=>({tag:e.tagName,type:e.type||'',id:e.id,label:e.getAttribute('aria-label')||e.textContent.trim().slice(0,80)}))}})()`);
+    state.documentReady = documentReady;
     assert.equal(state.width, width, "Requested viewport was not applied");
     state.headerHeight=await evaluate("document.querySelector('.site-header')?.getBoundingClientRect().height||0");
     // No-JS navigation deliberately exposes its links instead of a dead toggle.
@@ -215,11 +223,11 @@ async function browse(path, width, extra = {}) {
     if (extra.issueNavigation) {
       const base = extra.issueNavigation.prefix;
       const older = await evaluate("document.querySelector('.newsletter-pager a[rel=prev]').href");
-      await command("Page.navigate",{url:older});await settle(evaluate);
+      await command("Page.navigate",{url:older});await settle(evaluate, new URL(older).pathname, width);
       const olderPath = await evaluate("location.pathname");
       assert.equal(olderPath,base+"newsletter/"+extra.issueNavigation.older+"/");
       const newer = await evaluate("document.querySelector('.newsletter-pager a[rel=next]').href");
-      await command("Page.navigate",{url:newer});await settle(evaluate);
+      await command("Page.navigate",{url:newer});await settle(evaluate, new URL(newer).pathname, width);
       const returned = await evaluate("location.pathname");
       assert.equal(returned,base+"newsletter/"+extra.issueNavigation.current+"/");
       state.issueNavigation={olderPath,returned};
@@ -234,8 +242,13 @@ async function browse(path, width, extra = {}) {
     }
     if (extra.governance) {
       assert.match(state.title, /Board of Directors/);
-      const activeBoard = await evaluate(`[...document.querySelectorAll('#current-members .roster-member > a:first-child')].map(link=>link.textContent.trim())`);
-      assert.deepEqual(activeBoard, boardNames, "Board roster contains missing, former, or extra directors");
+      const profiles = await evaluate(`[...document.querySelectorAll('#current-members .roster-member > a:first-child')].map(link=>link.textContent.trim())`);
+      assert.deepEqual(profiles, boardDirectoryNames, "Board directory profiles changed");
+      const article = await evaluate(`document.querySelector('#directors').innerText`);
+      assert.match(article, /1 January 2027/);
+      assert.match(article, /31 December 2026/);
+      assert.match(article, /ex officio, non-voting/);
+      assert.equal(await evaluate(`document.querySelector('#current-members a[href$="#board-of-directors"]').pathname`), "/structure/");
       const bylawsUrl = await evaluate(`new URL(document.querySelector('#current-members a[href$="#policy-bylaws"]').href).pathname`);
       assert.equal(bylawsUrl, "/knowledge/");
       await evaluate(`document.querySelector('#current-members a[href$="#policy-bylaws"]').focus()`);
@@ -260,7 +273,7 @@ async function browse(path, width, extra = {}) {
       assert.equal(accepted.version, "1.1");
       assert.equal(accepted.allAccepted, true, "Draft or private policy appeared in the public table");
       assert.equal(accepted.unsafeLink, false, "Policy metadata unexpectedly offers a private or unreviewed file");
-      state.governance = { directors: activeBoard.length, ...accepted };
+      state.governance = { directoryProfiles: profiles.length, datedArticle: "#directors", ...accepted };
     }
     state.errors = events.filter(e=>e.method === "Runtime.exceptionThrown").map(e=>e.params.exceptionDetails);
     state.consoleErrors=events.filter(e=>e.method==='Runtime.consoleAPICalled'&&e.params.type==='error').map(e=>e.params.args.map(a=>a.value||a.description).join(' '));
@@ -322,7 +335,7 @@ try {
     assert.equal(simulations.length,12);
     for (const path of simulations) for (const width of [390,1440]) await browse(path,width,{exercise:true});
   }
-  await writeFile(resolve(output,"browser-receipts.json"),JSON.stringify({baseline,scope:governanceOnly?"Board roster, keyboard and accepted public Bylaws":archiveOnly?"Newsletter filters, URL state, year summary and no-JS rendering":tabletOnly?"Measured 768 px English and Arabic responsive navigation":zoomOnly?"Measured 200/400% pinch scale and desktop reflow-equivalent widths; not desktop browser UI zoom":controlsOnly?"Targeted real-browser control groups":quick?"Targeted real-browser disclosure/contrast/audio acceptance":"Local real Chrome; six controlled cold font stress runs; no Google indexing or field performance claim",receipts},null,2));
+  await writeFile(resolve(output,"browser-receipts.json"),JSON.stringify({baseline,scope:governanceOnly?"Board appointments, directory profiles, keyboard and accepted public Bylaws":archiveOnly?"Newsletter filters, URL state, year summary and no-JS rendering":tabletOnly?"Measured 768 px English and Arabic responsive navigation":zoomOnly?"Measured 200/400% pinch scale and desktop reflow-equivalent widths; not desktop browser UI zoom":controlsOnly?"Targeted real-browser control groups":quick?"Targeted real-browser disclosure/contrast/audio acceptance":"Local real Chrome; six controlled cold font stress runs; no Google indexing or field performance claim",receipts},null,2));
   console.log(`Verified ${receipts.length} real-browser scenarios; evidence ${output}`);
 } catch(error) {
   await writeFile(resolve(output,"browser-partial.json"),JSON.stringify({error:error.message,receipts},null,2));

@@ -5,6 +5,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Let the live release checker spend longer on individual files within its
+  shared deadline. Keep both default timeouts and both anchor checks.
+- Report overlapping YouTube IDs and unresolved watch URLs in the archive
+  audit. Reject publication evidence for HTTP links or ambiguous watch IDs.
+- Include reviewed governance copy in translation audits and report which
+  curated archive sections fall back to English with `--archives`.
+- Check Board appointments and past advisory cohorts across all locales.
+  Count directory profiles separately in browser reports.
+- Record document readiness in browser checks. Give standalone simulation
+  files up to 15 seconds to finish loading their resources.
+
 - Translation script: add `I18N_API_OMIT_TEMPERATURE=1` so hosted models that reject
   `temperature: 0` (newer Claude models on Anthropic's OpenAI-compatible endpoint) can be
   used. Default behaviour is unchanged. Covered by the offline translator test and the

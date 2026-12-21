@@ -26,7 +26,7 @@ function person(id, name, roles, fields = {}) {
   return { id, name, roles, active: true, website: "", ...fields };
 }
 
-test("the current board excludes historical aliases, inactive people and role slots", () => {
+test("the Board directory excludes historical aliases, inactive people and role slots", () => {
   siteData.instituteos.entities.people = [
     person("current-board", "Current Board Person", ["Board of Directors"], { title: "Curated Public Title" }),
     person("former-director", "Former Director Person", ["Director"]),
@@ -77,6 +77,27 @@ test("profile subsets link to dated appointments without asserting a current cou
     assert.ok(html.includes(`href="../#${slug}"`));
     assert.doesNotMatch(html, /Current Board of Directors|Current Scientific Advisory Board|\d+ current member/);
   }
+});
+
+test("adding a past advisory cohort preserves earlier years and keeps directory roles separate", () => {
+  siteData.instituteos.entities.people = [
+    person("profile", "Directory Profile", ["SAB membership"]),
+    person("past", "Past Advisor", []),
+  ];
+  const history = siteData.instituteos.sabCohorts.cohorts;
+  const render = () => instituteosFeatureSections({ slug: "scientific-advisory-board" }, "structure/scientific-advisory-board");
+  history.push({ year: 2040, members: [{ name: "Past Advisor", entityId: "past" }, { name: "Earlier Advisor" }] });
+  const [directory, old] = render().split('id="past-cohorts"');
+  history.unshift({ year: 2041, members: [{ name: "Past Advisor", entityId: "past" }, { name: "Later Advisor" }] });
+  const [updated, archive] = render().split('id="past-cohorts"');
+  assert.equal(updated, directory);
+  assert.match(directory, /Directory Profile/);
+  assert.doesNotMatch(directory, /Past Advisor|Earlier Advisor|Later Advisor/);
+  assert.doesNotMatch(archive, /Directory Profile/);
+  assert.deepEqual(archive.match(/id="sab-\d{4}"/g), ['id="sab-2041"', 'id="sab-2040"']);
+  assert.equal(archive.slice(archive.indexOf('id="sab-2040"')), old.slice(old.indexOf('id="sab-2040"')));
+  assert.equal(archive.match(/#member-past">Past Advisor/g).length, 2);
+  assert.equal(archive.match(/Later Advisor/g).length, 1);
 });
 
 test("the fellowship section links explicitly associated projects within the active locale", () => {

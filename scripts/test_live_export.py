@@ -7,22 +7,25 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
-from threading import Thread
+from threading import Event, Thread
 import unittest
 from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 
-from check_live_export import BOARD, MANIFEST_PATH, VERSION, expected_files, verify
+from check_live_export import BOARD, MANIFEST_PATH, VERSION, expected_files, fetch, verify
 from test_stage_public_assets import sample_exports, write_export
 
 
 @contextmanager
-def serve(files, request_urls=None):
+def serve(files, request_urls=None, *, hold_version=None):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if request_urls is not None:
                 request_urls.append(self.path)
             route = unquote(urlsplit(self.path).path.lstrip("/"))
+            if route == VERSION and hold_version is not None:
+                hold_version.wait(timeout=5)
+                return
             if route not in files:
                 self.send_error(404)
                 return
@@ -103,6 +106,40 @@ class LiveExportTests(unittest.TestCase):
             {"path": "data/projects.json", "reason": "HTTP 404"},
             {"path": BOARD, "reason": "bytes differ from the reviewed commit"},
         ])
+
+    def test_slow_link_budget_preserves_shared_deadline_and_anchor_reads(self):
+        with serve(self.candidate) as site:
+            for options, limit in (({}, 15), ({"request_timeout": 60}, 60), ({"request_timeout": 180}, 90)):
+                with self.subTest(options=options), patch("check_live_export.fetch", wraps=fetch) as calls:
+                    receipt = verify(self.root, self.commit, 90, site=site, **options)
+                    self.assertEqual(receipt["status"], "verified")
+                    self.assertEqual(receipt["request_timeout_seconds"], options.get("request_timeout", 15))
+                    paths = [call.args[1] for call in calls.call_args_list]
+                    self.assertEqual(paths[:2], [VERSION, MANIFEST_PATH])
+                    self.assertEqual(paths[-2:], paths[:2])
+                    self.assertEqual(set(paths), self.candidate.keys())
+                    budgets = [call.args[4] for call in calls.call_args_list]
+                    self.assertTrue(all(0 < seconds <= limit for seconds in budgets))
+                    if limit < 90:
+                        self.assertEqual(budgets[0], limit)
+                    else:
+                        self.assertLess(budgets[-1], budgets[0])
+
+    def test_invalid_per_request_budgets_are_rejected_before_network_access(self):
+        for seconds in (0, -1, 181):
+            with self.subTest(seconds=seconds), self.assertRaisesRegex(ValueError, "request timeout"):
+                verify(self.root, self.commit, 90, site="http://127.0.0.1:1", request_timeout=seconds)
+
+    def test_request_timeout_rejects_an_incomplete_anchor_before_payload_reads(self):
+        requests, release = [], Event()
+        with serve(self.candidate, requests, hold_version=release) as site:
+            try:
+                receipt = verify(self.root, self.commit, 10, site=site, request_timeout=1)
+            finally:
+                release.set()
+        self.assertEqual(receipt["status"], "unverified")
+        self.assertEqual(receipt["failures"], [{"path": VERSION, "reason": "request deadline exceeded"}])
+        self.assertEqual([urlsplit(url).path for url in requests], ["/" + VERSION, "/" + MANIFEST_PATH])
 
     def test_changed_git_payload_cannot_be_used_as_reference(self):
         (self.root / "data/projects.json").write_bytes(b"{}")
