@@ -36,6 +36,10 @@ Redirects remain visible in the page totals and cannot satisfy registry
 coverage. Gaps are observations for review. The optional report does not
 change which routes are built, translated or retained.
 
+- `archives.video.identity` groups public records by the YouTube ID parsed
+  from each URL. Check `missing_url` and `unsupported_url` against the
+  publisher's records. Review each local record in `shared_ids` separately
+  before projecting evidence. A match alone cannot confirm publication.
 - `archives.video.publication_pairs` counts public records containing an
   admitted upload timestamp and thumbnail for the same video ID. Compare
   that record count with `pages_with_video_object`, which counts rendered
@@ -104,6 +108,8 @@ cannot verify the publisher's timestamp or thumbnail availability.
 The renderer adds a video description to the existing JSON-LD graph only
 when the registry and transcript projection agree on the reviewed fields,
 the session has a title and the HTTPS watch link identifies that video.
+The transcript checker rejects publication evidence on HTTP links and
+on watch URLs with repeated video parameters, including blank duplicates.
 The graph uses the public watch URL. The watch link remains prominent in
 the page header. The site embeds no player and supplies no direct media URL.
 The archive retains its English canonical across locales.

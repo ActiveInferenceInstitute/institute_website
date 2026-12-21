@@ -98,6 +98,12 @@ the build, full check, browser check and committed-output parity. Other runtime
 combinations run lint and fast checks, and `gnn-conformance` uses an isolated
 parser environment.
 
+The interaction audit waits up to five seconds for ordinary pages to reach
+`document.readyState === "complete"`. Standalone simulation HTML files can
+load their own web fonts and have a 15-second limit. The browser receipt
+records the wait and deadline. A timeout identifies the route, viewport
+and last observed state. The same control and layout assertions still run.
+
 The website uses branch publishing. The optional
 [`pages-manual.yml`](../.github/workflows/pages-manual.yml) workflow has a
 separate main-only deployment job and requires the reusable checks before that

@@ -115,6 +115,13 @@ files through the runner's configured HTTPS route, pass `--transport configured`
 and save that receipt independently. A direct-network acceptance step requires
 a verified receipt labeled `direct`.
 
+Each file has a 15-second request limit within a shared 90-second network
+deadline. For slow transfers of large newsletter images, pass
+`--request-timeout 90 --timeout 180` to the same command. Both limits are
+in seconds and capped at 180. The receipt records both settings. A longer
+request still ends at the shared deadline. Keep each run intact, including
+its opening and closing anchor checks. Never combine partial runs.
+
 ## Research identity and links
 
 Citation metadata comes from the canonical bibliography. Paper links reference

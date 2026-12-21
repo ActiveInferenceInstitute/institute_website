@@ -73,9 +73,11 @@ git diff --check
 test -z "$(git status --porcelain)"
 ```
 
-The focused tests compare the annual advisor list on both pages across
-[all configured locales](../../src/i18n/locales.json) and exercise the role
-filters. Also review translated term dates, voting status, historical labels
+The focused tests compare the dated Board and advisor articles across
+[all configured locales](../../src/i18n/locales.json), match past cohorts
+to the public export and exercise the directory role filters. A synthetic
+rollover checks that adding a cohort preserves previous years. It supplies
+no new appointments. Review translated term dates, voting status, historical labels
 and links in context. Check changed external destinations with the
 [live source verifier](../../GATING.md#checking-just-the-sources-in-a-content-change).
 Record any unverified result. Recheck a changed candidate before merging.

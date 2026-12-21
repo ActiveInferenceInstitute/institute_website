@@ -58,6 +58,8 @@ test("neither an archive date nor a stale projection can establish publication",
   assert.deepEqual(render(record, { ...record, youtubePublication: { ...publication, uploadDate: "2024-03-01T00:00:00Z" } }), []);
   assert.deepEqual(render({ ...record, youtubeUrl: "https://youtu.be/synthetic02" }), []);
   assert.deepEqual(render({ ...record, youtubeUrl: "https://www.youtube.com/watch?v=synthetic01&v=synthetic02" }), []);
+  assert.deepEqual(render({ ...record, youtubeUrl: "https://www.youtube.com/watch?v=synthetic01&v=" }), []);
+  assert.deepEqual(render({ ...record, youtubeUrl: "http://youtu.be/synthetic01" }), []);
   assert.deepEqual(render({ ...record, title: " " }), []);
 });
 

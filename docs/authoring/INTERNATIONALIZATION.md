@@ -9,6 +9,17 @@ and obsolete keys, placeholder mismatches, and changed paragraph counts.
 Use `npm run i18n:audit -- --json` to review the source keys per locale.
 Findings are review inputs. The audit writes no translations.
 
+The audit includes the separately reviewed governance catalog used by the
+renderer. Run `npm run --silent i18n:audit -- --archives --json` to compare current
+curated section bodies with the actual build-time lookup, even when a new
+body is absent from the last extraction. Each locale groups landing pages
+and details separately. `different` means the lookup differs from English,
+`identical` means the catalog explicitly repeats English and `fallback`
+identifies missing, empty or filtered entries. Review the route and heading
+for each fallback. This measures text coverage only. For generated video
+and newsletter detail routes and their canonical policy, use the
+[archive inventory](../operations/INDEXING_FOLLOWUP.md#offline-archive-review).
+
 During a build, `tr()` falls back to the English source for any translation
 whose interpolation slots differ in name or multiplicity. Their order may
 change. This guard also applies to plain source strings, so an unrecovered
