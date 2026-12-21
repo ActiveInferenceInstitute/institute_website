@@ -6,6 +6,31 @@ untranslated archives, exact simulation filename case and independent shortlinks
 Local checks establish source/build behavior; deployment and search-engine
 recrawl remain separate evidence.
 
+## Localized archive policy
+
+On 21 December 2026, the maintainers chose to keep the existing archive URLs
+in [all 11 non-English locales](../../src/i18n/locales.json)
+([#62](https://github.com/ActiveInferenceInstitute/institute_website/issues/62)).
+Readers can follow existing links and keep navigating in their chosen language.
+Individual videos and newsletter posts share an English body across locales,
+so their canonical links identify a single English version.
+
+| Localized route | Canonical URL | `hreflang` in the page head and XML sitemap |
+| --- | --- | --- |
+| Section indexes for projects, strategy, grants, years, ecosystem, video and newsletter | The localized page itself | All locales and `x-default` |
+| Project, ecosystem and year details | The localized page itself | All locales and `x-default` |
+| Video and newsletter details | The corresponding English page | Omitted |
+
+For example, `/es/video/` is its own canonical. A reader opening
+`/es/video/roundtable-2026-4/` stays on that URL with Spanish navigation,
+and the page declares `/video/roundtable-2026-4/` as canonical.
+
+Accept “Alternate page with proper canonical” and “Crawled - currently not
+indexed” reports when the [route checks](#offline-archive-review) match this
+policy. Investigate unexpected targets separately. The decision calls for
+no pruning, redirects or new translations. Any future change needs a
+separate review of the affected sections and languages.
+
 ## Offline archive review
 
 After a build, use the committed public registries and generated pages to
@@ -204,15 +229,10 @@ re-chase it from the repo:
   policy, which this repository cannot change.
 - **Not found (404)** lists are stale; the redirect stubs return HTTP 200 with
   `noindex` and are intentional.
-- **Alternate page with proper canonical** and **Crawled - currently not
-  indexed** need a route-level check. In the generated site, localized
-  `projects`, `strategy`, `grants`, `video`, `years` and `ecosystem` section
-  indexes point to their own localized URLs. Project and year detail pages
-  do the same. Localized video detail pages point to the English video page.
-  Check `rel="canonical"` on the reported URL and run `npm run check:indexability`
-  before diagnosing a mismatch. A locale prefix alone does not identify an
-  alternate. Any change to translation coverage or redirects needs a section
-  and language decision and [translation review](../authoring/INTERNATIONALIZATION.md).
+- For **Alternate page with proper canonical** and **Crawled - currently not
+  indexed**, check the reported URL's `rel="canonical"` against the
+  [localized archive policy](#localized-archive-policy). A locale prefix
+  alone does not identify an alternate.
 - **Video isn't on a watch page** concerns the viewing experience. A valid
   canonical alone does not establish watch-page eligibility.
 - **Fourthwall shop pages** (`shop.activeinference.institute`) are served by

@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Document the [localized archive policy](docs/operations/INDEXING_FOLLOWUP.md#localized-archive-policy)
+  and distinguish English text fallbacks from canonical URL choices.
 - Let the live release checker spend longer on individual files within its
   shared deadline. Keep both default timeouts and both anchor checks.
 - Report overlapping YouTube IDs and unresolved watch URLs in the archive
