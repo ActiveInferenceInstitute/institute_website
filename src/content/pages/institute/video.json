@@ -3,7 +3,7 @@
   "title": "Videos and Podcasts",
   "subtitle": "The Institute's public library of recorded videos and podcasts.",
   "audience": "Learners, researchers, and community members who want to watch or listen to Institute sessions, interviews, lectures, and presentations.",
-  "lede": "Recorded livestreams, learning-group sessions, interviews, lectures, and presentations — published as video on YouTube and as audio on podcast platforms, so anyone can follow the Institute's work as it happens or return to it later. The full, searchable library is below.",
+  "lede": "Search the archive by speaker, topic or series. Watch a recorded session on YouTube or open Active Inference Insights for interviews with researchers.",
   "order": 85,
   "sections": [
     {
@@ -21,14 +21,14 @@
       ]
     },
     {
-      "heading": "Where to watch and listen",
-      "body": "The YouTube channel is the authoritative catalogue of recorded sessions; the Podbean feed carries the same library as audio for listening on the go. Both are updated as new sessions are published.",
+      "heading": "Find a recording",
+      "body": "For recent livestreams and lectures, visit the Institute’s YouTube channel. For past interviews, open the Active Inference Insights playlist.",
       "links": [
         {
           "sourceId": "youtube"
         },
         {
-          "sourceId": "podbean"
+          "sourceId": "youtube-insights-playlist"
         }
       ]
     }
@@ -44,11 +44,11 @@
       ]
     },
     {
-      "title": "Listen as a podcast",
-      "text": "Audio versions of many sessions are distributed on podcast platforms for listening on the go.",
+      "title": "Active Inference Insights",
+      "text": "Choose an interview from the YouTube playlist to hear a guest discuss their research.",
       "links": [
         {
-          "sourceId": "podbean"
+          "sourceId": "youtube-insights-playlist"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "sourceId": "youtube"
     },
     {
-      "sourceId": "podbean"
+      "sourceId": "youtube-insights-playlist"
     }
   ],
   "relatedSlugs": [
@@ -92,6 +92,6 @@
   ],
   "externalSourceIds": [
     "youtube",
-    "podbean"
+    "youtube-insights-playlist"
   ]
 }

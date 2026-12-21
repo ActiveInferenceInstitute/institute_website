@@ -23,7 +23,7 @@
   "sections": [
     {
       "heading": "Join the Conversation",
-      "body": "Discord is the main public chat surface. You can also follow public channels on YouTube, X, Bluesky, Podbean, Facebook, and LinkedIn.",
+      "body": "Join the discussion on Discord. Follow the Institute on YouTube, X, Bluesky, Facebook or LinkedIn for updates.",
       "links": [
         {
           "sourceId": "discord"
@@ -36,9 +36,6 @@
         },
         {
           "sourceId": "bluesky"
-        },
-        {
-          "sourceId": "podbean"
         },
         {
           "sourceId": "facebook"
@@ -109,14 +106,14 @@
       ]
     },
     {
-      "heading": "Current Needs",
-      "body": "In addition to the general pathways above, the Institute periodically posts specific, currently open contribution asks. As of the last update, one clear open ask is help with livestream and podcast production: the Institute is looking for one or more people to help plan and produce video and podcast content, from curating and inviting guests through to recording or streaming.\n\nNo background in Active Inference is required. Email blanket@activeinference.institute with the subject line [PRODUCTION] to get involved.\n\nThis list is refreshed periodically and may grow to include other specific asks.",
+      "heading": "Help produce a livestream",
+      "body": "Interested in finding guests, planning an interview or recording a session? Watch a past interview and tell us which part of production you would like to help with.\n\nNo background in Active Inference is required. Email blanket@activeinference.institute with the subject line [PRODUCTION] to ask about current openings.",
       "links": [
         {
           "sourceId": "youtube"
         },
         {
-          "sourceId": "podbean"
+          "sourceId": "youtube-insights-playlist"
         }
       ]
     },
@@ -142,7 +139,7 @@
     },
     {
       "title": "Watch and listen",
-      "text": "Use the public video and podcast archive to orient yourself.",
+      "text": "Explore the video archive or start with an Active Inference Insights interview.",
       "links": [
         {
           "sourceId": "youtube"
@@ -151,7 +148,7 @@
           "sourceId": "video"
         },
         {
-          "sourceId": "podbean"
+          "sourceId": "youtube-insights-playlist"
         }
       ]
     },
@@ -202,12 +199,13 @@
     "youtube",
     "x",
     "bluesky",
-    "podbean",
+    "youtube-insights-playlist",
     "facebook",
     "linkedin",
     "official-activeinference-org",
     "shortlink-welcome",
     "shortlink-fellows",
-    "shortlink-mentorship"
+    "shortlink-mentorship",
+    "video"
   ]
 }

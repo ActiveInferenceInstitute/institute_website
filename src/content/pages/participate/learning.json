@@ -118,10 +118,10 @@
     },
     {
       "title": "Active Inference Insights",
-      "text": "Conversational podcast material available through public media channels.",
+      "text": "Watch an interview, then look up the guest’s work in the publication they discuss.",
       "links": [
         {
-          "sourceId": "podbean"
+          "sourceId": "youtube-insights-playlist"
         },
         {
           "sourceId": "youtube"
@@ -170,7 +170,7 @@
     "youtube",
     "youtube-handle",
     "video",
-    "podbean",
+    "youtube-insights-playlist",
     "weekly",
     "github-org",
     "official-activeinference-org",
@@ -181,6 +181,8 @@
     "repo-fundamentals",
     "learning-ramstead-precis",
     "learning-tumiel-spinning-up",
-    "learning-beren-papers"
+    "learning-beren-papers",
+    "ecosystem",
+    "discord"
   ]
 }
