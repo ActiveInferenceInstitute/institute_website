@@ -22,7 +22,7 @@ from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
 from site_paths import site_paths
-from sync_video_transcripts import load_videos, publication_evidence
+from sync_video_transcripts import extract_youtube_id, load_videos, publication_evidence
 
 
 def video_objects(value: object) -> Iterator[dict]:
@@ -427,6 +427,26 @@ def _newsletter_evidence(path: Path) -> tuple[set[str], dict]:
     }
 
 
+def video_identity_summary(videos: dict[str, dict]) -> dict:
+    """Group public records for publisher review without assigning metadata."""
+    matches = defaultdict(list)
+    missing, unsupported = [], []
+    for record_id, video in sorted(videos.items()):
+        url = video.get("youtubeUrl")
+        if not url:
+            missing.append(record_id)
+        elif youtube_id := extract_youtube_id(url):
+            matches[youtube_id].append(record_id)
+        else:
+            unsupported.append(record_id)
+    return {
+        "matched_records": sum(map(len, matches.values())),
+        "distinct_ids": len(matches),
+        "shared_ids": {key: ids for key, ids in sorted(matches.items()) if len(ids) > 1},
+        "missing_url": missing, "unsupported_url": unsupported,
+    }
+
+
 def archive_summary(root: Path, result: Audit) -> dict:
     """Group generated archive pages independently from publisher evidence."""
     source = root / "src/content"
@@ -488,6 +508,7 @@ def archive_summary(root: Path, result: Audit) -> dict:
         "coverage": coverage, "newsletter": newsletter,
         "video": {
             "records": len(videos), "publication_pairs": pairs,
+            "identity": video_identity_summary(videos),
             "pages_with_video_object": video_pages,
         },
     }

@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { projectCatalogFixture } from "./project_catalog_fixture.mjs";
 
 // Capture real renderer requests in memory; never invoke the build or write extraction output.
 process.env.I18N_EXTRACT = "1";
 const { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, extractedStrings, governanceCopy, setActiveLocale, tr } = await import("../src/i18n/index.mjs");
-const { loadProjectsData } = await import("../src/data.mjs");
+const { loadProjectsData, siteData } = await import("../src/data.mjs");
+const { urlDirForSlug } = await import("../src/url-taxonomy.mjs");
 const { projectCatalogSection } = await import("../src/pages/projects.mjs");
 const { homeInstituteosGate, instituteosFeatureSections } = await import("../src/render/feature-sections.mjs");
 const { layout } = await import("../src/render/layout.mjs");
@@ -28,6 +31,41 @@ const requiredKeys = new Set([...extracted, ...extractedStrings()]);
 const placeholders = text => (text.match(/\{[A-Za-z]\w*\}/gu) || []).sort();
 const paragraphs = text => text.trim().split(/\n\s*\n/u);
 const listItems = text => (renderNarrativeBody(text).match(/<li>/gu) || []).length;
+
+test("the audit uses reviewed wording and accounts for every curated archive body", () => {
+  const cli = fileURLToPath(new URL("./i18n_audit.mjs", import.meta.url));
+  const report = JSON.parse(execFileSync(process.execPath, [cli, "--json", "--archives"], {
+    encoding: "utf8", maxBuffer: 16 * 1024 * 1024,
+  }));
+  assert.deepEqual(report.locales.map(row => row.code), NON_DEFAULT_LOCALES.map(locale => locale.code));
+  const pages = siteData.pages.filter(({ slug }) =>
+    /^(?:projects|ecosystem|strategy|grants|years|video|newsletter)(?:\/|$)/u.test(urlDirForSlug(slug)));
+  const bodies = pages.flatMap(({ sections }) => sections.filter(section => section.body?.trim()));
+  for (const { code, findings, archives } of report.locales) {
+    for (const key of Object.keys(governanceCopy(code))) {
+      assert.ok(!findings.missing.includes(key), code + ": missed reviewed copy");
+    }
+    assert.equal(archives.groups.reduce((n, row) => n + row.pages, 0), pages.length);
+    assert.equal(archives.groups.reduce((n, row) => n + row.bodies, 0), bodies.length);
+    try {
+      setActiveLocale(code);
+      const differing = bodies.filter(({ body }) => tr(body) !== body);
+      assert.equal(archives.groups.reduce((n, row) => n + row.different, 0), differing.length);
+    } finally {
+      setActiveLocale(DEFAULT_LOCALE);
+    }
+    for (const row of archives.groups) {
+      assert.equal(row.bodies, row.different + row.identical + row.fallback);
+    }
+    const fallbacks = archives.groups.reduce((n, row) => n + row.fallback, 0);
+    assert.equal(archives.fallbacks.length, fallbacks);
+    for (const gap of archives.fallbacks) {
+      assert.ok(gap.route.startsWith("/" + code + "/"));
+      assert.ok(["missing", "empty", "placeholderMismatch"].includes(gap.reason));
+      assert.equal(typeof gap.extracted, "boolean");
+    }
+  }
+});
 
 function reviewedCatalog(code) {
   const catalog = readJson(`../src/content/i18n/${code}.json`);

@@ -1,5 +1,7 @@
-"""Compare the two annual SAB listings with each other and every built locale."""
+"""Check dated Board appointments and advisory cohorts in every built locale."""
 
+from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -65,6 +67,81 @@ def read_roster(paragraphs):
 
 
 class AnnualRosterTests(unittest.TestCase):
+    def test_2027_board_roles_and_outgoing_names_stay_in_their_dated_articles(self):
+        elected = [
+            "Alexander Sabine", "Alianna J. Maren", "Ana Magdalena Hurtado",
+            "Andrew Blake Pashea", "Edward Ober", "Pablo Fernandez-Maquieira", "Virginia Bleu Knight",
+        ]
+        officers = ["Daniel Friedman", "Alexandra Mikhailova"]
+        departing = ["Ann Stapleton", "Austin Cook", "Ellynne Dec", "Vladimir Baulin"]
+        prior = [
+            "Alexander Sabine", "Alianna J. Maren", "Ana Magdalena Hurtado", "Ann Stapleton", "Austin Cook",
+            "Daniel Friedman", "Edward Ober", "Ellynne Dec", "Virginia Bleu Knight", "Vladimir Baulin",
+        ]
+        names = set(elected + officers + prior + departing)
+        languages = json.loads((ROOT / "src/i18n/locales.json").read_text())
+        for locale in languages["locales"]:
+            code = locale["code"]
+            base = ROOT if code == languages["defaultLocale"] else ROOT / code
+            with self.subTest(locale=code):
+                board = Article("directors")
+                board.feed((base / "structure/board-of-directors/index.html").read_text())
+                summary = Article("board-of-directors")
+                summary.feed((base / "structure/index.html").read_text())
+                directors, nonvoting, outgoing = board.paragraphs
+                self.assertIn(directors, summary.paragraphs[-2])
+                # Only compare the dated paragraphs. A person's profile card or
+                # earlier appointment cannot satisfy the new term's checks.
+                for text, expected in (
+                    (directors, elected), (nonvoting, officers), (outgoing, departing),
+                    (summary.paragraphs[-2], elected + officers), (summary.paragraphs[-1], prior + departing),
+                ):
+                    found = Counter({name: text.count(name) for name in names if name in text})
+                    self.assertEqual(found, Counter(expected))
+                for text in (directors, summary.paragraphs[-2]):
+                    self.assertIn("2027", text)
+                for text in (outgoing, summary.paragraphs[-1]):
+                    self.assertIn("2026", text)
+                if code != "en":
+                    # Translated lists use ASCII or full-width parentheses.
+                    for text, lists in ((directors, [elected]), (outgoing, [departing]),
+                                        (summary.paragraphs[-1], [prior, departing])):
+                        groups = re.findall(r"[（(]([^）)]+)[）)]", text)
+                        self.assertEqual([group.split(", ") for group in groups], lists)
+                else:
+                    for text, roster in ((directors, elected), (summary.paragraphs[-1], prior)):
+                        self.assertIn(": " + ", ".join(roster[:-1]) + ", and " + roster[-1] + ".", text)
+                    self.assertIn("1 January 2027", directors)
+                    self.assertIn("31 December 2026", outgoing)
+                    self.assertIn("ex officio, non-voting", nonvoting)
+                    self.assertIn("Daniel Friedman (President and Treasurer)", nonvoting)
+                    self.assertIn("Alexandra Mikhailova (Vice-President and Secretary)", nonvoting)
+
+    def test_past_cohorts_render_once_in_source_order_without_the_annual_article(self):
+        cohorts = json.loads((ROOT / "src/content/instituteos/sab_cohorts.json").read_text())["cohorts"]
+        expected = [(row["year"], [person["name"] for person in row["members"]]) for row in cohorts]
+        years = [year for year, _ in expected]
+        self.assertEqual(years, sorted(set(years), reverse=True))
+        counts = {year: len(members) for year, members in expected}
+        self.assertEqual({y: counts[y] for y in range(2022, 2026)}, {2022: 16, 2023: 15, 2024: 35, 2025: 42})
+        languages = json.loads((ROOT / "src/i18n/locales.json").read_text())
+        for locale in languages["locales"]:
+            code = locale["code"]
+            base = ROOT if code == languages["defaultLocale"] else ROOT / code
+            with self.subTest(locale=code):
+                html = (base / "structure" / SAB / "index.html").read_text()
+                [annual] = re.findall(r'<article [^>]*id="members-(\d{4})"', html)
+                self.assertLess(max(years), int(annual))
+                self.assertEqual(html.count('id="past-cohorts"'), 1)
+                history = html.split('id="past-cohorts"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(re.findall(r'id="sab-(\d{4})"', html), list(map(str, years)))
+                blocks = re.findall(r'id="sab-(\d{4})">(.*?)</ul>', history, re.DOTALL)
+                actual = []
+                for year, block in blocks:
+                    labels = re.findall(r'<li class="roster-member"><(?:span|a)[^>]*>([^<]+)</', block)
+                    actual.append((int(year), list(map(unescape, labels))))
+                self.assertEqual(actual, expected)
+
     def test_annual_sab_across_sources_and_rendered_locales(self):
         sections = json.loads((PAGES / f"{SAB}.json").read_text(encoding="utf-8"))["sections"]
         [members] = [s for s in sections if re.fullmatch(r"Members \(\d{4}\)", s["heading"])]

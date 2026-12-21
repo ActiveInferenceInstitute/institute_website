@@ -39,41 +39,41 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-21T05:07:54.425553+00:00",
-  "command_source_sha256": "ac99b56b1980e81c4e74c645a31c7bf0badd28e11736485d679542c4f1b6ab19",
+  "refreshed_at": "2026-12-21T05:33:50.917534+00:00",
+  "command_source_sha256": "e178be486bbe5f25b4949744b9b6037135521abf0a3391f8916ecce01b1458e3",
   "after": {
     "lint": {
-      "seconds": 0.528,
+      "seconds": 0.387,
       "exit_code": 0,
       "command": "./run.sh lint"
     },
     "fast": {
-      "seconds": 2.081,
+      "seconds": 2.049,
       "exit_code": 0,
       "command": "./run.sh fast"
     },
     "build": {
-      "seconds": 11.211,
+      "seconds": 9.415,
       "exit_code": 0,
       "command": "./run.sh build"
     },
     "gnn": {
-      "seconds": 1.661,
+      "seconds": 0.903,
       "exit_code": 0,
       "command": "./run.sh gnn --exemplar PINNED_FILE"
     },
     "docs": {
-      "seconds": 0.639,
+      "seconds": 0.516,
       "exit_code": 0,
       "command": "./run.sh docs"
     },
     "full": {
-      "seconds": 335.441,
+      "seconds": 344.316,
       "exit_code": 0,
       "command": "./run.sh full"
     },
     "browser": {
-      "seconds": 195.701,
+      "seconds": 187.4,
       "exit_code": 0,
       "command": "./run.sh browser"
     }
