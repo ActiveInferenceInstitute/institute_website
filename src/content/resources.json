@@ -266,15 +266,15 @@
       "featured": true
     },
     {
-      "sourceId": "podbean",
+      "sourceId": "youtube-insights-playlist",
       "type": "media",
       "category": "media",
       "audience": "newcomer",
       "tags": [
         "media",
-        "podbean"
+        "interviews"
       ],
-      "summary": "Podcast destination for Active Inference conversations and interviews.",
+      "summary": "Watch interviews with researchers in the Active Inference Insights archive on YouTube.",
       "relatedSlugs": [
         "learning",
         "activities"
