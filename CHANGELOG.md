@@ -13,6 +13,8 @@ This project follows [Semantic Versioning](https://semver.org/).
   curated archive sections fall back to English with `--archives`.
 - Check Board appointments and past advisory cohorts across all locales.
   Count directory profiles separately in browser reports.
+- Record document readiness in browser checks. Give standalone simulation
+  files up to 15 seconds to finish loading their resources.
 
 - Translation script: add `I18N_API_OMIT_TEMPERATURE=1` so hosted models that reject
   `temperature: 0` (newer Claude models on Anthropic's OpenAI-compatible endpoint) can be

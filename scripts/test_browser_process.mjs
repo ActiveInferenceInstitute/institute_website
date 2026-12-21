@@ -2,8 +2,24 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import { runBrowserProcess } from "./browser_process.mjs";
+import { documentReadyTimeout } from "./browser_session.mjs";
 import { readCalendarReceipt } from "./calendar_cdp.mjs";
+
+test("only standalone simulation documents get the longer navigation deadline", () => {
+  const redirects = JSON.parse(readFileSync(new URL("../data/redirects.json", import.meta.url), "utf8"));
+  const demos = new Set(redirects.map(row => row.to).filter(route => route.startsWith("simulations/")));
+  assert.ok(demos.has("simulations/dopamine_daniel.html"));
+  for (const path of demos) {
+    assert.equal(documentReadyTimeout("/" + path), 15_000, path);
+  }
+  assert.equal(documentReadyTimeout("/simulations/Ink.html?mode=demo#view"), 15_000);
+  for (const path of ["/", "/newsletter/2026-november/", "/simulations/", "/simulations/nested/demo.html",
+                      "/es/simulations/Ink.html", "/search/?q=/simulations/Ink.html"]) {
+    assert.equal(documentReadyTimeout(path), 5_000, path);
+  }
+});
 
 test("browser runner accepts normal completion and preserves diagnostics", async () => {
   const result = await runBrowserProcess(process.execPath, ["-e", 'process.stdout.write("complete"); process.stderr.write("diagnostic");']);

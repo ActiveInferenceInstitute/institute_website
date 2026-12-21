@@ -3,6 +3,12 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+// Standalone demonstrations can wait for fonts imported by their own CSS.
+// Keep the shorter budget for first-party pages and localized redirect stubs.
+export function documentReadyTimeout(path) {
+  return /^\/simulations\/[\w-]+\.html(?:[?#]|$)/u.test(path) ? 15_000 : 5_000;
+}
+
 /** Isolated real Chrome, with bounded protocol calls and complete teardown. */
 export async function browserSession(chrome, drive) {
   const profile = await mkdtemp(join(tmpdir(), "website-audit-browser-"));
