@@ -94,6 +94,7 @@ test("strict CLI rejects real HTTP failures and truncated/empty responses withou
     Existing: "Vorhanden", "Page moved": "Seite verschoben", [multiline]: "Erster Absatz.\n\nZweiter Absatz.",
   });
   assert.ok(requests.every(request => request.options.num_predict === 2048));
+  assert.ok(requests.every(request => request.options.temperature === 0));
   assert.ok(requests.some(request => request.messages[0].content.includes("Required placeholder sequence: {K0}")));
   const beforeForce = await fs.readFile(catalogPath, "utf8");
   for (const operation of ["--force", "--prune"]) {
@@ -101,7 +102,11 @@ test("strict CLI rejects real HTTP failures and truncated/empty responses withou
     assert.equal(await fs.readFile(catalogPath, "utf8"), beforeForce);
   }
   const hostedEnv = { ...env, I18N_PROVIDER: "openai", I18N_API_BASE: env.OLLAMA_URL, I18N_API_KEY: "local-http-fixture" };
-  const hosted = () => promisify(execFile)(process.execPath, [path.join(root, "scripts/i18n_translate.mjs"), "--locale", "de", "--strict"], { env: hostedEnv });
+  delete hostedEnv.I18N_API_OMIT_TEMPERATURE;
+  const hosted = (overrides = {}) => promisify(execFile)(
+    process.execPath, [path.join(root, "scripts/i18n_translate.mjs"), "--locale", "de", "--strict"],
+    { env: { ...hostedEnv, ...overrides } },
+  );
   await fs.writeFile(path.join(root, "src/content/i18n/_strings.json"), JSON.stringify(["Current page"]));
   const beforeHosted = await fs.readFile(catalogPath, "utf8");
   response = { status: 200, body: { choices: [{ finish_reason: "length", message: { content: "Aktuelle" } }] } };
@@ -110,6 +115,18 @@ test("strict CLI rejects real HTTP failures and truncated/empty responses withou
   response = { status: 200, body: { choices: [{ finish_reason: "stop", message: { content: "Aktuelle Seite" } }] } };
   await hosted();
   assert.equal(JSON.parse(await fs.readFile(catalogPath, "utf8"))["Current page"], "Aktuelle Seite");
+  assert.equal(requests.at(-1).max_tokens, 2048);
+  assert.equal(requests.at(-1).temperature, 0);
+  await fs.writeFile(path.join(root, "src/content/i18n/_strings.json"), JSON.stringify(["Second current page"]));
+  const beforeOmission = await fs.readFile(catalogPath, "utf8");
+  response = { status: 400, body: { error: "temperature is unsupported" } };
+  await assert.rejects(hosted({ I18N_API_OMIT_TEMPERATURE: "0" }), error => error.code === 1);
+  assert.equal(requests.at(-1).temperature, 0);
+  assert.equal(await fs.readFile(catalogPath, "utf8"), beforeOmission);
+  response = { status: 200, body: { choices: [{ finish_reason: "stop", message: { content: "Zweite aktuelle Seite" } }] } };
+  await hosted({ I18N_API_OMIT_TEMPERATURE: "1" });
+  assert.equal(JSON.parse(await fs.readFile(catalogPath, "utf8"))["Second current page"], "Zweite aktuelle Seite");
+  assert.equal("temperature" in requests.at(-1), false);
   assert.equal(requests.at(-1).max_tokens, 2048);
   const sentences = "First sentence.  Second sentence.";
   await fs.writeFile(path.join(root, "src/content/i18n/_strings.json"), JSON.stringify([sentences]));
