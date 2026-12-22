@@ -55,9 +55,11 @@ npm run check:browser      # calendar filters/counts in all locales + runtime-er
 **File:** `scripts/check_internal_links.py`
 
 **What it enforces:**
-- Every generated HTML file has resolvable local references in `href`, `src`, and `poster` attributes
+- Every generated HTML file has resolvable local references in `href`, `src`, and `poster` attributes, including each candidate URL in a `srcset`
 - No broken asset references
 - All `#fragment` anchors in same-page links exist as `id` or `name` attributes in the target document
+- No email address is used as a page URL in any collected reference; the address is never echoed in the failure output
+- Address-shaped asset names such as `icon@2x.png`, `report@3x.pdf` or `diagram@final.svg` are density descriptors or file extensions, not addresses, and are not rejected
 - Respects the deployment `baseUrl` from `site.json` and strips it before resolving paths
 
 **How to run:**
@@ -77,6 +79,7 @@ Broken local references:
 - pages/learning/index.html href references missing /path/to/file.html -> missing/file.html
 - pages/learning/index.html href references missing anchor #invalid-anchor -> pages/resources/index.html#invalid-anchor
 - pages/learning/index.html href escapes project root: ../../../../etc/passwd
+- pages/learning/index.html: email address used as a page link. Use an approved contact link or remove the link.
 ```
 
 **How to fix violations:**

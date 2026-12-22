@@ -41,6 +41,39 @@ class CanonicalLinkTests(unittest.TestCase):
                 self.assertIn("index.html: email address used as a page link", self.errors.getvalue())
                 self.assertNotIn("reader", self.errors.getvalue())
 
+    def test_address_shaped_asset_paths_are_not_email(self) -> None:
+        (self.root / "assets").mkdir()
+        for href in ("assets/icon@2x.png", "assets/icon@3x.png", "report@2x.pdf", "diagram@final.svg"):
+            (self.root / href).write_text("x", encoding="utf-8")
+            with self.subTest(href=href):
+                self.assertEqual(self.result(href), 0)
+
+    def test_plain_address_is_still_email(self) -> None:
+        self.assertEqual(self.result("someone@example.org"), 1)
+        self.assertNotIn("someone", self.errors.getvalue())
+
+    def test_non_anchor_email_sources_fail_without_logging_the_address(self) -> None:
+        for snippet in (
+            '<img src="reader@example.org">',
+            '<img srcset="reader@example.org 2x">',
+            '<video poster="reader@example.org"></video>',
+        ):
+            with self.subTest(snippet=snippet):
+                (self.root / "index.html").write_text(snippet, encoding="utf-8")
+                self.errors = io.StringIO()
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(self.errors):
+                    self.assertEqual(check_links(self.root), 1)
+                self.assertIn("index.html: email address used as a page link", self.errors.getvalue())
+                self.assertNotIn("reader", self.errors.getvalue())
+
+    def test_address_shaped_asset_source_is_not_rejected(self) -> None:
+        (self.root / "assets").mkdir()
+        (self.root / "assets/icon@2x.png").write_text("x", encoding="utf-8")
+        (self.root / "index.html").write_text('<img src="assets/icon@2x.png">', encoding="utf-8")
+        self.errors = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(self.errors):
+            self.assertEqual(check_links(self.root), 0)
+
     def test_email_guard_ignores_mail_links_profiles_and_non_path_values(self) -> None:
         for href in (
             "mailto:reader@example.org",
