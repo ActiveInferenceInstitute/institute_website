@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Record the 20 December capture date for the newsletter archive. The posts, links
+  and images are unchanged.
 - Rewrite the RxInfer.jl topic introduction, which had lost words and links in
   the source export, and show project counts on topic pages with the correct
   singular or plural wording in each language.
