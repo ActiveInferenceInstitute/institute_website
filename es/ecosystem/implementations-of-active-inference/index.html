@@ -132,8 +132,22 @@
     <p class="eyebrow">Ecosistema</p>
     <h2>Acerca de Implementaciones de Active Inference</h2>
   </div>
-    <div class="article-stack"><article class="article-block"><p>In the project, we have curated dozens of Implementations of Active Inference at this link.</p>
-<p>The sub-pages here go into more detail on several different toolkits for applying including in Python (PyMDP), Julia (RxInfer.jl), Matlab (SPM (Statistical Parametric Mapping)), and Prolog (<a href="../../projects/symbolic-robotics/">Symbolic Cognitive Robotics</a>).</p></article></div>
+    <div class="article-stack"><article class="article-block"><h3>Choose a toolkit</h3>
+<p><strong>Python</strong> · PyMDP</p>
+<p><strong>Julia</strong> · RxInfer.jl and the RxInfer.jl Learning Group</p>
+<p><strong>MATLAB</strong> · SPM (Statistical Parametric Mapping)</p>
+<p><strong>Prolog</strong> · <a href="../../projects/symbolic-robotics/">Symbolic Cognitive Robotics</a></p>
+<p><strong>Compare implementations</strong> · Browse the implementation catalog curated through <a href="../../projects/active-blockference/">Active Blockference</a>. Pick a small example and compare how each toolkit represents hidden states, observations, actions and preferences.</p>
+<p><strong>Run the Twenty Questions example</strong> · Start with a cup and a book equally likely. Set the probability of “yes” to 0.9 for a cup and 0.1 for a book. Review the assumptions in Active Inference</p>
+<ol>
+<li><strong>Check the belief update.</strong> A “yes” should give a cup probability of 0.9. Reset the model. A “no” should give 0.1.
+</li>
+<li><strong>Change one assumption.</strong> Set the starting probability of a cup to 0.1. The same “yes” should now give 0.5.
+</li>
+<li><strong>Test the choice of question.</strong> Compare a useful question with a coin flip. Keep the cost and reward for a correct guess fixed. Record the policy settings as well as the probabilities. A correct belief update alone cannot tell you which action the agent will select.
+</li>
+</ol>
+<p><strong>Describe the model</strong> · <a href="../../projects/gnn/">Generalized Notation Notation</a> provides notation for documenting model structure. Check <a href="../../projects/active-inference-ontology/">Active Inference Ontology</a> for definitions and Open Source for reuse guidance.</p></article></div>
   </section>
 
   <section class="content-band muted" id="topic-related">
@@ -161,7 +175,7 @@
     <div class="social-links" aria-label="Enlaces públicos verificados">
       <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
     </div>
-    <p class="build-stamp">v4.0.5 · build 5c75c3ee4a48</p>
+    <p class="build-stamp">v4.0.5 · build 92c76df7b108</p>
   </footer>
   <script src="../../../assets/js/theme.js" defer></script>
   <script src="../../../assets/js/accent.js" defer></script>
