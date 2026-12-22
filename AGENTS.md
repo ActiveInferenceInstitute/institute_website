@@ -65,7 +65,7 @@ generated separately, not maintained in this table):
 | `check:indexability` | Generated crawler signals; regression modules run in source-controls |
 | `check:projects` | Project discoverability |
 | `check:catalog` | Catalog/page coverage |
-| `check:i18n` | Translation helper and terminology logic |
+| `check:i18n` | Translation helpers, catalog coverage and a current extracted string list |
 | `check:standalone` | Public-payload verification without an upstream checkout |
 
 Full gate reference with failure messages and fixes:

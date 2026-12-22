@@ -150,6 +150,7 @@ import {
   collectTrLiterals,
   isDegenerate,
   isTransientStatus,
+  looksLikeIdentifier,
   mapWithConcurrency,
   maskProtectedTerms,
   pruneCatalog,
@@ -219,6 +220,28 @@ test("an ordinary translation passes", () => {
   // Short labels legitimately grow when translated; the floor must not clip them.
   assert.equal(isDegenerate("Investigador desde", "Fellow since"), false);
   assert.equal(isDegenerate("研究員", "Fellow"), false);
+});
+
+test("a placeholder identifier is not a translation", () => {
+  for (const [value, source] of [
+    ["surprise_over_value", "Surprise over value"],
+    ["16_8_2023", "16 August 2023"],
+    ["date_korean", "10 August 2023"],
+    ["사회」_about", "About Social"],
+    ["週報_announcements", "Weekly Announcements"],
+    ["Global 인덱스_of_공공_페이지 링크", "Global index of public pages"],
+  ]) {
+    assert.equal(looksLikeIdentifier(value, source), true, value);
+    assert.equal(isDegenerate(value, source), true, value);
+  }
+  for (const [value, source] of [
+    ["가치보다 놀라움(surprise)", "Surprise over value"],
+    ["2023년 8월 16일", "16 August 2023"],
+    ["Active_Inference_Ontology", "Active_Inference_Ontology"],
+    ["Consulte el repositorio Working_Groups.", "See the Working_Groups repository."],
+  ]) {
+    assert.equal(looksLikeIdentifier(value, source), false, value);
+  }
 });
 
 test("prompt echo and wrapping delimiters are stripped", () => {

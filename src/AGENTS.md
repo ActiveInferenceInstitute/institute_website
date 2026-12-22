@@ -39,7 +39,9 @@ subtree. No per-renderer changes are needed.
 `redirects: true`), `robots.txt`, `sitemap.xml` (priority/changefreq keyed on URL
 depth), `version.json`, `feed.xml`, `feed.json`, `manifest.webmanifest`,
 `.well-known/security.txt`, and `assets/js/search-data.js`. With `I18N_EXTRACT=1`
-it also dumps translatable strings to `content/i18n/_strings.json`.
+it also dumps translatable strings to `content/i18n/_strings.json`. With
+`I18N_EXTRACT=check` it compares those strings with the committed list and
+writes nothing.
 
 ## Load-time data: `data.mjs`
 
