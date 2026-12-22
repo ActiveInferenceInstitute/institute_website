@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, governanceCopy, setActiveLocale, tr } from "../src/i18n/index.mjs";
 import { urlDirForSlug } from "../src/url-taxonomy.mjs";
+import { reviewFallbacks } from "./i18n_translate.mjs";
 
 const catalogs = new URL("../src/content/i18n/", import.meta.url);
 const readJson = (name) => JSON.parse(readFileSync(new URL(name, catalogs), "utf8"));
@@ -55,19 +56,23 @@ function auditArchives(code, catalog) {
   return { groups: [...groups.values()], fallbacks };
 }
 
+// Strings left in English on purpose until a speaker reviews a translation.
+const heldForReview = reviewFallbacks();
 const summary = NON_DEFAULT_LOCALES.map(({ code }) => {
   const catalog = readJson(`${code}.json`);
   if (!catalog || typeof catalog !== "object" || Array.isArray(catalog)) {
     throw new Error(`Malformed translation catalog: ${code}`);
   }
   Object.assign(catalog, governanceCopy(code));
+  const held = new Set(heldForReview[code]);
   const missing = [];
+  const englishForReview = [];
   const empty = [];
   const placeholderMismatch = [];
   const paragraphMismatch = [];
   for (const key of keys) {
     if (!Object.hasOwn(catalog, key)) {
-      missing.push(key);
+      (held.has(key) ? englishForReview : missing).push(key);
       continue;
     }
     const value = catalog[key];
@@ -79,7 +84,7 @@ const summary = NON_DEFAULT_LOCALES.map(({ code }) => {
     if (paragraphs(key) !== paragraphs(value)) paragraphMismatch.push(key);
   }
   const obsolete = Object.keys(catalog).filter((key) => !keys.has(key)).sort();
-  const row = { code, findings: { missing, empty, obsolete, placeholderMismatch, paragraphMismatch } };
+  const row = { code, findings: { missing, englishForReview, empty, obsolete, placeholderMismatch, paragraphMismatch } };
   if (includeArchives) row.archives = auditArchives(code, catalog);
   return row;
 });
