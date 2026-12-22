@@ -8,6 +8,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Fail the translation check when the extracted string list no longer matches the
   text the site renders. Refresh the list and add the 29 strings it was missing to
   all 11 language catalogs.
+- Replace placeholder identifiers that appeared as Korean, Japanese and Chinese
+  text, such as `surprise_over_value` on the Korean economics page. The translator
+  and the translation check now reject such values.
 - Point the shared footer, resource directory and media pages to the Active
   Inference Insights playlist on YouTube in place of the discontinued Podbean
   feed. Archived newsletter pages retain their original text and route the two

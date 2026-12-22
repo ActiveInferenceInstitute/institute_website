@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { looksLikeIdentifier } from "./i18n_translate.mjs";
 import { projectCatalogFixture } from "./project_catalog_fixture.mjs";
 
 // Capture real renderer requests in memory; never invoke the build or write extraction output.
@@ -85,6 +86,11 @@ for (const { code } of NON_DEFAULT_LOCALES) {
       assert.equal(typeof catalog[source], "string", `${code}: absent key ${source}`);
       assert.ok(catalog[source].trim(), `${code}: empty key ${source}`);
     }
+  });
+  test(`${code}: no translation is a placeholder identifier`, () => {
+    const catalog = reviewedCatalog(code);
+    const flagged = [...requiredKeys].filter(source => looksLikeIdentifier(catalog[source], source));
+    assert.deepEqual(flagged.map(source => `${source} => ${catalog[source]}`), []);
   });
   test(`${code}: translation cannot introduce slots into plain text`, () => {
     const catalog = reviewedCatalog(code);
