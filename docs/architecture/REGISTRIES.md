@@ -104,6 +104,12 @@ registries.
     - `examples`, `connections` (text)
 - **Used by**: Knowledge base surfaces, term cross-referencing
 
+## `narrative-corrections.json`
+- **Purpose**: Repairs to prose in `instituteos/narratives_public.json` that lost words or links before export
+- **Structure**: `corrections[]`, each with `section` and `title` (which narrative), `replacesSha256` (hash of the exported body it replaces) and `body` (replacement Markdown)
+- **Lifecycle**: Repair the private source as well. When a new export changes that body, the correction stops applying and can be deleted
+- **Used by**: `src/render/narrative.mjs`
+
 ---
 
 ## `instituteos/` — Sync-Generated Public Data

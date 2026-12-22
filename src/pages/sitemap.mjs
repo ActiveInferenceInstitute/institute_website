@@ -6,7 +6,7 @@ import { sectionHeading } from "../render/components.mjs";
 import { layout } from "../render/layout.mjs";
 import { metaDescription } from "../render/seo.mjs";
 import { dataTable } from "../render/tables.mjs";
-import { ecosystemTopics } from "./ecosystem.mjs";
+import { ecosystemTopics, topicProjectCount } from "./ecosystem.mjs";
 
 // Human-readable HTML sitemap (/sitemap/). Emitted programmatically like the
 // search/directory pages (NOT a curated src/content/pages JSON), so it is not
@@ -45,9 +45,7 @@ export function sitemapPage() {
   const topicRows = ecosystemTopics().map((topic) => ({
     label: topic.label ?? topic.title,
     summary: topic.projects.length
-      ? topic.projects.length === 1
-        ? tr("1 public project mapped to this topic.")
-        : tr("{n} public projects mapped to this topic.").replace("{n}", topic.projects.length)
+      ? topicProjectCount(topic.projects.length)
       : tr("Public Institute narrative for this area of the Active Inference ecosystem."),
     href: hrefForSlug(`ecosystem/${topic.slug}`, currentDir),
   }));

@@ -1,7 +1,7 @@
 import { urlDirForSlug, hrefForSlug } from "../url-taxonomy.mjs";
 import { siteData } from "../data.mjs";
 import { escapeHtml, sanitizePublicProse, slugifyAnchor } from "../lib/text.mjs";
-import { tr } from "../i18n/index.mjs";
+import { activeLocale, tr } from "../i18n/index.mjs";
 import { slugToHref } from "../render/urls.mjs";
 import { sectionHeading } from "../render/components.mjs";
 import { layout } from "../render/layout.mjs";
@@ -62,6 +62,14 @@ export function ecosystemTopics() {
   return [...topics.values()].sort((a, b) => a.title.localeCompare(b.title));
 }
 
+// Use the singular sentence only where the language has a singular form. The
+// Japanese, Korean and Chinese sentences already read correctly for one project.
+export function topicProjectCount(count) {
+  return count === 1 && new Intl.PluralRules(activeLocale()).select(1) === "one"
+    ? tr("1 public project mapped to this topic.")
+    : tr("{n} public projects mapped to this topic.").replace("{n}", count);
+}
+
 // Project links for one topic: an internal link when the project has a public
 // page, plain text otherwise (the external-anchor gate forbids raw hrefs here).
 function projectLinks(projects, currentDir, cardClass = "") {
@@ -95,7 +103,7 @@ export function ecosystemTopicsSection(currentDir = "") {
       const href = slugToHref(`ecosystem/${topic.slug}`, currentDir);
       const count = topic.projects.length;
       const projectLine = count
-        ? `<p>${count} public project${count === 1 ? "" : "s"} mapped to this topic.</p>`
+        ? `<p>${escapeHtml(topicProjectCount(count))}</p>`
         : topic.html
           ? "<p>Public Institute narrative for this area.</p>"
           : "<p>Named domain of application; the Institute narrative for it is not yet published.</p>";
@@ -135,9 +143,7 @@ export function ecosystemTopicPages() {
       const currentDir = urlDirForSlug(routedSlug);
       const count = topic.projects.length;
       const countLine = count
-        ? tr(`{n} public projects mapped to the {domain} domain of application.`)
-            .replace("{n}", count)
-            .replace("{domain}", escapeHtml(topic.title))
+        ? escapeHtml(topicProjectCount(count))
         : topic.html
           ? escapeHtml(tr("Public Institute narrative for this area of the Active Inference ecosystem."))
           : escapeHtml(
