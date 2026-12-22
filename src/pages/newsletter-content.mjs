@@ -1,5 +1,6 @@
 import { siteData } from "../data.mjs";
 import { escapeHtml } from "../lib/text.mjs";
+import { sourceFor } from "../render/links.mjs";
 import { relPrefix } from "../render/urls.mjs";
 import { normalizePublicUrl } from "../public-links.mjs";
 
@@ -56,11 +57,15 @@ function linkMarkup(label, target, record, currentDir, image = false) {
     const alt = meaningfulAlt(label);
     return `<img class="newsletter-image" src="${escapeHtml(href)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">`;
   }
+  // Keep the historical platform name as text. The current link should
+  // describe the destination, even in an issue written before the move.
+  const legacyAudio = label === "Podbean" && sourceFor("video")?.previousUrls?.includes(target);
   const external = /^https?:\/\//i.test(href);
   const attrs = external
     ? ' data-newsletter-link="true" target="_blank" rel="noopener noreferrer"'
     : "";
-  return `<a href="${escapeHtml(href)}"${attrs}>${formatText(label)}</a>`;
+  const anchor = `<a href="${escapeHtml(href)}"${attrs}>${legacyAudio ? "video archive" : formatText(label)}</a>`;
+  return legacyAudio ? `${formatText(label)} (see the ${anchor})` : anchor;
 }
 
 // Return descriptive alt text for a newsletter image. When the label is a bare
