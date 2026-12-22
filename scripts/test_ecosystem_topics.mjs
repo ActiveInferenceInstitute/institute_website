@@ -4,7 +4,7 @@ import { afterEach, test } from "node:test";
 import { siteData } from "../src/data.mjs";
 import { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, setActiveLocale } from "../src/i18n/index.mjs";
 import { ecosystemTopicPages, ecosystemTopicsSection, topicProjectCount } from "../src/pages/ecosystem.mjs";
-import { correctedNarrativeBody } from "../src/render/narrative.mjs";
+import { correctedNarrativeBody, renderNarrativeBody } from "../src/render/narrative.mjs";
 
 const domain = siteData.instituteos.domainProjects.domains.find((entry) => entry.slug === "rxinfer-jl");
 const originalProjects = domain.projects;
@@ -50,7 +50,15 @@ test("a narrative correction applies only to the exported text it was written fo
 
 test("the RxInfer.jl introduction has no gaps left by removed links", () => {
   const html = page();
-  assert.match(html, /RxInfer\.jl is a Julia package for automatic Bayesian inference/);
-  assert.match(html, /<a href="\.\.\/\.\.\/projects\/rxinfer\/">RxInfer\.jl Learning and Development Group<\/a>/);
+  assert.match(html, /RxInfer\.jl is a Julia package for Bayesian inference/);
+  assert.match(html, /RxInfer\.jl Learning Group at the Institute/);
   assert.doesNotMatch(html, /\( is|commoditize|The at the|with with/);
+});
+
+test("no introduction has a gap where a document link was", () => {
+  for (const { section, title, body } of siteData.instituteos.narratives.narratives) {
+    const text = renderNarrativeBody(body).replace(/<[^>]+>/g, "");
+    assert.ok(text.trim(), `${section}: ${title}`);
+    assert.doesNotMatch(text, /\(\s*\)|\( |\[\]|the shared space|the the\b|\bat[;,.]|email[;,.]? *$|See +by/m, `${section}: ${title}`);
+  }
 });
