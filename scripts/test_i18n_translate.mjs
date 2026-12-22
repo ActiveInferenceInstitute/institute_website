@@ -141,6 +141,19 @@ test("strict CLI rejects real HTTP failures and truncated/empty responses withou
   response = { status: 200, body: { done: true, done_reason: "stop", message: { content: "GitHub" } } };
   await execute();
   assert.equal(JSON.parse(await fs.readFile(catalogPath, "utf8"))["GitHub"], "GitHub");
+  // A string held in English for review is not refilled by a routine run.
+  const heldPath = path.join(root, "src/content/i18n/_english_fallback.json");
+  const keysPath = path.join(root, "keys.json");
+  await fs.writeFile(path.join(root, "src/content/i18n/_strings.json"), JSON.stringify(["Held page"]));
+  await fs.writeFile(heldPath, JSON.stringify({ de: ["Held page"] }));
+  await fs.writeFile(keysPath, JSON.stringify(["Held page"]));
+  response = { status: 200, body: { done: true, done_reason: "stop", message: { content: "Geprüfte Seite" } } };
+  const sent = requests.length;
+  await execute();
+  assert.equal(requests.length, sent);
+  assert.equal("Held page" in JSON.parse(await fs.readFile(catalogPath, "utf8")), false);
+  await execute(["--keys-file", keysPath]);
+  assert.equal(JSON.parse(await fs.readFile(catalogPath, "utf8"))["Held page"], "Geprüfte Seite");
 });
 
 import {
@@ -151,6 +164,7 @@ import {
   isDegenerate,
   isTransientStatus,
   looksLikeIdentifier,
+  translationDefects,
   mapWithConcurrency,
   maskProtectedTerms,
   pruneCatalog,
@@ -241,6 +255,44 @@ test("a placeholder identifier is not a translation", () => {
     ["Consulte el repositorio Working_Groups.", "See the Working_Groups repository."],
   ]) {
     assert.equal(looksLikeIdentifier(value, source), false, value);
+  }
+});
+
+test("leftover prompt pieces are not a translation", () => {
+  for (const [value, source, defect] of [
+    ["Active Inferenceは_agent_の信念を更新する", "Active Inference updates the agent's beliefs", "stray underscore"],
+    ["奖励_specification", "Reward specification", "stray underscore"],
+    ["Active_Inference_Ontologie und AEOS", "Active_Inference_Ontology and AEOS", "stray underscore"],
+    ["title于2023年1月9日发布。", "Announcement published January 9, 2023.", 'literal "title"'],
+    ["title 상위 디렉토리", "Parent directory", 'literal "title"'],
+    ["Benvenuti a title con Karl Friston", "Welcome to a talk with Karl Friston", 'literal "title"'],
+    ["参与 (n)", "Participation (5)", 'literal "n"'],
+    ["这是第 count 次直播", "This is live stream 22", 'literal "count"'],
+    ["un proyecto de la {title} de 2022", "a 2022 Institute project", "placeholder mismatch"],
+    ["{AII}的指导", "Mentorship at the Institute", "placeholder mismatch"],
+    ["{count} eventos", "{n} events", "placeholder mismatch"],
+    ["Eventos", "{n} events", "placeholder mismatch"],
+    ["{n}: {n} Ereignisse", "{n} events", "placeholder mismatch"],
+    ["{2026 路径}", "2026 pathway", "stray braces"],
+  ]) {
+    assert.ok(translationDefects(value, source).includes(defect), `${value}: ${translationDefects(value, source)}`);
+    assert.equal(isDegenerate(value, source), true, value);
+  }
+  for (const [value, source] of [
+    ["请在 Working_Groups 仓库提交问题。", "Open an issue in the Working_Groups repository."],
+    ["dim(H_AB)는 상한이며 H_AB는 경계입니다.", "dim(H_AB) is the upper limit."],
+    ["Sprecher_00: Willkommen, alle zusammen.", "SPEAKER_00: Welcome, everybody."],
+    ["{title}의 {n}개 항목", "{n} items in {title}"],
+    ["论文 title 字段", "The paper's title field"],
+    ["Titel des Vortrags", "Talk title"],
+    ["Subtitles（字幕）を利用できます", "Subtitles are available"],
+    ["n 维空间", "n-dimensional space"],
+    ["Tavola rotonda trimestrale n. 4", "Quarterly Roundtable #4"],
+    ["Mise à jour, date à confirmer", "Update, to be confirmed"],
+    ["{'id': 'cl-9'} 세션", "{'id': 'cl-9'} session"],
+    ["https://example.org/title/n を参照", "See https://example.org/title/n"],
+  ]) {
+    assert.deepEqual(translationDefects(value, source), [], value);
   }
 });
 
