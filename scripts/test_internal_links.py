@@ -23,8 +23,35 @@ class CanonicalLinkTests(unittest.TestCase):
 
     def result(self, href: str) -> int:
         (self.root / "index.html").write_text(f'<a href="{href}">Learn</a>')
-        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        self.errors = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(self.errors):
             return check_links(self.root)
+
+    def test_email_page_links_fail_without_logging_the_destination(self) -> None:
+        for href in (
+            "reader@example.org",
+            "../reader+news%40example.org",
+            "/p/reader&#64;example.org",
+            "https://institute.example/newsletter/reader@example.org/",
+            "https://activeinferenceinstitute.substack.com/p/reader@example.org?src=post",
+            "//ACTIVEINFERENCEINSTITUTE.substack.com/p/reader%40example.org#contact",
+        ):
+            with self.subTest(href=href):
+                self.assertEqual(self.result(href), 1)
+                self.assertIn("index.html: email address used as a page link", self.errors.getvalue())
+                self.assertNotIn("reader", self.errors.getvalue())
+
+    def test_email_guard_ignores_mail_links_profiles_and_non_path_values(self) -> None:
+        for href in (
+            "mailto:reader@example.org",
+            "https://activeinferenceinstitute.substack.com/subscribe",
+            "https://activeinferenceinstitute.substack.com/p/start-here?tag=reader@example.org",
+            "https://activeinferenceinstitute.substack.com/p/start-here#reader@example.org",
+            "https://substack.com/@reader.name",
+            "https://other.example/p/reader@example.org",
+        ):
+            with self.subTest(href=href):
+                self.assertEqual(self.result(href), 0)
 
     def test_absolute_canonical_fragment_resolves(self) -> None:
         self.assertEqual(self.result("https://institute.example/learning/#idea-active-inference"), 0)

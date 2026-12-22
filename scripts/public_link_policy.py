@@ -1,8 +1,27 @@
 import re
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import unquote, urlparse, urlunparse
 
 DEAD_HOSTS = {"measure.activeinference.org", "onboard.activeinference.org", "octopus.activeinference.institute"}
 SECURE_PROFILE_HOSTS = {"adeelrazi.org", "www.adeelrazi.org", "faculty.washington.edu", "jakubsmekal.com", "sandeepramesh.com", "www.sandeepramesh.com", "alvaradolab.com", "www.alvaradolab.com", "crowdsmart.ai"}
+
+PUBLICATION_HOST = "activeinferenceinstitute.substack.com"
+EMAIL_SEGMENT = re.compile(r"[^/@\s]+@[^/@\s]+\.[^/@\s]+")
+
+
+def email_as_page(href: str, site_host: str | None) -> bool:
+    """Catch addresses resolved as local pages or as Substack post slugs."""
+    if "@" not in href and "%40" not in href:
+        return False
+    parsed = urlparse(href)
+    if parsed.scheme not in {"", "http", "https"}:
+        return False
+    path = unquote(parsed.path).rstrip("/")
+    if parsed.hostname == PUBLICATION_HOST:
+        if not path.startswith("/p/"):
+            return False
+    elif parsed.netloc and parsed.hostname != site_host:
+        return False
+    return bool(EMAIL_SEGMENT.fullmatch(path.rsplit("/", 1)[-1]))
 
 
 def institute_host(host):

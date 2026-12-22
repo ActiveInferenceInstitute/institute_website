@@ -18,7 +18,7 @@ class IndexabilityTests(unittest.TestCase):
         self.write(
             "src/i18n/locales.json", json.dumps({"defaultLocale": "en", "locales": [{"code": "en"}, {"code": "es"}]})
         )
-        self.write("robots.txt", "User-agent: *\nAllow: /\n")
+        self.write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {self.base}sitemap.xml\n")
         self.cluster = '<link rel="alternate" hreflang="en" href="https://example.org/about/"><link rel="alternate" hreflang="es" href="https://example.org/es/about/">'
         self.write("about/index.html", self.page("about/", self.cluster))
         self.write("es/about/index.html", self.page("es/about/", self.cluster, "es"))
@@ -44,6 +44,25 @@ class IndexabilityTests(unittest.TestCase):
         self.assertIn("untested; disk only", text)
         self.assertIn("not exported", text)
         self.assertIn("index-public-canonical", text)
+
+    def test_sitemap_must_be_declared_and_crawlable(self):
+        for declaration in (
+            "",
+            "# Sitemap: https://example.org/sitemap.xml",
+            "Sitemap: https://example.org/sitemap.xml.old",
+            "Sitemap: https://other.example/sitemap.xml",
+        ):
+            with self.subTest(declaration=declaration):
+                self.write("robots.txt", f"User-agent: *\nAllow: /\n{declaration}\n")
+                self.assertEqual(audit(self.root).errors, ["robots.txt: missing canonical sitemap declaration"])
+        self.write("robots.txt", f"User-agent: Googlebot\nDisallow: /sitemap.xml\nSitemap: {self.base}sitemap.xml\n")
+        self.assertEqual(audit(self.root).errors, ["robots.txt: canonical sitemap blocked for Googlebot"])
+
+    def test_email_page_link_is_not_copied_to_errors_or_referrers(self):
+        self.write("about/index.html", self.page("about/", self.cluster + '<a href="reader@example.org">Contact</a>'))
+        result = audit(self.root)
+        self.assertEqual(result.errors, ["about/index.html: email address used as a page link"])
+        self.assertNotIn("reader", str(result.referring))
 
     def test_video_objects_require_matching_publication_evidence_for_the_route(self):
         video = {"id": "demo", "youtubeUrl": "https://youtu.be/synthetic01", "date": "2024-04-05"}
@@ -112,7 +131,7 @@ class IndexabilityTests(unittest.TestCase):
                 self.write("about/index.html", self.page("about/", self.cluster + extra))
                 self.assertTrue(any(message in e for e in audit(self.root).errors))
         self.write("about/index.html", self.page("about/", self.cluster))
-        self.write("robots.txt", "User-agent: *\nDisallow: /about/\n")
+        self.write("robots.txt", f"User-agent: *\nDisallow: /about/\nSitemap: {self.base}sitemap.xml\n")
         self.assertTrue(any("public canonical blocked" in e for e in audit(self.root).errors))
 
     def test_hreflang_must_exist_be_reciprocal_and_match_language(self):
