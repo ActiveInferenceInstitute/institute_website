@@ -2980,9 +2980,10 @@
       "label": "Active Inference Insights",
       "category": "Media",
       "url": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub",
-      "sourceBasis": "The Institute's archived interview playlist on YouTube. Title and destination checked against the public series listing. HTTP status pending a live source probe.",
-      "statusCode": 0,
-      "ok": true
+      "sourceBasis": "The Institute's archived interview playlist on YouTube. Title and destination checked against the public series listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-22T01:47:03Z"
     },
     {
       "id": "youtube-quarterly-roundtables-playlist",
