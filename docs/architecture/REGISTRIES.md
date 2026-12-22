@@ -74,7 +74,7 @@ registries.
 ## `social.json`
 - **Purpose**: Ordered social channel shortcuts
 - **Structure**: Array of `[{ label, sourceId }]` pairs resolved through `live-sources.json`
-- **Size**: 7 channels (Discord, YouTube, X, Bluesky, Podbean, Facebook, LinkedIn)
+- **Size**: 9 links (Discord, YouTube, X, Bluesky, Insights, Facebook, LinkedIn, GitHub, Newsletter)
 - **Used by**: Footer and get-involved pages
 
 ## `metrics.json`

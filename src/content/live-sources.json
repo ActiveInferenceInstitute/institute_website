@@ -1630,16 +1630,6 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
-      "id": "podbean",
-      "label": "Podcast feed",
-      "category": "Media",
-      "url": "https://activeinference.podbean.com/",
-      "sourceBasis": "Public podcast destination verified from the Institute resource inventory.",
-      "statusCode": 200,
-      "ok": true,
-      "checkedAt": "2026-11-02T16:46:09Z"
-    },
-    {
       "id": "prepareform",
       "label": "Preparation form",
       "category": "Participate",
@@ -2984,6 +2974,16 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-12-10T21:58:00Z"
+    },
+    {
+      "id": "youtube-insights-playlist",
+      "label": "Active Inference Insights",
+      "category": "Media",
+      "url": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub",
+      "sourceBasis": "The Institute's archived interview playlist on YouTube. Title and destination checked against the public series listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-22T01:47:03Z"
     },
     {
       "id": "youtube-quarterly-roundtables-playlist",

@@ -55,7 +55,7 @@
           "sourceId": "video"
         },
         {
-          "sourceId": "podbean"
+          "sourceId": "youtube-insights-playlist"
         }
       ]
     },
@@ -100,11 +100,11 @@
       "text": "Applied Active Inference presentations and sponsor pathways."
     },
     {
-      "title": "Podcasts",
-      "text": "Conversational Active Inference Insights and related media.",
+      "title": "Active Inference Insights",
+      "text": "Browse recorded interviews by guest and topic on YouTube.",
       "links": [
         {
-          "sourceId": "podbean"
+          "sourceId": "youtube-insights-playlist"
         },
         {
           "sourceId": "youtube"
@@ -134,9 +134,11 @@
     "youtube",
     "youtube-handle",
     "video",
-    "podbean",
+    "youtube-insights-playlist",
     "shortlink-2025",
     "shortlink-welcome",
-    "shortlink-rxinfer"
+    "shortlink-rxinfer",
+    "start-repo",
+    "github-org"
   ]
 }
