@@ -41,7 +41,7 @@ npm run check:sources      # check_live_sources.py -- bounded network probe, sep
 npm run check:sources -- --offline  # manifest-shape validation without network access
 npm run check:projects     # check_project_discoverability.py
 npm run check:catalog      # check_project_catalog_coverage.mjs
-npm run check:i18n         # test_i18n_translate.mjs + test_i18n_terminology.mjs (node --test)
+npm run check:i18n         # the four test_i18n_*.mjs files (node --test)
 npm run check:standalone   # check_standalone_payloads.py (CI-only sync branch)
 # Separate real-browser check; CHROME_BIN must name a Chrome/Chromium executable
 npm run check:browser      # calendar filters/counts in all locales + runtime-error control
@@ -742,7 +742,7 @@ Gate 6 (`check:projects`) verifies that each destination page exists.
 
 ## Gate 8: Translation Pipeline Helpers (`check:i18n`)
 
-**File:** `scripts/test_i18n_translate.mjs` + `scripts/test_i18n_terminology.mjs` (run with `node --test`, no dependencies)
+**Files:** `scripts/test_i18n_translate.mjs`, `scripts/test_i18n_terminology.mjs`, `scripts/test_i18n_catalog_review.mjs` and `scripts/test_i18n_extraction.mjs` (run with `node --test`, no dependencies)
 
 **What it enforces:**
 - Protected terms (`KEEP_VERBATIM`) round-trip through masking unchanged, and the longest term
@@ -756,6 +756,12 @@ Gate 6 (`check:projects`) verifies that each destination page exists.
 - The terminology-QA classification rules (`scripts/i18n_check_terminology.mjs`): recognized
   per-locale renderings pass, lost/garbled concept terms flag as `omitted`, English fallbacks
   (value equals key) and brand-term renderings classify per the `KEEP_VERBATIM`-derived glossary.
+- `src/content/i18n/_strings.json` lists exactly the strings the site renders. The check renders
+  the English pages with `I18N_EXTRACT=check`, compares the strings with the committed list and
+  writes no files. Every listed string also needs an entry in every language catalog.
+- A translation cannot be a placeholder identifier such as `surprise_over_value` when its source
+  text has no underscores. `looksLikeIdentifier()` flags a value that is one run of words joined
+  by underscores or contains a run of four or more.
 
 **Why it exists:** these helpers decide what reaches a public page in ten languages, and each one
 exists because a small local model failed in a specific way — gemma3:4b rendered "Research Fellows"
@@ -768,10 +774,13 @@ network: it pins the pure logic only.
 ```bash
 npm run check:i18n
 # or directly:
-node --test scripts/test_i18n_translate.mjs scripts/test_i18n_terminology.mjs
+node --test scripts/test_i18n_*.mjs
 ```
 
-**To fix a failure:** a change to `KEEP_VERBATIM`, the masking functions, or the degeneration
+**If the string list is out of date:** run `npm run i18n:extract`, add the new strings to every
+language catalog (repeat the English text where no reliable translation is available), then rebuild.
+
+**To fix another failure:** a change to `KEEP_VERBATIM`, the masking functions, or the degeneration
 thresholds broke one of the pinned behaviours. Re-read the failing assertion before loosening a
 threshold — the bounds exist to keep corrupt output off public pages, not to be tuned until they
 pass.
@@ -948,7 +957,7 @@ check:projects (validates backend project ↔ website page discoverability)
   ↓
 check:catalog (validates every public project page is linked from the built catalog)
   ↓
-check:i18n (validates translation-helper logic via node --test)
+check:i18n (validates translation helpers, catalog coverage and the extracted string list)
   ↓
 check:standalone (validates the CI-only fallback branch of the sync check)
 ```

@@ -91,7 +91,10 @@ export function formatNumber(value) {
 // ── Extraction mode ──────────────────────────────────────────────────────────
 // When I18N_EXTRACT is set, every tr() source string is recorded so the
 // translate pipeline knows the exact set of strings that need translating.
-const _extract = process.env.I18N_EXTRACT === "1";
+// "check" records the same strings and compares them with the committed list
+// without writing any file.
+export const EXTRACT_CHECK = process.env.I18N_EXTRACT === "check";
+const _extract = EXTRACT_CHECK || process.env.I18N_EXTRACT === "1";
 const _extracted = new Set();
 
 export function extractedStrings() {
@@ -103,6 +106,17 @@ export function writeExtracted(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(sorted, null, 2)}\n`, "utf8");
   return sorted.length;
+}
+
+// Compare a committed list with the strings the renderers request now. Order is
+// ignored: it follows the locale data of the Node version that wrote the list.
+export function compareExtracted(committed, current = extractedStrings()) {
+  const listed = new Set(committed);
+  const used = new Set(current);
+  return {
+    missing: [...used].filter((text) => !listed.has(text)),
+    outdated: [...listed].filter((text) => !used.has(text)),
+  };
 }
 
 // ── tr(): translate a user-visible English source string ─────────────────────
