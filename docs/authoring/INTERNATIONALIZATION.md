@@ -19,19 +19,17 @@ identifies missing, empty or filtered entries. Review the route and heading
 for each fallback. This measures text coverage only. Check generated routes
 against the [localized archive policy](../operations/INDEXING_FOLLOWUP.md#localized-archive-policy).
 
-The 22 December 2026 audit found four English fallbacks among 2,673 curated
-section bodies. These text gaps do not change which URL is canonical.
-
-- Four translations added placeholders absent from the English source.
-  They cover January in Chinese and Korean, May in Korean (all in the 2026
-  report), and the Survival and Flourishing Fund grant on `/pt/projects/aicacp/`.
+The 22 December 2026 audit found 64 English fallbacks among 2,673 curated
+section bodies: 59 in Korean and one each in Arabic, Chinese, Hindi, Japanese
+and Portuguese. All are [held for review](#english-held-for-review). These text
+gaps do not change which URL is canonical.
 
 During a build, `tr()` falls back to the English source for any translation
 whose interpolation slots differ in name or multiplicity. Their order may
 change. This guard also applies to plain source strings, so an unrecovered
 model mask such as `{K1}` cannot appear in a translated link label. The
-original catalog entry remains available for language review. Correct it in
-the source catalog, then rebuild and check the generated pages.
+original catalog entry stays in the source file, but `npm run check:i18n`
+rejects it. Correct or remove it, then rebuild and check the generated pages.
 
 
 ## Overview
@@ -296,11 +294,29 @@ Both providers use the **same prompt and cleanup strategy**:
    Placeholders survive reliably; English phrases do not.
 
 4. **Degeneration guard**: a translation is discarded (and the English source kept) when it is
-   empty, a placeholder identifier such as `surprise_over_value`, more than 3× the source length, or contains a short substring repeated back-to-back —
+   empty, a placeholder identifier such as `surprise_over_value`, carries leftover prompt pieces
+   (an underscore English does not have, the literal word `title`, or placeholders that differ from
+   English), more than 3× the source length, or contains a short substring repeated back-to-back —
    the shape a small local model produces when it falls into a repetition loop. qwen2.5:3b emitted
    several hundred characters of `…tuuteutuute…` for a one-sentence Japanese string; that output is
    well-formed text, so nothing downstream would have rejected it before it reached a public page.
    An English fallback always beats a corrupt page.
+
+### English held for review
+
+[`_english_fallback.json`](../../src/content/i18n/_english_fallback.json) lists, for each language,
+current strings that are deliberately left out of the catalog because the machine translation was
+garbled. The site shows the English text for them until a speaker of the language reviews a
+translation. The Institute's President made this decision on 22 December 2026
+([issue #117](https://github.com/ActiveInferenceInstitute/institute_website/issues/117)).
+
+- A routine translation run skips these strings, so a model cannot refill them. Name them with
+  `--keys-file` to draft them for a reviewer.
+- After a speaker approves a translation, add it to `<code>.json` and delete the string from
+  `_english_fallback.json` in the same change. `npm run check:i18n` fails if a string is in both, in
+  neither, or no longer on the site.
+- English text shown this way has no separate `lang` attribute: `tr()` returns plain text that is
+  also used in attributes, so the page keeps the language of its route.
 
 ### Running against OpenRouter (recommended)
 

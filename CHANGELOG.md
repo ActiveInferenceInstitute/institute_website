@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show the English text where a machine translation was garbled, until a speaker of
+  the language reviews it. This affects 1,829 current strings in Korean, 65 in
+  Japanese, 40 in Chinese and 15 across seven other languages. The translation check now
+  rejects stray underscores, a literal `title` and placeholders that differ from
+  English, and the translator leaves the held strings alone.
 - Fail the translation check when the extracted string list no longer matches the
   text the site renders. Refresh the list and add the 29 strings it was missing to
   all 11 language catalogs.

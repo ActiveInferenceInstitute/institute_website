@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { looksLikeIdentifier } from "./i18n_translate.mjs";
+import { looksLikeIdentifier, reviewFallbacks, translationDefects } from "./i18n_translate.mjs";
 import { projectCatalogFixture } from "./project_catalog_fixture.mjs";
 
 // Capture real renderer requests in memory; never invoke the build or write extraction output.
@@ -79,10 +79,33 @@ function reviewedCatalog(code) {
   return { ...catalog, ...copy };
 }
 
+// Strings left in English on purpose until a speaker reviews a translation.
+const heldForReview = reviewFallbacks();
+const held = Object.fromEntries(NON_DEFAULT_LOCALES.map(({ code }) => [code, new Set(heldForReview[code])]));
+
+test("English held for review is listed exactly and renders as English", () => {
+  for (const [code, keys] of Object.entries(heldForReview)) {
+    assert.ok(held[code], `${code}: unknown locale`);
+    assert.equal(held[code].size, keys.length, `${code}: repeated entry`);
+    const catalog = reviewedCatalog(code);
+    try {
+      setActiveLocale(code);
+      for (const source of keys) {
+        assert.ok(extracted.includes(source), `${code}: not a current string: ${source}`);
+        assert.ok(!Object.hasOwn(catalog, source), `${code}: has a translation, remove it from the list: ${source}`);
+        assert.equal(tr(source), source);
+      }
+    } finally {
+      setActiveLocale(DEFAULT_LOCALE);
+    }
+  }
+});
+
 for (const { code } of NON_DEFAULT_LOCALES) {
-  test(`${code}: every current extracted and rendered UI key has committed copy`, () => {
+  test(`${code}: every current extracted and rendered UI key has committed copy or is held for review`, () => {
     const catalog = reviewedCatalog(code);
     for (const source of requiredKeys) {
+      if (held[code].has(source)) continue;
       assert.equal(typeof catalog[source], "string", `${code}: absent key ${source}`);
       assert.ok(catalog[source].trim(), `${code}: empty key ${source}`);
     }
@@ -92,12 +115,16 @@ for (const { code } of NON_DEFAULT_LOCALES) {
     const flagged = [...requiredKeys].filter(source => looksLikeIdentifier(catalog[source], source));
     assert.deepEqual(flagged.map(source => `${source} => ${catalog[source]}`), []);
   });
+  test(`${code}: no translation carries leftover placeholders or stray underscores`, () => {
+    const flagged = Object.entries(reviewedCatalog(code)).filter(([source, value]) => translationDefects(value, source).length);
+    assert.deepEqual(flagged.map(([source, value]) => `${translationDefects(value, source)}: ${source} => ${value}`), []);
+  });
   test(`${code}: translation cannot introduce slots into plain text`, () => {
     const catalog = reviewedCatalog(code);
     try {
       setActiveLocale(code);
       for (const source of requiredKeys) {
-        if (source.includes("{")) continue;
+        if (source.includes("{") || held[code].has(source)) continue;
         const value = catalog[source];
         assert.equal(tr(source), placeholders(value).length ? source : value, source);
       }
@@ -108,7 +135,7 @@ for (const { code } of NON_DEFAULT_LOCALES) {
   test(`${code}: all multiline passages and UI placeholders preserve source structure`, () => {
     const catalog = reviewedCatalog(code);
     for (const source of requiredKeys) {
-      if (!source.includes("\n") && !source.includes("{")) continue;
+      if (held[code].has(source) || (!source.includes("\n") && !source.includes("{"))) continue;
       const translated = catalog[source];
       assert.equal(typeof translated, "string", `${code}: missing ${source}`);
       assert.equal(paragraphs(translated).length, paragraphs(source).length, `${code}: paragraph loss/duplication: ${source}`);

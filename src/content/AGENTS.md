@@ -60,7 +60,8 @@ for per-file schemas.
 
 [`i18n/`](i18n/) holds translation catalogs (`_strings.json` keys plus per-locale
 files like `es.json`, `ja.json`, `zh.json`). Edit `_strings.json` for new keys and keep
-locale files in sync.
+locale files in sync. `_english_fallback.json` lists strings held in English until a
+speaker of the language reviews a translation.
 
 ## Constraints
 
