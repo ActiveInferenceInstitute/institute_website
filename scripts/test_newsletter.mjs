@@ -131,3 +131,20 @@ test("direct unsafe Markdown destinations never become active links or images", 
     assert.match(body, /label image/);
   }
 });
+
+test("archived audio links use the local video archive and the Insights playlist", () => {
+  const playlist = siteData.liveSources.sources.find(source => source.id === "youtube-insights-playlist");
+  assert.ok(playlist?.ok);
+  for (const locale of ["en", "es", "ja"]) {
+    setActiveLocale(locale);
+    const prefix = locale === "en" ? "/" : `/${locale}/`;
+    const june = newsletterBody({ body_markdown: "[Podbean](https://www.podbean.com/user-pJRgLNUEqubX)" }, "");
+    assert.ok(june.includes(`Podbean (see the <a href="${prefix}video/">video archive</a>)`));
+    const november = newsletterBody({ body_markdown: "[Active Inference Insights podcast](https://activeinference.podbean.com/)" }, "");
+    assert.ok(november.includes(`href="${playlist.url}"`));
+    assert.match(november, /rel="noopener noreferrer">Active Inference Insights podcast<\/a>/);
+    for (const record of siteData.instituteos.newsletter.records) {
+      assert.doesNotMatch(newsletterBody(record, ""), /href="https?:\/\/(?:[^/"]+\.)?podbean\.com[/?#"]/i);
+    }
+  }
+});
