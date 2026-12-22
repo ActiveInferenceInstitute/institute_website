@@ -2657,6 +2657,9 @@
       "label": "Videos and podcasts shortlink",
       "category": "Media",
       "url": "https://video.activeinference.institute/",
+      "previousUrls": [
+        "https://www.podbean.com/user-pJRgLNUEqubX"
+      ],
       "sourceBasis": "Public media index verified from the Institute resource inventory.",
       "statusCode": 200,
       "ok": true,
@@ -2980,6 +2983,9 @@
       "label": "Active Inference Insights",
       "category": "Media",
       "url": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub",
+      "previousUrls": [
+        "https://activeinference.podbean.com/"
+      ],
       "sourceBasis": "The Institute's archived interview playlist on YouTube. Title and destination checked against the public series listing.",
       "statusCode": 200,
       "ok": true,

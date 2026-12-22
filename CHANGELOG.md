@@ -7,7 +7,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Point the shared footer, resource directory and media pages to the Active
   Inference Insights playlist on YouTube in place of the discontinued Podbean
-  feed. Archived newsletters keep their original links.
+  feed. Archived newsletter pages retain their original text and route the two
+  retired audio links to the video archive and Insights playlist.
 - Document the [localized archive policy](docs/operations/INDEXING_FOLLOWUP.md#localized-archive-policy)
   and distinguish English text fallbacks from canonical URL choices.
 - Let the live release checker spend longer on individual files within its
