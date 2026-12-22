@@ -9,6 +9,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+
+from public_link_policy import email_as_page
 from site_paths import site_paths
 
 
@@ -153,12 +155,20 @@ def check_links(root: Path) -> int:
     base_prefix = site_base_prefix(root)
     site_path = root / "src/content/site.json"
     base_url = json.loads(site_path.read_text(encoding="utf-8")).get("baseUrl", "") if site_path.is_file() else ""
+    site_host = urlparse(base_url).hostname
     fragment_cache: dict[Path, set[str]] = {}
     for html_file in html_files:
         parser = LinkParser()
         parser.feed(html_file.read_text(encoding="utf-8"))
         fragment_cache[html_file] = parser.fragments
         for tag, raw_url in parser.links:
+            if tag == "a" and email_as_page(raw_url, site_host):
+                # Never echo the address, even if the ordinary local check would.
+                errors.append(
+                    f"{html_file.relative_to(root)}: email address used as a page link. "
+                    "Use an approved contact link or remove the link."
+                )
+                continue
             if urlparse(raw_url).scheme == "javascript":
                 # javascript: URLs must never render in generated output; they
                 # are a CSP violation and silently break under the strict policy.

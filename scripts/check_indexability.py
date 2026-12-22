@@ -21,6 +21,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
+from public_link_policy import email_as_page
 from site_paths import site_paths
 from sync_video_transcripts import extract_youtube_id, load_videos, publication_evidence
 
@@ -146,6 +147,12 @@ def audit(root: Path) -> Audit:
     codes = {entry["code"] for entry in locales["locales"]}
     default = locales["defaultLocale"]
     result.robots.parse((root / "robots.txt").read_text().splitlines())
+    site_host = urlsplit(base).hostname
+    sitemap_url = urljoin(base, "sitemap.xml")
+    if sitemap_url not in (result.robots.site_maps() or []):
+        result.errors.append("robots.txt: missing canonical sitemap declaration")
+    if not result.robots.can_fetch("Googlebot", sitemap_url):
+        result.errors.append("robots.txt: canonical sitemap blocked for Googlebot")
     # The walk retains original filename case even on case-insensitive APFS.
     paths = [
         p
@@ -242,6 +249,9 @@ def audit(root: Path) -> Audit:
             result.warnings["missing-description"] += 1
         result.warnings["images-without-alt"] += page.missing_alt
         for href in page.anchors:
+            if email_as_page(href, site_host):
+                result.errors.append(f"{relative}: email address used as a page link")
+                continue
             target = urljoin(url, href).split("#", 1)[0].split("?", 1)[0]
             if urlsplit(target).netloc != urlsplit(base).netloc:
                 continue

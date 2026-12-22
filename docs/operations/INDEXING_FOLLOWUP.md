@@ -211,12 +211,41 @@ fingerprints. Adoption requires selecting Actions as the Pages source and
 retiring concurrent branch publishing. It has not been dispatched here.
 Managed-workflow runtime warnings are distinct from a deployment failure.
 
+## Triage an indexing alert
+
+1. Confirm the property and exact host. Filter the domain report by the
+   [website sitemap](https://activeinference.institute/sitemap.xml) to
+   isolate submitted pages. Also review unsubmitted examples by host.
+   Inspect the current URL before acting on an older report.
+2. Compare the affected path with that host's Googlebot rules. The
+   [website rules](https://activeinference.institute/robots.txt) allow
+   crawling. [Substack's rules](https://activeinferenceinstitute.substack.com/robots.txt)
+   exclude the subscription flow. Keep working signup links. Check that
+   the [publication sitemap](https://activeinferenceinstitute.substack.com/sitemap.xml)
+   lists public posts and omits the signup path. Escalate a blocked public
+   post to the publication owner with its public URL and matching rule.
+3. For a shop URL or shortlink, check the forwarding host and final
+   destination separately. Use [shortlink monitoring](#shortlink-monitoring)
+   to investigate a failed forward. Avoid changing the website's crawler
+   files to address another host.
+4. For a missing post, inspect the referring page. A relative email link
+   can resolve as a post slug. Check the published original and the local
+   archive independently. Fix a live link at its source using an approved
+   contact or plain text. Keep addresses, query strings and raw inspection
+   reports out of public issues. The offline `npm run check:links` check
+   flags email-shaped local page links and publication post slugs without
+   printing their destinations.
+5. For an eligible page still awaiting indexing, verify the canonical,
+   sitemap membership and incoming links. Request a crawl once if warranted.
+   A queued request does not confirm indexing. Use URL Inspection to check
+   the outcome. Reserve validation for a specific problem that was fixed.
+
 ## Search Console review, 8 December 2026
 
 A full read of the Page indexing, Sitemaps, HTTPS, Security, Manual actions,
 Core Web Vitals, Breadcrumbs and Video indexing reports found one source fix
-(the `SearchAction` placeholder, #58). The rest is expected behavior; do not
-re-chase it from the repo:
+(the `SearchAction` placeholder, #58). These findings describe that review.
+Recheck new examples against the current deployment.
 
 - **Server error (5xx)** came from Squarespace subdomain forwards pointing at
   Working_Groups files that had moved to `docs/governance/`. The forwards were
@@ -227,8 +256,9 @@ re-chase it from the repo:
 - **Blocked by robots.txt / indexed though blocked** (shortlink subdomains that
   forward to Coda/Superhuman forms) depend on the destination host's robots
   policy, which this repository cannot change.
-- **Not found (404)** lists are stale; the redirect stubs return HTTP 200 with
-  `noindex` and are intentional.
+- **Not found (404)** examples checked then were stale. The redirect stubs
+  returned HTTP 200 with intentional `noindex`. Verify new examples before
+  classifying them as stale.
 - For **Alternate page with proper canonical** and **Crawled - currently not
   indexed**, check the reported URL's `rel="canonical"` against the
   [localized archive policy](#localized-archive-policy). A locale prefix

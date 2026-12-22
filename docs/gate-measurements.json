@@ -39,16 +39,16 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-22T16:58:45.176465+00:00",
-  "command_source_sha256": "c0ce39fd47c5989d26cdd496c45dd3fbfa79a04cc31ae6b33818ad67cd9ed69c",
+  "refreshed_at": "2026-12-22T19:20:39.093651+00:00",
+  "command_source_sha256": "60ade42988ed915d74dfd11a9f5970b8a8af81bb1ac909e569bce38df547d406",
   "after": {
     "lint": {
-      "seconds": 1.254,
+      "seconds": 0.637,
       "exit_code": 0,
       "command": "./run.sh lint"
     },
     "fast": {
-      "seconds": 26.434,
+      "seconds": 9.138,
       "exit_code": 0,
       "command": "./run.sh fast"
     },
@@ -63,12 +63,12 @@
       "command": "./run.sh gnn --exemplar PINNED_FILE"
     },
     "docs": {
-      "seconds": 1.038,
+      "seconds": 0.687,
       "exit_code": 0,
       "command": "./run.sh docs"
     },
     "full": {
-      "seconds": 859.212,
+      "seconds": 534.242,
       "exit_code": 0,
       "command": "./run.sh full"
     },
