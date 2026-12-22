@@ -449,12 +449,46 @@ export function looksLikeIdentifier(translation, source) {
   return (text.match(JOINED_WORDS) || []).some(run => run === text || run.split(/_+/u).length >= 4);
 }
 
+const SLOT = /\{[A-Za-z]\w*\}/gu;
+const slots = text => (text.match(SLOT) || []).sort().join(" ");
+const hasWord = (text, word) => new RegExp(`(?<![A-Za-z])${word}s?(?![A-Za-z])`, "iu").test(text);
+
+// Small models also leave pieces of their prompt inside otherwise normal
+// sentences. Return the reasons a translation cannot be published; an empty
+// list means none was found. This checks structure only, not language quality.
+export function translationDefects(translation, source) {
+  const text = String(translation || "");
+  const original = String(source || "");
+  const defects = [];
+  if (slots(text) !== slots(original)) {
+    defects.push("placeholder mismatch");
+  } else if (/[{}]/u.test(text) && !/[{}]/u.test(original)) {
+    defects.push("stray braces");
+  }
+  // Code, handles and file names may keep the underscores English has. A
+  // translated transcript label such as "Sprecher_00" may keep its number.
+  const names = [...new Set(original.match(/\w*_\w*/gu) || [])]
+    .flatMap(name => [name, ...(name.match(/_\d+$/u) || [])]).sort((a, b) => b.length - a.length);
+  if (names.reduce((rest, name) => rest.split(name).join(""), text).includes("_")) {
+    defects.push("stray underscore");
+  }
+  // A slot name that lost its braces: "title" in any language, and the shorter
+  // names only inside non-Latin text, where they cannot be ordinary words.
+  const prose = text.replace(SLOT, "");
+  const nonLatin = /(?!\p{Script=Latin})\p{L}/u.test(prose);
+  for (const word of ["title", ...(nonLatin ? ["n", "count", "date", "name"] : [])]) {
+    const literal = new RegExp(`(?<![\\p{Script=Latin}\\p{N}_/.@#'’&-])${word}(?![\\p{Script=Latin}\\p{N}_/@'’&-])`, "u");
+    if (literal.test(prose) && !hasWord(original, word)) defects.push(`literal "${word}"`);
+  }
+  return defects;
+}
+
 export function isDegenerate(translation, source) {
   const text = String(translation || "");
   if (!text) {
     return true;
   }
-  if (looksLikeIdentifier(text, source)) {
+  if (looksLikeIdentifier(text, source) || translationDefects(text, source).length) {
     return true;
   }
   // A translation many times longer than its source is never a translation.
@@ -530,6 +564,12 @@ export function hasMissingParagraphs(source, translation) {
   return paragraphs(translation) < paragraphs(source);
 }
 
+// Strings deliberately shown in English until a speaker reviews a translation.
+export function reviewFallbacks(directory = I18N_DIR) {
+  const file = path.join(directory, "_english_fallback.json");
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+}
+
 async function translateLocale(code, sources, opts) {
   const meta = LOCALES.locales.find((l) => l.code === code);
   if (!meta) {
@@ -537,7 +577,9 @@ async function translateLocale(code, sources, opts) {
   }
   const model = modelFor(code, opts.model);
   const catalog = opts.force ? {} : readCatalog(code);
-  const todo = sources.filter((text) => opts.force || !(text in catalog)
+  // A machine must not refill these; name them in --keys-file to work on them.
+  const held = new Set(opts.keysFile ? [] : reviewFallbacks()[code]);
+  const todo = sources.filter((text) => !held.has(text)).filter((text) => opts.force || !(text in catalog)
     || (opts.retryIncomplete && hasMissingParagraphs(text, catalog[text]))).slice(0, opts.limit);
   console.log(`\n[${code}] ${meta.name} via ${PROVIDER}:${model} — ${todo.length} to translate (${Object.keys(catalog).length} cached)`);
   let done = 0;
