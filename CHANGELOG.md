@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Rewrite the RxInfer.jl topic introduction, which had lost words and links in
+  the source export, and show project counts on topic pages with the correct
+  singular or plural wording in each language.
 - Show the English text where a machine translation was garbled, until a speaker of
   the language reviews it. This affects 1,829 current strings in Korean, 65 in
   Japanese, 40 in Chinese and 15 across seven other languages. The translation check now
