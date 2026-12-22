@@ -759,6 +759,9 @@ Gate 6 (`check:projects`) verifies that each destination page exists.
 - `src/content/i18n/_strings.json` lists exactly the strings the site renders. The check renders
   the English pages with `I18N_EXTRACT=check`, compares the strings with the committed list and
   writes no files. Every listed string also needs an entry in every language catalog.
+- A translation cannot be a placeholder identifier such as `surprise_over_value` when its source
+  text has no underscores. `looksLikeIdentifier()` flags a value that is one run of words joined
+  by underscores or contains a run of four or more.
 
 **Why it exists:** these helpers decide what reaches a public page in ten languages, and each one
 exists because a small local model failed in a specific way — gemma3:4b rendered "Research Fellows"

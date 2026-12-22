@@ -435,9 +435,26 @@ export function unmaskProtectedTerms(text, restore) {
 // unusable, but it is well-formed text, so nothing downstream rejects it and it
 // ships straight to a public page. Catch it here and treat the string as
 // untranslated — an English fallback is always better than a corrupt page.
+const JOINED_WORDS = /[\p{L}\p{M}\p{N}]+(?:_+[\p{L}\p{M}\p{N}]+)+/gu;
+
+// Models sometimes answer with a placeholder name ("surprise_over_value",
+// "date_korean") in place of text. Flag a value that is a single run of words
+// joined by underscores, or that contains a run of four or more, unless the
+// source text uses underscores itself.
+export function looksLikeIdentifier(translation, source) {
+  if (String(source || "").includes("_")) return false;
+  // Drop quotes and brackets, then punctuation around the whole value.
+  const text = String(translation || "").replace(/[\p{Ps}\p{Pe}\p{Pi}\p{Pf}"'<>]/gu, "")
+    .replace(/^[\p{P}\p{S}\s]+|[\p{P}\p{S}\s]+$/gu, "");
+  return (text.match(JOINED_WORDS) || []).some(run => run === text || run.split(/_+/u).length >= 4);
+}
+
 export function isDegenerate(translation, source) {
   const text = String(translation || "");
   if (!text) {
+    return true;
+  }
+  if (looksLikeIdentifier(text, source)) {
     return true;
   }
   // A translation many times longer than its source is never a translation.

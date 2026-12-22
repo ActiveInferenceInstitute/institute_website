@@ -296,7 +296,7 @@ Both providers use the **same prompt and cleanup strategy**:
    Placeholders survive reliably; English phrases do not.
 
 4. **Degeneration guard**: a translation is discarded (and the English source kept) when it is
-   empty, more than 3× the source length, or contains a short substring repeated back-to-back —
+   empty, a placeholder identifier such as `surprise_over_value`, more than 3× the source length, or contains a short substring repeated back-to-back —
    the shape a small local model produces when it falls into a repetition loop. qwen2.5:3b emitted
    several hundred characters of `…tuuteutuute…` for a one-sentence Japanese string; that output is
    well-formed text, so nothing downstream would have rejected it before it reached a public page.
