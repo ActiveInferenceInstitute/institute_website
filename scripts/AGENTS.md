@@ -67,9 +67,13 @@ in that item.
 ### [`check_internal_links.py`](check_internal_links.py) (`check:links`)
 Parses generated `*.html` (skipping source/tooling and vendored simulation bodies,
 but including every locale's simulation landing page)
-and resolves each `href`/`src`/`poster` against the repo root. Flags references
-to missing files and `#fragment` links whose anchor does not exist in the target
-document. It derives the deployment base prefix from `site.json`'s `baseUrl`
+and resolves each `href`/`src`/`poster` (and each `srcset` candidate) against
+the repo root. Flags references to missing files and `#fragment` links whose
+anchor does not exist in the target document. Every collected URL is also
+checked by `public_link_policy.email_as_page`, so an address used as a page
+path fails without echoing the address; address-shaped asset names such as
+`icon@2x.png` are exempt because a density descriptor or real file extension is
+not an address. It derives the deployment base prefix from `site.json`'s `baseUrl`
 (`site_base_prefix`) and strips it before resolving absolute paths, so it tracks
 the canonical domain automatically.
 

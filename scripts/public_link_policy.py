@@ -6,6 +6,22 @@ SECURE_PROFILE_HOSTS = {"adeelrazi.org", "www.adeelrazi.org", "faculty.washingto
 
 PUBLICATION_HOST = "activeinferenceinstitute.substack.com"
 EMAIL_SEGMENT = re.compile(r"[^/@\s]+@[^/@\s]+\.[^/@\s]+")
+# Asset filenames such as "icon@2x.png" or "report@2x.pdf" have the same shape
+# as an address (local part "icon", domain "2x.png"), so the density descriptor
+# and a real file extension must keep them out of the address guard.
+ASSET_EXTENSIONS = frozenset({
+    "avif", "css", "csv", "eot", "gif", "gz", "htm", "html", "ico", "jpeg", "jpg",
+    "js", "json", "mjs", "map", "md", "mp3", "mp4", "ogg", "otf", "pdf", "png",
+    "svg", "ttf", "txt", "vtt", "wav", "webm", "webp", "woff", "woff2", "xml", "zip",
+})
+DENSITY_LABEL = re.compile(r"\d+(?:\.\d+)?x")
+
+
+def asset_segment(segment: str) -> bool:
+    """True when an address-shaped segment is really a file reference."""
+    domain = segment.rpartition("@")[2].lower()
+    return (domain.rsplit(".", 1)[-1] in ASSET_EXTENSIONS
+            or bool(DENSITY_LABEL.fullmatch(domain.partition(".")[0])))
 
 
 def email_as_page(href: str, site_host: str | None) -> bool:
@@ -21,7 +37,8 @@ def email_as_page(href: str, site_host: str | None) -> bool:
             return False
     elif parsed.netloc and parsed.hostname != site_host:
         return False
-    return bool(EMAIL_SEGMENT.fullmatch(path.rsplit("/", 1)[-1]))
+    segment = path.rsplit("/", 1)[-1]
+    return bool(EMAIL_SEGMENT.fullmatch(segment)) and not asset_segment(segment)
 
 
 def institute_host(host):

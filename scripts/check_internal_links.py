@@ -162,7 +162,7 @@ def check_links(root: Path) -> int:
         parser.feed(html_file.read_text(encoding="utf-8"))
         fragment_cache[html_file] = parser.fragments
         for tag, raw_url in parser.links:
-            if tag == "a" and email_as_page(raw_url, site_host):
+            if email_as_page(raw_url, site_host):
                 # Never echo the address, even if the ordinary local check would.
                 errors.append(
                     f"{html_file.relative_to(root)}: email address used as a page link. "
