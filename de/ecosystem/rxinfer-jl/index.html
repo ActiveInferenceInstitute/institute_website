@@ -125,25 +125,29 @@
     <nav class="breadcrumb" aria-label="Brotkrumen-Navigation"><a href="../../">Heim</a><span aria-hidden="true">/</span><a href="../">Ökosystem</a><span aria-hidden="true">/</span><span>RxInfer.jl</span></nav>
     <p class="eyebrow">Anwendungsbereich</p>
     <h1>RxInfer.jl</h1>
-    <p>1 öffentliche Projekte sind dem Anwendungsbereich RxInfer.jl zugeordnet.</p>
+    <p>1 öffentliches Projekt ist diesem Thema zugeordnet.</p>
   </section>
   <section class="content-band" id="topic-narrative">
     <div class="section-heading">
     <p class="eyebrow">Ökosystem</p>
     <h2>Über RxInfer.jl</h2>
   </div>
-    <div class="article-stack"><article class="article-block"><p>RxInfer.jl ( is a programming package of functions developed at BIASlab in Eindhoven, Netherlands. It attempts to commoditize making it suitable for engineering applications. Compared to existing Implementations of Active Inference like PyMDP, RxInfer is unique in the sense that it draws upon reactive message passing on Forney Factor Graphs (FFG). Whereas ‘traditional’ implementations rely on Bayes graphs in the form of Partially Observable Markov Decision Processes (POMDP). FFG’s using reactive message passing only perform calculations when necessary, hence there is no underlying clock which schedules calculations. The reactive paradigm thus may offer computational benefits in certain situations, and enable favorable scaling properties for Active Inference models.</p>
-<p>The at the Institute collaborates with with the developers of RxInfer.jl in development, such as developing visualisation techniques of the FFGs within the code editor.</p>
-<p><strong>Core Capabilities</strong></p>
-<p>RxInfer.jl provides powerful features for probabilistic modeling, including:</p>
+    <div class="article-stack"><article class="article-block"><p>RxInfer.jl is a Julia package for automatic Bayesian inference. It represents a probabilistic model as a factor graph and computes results by reactive message passing: small local computations run as the messages they need arrive, with no fixed schedule. The package was first developed at BIASlab in Eindhoven, Netherlands, and continues as the ReactiveBayes open source project.</p>
+<p>Active Inference models can be written as factor graphs, which makes RxInfer.jl one way to build and run them. PyMDP, another option, works with discrete partially observable Markov decision processes (POMDPs). Reactive updates suit streaming data and models with many variables.</p>
+<p>At the Institute, the <a href="../../projects/rxinfer/">RxInfer.jl Learning and Development Group</a> studies, applies and extends the package. A separate Ecosystem project develops ways to visualize its models.</p>
+<h3>Core capabilities</h3>
 <ul>
-<li>Streaming dataset processing through reactive message passing
+<li>Inference on streaming data as new observations arrive
 </li>
-<li>Hybrid models combining discrete and continuous latent variables
+<li>Hybrid models that combine discrete and continuous latent variables
 </li>
-<li>Scalable inference for large models with millions of parameters
+<li>Scaling to large models with millions of parameters and observations
 </li>
-<li>Automatic differentiation support for parameter tuning
+<li>Custom factor nodes and message update rules
+</li>
+<li>A differentiable inference procedure
+</li>
+<li>Model graph visualization
 </li>
 </ul></article></div>
   </section>

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { siteData } from "../data.mjs";
 import { escapeHtml, sanitizePublicProse, slugifyAnchor } from "../lib/text.mjs";
 import { sectionHeading } from "./components.mjs";
@@ -141,6 +142,16 @@ export function renderNarrativeBody(rawBody) {
   return out.join("\n");
 }
 
+// The export is generated, so repairs to damaged prose live in
+// narrative-corrections.json. Each one names the hash of the exported body it
+// replaces: once the export changes, the correction stops applying and the new
+// export is shown.
+export function correctedNarrativeBody(entry, corrections = siteData.narrativeCorrections.corrections) {
+  const body = entry.body || "";
+  const match = corrections.find((item) => item.section === entry.section && item.title === entry.title);
+  return match && createHash("sha256").update(body).digest("hex") === match.replacesSha256 ? match.body : body;
+}
+
 // Narrative entries sanitized and grouped for a given target page. Bodies are
 // transposed public Institute prose; markdown is rendered to safe HTML, and
 // links/PII are scrubbed by sanitizePublicProse.
@@ -150,7 +161,7 @@ export function narrativesForTarget(targetPage) {
     .map((entry) => ({
       section: entry.section,
       title: sanitizePublicProse(entry.title || entry.section || ""),
-      html: renderNarrativeBody(entry.body || ""),
+      html: renderNarrativeBody(correctedNarrativeBody(entry)),
     }))
     .filter((entry) => entry.html);
 }
