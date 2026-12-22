@@ -44,7 +44,7 @@ chain.
 | `check:redirects` | [`scripts/check_redirects.py`](../../../../scripts/check_redirects.py) | `assets/js/redirects.js` entries resolve to real built files and stay consistent with `src/url-taxonomy.json` and the build output. |
 | `check:projects` | [`scripts/check_project_discoverability.py`](../../../../scripts/check_project_discoverability.py) | Every public project page is linked from `/projects/` (with an allowlist for intentionally page-less projects). |
 | `check:catalog` | [`scripts/check_project_catalog_coverage.mjs`](../../../../scripts/check_project_catalog_coverage.mjs) | `data/projects.json` catalog rows all have rendered project pages. |
-| `check:i18n` | `node --test scripts/test_i18n_translate.mjs scripts/test_i18n_terminology.mjs` | Translation-helper behavior and terminology classification. |
+| `check:i18n` | `node --test` over the four `scripts/test_i18n_*.mjs` files | Translation-helper behavior, terminology classification, catalog coverage and an extracted string list that matches the rendered text. |
 | `check:standalone` | [`scripts/check_standalone_payloads.py`](../../../../scripts/check_standalone_payloads.py) | CI-only public-payload verification without an upstream checkout. |
 
 The complete offline chain is declared in `package.json:scripts.check`. After

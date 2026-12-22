@@ -1,6 +1,5 @@
 import path from "node:path";
 import fs from "node:fs";
-import { fileURLToPath } from "node:url";
 import { outputPathForSlug, hrefForSlug } from "./url-taxonomy.mjs";
 import {
   SITE_VERSION,
@@ -9,7 +8,7 @@ import {
   siteData,
   root,
 } from "./data.mjs";
-import { LOCALES, DEFAULT_LOCALE, setActiveLocale, writeExtracted, extractedStrings } from "./i18n/index.mjs";
+import { LOCALES, DEFAULT_LOCALE, setActiveLocale, writeExtracted, extractedStrings, compareExtracted, activeLocale, EXTRACT_CHECK } from "./i18n/index.mjs";
 import { writeFile } from "./lib/output.mjs";
 import { absoluteUrl } from "./render/urls.mjs";
 import { layout } from "./render/layout.mjs";
@@ -30,6 +29,20 @@ import { calendarPage } from "./pages/calendar.mjs";
 import { sitemapPage } from "./pages/sitemap.mjs";
 import { newsletterIssuePages, newsletterPage, newsletterIssueOutputPath } from "./pages/newsletter.mjs";
 import { videoDetailPage, videoRecordBySlug, allVideoSlugs } from "./pages/video-detail.mjs";
+
+// Fail when the committed string list no longer matches the rendered text.
+function reportExtraction({ missing, outdated }) {
+  if (!missing.length && !outdated.length) {
+    console.log(`The committed string list matches the ${extractedStrings().length} strings the site uses.`);
+    return;
+  }
+  const show = (text) => `  ${JSON.stringify(text.length > 160 ? `${text.slice(0, 160)}...` : text)}`;
+  console.error("src/content/i18n/_strings.json is out of date.");
+  if (missing.length) console.error(`Used by the site but not listed (${missing.length}):\n${missing.map(show).join("\n")}`);
+  if (outdated.length) console.error(`Listed but no longer used (${outdated.length}):\n${outdated.map(show).join("\n")}`);
+  console.error("Run npm run i18n:extract, add the new strings to every language catalog, then rebuild.");
+  process.exitCode = 1;
+}
 
 function build() {
   // Every routed page maps to <dir>/index.html via the clean-URL taxonomy.
@@ -56,17 +69,20 @@ function build() {
   // 404, …) are emitted once, below, in the default-locale pass only.
   let pageCount = 0;
   const realFiles = new Set();
+  const emit = (file, render) => {
+    // Source strings are recorded on the default-locale pass only, so checking
+    // them needs the other locales' routes but not their rendered pages.
+    if (!EXTRACT_CHECK || activeLocale() === DEFAULT_LOCALE) writeFile(file, render());
+    realFiles.add(file);
+    pageCount += 1;
+  };
   for (const locale of LOCALES) {
     setActiveLocale(locale.code);
     for (const [slug, render] of slugRenderers) {
-      writeFile(outputPathForSlug(slug), render());
-      realFiles.add(outputPathForSlug(slug));
-      pageCount += 1;
+      emit(outputPathForSlug(slug), render);
     }
     for (const issue of newsletterIssuePages()) {
-      writeFile(newsletterIssueOutputPath(issue.route), issue.render());
-      realFiles.add(newsletterIssueOutputPath(issue.route));
-      pageCount += 1;
+      emit(newsletterIssueOutputPath(issue.route), issue.render);
     }
     // Per-video detail pages: each carries its own transcript excerpt and
     // metadata from the ActiveInferenceJournal. All video-* slugs route under
@@ -74,9 +90,7 @@ function build() {
     for (const slug of allVideoSlugs()) {
       const record = videoRecordBySlug(slug);
       if (record) {
-        writeFile(outputPathForSlug(slug), videoDetailPage(record));
-        realFiles.add(outputPathForSlug(slug));
-        pageCount += 1;
+        emit(outputPathForSlug(slug), () => videoDetailPage(record));
       }
     }
   }
@@ -188,12 +202,16 @@ function build() {
   writeFile(path.join("assets", "js", "search-data.js"), buildSearchIndex());
   const simulationFiles = fs.readdirSync(path.join(root, "simulations")).filter(name => name.endsWith(".html") && name !== "index.html").map(name => `simulations/${name}`);
   writeFile("data/public-html-files.json", JSON.stringify([...new Set([...realFiles, "404.html", ...aliases.map(entry => entry.file), ...simulationFiles])].sort(), null, 2) + "\n");
+  const stringsFile = path.join(root, "src", "content", "i18n", "_strings.json");
+  if (EXTRACT_CHECK) {
+    reportExtraction(compareExtracted(JSON.parse(fs.readFileSync(stringsFile, "utf8"))));
+    return;
+  }
   const localeNote = LOCALES.length > 1 ? ` across ${LOCALES.length} locales (${LOCALES.map((l) => l.code).join(", ")})` : "";
   console.log(`Built ${pageCount} public pages${localeNote} plus 404.html`);
   // Extraction mode: dump the exact set of translatable source strings collected
   // during this build so the translate pipeline knows what to translate.
   if (process.env.I18N_EXTRACT === "1") {
-    const stringsFile = path.join(path.dirname(fileURLToPath(import.meta.url)), "content", "i18n", "_strings.json");
     const count = writeExtracted(stringsFile);
     console.log(`Extracted ${count} translatable strings -> ${path.relative(process.cwd(), stringsFile)} (${extractedStrings().length} unique)`);
   }
