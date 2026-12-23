@@ -4733,7 +4733,7 @@
   "Upcoming (13)": "即将举行（13）",
   "Upcoming (4)": "即将举行（4）",
   "Upcoming Active Inference Institute livestreams, roundtables, and open events from the public Institute calendar.": "即将到来的Active Inference Institute现场直播、圆桌会议和公共研究院日历上的公开活动。",
-  "Upcoming and past are split at the last calendar refresh, {date}.": "即将举行与往期活动的划分，以上次日历刷新时间 {date} 为准。",
+  "Upcoming and past events are split at the site's last data update, {date}.": "即将举行与往期活动的划分，以本网站上次数据更新时间 {date} 为准。",
   "Upcoming Edition": "Upcoming Edition",
   "Upcoming public activities": "即将举行的公共活动",
   "Urban planners, control engineers, and Institute researchers evaluating active-inference approaches to city-scale infrastructure control and governance.": "城市规划者，控制工程师和研究院评估用于城市管理基础设施控制与治理的主动推理方法。",
