@@ -152,6 +152,10 @@ export function correctedNarrativeBody(entry, corrections = siteData.narrativeCo
   return match && createHash("sha256").update(body).digest("hex") === match.replacesSha256 ? match.body : body;
 }
 
+// Public guide pages the introductions name in plain text. Elsewhere on the site
+// "Weekly Update" means a series of announcements, so the link stays local here.
+const GUIDE_PAGES = [{ name: "Weekly Update", slug: "weekly" }];
+
 // Narrative entries sanitized and grouped for a given target page. Bodies are
 // transposed public Institute prose; markdown is rendered to safe HTML, and
 // links/PII are scrubbed by sanitizePublicProse.
@@ -179,7 +183,7 @@ export function narrativeSection({ id, eyebrow, title, text, targetPage, current
     .map((entry) => {
       return `<article class="article-block" id="${escapeHtml(slugifyAnchor(`narrative-${entry.section}-${entry.title}`))}">
             <h3>${escapeHtml(entry.title)}</h3>
-            ${autolinkInternal(entry.html, currentDir)}
+            ${autolinkInternal(entry.html, currentDir, GUIDE_PAGES)}
           </article>`;
     })
     .join("\n          ");

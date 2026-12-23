@@ -2924,7 +2924,7 @@
   "Upcoming (13)": "예정된 행사 (13)",
   "Upcoming (4)": "예정된 행사 (4)",
   "Upcoming Active Inference Institute livestreams, roundtables, and open events from the public Institute calendar.": "Active Inference Institute 라이브 스트림, 토론 세션 및 공개 이벤트 정보는 공공 Institute 일정에서 확인하실 수 있습니다.",
-  "Upcoming and past are split at the last calendar refresh, {date}.": "예정된 행사와 지난 행사는 마지막 캘린더 새로고침 시점인 {date}를 기준으로 구분됩니다.",
+  "Upcoming and past events are split at the site's last data update, {date}.": "예정된 행사와 지난 행사는 사이트 데이터의 마지막 업데이트 시점인 {date}를 기준으로 구분됩니다.",
   "Upcoming public activities": "예정된 공개 활동",
   "Urban Planning": "도시 계획",
   "US tax-deductible donations support open-science education and research.": "미국 세금 공제 기부는 개방 과학 교육과 연구를 지원합니다.",

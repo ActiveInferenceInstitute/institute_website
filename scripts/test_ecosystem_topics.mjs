@@ -4,7 +4,8 @@ import { afterEach, test } from "node:test";
 import { siteData } from "../src/data.mjs";
 import { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, setActiveLocale } from "../src/i18n/index.mjs";
 import { ecosystemTopicPages, ecosystemTopicsSection, topicProjectCount } from "../src/pages/ecosystem.mjs";
-import { correctedNarrativeBody, renderNarrativeBody } from "../src/render/narrative.mjs";
+import { correctedNarrativeBody, narrativeSection, renderNarrativeBody } from "../src/render/narrative.mjs";
+import { autolinkInternal } from "../src/render/autolink.mjs";
 
 const domain = siteData.instituteos.domainProjects.domains.find((entry) => entry.slug === "rxinfer-jl");
 const originalProjects = domain.projects;
@@ -61,4 +62,10 @@ test("no introduction has a gap where a document link was", () => {
     assert.ok(text.trim(), `${section}: ${title}`);
     assert.doesNotMatch(text, /\(\s*\)|\( |\[\]|the shared space|the the\b|\bat[;,.]|email[;,.]? *$|See +by/m, `${section}: ${title}`);
   }
+});
+
+test("introductions link the Weekly Update guide page, and other prose does not", () => {
+  const html = narrativeSection({ id: "n", eyebrow: "", title: "", text: "", targetPage: "about", currentDir: "about/" });
+  assert.match(html, /<a href="\.\.\/weekly\/">Weekly Update<\/a>/);
+  assert.doesNotMatch(autolinkInternal("<p>Weekly Update #10</p>", "about/"), /<a /);
 });

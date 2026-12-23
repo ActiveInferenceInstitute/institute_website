@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Refresh the calendar from the public feed. Correct the CogNarr meeting time and
+  add recent streams and the January to March sessions. Describe the date on the
+  calendar page as the site's last data update.
+- Link "Weekly Update" in the introductions to the weekly page.
 - Record the 20 December capture date for the newsletter archive. The posts, links
   and images are unchanged.
 - Rewrite the RxInfer.jl topic introduction, which had lost words and links in

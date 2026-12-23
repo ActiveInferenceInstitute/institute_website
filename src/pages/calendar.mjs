@@ -285,7 +285,7 @@ export function calendarPage({
   // so a reader deserves to know which date that was rather than trusting a list
   // that may have aged since publication.
   const snapshotNote = reference !== "0000-00-00"
-    ? `<p class="result-count" data-calendar-snapshot>${escapeHtml(tr("Upcoming and past are split at the last calendar refresh, {date}.").replace("{date}", reference))}</p>`
+    ? `<p class="result-count" data-calendar-snapshot>${escapeHtml(tr("Upcoming and past events are split at the site's last data update, {date}.").replace("{date}", reference))}</p>`
     : "";
 
   const filterBar = events.length
