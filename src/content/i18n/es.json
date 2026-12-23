@@ -4809,7 +4809,7 @@
   "Upcoming (13)": "Próximos (13)",
   "Upcoming (4)": "Próximos (4)",
   "Upcoming Active Inference Institute livestreams, roundtables, and open events from the public Institute calendar.": "Próximas transmisiones en vivo del Active Inference Institute, mesas redondas y eventos abiertos del calendario público de la institución.",
-  "Upcoming and past are split at the last calendar refresh, {date}.": "La separación entre eventos próximos y pasados se basa en la última actualización del calendario, {date}.",
+  "Upcoming and past events are split at the site's last data update, {date}.": "La separación entre eventos próximos y pasados se basa en la última actualización de datos del sitio, {date}.",
   "Upcoming Edition": "Próxima edición",
   "Upcoming events, soonest-first — this week is at the top of the calendar.": "Próximos eventos, priorizando los más cercanos — esta semana está en la parte superior del calendario.",
   "Upcoming public activities": "Actividades públicas próximas",

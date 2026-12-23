@@ -4718,7 +4718,7 @@
   "Upcoming (13)": "今後の予定（13）",
   "Upcoming (4)": "今後（4）",
   "Upcoming Active Inference Institute livestreams, roundtables, and open events from the public Institute calendar.": "Active Inference Instituteのライブストリーム、 Roundtable および公のインstituteカレンダーから開催されるオープンイベント",
-  "Upcoming and past are split at the last calendar refresh, {date}.": "今後の予定と過去のイベントは、カレンダーの最終更新時点（{date}）を基準に区分されています。",
+  "Upcoming and past events are split at the site's last data update, {date}.": "今後の予定と過去のイベントは、サイトのデータの最終更新時点（{date}）を基準に区分されています。",
   "Upcoming Edition": "次のエdition",
   "Upcoming events, soonest-first — this week is at the top of the calendar.": "この週はカレンダーの上部に、最速で開催されるイベントが表示されます。",
   "Upcoming public activities": "今後の公的活動",
