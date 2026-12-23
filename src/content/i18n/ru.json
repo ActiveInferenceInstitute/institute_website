@@ -4811,7 +4811,7 @@
   "Upcoming (13)": "Предстоящие (13)",
   "Upcoming (4)": "Предстоящие (4)",
   "Upcoming Active Inference Institute livestreams, roundtables, and open events from the public Institute calendar.": "Предстоящие Active Inference Institute прямые трансляции, круглые столы и открытые мероприятия из публичного календаря Института.",
-  "Upcoming and past are split at the last calendar refresh, {date}.": "Предстоящие и прошедшие события разграничены по времени последнего обновления календаря: {date}.",
+  "Upcoming and past events are split at the site's last data update, {date}.": "Предстоящие и прошедшие события разграничены по дате последнего обновления данных сайта: {date}.",
   "Upcoming Edition": "Скоро издается",
   "Upcoming events, soonest-first — this week is at the top of the calendar.": "Скоротечные события – в этом месяце самые важные события находятся наверху календаря.",
   "Upcoming public activities": "Скоро запланированные публичные мероприятия",

@@ -47,22 +47,22 @@
     {
       "allDay": false,
       "end": "2024-01-12T19:00:00",
-      "id": "97d68205ef5a0e04",
-      "start": "2024-01-12T18:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "Asia/Yerevan",
-      "title": "Journal DevOps meeting",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2024-01-12T19:00:00",
       "id": "1c5e3760f1f68677",
       "start": "2024-01-12T18:00:00",
       "status": "CONFIRMED",
       "timeZone": "Asia/Yerevan",
       "title": "Journal DevOps meeting",
       "url": "https://discord.activeinference.institute/"
+    },
+    {
+      "allDay": false,
+      "end": "2024-01-12T19:00:00",
+      "id": "97d68205ef5a0e04",
+      "start": "2024-01-12T18:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "Asia/Yerevan",
+      "title": "Journal DevOps meeting",
+      "url": ""
     },
     {
       "allDay": false,
@@ -2876,9 +2876,29 @@
     },
     {
       "allDay": false,
-      "end": "2026-10-27T18:00:00",
-      "id": "db1b3531922fa6e1",
-      "start": "2026-10-27T17:00:00",
+      "end": "2026-11-05T16:30:00+00:00",
+      "id": "c8f4c418a7f7d01d",
+      "start": "2026-11-05T15:00:00+00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "Active Inference ModelStream #012.1 ~ Closed-form predictive coding via hierarchical Gaussian filters",
+      "url": "https://www.youtube.com/live/gcLQx0nAww0"
+    },
+    {
+      "allDay": false,
+      "end": "2026-11-13T14:00:00+00:00",
+      "id": "8fce8e26c3e7a388",
+      "start": "2026-11-13T13:00:00+00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "SYMPOSIUM Livestream! \"Fundamentals of Active Inference\" ~ Textbook Group",
+      "url": "https://www.youtube.com/watch?v=ccze9ay8D0o"
+    },
+    {
+      "allDay": false,
+      "end": "2026-11-17T18:00:00+00:00",
+      "id": "aab4f4ca6a343d93",
+      "start": "2026-11-17T17:00:00+00:00",
       "status": "CONFIRMED",
       "timeZone": "UTC",
       "title": "\"Fundamentals of Active Inference\" ~ Textbook Group",
@@ -2886,143 +2906,13 @@
     },
     {
       "allDay": false,
-      "end": "2026-10-28T18:00:00",
-      "id": "3f9e84b210534860",
-      "start": "2026-10-28T17:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "CogNarr Ecosystem project",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2026-10-29T14:00:00",
-      "id": "acad514c900a389a",
-      "start": "2026-10-29T13:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "RxInfer.jl ~ Learning session",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2026-10-30T14:00:00",
-      "id": "d62643d388d4e3ff",
-      "start": "2026-10-30T13:00:00",
+      "end": "2026-11-20T14:00:00+00:00",
+      "id": "197efecee0d90a0b",
+      "start": "2026-11-20T13:00:00+00:00",
       "status": "CONFIRMED",
       "timeZone": "UTC",
       "title": "\"Fundamentals of Active Inference\" ~ Textbook Group",
       "url": "https://zoom.activeinference.institute/"
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-03T18:00:00",
-      "id": "c581274dea0a55c7",
-      "start": "2026-11-03T17:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "\"Fundamentals of Active Inference\" ~ Textbook Group",
-      "url": "https://zoom.activeinference.institute/"
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-05T14:00:00",
-      "id": "b2df8ea6f15a2c56",
-      "start": "2026-11-05T13:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "RxInfer.jl ~ Learning session",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-06T14:00:00",
-      "id": "f176523020fd40eb",
-      "start": "2026-11-06T13:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "\"Fundamentals of Active Inference\" ~ Textbook Group",
-      "url": "https://zoom.activeinference.institute/"
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-10T18:00:00",
-      "id": "2e91a2072556bc03",
-      "start": "2026-11-10T17:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "\"Fundamentals of Active Inference\" ~ Textbook Group",
-      "url": "https://zoom.activeinference.institute/"
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-11T18:00:00",
-      "id": "d740299f14fbc720",
-      "start": "2026-11-11T17:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "CogNarr Ecosystem project",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-12T14:00:00",
-      "id": "47d77ca3a5142f55",
-      "start": "2026-11-12T13:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "RxInfer.jl ~ Learning session",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-13T14:00:00",
-      "id": "b40500507d71227d",
-      "start": "2026-11-13T13:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "\"Fundamentals of Active Inference\" ~ Textbook Group",
-      "url": "https://zoom.activeinference.institute/"
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-19T14:00:00",
-      "id": "3a187858a10895a0",
-      "start": "2026-11-19T13:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "RxInfer.jl ~ Learning session",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-25T18:00:00",
-      "id": "463cfe5f817e78e1",
-      "start": "2026-11-25T17:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "CogNarr Ecosystem project",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2026-11-26T14:00:00",
-      "id": "f9838d3076b41b84",
-      "start": "2026-11-26T13:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "RxInfer.jl ~ Learning session",
-      "url": ""
-    },
-    {
-      "allDay": false,
-      "end": "2026-12-03T14:00:00",
-      "id": "93ef2a76db8c34b1",
-      "start": "2026-12-03T13:00:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "RxInfer.jl ~ Learning session",
-      "url": ""
     },
     {
       "allDay": false,
@@ -3036,9 +2926,9 @@
     },
     {
       "allDay": false,
-      "end": "2026-12-09T18:00:00",
-      "id": "b36279350fb0ebd2",
-      "start": "2026-12-09T17:00:00",
+      "end": "2026-12-09T21:30:00+00:00",
+      "id": "4df749fa1b6bf51c",
+      "start": "2026-12-09T20:30:00+00:00",
       "status": "CONFIRMED",
       "timeZone": "UTC",
       "title": "CogNarr Ecosystem project",
@@ -3046,9 +2936,39 @@
     },
     {
       "allDay": false,
-      "end": "2026-12-23T18:00:00",
-      "id": "4219d5d373b937b0",
-      "start": "2026-12-23T17:00:00",
+      "end": "2026-12-10T02:30:00+00:00",
+      "id": "d731faf0779c875e",
+      "start": "2026-12-10T01:00:00+00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "GuestStream #115.2 ~ Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model",
+      "url": "https://www.youtube.com/live/CODW2AeKm5w"
+    },
+    {
+      "allDay": false,
+      "end": "2026-12-15T15:30:00+00:00",
+      "id": "91128164bb0e5ac5",
+      "start": "2026-12-15T14:00:00+00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "GuestStream #136.1 ~ Cognitive-affective symptoms in dysautonomia re-examined through the lens of Active Inference",
+      "url": "https://www.youtube.com/live/lO4ULV9Z65w"
+    },
+    {
+      "allDay": false,
+      "end": "2026-12-16T17:00:00+00:00",
+      "id": "b1f5981e1aa6b664",
+      "start": "2026-12-16T16:00:00+00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "GuestStream #135.1 ~ Active Inference and the Ethics of Repair",
+      "url": "https://www.youtube.com/live/DOfn7ORFwno"
+    },
+    {
+      "allDay": false,
+      "end": "2026-12-23T21:30:00",
+      "id": "cd9ff3cab45ddf31",
+      "start": "2026-12-23T20:30:00",
       "status": "CONFIRMED",
       "timeZone": "UTC",
       "title": "CogNarr Ecosystem project",
@@ -3056,9 +2976,109 @@
     },
     {
       "allDay": false,
-      "end": "2027-01-06T18:00:00",
-      "id": "e6eafef63a13dc5e",
-      "start": "2027-01-06T17:00:00",
+      "end": "2026-12-24T14:00:00",
+      "id": "b3559205812ad7ab",
+      "start": "2026-12-24T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2026-12-31T14:00:00",
+      "id": "e2f7be714636fcc3",
+      "start": "2026-12-31T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-01-06T21:30:00",
+      "id": "8874dc9d3df3a2e0",
+      "start": "2027-01-06T20:30:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-01-07T14:00:00",
+      "id": "34ce82a85636e878",
+      "start": "2027-01-07T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-01-14T14:00:00",
+      "id": "ff45115ef860df6c",
+      "start": "2027-01-14T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-01-20T21:30:00",
+      "id": "5d2c8c5ccc78b6ac",
+      "start": "2027-01-20T20:30:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-01-21T14:00:00",
+      "id": "a6a19467f0838274",
+      "start": "2027-01-21T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-01-28T14:00:00",
+      "id": "23b8d76d46f40cef",
+      "start": "2027-01-28T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-02-03T21:30:00",
+      "id": "6989c3df286281b8",
+      "start": "2027-02-03T20:30:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-02-17T21:30:00",
+      "id": "b9cc7737f8b90980",
+      "start": "2027-02-17T20:30:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-03-03T21:30:00",
+      "id": "6d4f18a5f605c599",
+      "start": "2027-03-03T20:30:00",
       "status": "CONFIRMED",
       "timeZone": "UTC",
       "title": "CogNarr Ecosystem project",

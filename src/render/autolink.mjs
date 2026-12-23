@@ -52,12 +52,16 @@ function escapeRegex(value) {
 
 // Link the first plain-text occurrence of each curated target inside an HTML
 // fragment. Operates only on text between tags, skips content already inside an
-// <a>, and links each target at most once per fragment.
-export function autolinkInternal(html, currentDir = "") {
+// <a>, and links each target at most once per fragment. `extraTargets` adds names
+// that only mean an on-site page in the caller's own context.
+export function autolinkInternal(html, currentDir = "", extraTargets = []) {
   if (!html) {
     return html;
   }
-  const targets = compiledTargets();
+  const targets = [
+    ...compiledTargets(),
+    ...extraTargets.map(({ name, slug, anchor = "" }) => ({ key: slug + anchor, name, slug, anchor })),
+  ];
   const parts = String(html).split(/(<[^>]+>)/);
   let depthInAnchor = 0;
   const used = new Set();
