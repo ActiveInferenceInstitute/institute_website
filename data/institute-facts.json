@@ -6,7 +6,7 @@
   "url": "https://activeinference.institute/data/institute-facts.json",
   "license": "CC-BY-4.0",
   "exportedAt": "2026-12-24",
-  "count": 237,
+  "count": 266,
   "facts": [
     {
       "key": "address/mailing/block",
@@ -231,6 +231,14 @@
       "type": "Text",
       "value": "Rows of π marks on the grid, alternate rows flipped so legs interlock; light gray with about one mark in seven in red",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/graphics/post_banner",
+      "setting": "Post banner format",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "2400 × 1200 px (2:1); white center between two red rules; π pattern on both sides; logo and name; headline with the year in red; one line of context; at most four figures; one short link",
+      "lastVerified": "2026-12-24"
     },
     {
       "key": "brand/graphics/social_card",
@@ -505,6 +513,22 @@
       "lastVerified": "2026-12-24"
     },
     {
+      "key": "links/battleship_game",
+      "setting": "Battleship: play in the browser",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinferenceinstitute.github.io/active_inference_battleship/",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/battleship_repo",
+      "setting": "Repository: Active Inference Battleship",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/active_inference_battleship",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "links/blockference_repo",
       "setting": "Repository: Active Blockference",
       "category": "Links & channels",
@@ -567,6 +591,14 @@
       "type": "Short link",
       "value": "chat.activeinference.institute",
       "lastVerified": "2026-12-20"
+    },
+    {
+      "key": "links/chess_repo",
+      "setting": "Repository: Active Chessference",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Active_Chessference",
+      "lastVerified": "2026-12-24"
     },
     {
       "key": "links/code_of_conduct",
@@ -679,6 +711,14 @@
       "type": "Short link",
       "value": "fellowship.activeinference.institute",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/fep_formal_repo",
+      "setting": "Repository: FEP_Formal",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/fep_formal",
+      "lastVerified": "2026-12-24"
     },
     {
       "key": "links/fundamentals_sessions",
@@ -1241,6 +1281,14 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "links/telegram",
+      "setting": "Telegram channel",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://t.me/ActiveInferenceInstitute",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "links/textbook_feedback",
       "setting": "Textbook Group feedback form",
       "category": "Links & channels",
@@ -1505,6 +1553,14 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "links/year_in_review_2026",
+      "setting": "Year in review 2026 (published post)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinferenceinstitute.substack.com/p/2026-year-in-review",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "links/youtube",
       "setting": "YouTube channel",
       "category": "Links & channels",
@@ -1517,7 +1573,7 @@
       "setting": "Active projects",
       "category": "Metrics",
       "type": "Number",
-      "value": "57",
+      "value": "56",
       "lastVerified": "2026-12-10"
     },
     {
@@ -1902,6 +1958,182 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "a two-thirds majority of the combined active membership of all constituted groups",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "year/2025/gueststreams",
+      "setting": "2025: GuestStream sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "35",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/modelstreams",
+      "setting": "2025: ModelStream sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "2",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/project_reports",
+      "setting": "2025: distinct project reports",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "54",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/projects_active",
+      "setting": "2025: active projects at year end",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "48",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/public_videos",
+      "setting": "2025: public videos on our YouTube channel",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "95",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/sab_confirmed",
+      "setting": "2025: Scientific Advisory Board members confirmed for 2026",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "33",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "year/2025/textbook_registrations",
+      "setting": "2025: people registered for the year's Textbook Group cohorts",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "133",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/as_of",
+      "setting": "2026: count date",
+      "category": "Metrics",
+      "type": "Date",
+      "value": "2026-12-23",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/fellows",
+      "setting": "2026: Research Fellows at year end",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "9",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/gueststreams",
+      "setting": "2026: GuestStream sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "12",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/modelstreams",
+      "setting": "2026: ModelStream sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "9",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/project_reports",
+      "setting": "2026: distinct project reports",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "83",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/projects_active",
+      "setting": "2026: active projects at year end",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "52",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/projects_proposed",
+      "setting": "2026: new project proposals",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "19",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/public_videos",
+      "setting": "2026: public videos on our YouTube channel",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "141",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/roundtables",
+      "setting": "2026: Quarterly Roundtables",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "4",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/sab_confirmed",
+      "setting": "2026: Scientific Advisory Board members confirmed for 2027",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "85",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "year/2026/symposium_contributions",
+      "setting": "2026: Symposium contributions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "55",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/textbook_registrations",
+      "setting": "2026: people registered for the year's Textbook Group cohorts",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "255",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/textbook_sessions",
+      "setting": "2026: recorded Textbook Group sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "65",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/videos_all_time",
+      "setting": "2026: public videos, all years",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "846",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/wg_formed",
+      "setting": "2026: working groups formed",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "7",
       "lastVerified": "2026-12-24"
     }
   ]
