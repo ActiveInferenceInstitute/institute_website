@@ -117,7 +117,8 @@ function build() {
   // absoluteUrl collapses <dir>/index.html to /<dir>/ (and root to /).
   const urls = [
     ...slugRenderers.map(([slug]) => outputPathForSlug(slug)),
-    ...newsletterIssuePages().map((issue) => newsletterIssueOutputPath(issue.route)),
+    // An archived issue whose canonical is its original post is not submitted here.
+    ...newsletterIssuePages().filter((issue) => !issue.originalUrl).map((issue) => newsletterIssueOutputPath(issue.route)),
     ...allVideoSlugs().map((slug) => outputPathForSlug(slug)),
   ];
   // No lastmod: a shared registry-export date does not establish when each

@@ -44,6 +44,20 @@ export function socialLinks() {
     .join("");
 }
 
+// The field pages are a sanitized export whose first action leaves the site.
+// Offer a next step here first, then keep the exported links. The breadcrumb
+// already leads to the overview.
+const FIELD_PAGE_ACTIONS = [
+  { label: "Start learning", href: "/learning/" },
+  { label: "Get Involved", href: "/get-involved/" },
+];
+
+export function pageActions(page) {
+  const actions = page.primaryActions || [];
+  if (!page.slug.startsWith("active-inference-and-")) return actions;
+  return [...FIELD_PAGE_ACTIONS, ...actions.filter((action) => action.href !== "/active-inference/")];
+}
+
 export function actionButtons(links = [], currentDir = "") {
   const resolved = resolveLinks(links);
   if (!resolved.length) {

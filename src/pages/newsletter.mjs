@@ -59,6 +59,17 @@ function displayDate(value) {
 function typeLabel(record) {
   return record.type === "newsletter" ? tr("Newsletter") : tr("Announcement");
 }
+/**
+ * The post at the publication's own address, which search engines should treat as
+ * the original. Records name the older substack.com address until the publication
+ * moves, and return "" until then, so the original changes address only once.
+ */
+export function newsletterOriginalUrl(record) {
+  if (!URL.canParse(record.url || "")) return "";
+  const { protocol, hostname, pathname, href } = new URL(record.url);
+  return protocol === "https:" && hostname === "newsletter.activeinference.institute" && /^\/p\/[^/]+$/.test(pathname) ? href : "";
+}
+
 function originalLink(record, label = tr("Read the original on Substack ↗")) {
   if (!record.url) {
     return "";
@@ -176,6 +187,8 @@ export function newsletterIssuePage(record) {
     description: tr("{type} published {date} by the Active Inference Institute.").replace("{type}", typeLabel(record)).replace("{date}", displayDate(record.date)),
     currentDir,
     canonicalPath: newsletterIssueOutputPath(record.route),
+    // Once a record names the publication's own address, that post is the original.
+    originalUrl: newsletterOriginalUrl(record),
     body,
     // Issue pages are not routed page slugs, but layout derives the hreflang
     // alternates and the language switcher from `slug`. Passing the synthetic
@@ -190,6 +203,7 @@ export function newsletterIssuePage(record) {
 export function newsletterIssuePages() {
   return records().map((record) => ({
     route: record.route,
+    originalUrl: newsletterOriginalUrl(record),
     render: () => newsletterIssuePage(record),
   }));
 }

@@ -22,7 +22,7 @@ from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
 from public_link_policy import email_as_page
-from site_paths import site_paths
+from site_paths import newsletter_originals, site_paths
 from sync_video_transcripts import extract_youtube_id, load_videos, publication_evidence
 
 
@@ -171,6 +171,7 @@ def audit(root: Path) -> Audit:
         result.pages[url] = page
         result.files[url] = relative
     videos = None
+    originals = newsletter_originals(root)
     for url, page in result.pages.items():
         relative = result.files[url]
         parts = relative.split("/")
@@ -217,6 +218,10 @@ def audit(root: Path) -> Audit:
             disposition = "retain-shared-English-simulation"
             if canonical != url or page.lang != "en" or len(page.description.strip()) < 40:
                 result.errors.append(f"{relative}: simulation needs its exact HTTPS canonical, English language and a meaningful description")
+        elif route.removesuffix("/index.html") in originals:
+            disposition = "consolidate-newsletter-original"
+            if page.noindex or canonical != originals[route.removesuffix("/index.html")]:
+                result.errors.append(f"{relative}: archived issue must name its original post as canonical")
         elif localized and (route.startswith("newsletter/") or route.startswith("video/")) and canonical != url:
             disposition = "consolidate-untranslated-archive"
             if canonical != page_url(route, base):
@@ -270,6 +275,7 @@ def audit(root: Path) -> Audit:
             canonical
             and relative != "404.html"
             and not utility_self
+            and result.dispositions[url] != "consolidate-newsletter-original"
             and (not target or target.stub or target.noindex or not result.robots.can_fetch("Googlebot", canonical))
         ):
             result.errors.append(
@@ -470,6 +476,7 @@ def archive_summary(root: Path, result: Audit) -> dict:
     posts, newsletter = _newsletter_evidence(registry / "newsletter.json")
     expected = {"video": set(videos), "newsletter": posts}
     sections = {"projects", "strategy", "grants", "years", "ecosystem", *expected}
+    originals = newsletter_originals(root)
     observed: dict[tuple[str, str], set[str]] = defaultdict(set)
     groups: dict[tuple[str, str, str], Counter] = defaultdict(Counter)
     video_pages = 0
@@ -486,6 +493,8 @@ def archive_summary(root: Path, result: Audit) -> dict:
             row["self"] += 1
         elif locale != default and page.canonicals == [page_url("/".join(parts), base)]:
             row["default_language"] += 1
+        elif page.canonicals == [originals.get("/".join(parts[:-1]))]:
+            row["original"] += 1
         else:
             row["other"] += 1
         row["sitemap_loc"] += url in result.sitemap

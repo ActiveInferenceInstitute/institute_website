@@ -5,6 +5,22 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Open the Active Inference page with a plain definition, a short account of how the
+  theory works and where it comes from, and a "Start learning" button. Search results
+  now show it as "What is Active Inference?". Claude, an AI model, wrote the 11
+  translations.
+- Give every field page "Start learning" and "Get Involved" as its first buttons. The
+  first button used to open a source outside the site. Name the overview page
+  correctly in their breadcrumbs.
+- Name the series, number and, where needed, the date in every video page title. 337
+  pages used to share a title with another page, 143 of them Textbook Group sessions.
+- Write each search description as a complete text. 317 used to be cut off with an
+  ellipsis.
+- Prepare the newsletter archive for the move to `newsletter.activeinference.institute`.
+  Once a refreshed export names a post at that address, its archive copy names the
+  post as the original and leaves the XML sitemap. Nothing changes until then.
+- Show the session number on three livestream pages and in the video list, where the
+  source of a rich-text cell appeared instead.
 - Show the approved description of the Applied Active Inference Symposium, on its page
   and in the project list: one project that has put on the Symposium every year since
   2021. Link its public repository. Claude, an AI model, wrote the 11 translations.

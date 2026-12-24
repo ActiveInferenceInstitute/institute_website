@@ -57,7 +57,7 @@ function ogLocaleAlternatesFor(currentLang) {
     .join(" ");
 }
 
-export function layout({ title, description, currentDir = "", canonicalPath, body, bodyClass = "", slug = "", robots = "", ogType, redirects = false, hreflang = true, refreshPath, video } = {}) {
+export function layout({ title, description, currentDir = "", canonicalPath, body, bodyClass = "", slug = "", robots = "", ogType, redirects = false, hreflang = true, refreshPath, video, searchTitle, searchDescription, originalUrl } = {}) {
   const prefix = relPrefix(currentDir);
   const lang = activeLocale();
   body = normalizePublicAnchors(body);
@@ -99,13 +99,16 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   // proper noun, not a UI string, so it is never keyed in the catalogs).
   const localizedTitle = tr(title);
   // Titles that already lead with the brand (home) take no "| <site>" suffix.
-  const pageTitle = localizedTitle.startsWith(siteData.site.name)
-    ? localizedTitle
-    : `${localizedTitle} | ${siteData.site.name}`;
+  // searchTitle and searchDescription are already localized. They replace the
+  // visible title and lede in the <head> only.
+  const headTitle = searchTitle || localizedTitle;
+  const pageTitle = headTitle.startsWith(siteData.site.name)
+    ? headTitle
+    : `${headTitle} | ${siteData.site.name}`;
   // Social-card alt text (og:image:alt / twitter:image:alt): the bare page
   // title WITHOUT the "| <site>" suffix — the site name itself on home.
   const socialImageAlt = localizedTitle;
-  const pageDescription = metaDescription(tr(description || siteData.site.description));
+  const pageDescription = searchDescription || metaDescription(tr(description || siteData.site.description));
   // Content/detail pages are articles; section hubs and the root are websites.
   const resolvedOgType = ogType || (slug.startsWith("project-") ? "article" : "website");
   // A static refresh cannot preserve request query/fragment data. With JS,
@@ -166,7 +169,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   <link rel="manifest" href="${prefix}manifest.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(siteData.site.name)} — Updates" href="${prefix}feed.xml">
   <link rel="alternate" type="application/feed+json" title="${escapeHtml(siteData.site.name)} — Updates" href="${prefix}feed.json">
-  <link rel="canonical" href="${escapeHtml(canonicalUrl)}">${hreflangLinks}
+  <link rel="canonical" href="${escapeHtml(originalUrl || canonicalUrl)}">${hreflangLinks}
   <meta property="og:type" content="${escapeHtml(resolvedOgType)}">
   <meta property="og:site_name" content="${escapeHtml(siteData.site.name)}">
   <meta property="og:title" content="${escapeHtml(pageTitle)}">

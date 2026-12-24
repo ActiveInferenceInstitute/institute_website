@@ -15,11 +15,15 @@ ships as external `assets/js/*.js` referenced conditionally from `layout()`.
 ## The `layout()` contract — [`layout.mjs`](layout.mjs)
 
 `layout({ title, description, currentDir, canonicalPath, body, bodyClass, slug,
-robots, ogType, redirects })` returns a full `<!doctype html>` document: head
+robots, ogType, redirects, searchTitle, searchDescription, originalUrl })` returns a full `<!doctype html>` document: head
 metadata, header (brand, `nav()`, search box, language switcher, theme/accent/TTS
 controls), `<main>`, footer, and the shared `assets/js/*` script tags.
 
 Key behaviours:
+
+- **Search text.** `searchTitle` and `searchDescription` arrive already localized
+  and replace the visible title and lede in the `<head>`. `originalUrl` names an
+  outside original as canonical, for the newsletter archive only.
 
 - **Relative depth.** `relPrefix(currentDir)` ([`urls.mjs`](urls.mjs)) computes
   the `../` hops to site root so every asset/href resolves from any directory.
@@ -63,7 +67,7 @@ add `linkAttrs()` (`target="_blank" rel="noopener noreferrer"`) for external hre
 
 - [`seo.mjs`](seo.mjs) — `structuredData()` (Organization/WebSite, BreadcrumbList,
   per-project `SoftwareSourceCode`/`CreativeWork`, collection ItemList for hubs),
-  `metaDescription()` clipping, per-slug OG cards, JSON-LD escaping. `sameAs` and
+  `searchSummary()` for complete descriptions, `metaDescription()` clipping, per-slug OG cards, JSON-LD escaping. `sameAs` and
   all URLs derive from verified sources / `absoluteUrl()` — no hardcoded literals.
 - [`security.mjs`](security.mjs) — single source of the `cspContent()` string
   emitted into every `<head>`.
