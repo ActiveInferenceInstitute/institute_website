@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Record that the first Textbook Group cohort on Fundamentals of Active Inference
+  finished in December 2026, and link its session recordings. Update the Textbook
+  Group, Fundamentals, Learning and 2026 pages and their 11 translations.
 - Add Megan Shabram, Michał Piekarski and Victoria Klimaj to the 2027 Scientific
   Advisory Board on the Structure and advisor pages, in all 12 languages. The list
   now has 85 members.
