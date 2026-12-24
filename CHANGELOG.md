@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show the past year of sessions for repeating calendar events, such as the Textbook
+  Group and RxInfer.jl meetings. The calendar page now lists 444 events, up from 308.
 - Add Megan Shabram, Michał Piekarski and Victoria Klimaj to the 2027 Scientific
   Advisory Board on the Structure and advisor pages, in all 12 languages. The list
   now has 85 members.
