@@ -1,0 +1,2140 @@
+{
+  "schemaVersion": 1,
+  "title": "Active Inference Institute public facts",
+  "description": "Facts that the Active Inference Institute publishes about itself: legal identity, mailing address, officers, programs, brand, and links. Look a fact up by its key. Keys stay the same when values change.",
+  "publisher": "Active Inference Institute",
+  "url": "https://activeinference.institute/data/institute-facts.json",
+  "license": "CC-BY-4.0",
+  "exportedAt": "2026-12-24",
+  "count": 266,
+  "facts": [
+    {
+      "key": "address/mailing/block",
+      "setting": "Mailing address (block)",
+      "category": "Address & contact",
+      "type": "Address",
+      "value": "751 2nd Street, PO Box 82\nCrescent City, CA 95531-4314\nUSA",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "address/mailing/city",
+      "setting": "Mailing address city",
+      "category": "Address & contact",
+      "type": "Address",
+      "value": "Crescent City",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "address/mailing/country",
+      "setting": "Mailing address country",
+      "category": "Address & contact",
+      "type": "Address",
+      "value": "USA",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "address/mailing/line1",
+      "setting": "Mailing address line 1",
+      "category": "Address & contact",
+      "type": "Address",
+      "value": "751 2nd Street, PO Box 82",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "address/mailing/one_line",
+      "setting": "Mailing address (one line)",
+      "category": "Address & contact",
+      "type": "Address",
+      "value": "751 2nd Street, PO Box 82, Crescent City, CA 95531-4314, USA",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "address/mailing/state",
+      "setting": "Mailing address state",
+      "category": "Address & contact",
+      "type": "Address",
+      "value": "CA",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "address/mailing/street_form",
+      "setting": "Street-style mailing address",
+      "category": "Address & contact",
+      "type": "Address",
+      "value": "751 2nd St #82, Crescent City, CA 95531-4314",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "address/mailing/zip",
+      "setting": "Mailing address ZIP",
+      "category": "Address & contact",
+      "type": "Address",
+      "value": "95531-4314",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "board/director_term_years",
+      "setting": "Director term length (years)",
+      "category": "Officers & governance",
+      "type": "Number",
+      "value": "2",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "board/members_2027",
+      "setting": "2027 Board of Directors: members",
+      "category": "Officers & governance",
+      "type": "List",
+      "value": "Alexander Sabine; Alianna Maren; Ana Magdalena Hurtado; Andrew Blake Pashea; Bleu Knight; Ed Ober; Pablo Fernandez-Maquieira",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "board/mission",
+      "setting": "Mission",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "To translate the science of how natural systems adapt and self-organize, known as active inference, into practical tools, resources, and educational experiences that empower people, communities, and technology to enhance decision making and reduce uncertainty.",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "board/mvv_page",
+      "setting": "Vision, Mission, Values page",
+      "category": "Officers & governance",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_do5M5iYau8H/_suHwiPI7",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "board/name_2027",
+      "setting": "2027 Board of Directors: name",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "2027 Board of Directors",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "board/seats_2027",
+      "setting": "2027 Board of Directors: voting seats",
+      "category": "Officers & governance",
+      "type": "Number",
+      "value": "7",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "board/term",
+      "setting": "Board term (current)",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "Two-year terms from 1 January 2027; the Board is named by year (2027 Board of Directors)",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "board/time_commitment",
+      "setting": "Director time commitment",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "About 6+ hours per month, plus a two-day January intensive each year",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "board/values",
+      "setting": "Values and Principles",
+      "category": "Officers & governance",
+      "type": "List",
+      "value": "Active Inference and Exploration; Integrity; Towards Institute- and Ecosystem-Scale Generative Modeling; Anticipatory Behavior; Continuous Development; Participatory Engagement",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "board/vision",
+      "setting": "Vision",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "A world where active inference, a framework of adaptive behavior grounded in first principles, is known, taught, and applied across science, engineering, and everyday life.",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "board/working_board",
+      "setting": "Working board",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "A working board for a mostly volunteer organization: every director serves on at least one committee dedicated to Institute development",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/color/black",
+      "setting": "Brand black",
+      "category": "Brand & style",
+      "type": "Identifier",
+      "value": "#111111",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/color/gray",
+      "setting": "Brand gray",
+      "category": "Brand & style",
+      "type": "Identifier",
+      "value": "#606060",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/color/light",
+      "setting": "Brand light gray",
+      "category": "Brand & style",
+      "type": "Identifier",
+      "value": "#E6E6E6",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/color/red",
+      "setting": "Brand red",
+      "category": "Brand & style",
+      "type": "Identifier",
+      "value": "#B00020",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/color/red_on_dark",
+      "setting": "Brand red on dark",
+      "category": "Brand & style",
+      "type": "Identifier",
+      "value": "#E01A3C",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/font/body",
+      "setting": "Body font",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "Arial or Inter (documents and slides); website: Inter Tight body with Fraunces headlines from the InstituteOS design system",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/font/display",
+      "setting": "Display font",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "Pi Modular (Regular, Bold, Dot), version 1.0",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/graphics/motion",
+      "setting": "Mark in motion",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "Bar draws left to right 0.4 s; legs start to drop 0.3 s; legs land 0.2 s ease-out; name fades in 0.4 s; hold 1.5 s (about 2.8 s total)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/graphics/pattern",
+      "setting": "π pattern",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "Rows of π marks on the grid, alternate rows flipped so legs interlock; light gray with about one mark in seven in red",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/graphics/post_banner",
+      "setting": "Post banner format",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "2400 × 1200 px (2:1); white center between two red rules; π pattern on both sides; logo and name; headline with the year in red; one line of context; at most four figures; one short link",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "brand/graphics/social_card",
+      "setting": "Social card format",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "1200 × 675 px; white background; red left rule; mark + name top left; bold headline; π Modular year in red; short links as text; newsletter link bottom left",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/graphics/style_studies",
+      "setting": "π style studies",
+      "category": "Brand & style",
+      "type": "List",
+      "value": "Kandinsky composition; Blake radiance; Fuller geodesic; Byrne's Euclid circle area; De Stijl grid; Albers squares; Suprematism; Hilma af Klint spirals; Haeckel radiolarian; Islamic star tiling; Archimedes 96-gon; Euler identity; Buffon's needle; 2,300 digits; π tessellation; Bauhaus; Leonardo squaring the circle; Fibonacci squares; π as policy; Markov blanket",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/link_style",
+      "setting": "Link style in communications",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "Show the activeinference.institute short link as visible text, as well as hyperlinking it; never use Google-wrapped redirect URLs",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/logo",
+      "setting": "Logo",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "The π mark",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/logo/clear_space",
+      "setting": "Logo clear space",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "One bar height on every side",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/logo/geometry",
+      "setting": "Logo geometry",
+      "category": "Brand & style",
+      "type": "List",
+      "value": "Width 1.00; total height 0.82; bar height 0.177; leg width 0.161; legs start at 0.161 and 0.677 of the width; fits a 6 × 5 square-module grid",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/logo/min_size",
+      "setting": "Logo minimum size",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "Mark 0.18 in (16 px); horizontal lockup 1.5 in wide; below 0.25 in drop the wordmark",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/logo/variants",
+      "setting": "Logo variants",
+      "category": "Brand & style",
+      "type": "List",
+      "value": "Primary mark; Horizontal lockup; Stacked lockup; Reversed (white or bright red on black); Avatar and app icon (square, rounded, circle); One-colour black or gray; Outline; Small sizes and favicon; Modular wordmark; AII monogram; Program lockups (PREPARE, MEASURE, ACTIVITIES, NEWSLETTER)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/palette",
+      "setting": "Color palette",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "Black, white, gray and red",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/tagline",
+      "setting": "Tagline",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "Act. Infer. Serve.",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "brand/wordmark",
+      "setting": "Wordmark",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "ACTIVE INFERENCE INSTITUTE in bold sans-serif capitals (Arial Bold; Liberation Sans Bold in outlined files)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "contact/public_email",
+      "setting": "General public contact email",
+      "category": "Address & contact",
+      "type": "Email",
+      "value": "blanket@activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "contact/symposium_email",
+      "setting": "Symposium inquiries email",
+      "category": "Address & contact",
+      "type": "Email",
+      "value": "blanket@activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "contact/wg_liaison_email",
+      "setting": "Working Group Liaison email",
+      "category": "Address & contact",
+      "type": "Email",
+      "value": "wg-liaison@activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/edition_number",
+      "setting": "Symposium: edition number",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "7",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/github",
+      "setting": "Symposium: GitHub repository",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Symposium",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/name",
+      "setting": "Symposium: current edition name",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "7th Applied Active Inference Symposium",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/next_edition",
+      "setting": "Symposium: next edition",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "8th Applied Active Inference Symposium (2028)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/presentations",
+      "setting": "Symposium: presentations",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "0",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/previous_abstract_book",
+      "setting": "Symposium: previous abstract book",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://doi.org/10.5281/zenodo.23986504",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/previous_edition",
+      "setting": "Symposium: previous edition",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "the 6th Applied Active Inference Symposium (November 12–13, 2026)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/program_explorer",
+      "setting": "Symposium: program explorer",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://activeinferenceinstitute.github.io/Symposium/",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/track_record",
+      "setting": "Symposium: track record",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Every edition since the first in 2021 has featured a keynote by Karl Friston, and all 85+ hours of past sessions are open on YouTube (15,000+ views so far).",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "events/symposium/year",
+      "setting": "Symposium: year",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "2027",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "governance/members",
+      "setting": "Institute Members",
+      "category": "Officers & governance",
+      "type": "List",
+      "value": "Virginia Bleu Knight; Daniel Ari Friedman; Karl John Friston",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "infra/donations",
+      "setting": "Donations processor",
+      "category": "Infrastructure",
+      "type": "Text",
+      "value": "PayPal donate button (donate / support / paypal short links)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "infra/license/code",
+      "setting": "Default license for new repositories: code",
+      "category": "Infrastructure",
+      "type": "Identifier",
+      "value": "MIT",
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "key": "infra/license/docs",
+      "setting": "Default license for new repositories: documentation, manuscripts and figures",
+      "category": "Infrastructure",
+      "type": "Identifier",
+      "value": "CC-BY-4.0",
+      "lastVerified": "2026-12-11"
+    },
+    {
+      "key": "infra/license/materials",
+      "setting": "Default license for Institute materials",
+      "category": "Infrastructure",
+      "type": "Text",
+      "value": "CC BY-NC-SA 4.0",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "infra/merch",
+      "setting": "Merch store platform",
+      "category": "Infrastructure",
+      "type": "Text",
+      "value": "Fourthwall",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "infra/newsletter",
+      "setting": "Newsletter platform",
+      "category": "Infrastructure",
+      "type": "Text",
+      "value": "Substack (activeinferenceinstitute.substack.com)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "infra/youtube_channel_id",
+      "setting": "YouTube channel ID",
+      "category": "Infrastructure",
+      "type": "Identifier",
+      "value": "UCbPq2w41ZaJSWtpCq4BE6Dg",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/activities",
+      "setting": "Activities (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "activities.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/ai2c_form",
+      "setting": "AI Alignment Coalition: join form",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://coda.io/form/AI-C-Active-Inference-Alignment-Coalition_d5TAINqUY54",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/battleship_game",
+      "setting": "Battleship: play in the browser",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinferenceinstitute.github.io/active_inference_battleship/",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/battleship_repo",
+      "setting": "Repository: Active Inference Battleship",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/active_inference_battleship",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/blockference_repo",
+      "setting": "Repository: Active Blockference",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/ActiveBlockference",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/bluesky",
+      "setting": "Bluesky",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://bsky.app/profile/activeinference.bsky.social",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/bod",
+      "setting": "Board of Directors (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "bod.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/bod_form",
+      "setting": "Board application form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "bodform.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/bod_roster",
+      "setting": "Board of Directors roster (website)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinference.institute/structure/board-of-directors/",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/calendar",
+      "setting": "Public events calendar page",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinference.institute/calendar/",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/calendar_add",
+      "setting": "Add the public events calendar (Google Calendar)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://calendar.google.com/calendar/u/0?cid=Y184ODY0MzdkYTAzZDU1MWRkY2IxOTNjOTYyMjhlYTY3ODI4Y2NhYTA5M2RhNTE4OGNiZjBhNmJkY2QzZWM3ODNhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/chat",
+      "setting": "Chat link (saved discussion)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "chat.activeinference.institute",
+      "lastVerified": "2026-12-20"
+    },
+    {
+      "key": "links/chess_repo",
+      "setting": "Repository: Active Chessference",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Active_Chessference",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/code_of_conduct",
+      "setting": "Code of Conduct (public page)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_do5M5iYau8H/_sumvPNmU",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/cognitive_repo",
+      "setting": "Repository: cognitive knowledge base",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/cognitive",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/course_physics_home",
+      "setting": "Physics course: home page",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dhwI_xbGzuD/_suqSnmEh",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/course_physics_playlist",
+      "setting": "Physics course: videos",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdq0UnnnnkUr446lUz00x6E7",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/course_physics_syllabus",
+      "setting": "Physics course: syllabus",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dhwI_xbGzuD/_su7VtWW6",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/course_social_home",
+      "setting": "Social science course: home page",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dVVFg3pdihg",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/course_social_playlist",
+      "setting": "Social science course: videos",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdoE8kkRwf1B6o4qhrbVcyFw",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/course_social_syllabus",
+      "setting": "Social science course: syllabus",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dVVFg3pdihg/_su7VtWW6",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/discord",
+      "setting": "Discord link",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "discord.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/domains_of_application",
+      "setting": "Domains of Application (public index)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_do5M5iYau8H/_su5n7BEW",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/donate",
+      "setting": "Donate link",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "donate.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/ecosystem",
+      "setting": "Ecosystem (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "ecosystem.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/facebook",
+      "setting": "Facebook",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.facebook.com/ActiveInference",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/fellowship",
+      "setting": "Fellowship (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "fellowship.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/fep_formal_repo",
+      "setting": "Repository: FEP_Formal",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/fep_formal",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/fundamentals_sessions",
+      "setting": "Fundamentals of Active Inference: session recordings",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdrpoTg-9l37YIBiDrrOzTw-",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/geo_infer_repo",
+      "setting": "Repository: GEO-INFER",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/GEO_INFER",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/get_involved",
+      "setting": "Get involved page",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.activeinference.institute/get-involved/",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/github",
+      "setting": "GitHub organization",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/gnn_repo",
+      "setting": "Repository: Generalized Notation Notation",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/guide_latest_edition",
+      "setting": "Public guide: latest published edition",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://zenodo.org/records/17982447",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/implementations_repo",
+      "setting": "Repository: Active Inference implementations (Julia notebooks)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/inferants_repo",
+      "setting": "Repository: Active InferAnts",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/ActiveInferAnts",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/institute_history",
+      "setting": "History of the Institute (public page)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_do5M5iYau8H/_suEBgtxN",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/intern",
+      "setting": "Internship (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "intern.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/intern_form",
+      "setting": "Internship application form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "internform.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/intro_slides",
+      "setting": "Introductory slides",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.google.com/presentation/d/1Kte11S1wovo9XTuL0F9HJyKA2SlxH61g_jBkL0R-S_4/edit?usp=sharing",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/journal_repo",
+      "setting": "Active Inference Journal repository",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/journal_utilities_repo",
+      "setting": "Repository: Journal-Utilities",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Journal-Utilities",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/knowledge_engineering_repo",
+      "setting": "Repository: Knowledge Engineering",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Knowledge-Engineering",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/latest_roundtable",
+      "setting": "Latest Quarterly Roundtable: recording",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=jhIzOXA1ZFg",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/license_materials",
+      "setting": "Default license for Institute materials: license text",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/linkedin",
+      "setting": "LinkedIn",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.linkedin.com/company/active-inference/",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/measure",
+      "setting": "Measure (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "measure.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/measure_form",
+      "setting": "Measurement form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "measureform.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/measure_long_form",
+      "setting": "MEASURE long form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "measurelong.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/mentorship",
+      "setting": "Mentorship (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "mentorship.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/mentorship_form",
+      "setting": "Mentorship form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "mentorship-form.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/merch",
+      "setting": "Merch (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "merch.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/newsletter",
+      "setting": "Newsletter link",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "newsletter.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/newsletter_archive",
+      "setting": "Newsletter archive (website)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.activeinference.institute/newsletter/",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/obsidian",
+      "setting": "Obsidian knowledge base (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "obsidian.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/officer_form",
+      "setting": "Officer candidate form",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://coda.io/form/Active-Inference-Institute-Officer-Candidate-Form_d57TXacDz1U",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/ontology",
+      "setting": "Ontology (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "ontology.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/ontology_repo",
+      "setting": "Repository: Active Inference Ontology",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/partnership",
+      "setting": "Partnership (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "partnership.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/partnership_application",
+      "setting": "Partnership application page",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_do5M5iYau8H/_suv0Ld46",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "links/partnership_terms",
+      "setting": "Partnership terms page",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_do5M5iYau8H/_su21t6u3",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "links/playlist_artstream",
+      "setting": "Playlist: ArtStream",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdqdONafT2iEbwxVAd6CV9L1",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/playlist_gueststream",
+      "setting": "Playlist: GuestStream",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdp0oCdOjYmIZTPDnMxT9yim",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/playlist_inferant",
+      "setting": "Playlist: InferAnt Stream",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdpcuXO_NfcLoQXcAkkGYVUD",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/playlist_livestream",
+      "setting": "Playlist: Livestream (paper discussions)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdoe-4Be7frRpvBQ0q7yhnBV",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/playlist_mathstream",
+      "setting": "Playlist: MathStream",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdotiF0nt68MlY0m8o2HNlfX",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/playlist_modelstream",
+      "setting": "Playlist: ModelStream",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdrqIZLM6GY_1ucVGxLpaZTk",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/playlist_orgstream",
+      "setting": "Playlist: OrgStream",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdrw4Mc-k4KCWSRc0an1Hjy2",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/podcast",
+      "setting": "Active Inference Insights archive (YouTube)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/podcast_spotify",
+      "setting": "Active Inference Insights on Spotify",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://open.spotify.com/show/2PfzbDMFW0HAulBwSjzIJg",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/prepare",
+      "setting": "Prepare a project (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "prepare.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/prepare_form",
+      "setting": "Project preparation form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "prepareform.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/projects",
+      "setting": "Projects (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "projects.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/public_guide",
+      "setting": "Public guide: published home",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://guide.activeinference.institute",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/publications_library",
+      "setting": "Active Inference Publications Library",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://guide.activeinference.institute/active-inference-publications-library-171",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/reinference",
+      "setting": "ReInference (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "reinference.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/roundtables",
+      "setting": "Quarterly roundtables playlist",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdo8Qyqv2osSRw5yasvIxc-Y",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/rxinfer_repo",
+      "setting": "Repository: ActInf_RxInfer",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/sab",
+      "setting": "Scientific Advisory Board (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "sab.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/sab_form",
+      "setting": "SAB application form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "sabform.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/sab_onboarding",
+      "setting": "SAB onboarding (current cohort)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "sab2027.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/sab_roster",
+      "setting": "Scientific Advisory Board roster (website)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinference.institute/structure/scientific-advisory-board/",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/shop",
+      "setting": "Shop link",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "shop.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/simulation_woodlice",
+      "setting": "Woodlice simulation",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinference.org/simulations/woodlice.html",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/start",
+      "setting": "Start link (GitHub onboarding)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "start.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/start_here",
+      "setting": "Introduction to Active Inference: first article",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinferenceinstitute.substack.com/p/start-here",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/start_repo",
+      "setting": "Repository: START",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Start",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/strategy",
+      "setting": "Strategy (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "strategy.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/structure",
+      "setting": "Structure (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "structure.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/substack",
+      "setting": "Substack (newsletter home)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinferenceinstitute.substack.com/",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/support",
+      "setting": "Support / donate via PayPal (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "support.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/symposium",
+      "setting": "Symposium link",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "symposium.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/symposium_involved",
+      "setting": "Symposium get-involved form (evergreen)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "symposiuminvolved.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/symposium_involved_form",
+      "setting": "Symposium get-involved form (public form link)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/form/Applied-Active-Inference-Symposium-get-involved-participate-pres_d1LMwtIobYz",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/symposium_previous_day1_video",
+      "setting": "Previous Symposium: Day 1 video",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=-v4IaFY9MZI",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/symposium_previous_day2_video",
+      "setting": "Previous Symposium: Day 2 video",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=ccze9ay8D0o",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/symposium_previous_program",
+      "setting": "Previous Symposium: program page",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dfDPUsAuSgQ/Symposium-Program_surazvwP",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/symposium_sponsor",
+      "setting": "Symposium sponsorship (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "symposiumsponsor.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/telegram",
+      "setting": "Telegram channel",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://t.me/ActiveInferenceInstitute",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/textbook_feedback",
+      "setting": "Textbook Group feedback form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "textbookfeedback.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/textbook_fundamentals_book",
+      "setting": "Fundamentals of Active Inference (2026 book page)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://mitpress.mit.edu/9780262050951/fundamentals-of-active-inference/",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/textbook_group",
+      "setting": "Textbook group (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "textbook-group.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/textbook_parr_book",
+      "setting": "Active Inference (2022 book page)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://mitpress.mit.edu/9780262045353/active-inference/",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/textbook_register",
+      "setting": "Textbook group registration",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "textbookregister.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/video",
+      "setting": "Video (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "video.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/video_archive",
+      "setting": "Video archive (website)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinference.institute/video/",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/volunteer",
+      "setting": "Volunteer link",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "volunteer.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/volunteer_form",
+      "setting": "Volunteer registration form",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "volunteer-form.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/website",
+      "setting": "Website",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/website_repo",
+      "setting": "Repository: main website",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/institute_website",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/website_showcase",
+      "setting": "Showcase website",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinference.org",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/website_showcase_repo",
+      "setting": "Repository: showcase website",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/aii-org",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/weekly",
+      "setting": "Weekly (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "weekly.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/welcome",
+      "setting": "Get involved link",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "welcome.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_charter",
+      "setting": "Working group charter",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "workinggroupscharter.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_github_issues",
+      "setting": "Working Groups GitHub issues",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Working_Groups/issues/new/choose",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_ip",
+      "setting": "Working Groups IP Handbook",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "workinggroupsip.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_ip_acknowledgment_form",
+      "setting": "Working Group IP and recording acknowledgment (form)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/form/Working-Group-IP-and-Recording-Acknowledgment_dTI594WmvBn",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/wg_join",
+      "setting": "Join a working group (form)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "workinggroupsjoin.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_overview_video",
+      "setting": "Working groups: overview video",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=2JV08bgyJjg",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/wg_position_paper",
+      "setting": "Working groups: position paper",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://doi.org/10.5281/zenodo.23066904",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/wg_predecessor_docs",
+      "setting": "Working groups: predecessor documents",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Working_Groups/blob/main/docs/README.md",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/wg_procedures",
+      "setting": "Working group procedures",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "workinggroupsprocedures.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_propose",
+      "setting": "Propose a working group",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "workinggroupspropose.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_propose_form",
+      "setting": "Propose a working group (form)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/form/Propose-an-Active-Inference-Working-Group_dJwXeXh1cX-",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/wg_public",
+      "setting": "Working Groups public doc",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://workinggroupspublic.activeinference.institute/",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_updates",
+      "setting": "Working group updates (form)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "workinggroupsupdates.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_website",
+      "setting": "Working Groups website page",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinference.institute/working-groups/",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/working_groups",
+      "setting": "Working Groups link",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "workinggroups.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/x",
+      "setting": "X (Twitter) account",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://x.com/InferenceActive",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/year_2026",
+      "setting": "2026 at the Institute",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "2026.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/year_2027",
+      "setting": "2027 at the Institute",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "2027.activeinference.institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/year_in_review_2026",
+      "setting": "Year in review 2026 (published post)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://activeinferenceinstitute.substack.com/p/2026-year-in-review",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/youtube",
+      "setting": "YouTube channel",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/@ActiveInference",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "metrics/active_projects",
+      "setting": "Active projects",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "56",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "metrics/people_with_position",
+      "setting": "People holding an Institute position",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "168",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "officers/president",
+      "setting": "President",
+      "category": "Officers & governance",
+      "type": "Name",
+      "value": "Daniel Friedman",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "officers/secretary",
+      "setting": "Secretary",
+      "category": "Officers & governance",
+      "type": "Name",
+      "value": "Alexandra Mikhailova",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "officers/summary",
+      "setting": "Officers (one line)",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "Daniel Friedman, President and Treasurer; Alexandra Mikhailova, Vice-President and Secretary",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "officers/treasurer",
+      "setting": "Treasurer",
+      "category": "Officers & governance",
+      "type": "Name",
+      "value": "Daniel Friedman",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "officers/vice_president",
+      "setting": "Vice President",
+      "category": "Officers & governance",
+      "type": "Name",
+      "value": "Alexandra Mikhailova",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/ca_qualified_date",
+      "setting": "California qualification date",
+      "category": "Identity & legal",
+      "type": "Date",
+      "value": "2023-09-28",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/ein",
+      "setting": "EIN",
+      "category": "Identity & legal",
+      "type": "Identifier",
+      "value": "88-2985125",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/ein_digits",
+      "setting": "EIN (digits only)",
+      "category": "Identity & legal",
+      "type": "Identifier",
+      "value": "882985125",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/entity_type",
+      "setting": "Entity type",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "Delaware exempt domestic nonstock nonprofit corporation, registered in California as an out-of-state nonprofit corporation",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/fiscal_year",
+      "setting": "Fiscal year",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "Calendar year (1 January to 31 December)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/former_name",
+      "setting": "Former name",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "Active Inference Lab (ActInfLab), the name before 2022; dissolved 14 Jul 2022",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/founded_year",
+      "setting": "Founded",
+      "category": "Identity & legal",
+      "type": "Number",
+      "value": "2021",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/incorporation_date",
+      "setting": "Incorporation date",
+      "category": "Identity & legal",
+      "type": "Date",
+      "value": "2022-06-13",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/jurisdiction",
+      "setting": "Jurisdiction, short form",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "Delaware, USA",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "org/legal_name",
+      "setting": "Legal name",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "Active Inference Institute, Inc.",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/name",
+      "setting": "Organization name",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "Active Inference Institute",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/nonprofit_statement",
+      "setting": "Nonprofit statement",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "The Active Inference Institute is a 501(c)(3) non-profit organization.",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/program_year_current",
+      "setting": "Current program year",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "2026",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "org/program_year_next",
+      "setting": "Next program year",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "2027",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "org/short_name",
+      "setting": "Short name",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "AII",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/tax_exempt_year",
+      "setting": "Year recognized as 501(c)(3)",
+      "category": "Identity & legal",
+      "type": "Number",
+      "value": "2024",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "org/tax_status",
+      "setting": "Tax status",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "IRS 501(c)(3)",
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "people/fellows",
+      "setting": "People: Fellows",
+      "category": "People counts",
+      "type": "Number",
+      "value": "9",
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "key": "people/officers",
+      "setting": "People: Officers",
+      "category": "People counts",
+      "type": "Number",
+      "value": "2",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/fellows_abstract_max_words",
+      "setting": "Research Fellow abstract limit (words)",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "300",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/fellows_affiliation_title",
+      "setting": "Research Fellow affiliation title",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Research Fellow, Active Inference Institute",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/fellows_email_subject",
+      "setting": "Research Fellow email subject tag",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "[RESEARCH FELLOWS]",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/fellows_proposal_pages",
+      "setting": "Research Fellow proposal length",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "1–6 pages, excluding citations",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/fellows_publications",
+      "setting": "Research Fellow publications in application",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Up to five",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/fellows_recommendation_letters",
+      "setting": "Research Fellow letters of recommendation",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "One to three",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/fellows_start_year",
+      "setting": "Research Fellows program start year",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "2024",
+      "lastVerified": "2026-12-13"
+    },
+    {
+      "key": "programs/fellows_term_years",
+      "setting": "Research Fellow default term (years)",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "2",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/guide_latest_edition",
+      "setting": "Public guide: name of latest edition",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "2025 edition, version 3 (December 2025)",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/intern_application_reply_time",
+      "setting": "Internship application reply time",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "two weeks",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/latest_roundtable",
+      "setting": "Latest Quarterly Roundtable: name and date",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "2026 Quarterly Roundtable #4 (4 December 2026)",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/livestream_year",
+      "setting": "Livestreams: program year",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "2027",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/newsletter_schedule",
+      "setting": "Newsletter send day",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "the last weekday of each month",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/partners_answer_max_words",
+      "setting": "Partnership application: long answers, maximum words",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "500",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/partners_description_max_words",
+      "setting": "Partnership application: organization description, maximum words",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "250",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/partners_email_subject",
+      "setting": "Partnership application: email subject tag",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "[PARTNERS]",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/partners_plan_horizon",
+      "setting": "Partnership: planning horizon",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "6–12 months",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "programs/partners_references",
+      "setting": "Partnership application: references",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "1–5",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/wg_adoption_date",
+      "setting": "Working groups: provisional adoption date",
+      "category": "Events & programs",
+      "type": "Date",
+      "value": "2026-11-13",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_formation_floor",
+      "setting": "Working group formation floor (people)",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "3",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/wg_ip_handbook_version",
+      "setting": "Working group IP Handbook version",
+      "category": "Events & programs",
+      "type": "Identifier",
+      "value": "v0.3c",
+      "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/wg_ratification_deadline",
+      "setting": "Working groups: ratification deadline",
+      "category": "Events & programs",
+      "type": "Date",
+      "value": "2027-02-11",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_ratification_rule",
+      "setting": "Working groups: ratification rule",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "a two-thirds majority of the combined active membership of all constituted groups",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "year/2025/gueststreams",
+      "setting": "2025: GuestStream sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "35",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/modelstreams",
+      "setting": "2025: ModelStream sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "2",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/project_reports",
+      "setting": "2025: distinct project reports",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "54",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/projects_active",
+      "setting": "2025: active projects at year end",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "48",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/public_videos",
+      "setting": "2025: public videos on our YouTube channel",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "95",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2025/sab_confirmed",
+      "setting": "2025: Scientific Advisory Board members confirmed for 2026",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "33",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "year/2025/textbook_registrations",
+      "setting": "2025: people registered for the year's Textbook Group cohorts",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "133",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/as_of",
+      "setting": "2026: count date",
+      "category": "Metrics",
+      "type": "Date",
+      "value": "2026-12-23",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/fellows",
+      "setting": "2026: Research Fellows at year end",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "9",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/gueststreams",
+      "setting": "2026: GuestStream sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "12",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/modelstreams",
+      "setting": "2026: ModelStream sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "9",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/project_reports",
+      "setting": "2026: distinct project reports",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "83",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/projects_active",
+      "setting": "2026: active projects at year end",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "52",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/projects_proposed",
+      "setting": "2026: new project proposals",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "19",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/public_videos",
+      "setting": "2026: public videos on our YouTube channel",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "141",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/roundtables",
+      "setting": "2026: Quarterly Roundtables",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "4",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/sab_confirmed",
+      "setting": "2026: Scientific Advisory Board members confirmed for 2027",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "85",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "year/2026/symposium_contributions",
+      "setting": "2026: Symposium contributions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "55",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/textbook_registrations",
+      "setting": "2026: people registered for the year's Textbook Group cohorts",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "255",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/textbook_sessions",
+      "setting": "2026: recorded Textbook Group sessions",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "65",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/videos_all_time",
+      "setting": "2026: public videos, all years",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "846",
+      "lastVerified": "2026-12-23"
+    },
+    {
+      "key": "year/2026/wg_formed",
+      "setting": "2026: working groups formed",
+      "category": "Metrics",
+      "type": "Number",
+      "value": "7",
+      "lastVerified": "2026-12-24"
+    }
+  ]
+}

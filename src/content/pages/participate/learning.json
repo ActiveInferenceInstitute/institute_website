@@ -26,6 +26,9 @@
       "body": "Begin with the ecosystem reference, the Start repository, public livestreams, podcasts, and learning groups. The website gives a stable public map, while Discord and recurring events provide synchronous participation.",
       "links": [
         {
+          "sourceId": "institute-guide"
+        },
+        {
           "sourceId": "ecosystem"
         },
         {
@@ -165,6 +168,7 @@
     "project-fundamentals-active-inference"
   ],
   "externalSourceIds": [
+    "institute-guide",
     "start-repo",
     "learning-active-inference-skills",
     "youtube",

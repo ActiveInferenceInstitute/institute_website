@@ -3,6 +3,24 @@
   "source": "instituteos/library/registries/citations.json",
   "records": [
     {
+      "id": "guenin-carlut-2026-two-principles",
+      "citationKey": "GueninCarlut2026TwoPrinciples",
+      "authors": [
+        "Avel Guénin-Carlut"
+      ],
+      "year": 2026,
+      "title": "A Tale of Two Principles—Towards a Relational Perspective on the Free Energy Principle",
+      "venue": "Entropy",
+      "doi": "10.3390/e28101103",
+      "sourceIds": [
+        "citation-guenin-carlut-2026-two-principles"
+      ],
+      "tags": [
+        "free-energy-principle",
+        "quantum-information"
+      ]
+    },
+    {
       "id": "torzoni-2026-active-digital-twins",
       "citationKey": "Torzoni2026ActiveDigitalTwins",
       "authors": [
@@ -25,6 +43,73 @@
         "digital-twins",
         "healthcare",
         "structural-health-monitoring"
+      ]
+    },
+    {
+      "id": "milliere-rathkopf-2026-anthropocentric-bias",
+      "citationKey": "MilliereRathkopf2026AnthropocentricBias",
+      "authors": [
+        "Raphaël Millière",
+        "Charles Rathkopf"
+      ],
+      "year": 2026,
+      "title": "Anthropocentric Bias in Language Model Evaluation",
+      "venue": "Computational Linguistics",
+      "doi": "10.1162/coli.a.582",
+      "sourceIds": [
+        "citation-milliere-rathkopf-2026-anthropocentric-bias"
+      ],
+      "tags": [
+        "artificial-intelligence",
+        "evaluation",
+        "language-models"
+      ]
+    },
+    {
+      "id": "mcintosh-2026-dietary-affordances",
+      "citationKey": "McIntosh2026DietaryAffordances",
+      "authors": [
+        "Abigail McIntosh",
+        "Amy R. Griffiths",
+        "Anthony Brennan",
+        "Hayley A. Young"
+      ],
+      "year": 2026,
+      "title": "From intention–behavior gap to dietary affordances: an active inference account of sustainable eating",
+      "venue": "Frontiers in Psychology",
+      "doi": "10.3389/fpsyg.2026.1779626",
+      "sourceIds": [
+        "citation-mcintosh-2026-dietary-affordances"
+      ],
+      "tags": [
+        "affordances",
+        "ecology",
+        "human-behavior"
+      ]
+    },
+    {
+      "id": "taniguchi-2026-symbiotic-alignment",
+      "citationKey": "Taniguchi2026SymbioticAlignment",
+      "authors": [
+        "Tadahiro Taniguchi",
+        "Yusuke Hayashi",
+        "Momoha Hirose",
+        "Mizuki Oka",
+        "Ken Suzuki",
+        "Olaf Witkowski",
+        "Audrey Tang"
+      ],
+      "year": 2026,
+      "title": "Symbiotic Alignment via Collective Predictive Coding: A Theoretical Framework for Co-Creative Human–AI Ecosystems",
+      "venue": "Artificial Life",
+      "doi": "10.1162/ARTL.a.475",
+      "sourceIds": [
+        "citation-taniguchi-2026-symbiotic-alignment"
+      ],
+      "tags": [
+        "alignment",
+        "artificial-intelligence",
+        "collective-intelligence"
       ]
     },
     {
@@ -76,6 +161,135 @@
       ]
     },
     {
+      "id": "wiest-puniani-2025-conscious-active-inference-one",
+      "citationKey": "WiestPuniani2025ConsciousI",
+      "authors": [
+        "Michael C. Wiest",
+        "Arjan Singh Puniani"
+      ],
+      "year": 2025,
+      "title": "Conscious active inference I: A quantum model naturally implements the path integral needed for real-time planning and control",
+      "venue": "Computational and Structural Biotechnology Journal",
+      "doi": "10.1016/j.csbj.2025.09.017",
+      "sourceIds": [
+        "citation-wiest-puniani-2025-conscious-active-inference-one"
+      ],
+      "tags": [
+        "consciousness",
+        "quantum-information"
+      ]
+    },
+    {
+      "id": "wiest-puniani-2025-conscious-active-inference-two",
+      "citationKey": "WiestPuniani2025ConsciousII",
+      "authors": [
+        "Michael C. Wiest",
+        "Arjan Singh Puniani"
+      ],
+      "year": 2025,
+      "title": "Conscious active inference II: Quantum orchestrated objective reduction among intraneuronal microtubules naturally accounts for discrete perceptual cycles",
+      "venue": "Computational and Structural Biotechnology Journal",
+      "doi": "10.1016/j.csbj.2025.09.016",
+      "sourceIds": [
+        "citation-wiest-puniani-2025-conscious-active-inference-two"
+      ],
+      "tags": [
+        "consciousness",
+        "quantum-information"
+      ]
+    },
+    {
+      "id": "wiest-puniani-2025-corrigendum",
+      "citationKey": "WiestPuniani2025Corrigendum",
+      "authors": [
+        "Michael C. Wiest",
+        "Arjan Singh Puniani"
+      ],
+      "year": 2025,
+      "title": "Corrigendum to “Conscious active inference II”",
+      "venue": "Computational and Structural Biotechnology Journal",
+      "doi": "10.1016/j.csbj.2025.10.016",
+      "sourceIds": [
+        "citation-wiest-puniani-2025-corrigendum"
+      ],
+      "tags": [
+        "consciousness",
+        "correction",
+        "quantum-information"
+      ]
+    },
+    {
+      "id": "constant-2025-normative-active-inference",
+      "citationKey": "Constant2025NormativeActiveInference",
+      "authors": [
+        "Axel Constant",
+        "Mahault Albarracin",
+        "Karl J. Friston"
+      ],
+      "year": 2025,
+      "title": "Normative active inference: A numerical proof of principle for a computational and economic legal analytic approach to AI governance",
+      "venue": "arXiv",
+      "doi": "10.48550/arXiv.2511.19334",
+      "sourceIds": [
+        "citation-constant-2025-normative-active-inference"
+      ],
+      "tags": [
+        "artificial-intelligence",
+        "governance",
+        "preprint"
+      ]
+    },
+    {
+      "id": "da-costa-2025-aligned-structure-learning",
+      "citationKey": "DaCosta2025AlignedStructureLearning",
+      "authors": [
+        "Lancelot Da Costa",
+        "Tomáš Gavenčiak",
+        "David Hyland",
+        "Mandana Samiei",
+        "Cristian Dragos-Manta",
+        "Candice Pattisapu",
+        "Adeel Razi",
+        "Karl J. Friston"
+      ],
+      "year": 2025,
+      "title": "Possible Principles for Aligned Structure Learning Agents",
+      "venue": "Neural Computation",
+      "doi": "10.1162/NECO.a.39",
+      "sourceIds": [
+        "citation-da-costa-2025-aligned-structure-learning"
+      ],
+      "tags": [
+        "alignment",
+        "artificial-intelligence",
+        "structure-learning"
+      ]
+    },
+    {
+      "id": "piera-2025-born-rule-reinforcement-learning",
+      "citationKey": "Piera2025BornRule",
+      "authors": [
+        "Rodrigo S. Piera",
+        "John B. DeBrota",
+        "Matthew B. Weiss",
+        "Gabriela B. Lemos",
+        "Jailson Sales Araújo",
+        "Gabriel H. Aguilar",
+        "Jacques L. Pienaar"
+      ],
+      "year": 2025,
+      "title": "Synthesizing the Born rule with reinforcement learning",
+      "venue": "Physical Review Research",
+      "doi": "10.1103/PhysRevResearch.7.033042",
+      "sourceIds": [
+        "citation-piera-2025-born-rule-reinforcement-learning"
+      ],
+      "tags": [
+        "quantum-information",
+        "reinforcement-learning"
+      ]
+    },
+    {
       "id": "badcock-davey-2024-active-inference-psychology-psychiatry",
       "citationKey": "BadcockDavey2024ProgressToDate",
       "authors": [
@@ -95,6 +309,73 @@
         "psychiatry",
         "psychology",
         "review"
+      ]
+    },
+    {
+      "id": "fields-2024-thermodynamic-cost",
+      "citationKey": "Fields2024ThermodynamicCost",
+      "authors": [
+        "Chris Fields",
+        "Adam Goldstein",
+        "Lars Sandved-Smith"
+      ],
+      "year": 2024,
+      "title": "Making the Thermodynamic Cost of Active Inference Explicit",
+      "venue": "Entropy",
+      "doi": "10.3390/e26080622",
+      "sourceIds": [
+        "citation-fields-2024-thermodynamic-cost"
+      ],
+      "tags": [
+        "active-inference",
+        "quantum-information",
+        "thermodynamics"
+      ]
+    },
+    {
+      "id": "fields-2023-control-flow-part-one",
+      "citationKey": "Fields2023ControlFlowI",
+      "authors": [
+        "Chris Fields",
+        "Filippo Fabrocini",
+        "Karl J. Friston",
+        "James F. Glazebrook",
+        "Hananel Hazan",
+        "Michael Levin",
+        "Antonino Marcianò"
+      ],
+      "year": 2023,
+      "title": "Control Flow in Active Inference Systems—Part I: Classical and Quantum Formulations of Active Inference",
+      "venue": "IEEE Transactions on Molecular, Biological and Multi-Scale Communications",
+      "doi": "10.1109/TMBMC.2023.3272150",
+      "sourceIds": [
+        "citation-fields-2023-control-flow-part-one"
+      ],
+      "tags": [
+        "active-inference",
+        "quantum-information"
+      ]
+    },
+    {
+      "id": "isomura-2023-experimental-validation",
+      "citationKey": "Isomura2023ExperimentalValidation",
+      "authors": [
+        "Takuya Isomura",
+        "Kiyoshi Kotani",
+        "Yasuhiko Jimbo",
+        "Karl J. Friston"
+      ],
+      "year": 2023,
+      "title": "Experimental validation of the free-energy principle with in vitro neural networks",
+      "venue": "Nature Communications",
+      "doi": "10.1038/s41467-023-40141-z",
+      "sourceIds": [
+        "citation-isomura-2023-experimental-validation"
+      ],
+      "tags": [
+        "experiment",
+        "learning",
+        "neuroscience"
       ]
     },
     {
@@ -121,6 +402,27 @@
         "bayesian-mechanics",
         "cross-domain",
         "foundations"
+      ]
+    },
+    {
+      "id": "fields-2022-quantum-free-energy-principle",
+      "citationKey": "Fields2022QuantumFep",
+      "authors": [
+        "Chris Fields",
+        "Karl J. Friston",
+        "James F. Glazebrook",
+        "Michael Levin"
+      ],
+      "year": 2022,
+      "title": "A free energy principle for generic quantum systems",
+      "venue": "Progress in Biophysics and Molecular Biology",
+      "doi": "10.1016/j.pbiomolbio.2022.05.006",
+      "sourceIds": [
+        "citation-fields-2022-quantum-free-energy-principle"
+      ],
+      "tags": [
+        "free-energy-principle",
+        "quantum-information"
       ]
     },
     {
@@ -169,6 +471,47 @@
       ]
     },
     {
+      "id": "oliver-2022-humanoid-robot",
+      "citationKey": "Oliver2022HumanoidRobot",
+      "authors": [
+        "Guillermo Oliver",
+        "Pablo Lanillos",
+        "Gordon Cheng"
+      ],
+      "year": 2022,
+      "title": "An Empirical Study of Active Inference on a Humanoid Robot",
+      "venue": "IEEE Transactions on Cognitive and Developmental Systems",
+      "doi": "10.1109/TCDS.2021.3049907",
+      "sourceIds": [
+        "citation-oliver-2022-humanoid-robot"
+      ],
+      "tags": [
+        "experiment",
+        "robotics"
+      ]
+    },
+    {
+      "id": "isomura-2022-canonical-neural-networks",
+      "citationKey": "Isomura2022CanonicalNeuralNetworks",
+      "authors": [
+        "Takuya Isomura",
+        "Hideaki Shimazaki",
+        "Karl J. Friston"
+      ],
+      "year": 2022,
+      "title": "Canonical neural networks perform active inference",
+      "venue": "Communications Biology",
+      "doi": "10.1038/s42003-021-02994-2",
+      "sourceIds": [
+        "citation-isomura-2022-canonical-neural-networks"
+      ],
+      "tags": [
+        "active-inference",
+        "learning",
+        "neuroscience"
+      ]
+    },
+    {
       "id": "kirchner-2022-broken-models-treatment-selection",
       "citationKey": "Kirchner2022BrokenModelsTreatmentSelection",
       "authors": [
@@ -189,6 +532,26 @@
         "healthcare",
         "personalized-medicine",
         "psychiatry"
+      ]
+    },
+    {
+      "id": "fields-2022-neurons-reference-frames",
+      "citationKey": "Fields2022NeuronsReferenceFrames",
+      "authors": [
+        "Chris Fields",
+        "James F. Glazebrook",
+        "Michael Levin"
+      ],
+      "year": 2022,
+      "title": "Neurons as hierarchies of quantum reference frames",
+      "venue": "Biosystems",
+      "doi": "10.1016/j.biosystems.2022.104714",
+      "sourceIds": [
+        "citation-fields-2022-neurons-reference-frames"
+      ],
+      "tags": [
+        "neuroscience",
+        "quantum-information"
       ]
     },
     {
@@ -264,6 +627,46 @@
       ]
     },
     {
+      "id": "fox-2021-human-ecosystem-engineering",
+      "citationKey": "Fox2021HumanEcosystemEngineering",
+      "authors": [
+        "Stephen Fox"
+      ],
+      "year": 2021,
+      "title": "Multiscale Free Energy Analysis of Human Ecosystem Engineering",
+      "venue": "Entropy",
+      "doi": "10.3390/e23040396",
+      "sourceIds": [
+        "citation-fox-2021-human-ecosystem-engineering"
+      ],
+      "tags": [
+        "ecology",
+        "human-behavior"
+      ]
+    },
+    {
+      "id": "catal-2021-robot-navigation",
+      "citationKey": "Catal2021RobotNavigation",
+      "authors": [
+        "Ozan Çatal",
+        "Tim Verbelen",
+        "Toon Van de Maele",
+        "Bart Dhoedt",
+        "Adam Safron"
+      ],
+      "year": 2021,
+      "title": "Robot navigation as hierarchical active inference",
+      "venue": "Neural Networks",
+      "doi": "10.1016/j.neunet.2021.05.010",
+      "sourceIds": [
+        "citation-catal-2021-robot-navigation"
+      ],
+      "tags": [
+        "navigation",
+        "robotics"
+      ]
+    },
+    {
       "id": "da-costa-2020-active-inference-discrete",
       "citationKey": "DaCosta2020DiscreteSynthesis",
       "authors": [
@@ -289,6 +692,27 @@
       ]
     },
     {
+      "id": "tschantz-2020-action-oriented-models",
+      "citationKey": "Tschantz2020ActionOrientedModels",
+      "authors": [
+        "Alexander Tschantz",
+        "Anil K. Seth",
+        "Christopher L. Buckley"
+      ],
+      "year": 2020,
+      "title": "Learning action-oriented models through active inference",
+      "venue": "PLOS Computational Biology",
+      "doi": "10.1371/journal.pcbi.1007805",
+      "sourceIds": [
+        "citation-tschantz-2020-action-oriented-models"
+      ],
+      "tags": [
+        "active-inference",
+        "learning",
+        "robotics"
+      ]
+    },
+    {
       "id": "paulus-2019-interoceptive-psychopathology",
       "citationKey": "Paulus2019InteroceptivePsychopathology",
       "authors": [
@@ -308,6 +732,90 @@
         "healthcare",
         "interoception",
         "psychopathology"
+      ]
+    },
+    {
+      "id": "davidson-el-hady-2019-foraging",
+      "citationKey": "DavidsonElHady2019Foraging",
+      "authors": [
+        "Jacob D. Davidson",
+        "Ahmed El Hady"
+      ],
+      "year": 2019,
+      "title": "Foraging as an evidence accumulation process",
+      "venue": "PLOS Computational Biology",
+      "doi": "10.1371/journal.pcbi.1007060",
+      "sourceIds": [
+        "citation-davidson-el-hady-2019-foraging"
+      ],
+      "tags": [
+        "ecology",
+        "foraging"
+      ]
+    },
+    {
+      "id": "ramstead-2019-variational-ecology",
+      "citationKey": "Ramstead2019VariationalEcology",
+      "authors": [
+        "Maxwell J. D. Ramstead",
+        "Axel Constant",
+        "Paul B. Badcock",
+        "Karl J. Friston"
+      ],
+      "year": 2019,
+      "title": "Variational ecology and the physics of sentient systems",
+      "venue": "Physics of Life Reviews",
+      "doi": "10.1016/j.plrev.2018.12.002",
+      "sourceIds": [
+        "citation-ramstead-2019-variational-ecology"
+      ],
+      "tags": [
+        "ecology",
+        "free-energy-principle"
+      ]
+    },
+    {
+      "id": "constant-2018-niche-construction",
+      "citationKey": "Constant2018NicheConstruction",
+      "authors": [
+        "Axel Constant",
+        "Maxwell J. D. Ramstead",
+        "Samuel P. L. Veissière",
+        "John O. Campbell",
+        "Karl J. Friston"
+      ],
+      "year": 2018,
+      "title": "A variational approach to niche construction",
+      "venue": "Journal of The Royal Society Interface",
+      "doi": "10.1098/rsif.2017.0685",
+      "sourceIds": [
+        "citation-constant-2018-niche-construction"
+      ],
+      "tags": [
+        "ecology",
+        "niche-construction"
+      ]
+    },
+    {
+      "id": "bruineberg-2018-joint-agent-environment",
+      "citationKey": "Bruineberg2018JointAgentEnvironment",
+      "authors": [
+        "Jelle Bruineberg",
+        "Erik Rietveld",
+        "Thomas Parr",
+        "Leendert van Maanen",
+        "Karl J. Friston"
+      ],
+      "year": 2018,
+      "title": "Free-energy minimization in joint agent-environment systems: A niche construction perspective",
+      "venue": "Journal of Theoretical Biology",
+      "doi": "10.1016/j.jtbi.2018.07.002",
+      "sourceIds": [
+        "citation-bruineberg-2018-joint-agent-environment"
+      ],
+      "tags": [
+        "ecology",
+        "niche-construction"
       ]
     },
     {
@@ -356,6 +864,98 @@
       ]
     },
     {
+      "id": "adams-2016-precision-encoding-v1",
+      "citationKey": "Adams2016PrecisionEncodingV1",
+      "authors": [
+        "Rick A. Adams",
+        "Markus Bauer",
+        "Dimitris Pinotsis",
+        "Karl J. Friston"
+      ],
+      "year": 2016,
+      "title": "Dynamic causal modelling of eye movements during pursuit: Confirming precision-encoding in V1 using MEG",
+      "venue": "NeuroImage",
+      "doi": "10.1016/j.neuroimage.2016.02.055",
+      "sourceIds": [
+        "citation-adams-2016-precision-encoding-v1"
+      ],
+      "tags": [
+        "experiment",
+        "eye-movements",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "struchalin-2016-two-qubit-tomography",
+      "citationKey": "Struchalin2016TwoQubit",
+      "authors": [
+        "G. I. Struchalin",
+        "I. A. Pogorelov",
+        "S. S. Straupe",
+        "K. S. Kravtsov",
+        "I. V. Radchenko",
+        "S. P. Kulik"
+      ],
+      "year": 2016,
+      "title": "Experimental adaptive quantum tomography of two-qubit states",
+      "venue": "Physical Review A",
+      "doi": "10.1103/PhysRevA.93.012103",
+      "sourceIds": [
+        "citation-struchalin-2016-two-qubit-tomography"
+      ],
+      "tags": [
+        "adaptive-measurement",
+        "experiment",
+        "quantum-information"
+      ]
+    },
+    {
+      "id": "friston-2015-epistemic-value",
+      "citationKey": "Friston2015EpistemicValue",
+      "authors": [
+        "Karl J. Friston",
+        "Francesco Rigoli",
+        "Dimitri Ognibene",
+        "Christoph Mathys",
+        "Thomas FitzGerald",
+        "Giovanni Pezzulo"
+      ],
+      "year": 2015,
+      "title": "Active inference and epistemic value",
+      "venue": "Cognitive Neuroscience",
+      "doi": "10.1080/17588928.2015.1020053",
+      "sourceIds": [
+        "citation-friston-2015-epistemic-value"
+      ],
+      "tags": [
+        "active-inference",
+        "epistemic-value",
+        "foundations"
+      ]
+    },
+    {
+      "id": "adams-2015-oculomotor-pursuit",
+      "citationKey": "Adams2015OculomotorPursuit",
+      "authors": [
+        "Rick A. Adams",
+        "Eduardo Aponte",
+        "Louise Marshall",
+        "Karl J. Friston"
+      ],
+      "year": 2015,
+      "title": "Active inference and oculomotor pursuit: The dynamic causal modelling of eye movements",
+      "venue": "Journal of Neuroscience Methods",
+      "doi": "10.1016/j.jneumeth.2015.01.003",
+      "sourceIds": [
+        "citation-adams-2015-oculomotor-pursuit"
+      ],
+      "tags": [
+        "active-inference",
+        "eye-movements",
+        "neuroscience"
+      ]
+    },
+    {
       "id": "pezzulo-2017-active-inference-process-theory",
       "citationKey": "Pezzulo2017ActiveInferenceProcessTheory",
       "authors": [
@@ -377,6 +977,114 @@
       ]
     },
     {
+      "id": "isomura-2015-blind-source-separation",
+      "citationKey": "Isomura2015BlindSourceSeparation",
+      "authors": [
+        "Takuya Isomura",
+        "Kiyoshi Kotani",
+        "Yasuhiko Jimbo"
+      ],
+      "year": 2015,
+      "title": "Cultured Cortical Neurons Can Perform Blind Source Separation According to the Free-Energy Principle",
+      "venue": "PLOS Computational Biology",
+      "doi": "10.1371/journal.pcbi.1004643",
+      "sourceIds": [
+        "citation-isomura-2015-blind-source-separation"
+      ],
+      "tags": [
+        "experiment",
+        "learning",
+        "neuroscience"
+      ]
+    },
+    {
+      "id": "kravtsov-2013-adaptive-tomography-experiment",
+      "citationKey": "Kravtsov2013AdaptiveTomography",
+      "authors": [
+        "K. S. Kravtsov",
+        "S. S. Straupe",
+        "I. V. Radchenko",
+        "N. M. T. Houlsby",
+        "F. Huszár",
+        "S. P. Kulik"
+      ],
+      "year": 2013,
+      "title": "Experimental adaptive Bayesian tomography",
+      "venue": "Physical Review A",
+      "doi": "10.1103/PhysRevA.87.062122",
+      "sourceIds": [
+        "citation-kravtsov-2013-adaptive-tomography-experiment"
+      ],
+      "tags": [
+        "adaptive-measurement",
+        "experiment",
+        "quantum-information"
+      ]
+    },
+    {
+      "id": "huszar-houlsby-2012-adaptive-tomography",
+      "citationKey": "HuszarHoulsby2012AdaptiveTomography",
+      "authors": [
+        "Ferenc Huszár",
+        "Neil M. T. Houlsby"
+      ],
+      "year": 2012,
+      "title": "Adaptive Bayesian quantum tomography",
+      "venue": "Physical Review A",
+      "doi": "10.1103/PhysRevA.85.052120",
+      "sourceIds": [
+        "citation-huszar-houlsby-2012-adaptive-tomography"
+      ],
+      "tags": [
+        "adaptive-measurement",
+        "quantum-information"
+      ]
+    },
+    {
+      "id": "bastos-2012-canonical-microcircuits",
+      "citationKey": "Bastos2012CanonicalMicrocircuits",
+      "authors": [
+        "Andre M. Bastos",
+        "W. Martin Usrey",
+        "Rick A. Adams",
+        "George R. Mangun",
+        "Pascal Fries",
+        "Karl J. Friston"
+      ],
+      "year": 2012,
+      "title": "Canonical Microcircuits for Predictive Coding",
+      "venue": "Neuron",
+      "doi": "10.1016/j.neuron.2012.10.038",
+      "sourceIds": [
+        "citation-bastos-2012-canonical-microcircuits"
+      ],
+      "tags": [
+        "neuroscience",
+        "predictive-coding"
+      ]
+    },
+    {
+      "id": "kok-2012-less-is-more",
+      "citationKey": "Kok2012LessIsMore",
+      "authors": [
+        "Peter Kok",
+        "Janneke F. M. Jehee",
+        "Floris P. de Lange"
+      ],
+      "year": 2012,
+      "title": "Less Is More: Expectation Sharpens Representations in the Primary Visual Cortex",
+      "venue": "Neuron",
+      "doi": "10.1016/j.neuron.2012.04.034",
+      "sourceIds": [
+        "citation-kok-2012-less-is-more"
+      ],
+      "tags": [
+        "experiment",
+        "neuroscience",
+        "vision"
+      ]
+    },
+    {
       "id": "friston-2010-free-energy-principle",
       "citationKey": "Friston2010FreeEnergyPrinciple",
       "authors": [
@@ -393,6 +1101,45 @@
         "foundations",
         "free-energy-principle",
         "neuroscience"
+      ]
+    },
+    {
+      "id": "gordon-2002-harvester-ants",
+      "citationKey": "Gordon2002HarvesterAnts",
+      "authors": [
+        "Deborah M. Gordon"
+      ],
+      "year": 2002,
+      "title": "The Regulation of Foraging Activity in Red Harvester Ant Colonies",
+      "venue": "The American Naturalist",
+      "doi": "10.1086/339461",
+      "sourceIds": [
+        "citation-gordon-2002-harvester-ants"
+      ],
+      "tags": [
+        "ecology",
+        "field-study",
+        "foraging"
+      ]
+    },
+    {
+      "id": "rao-ballard-1999-predictive-coding",
+      "citationKey": "RaoBallard1999PredictiveCoding",
+      "authors": [
+        "Rajesh P. N. Rao",
+        "Dana H. Ballard"
+      ],
+      "year": 1999,
+      "title": "Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects",
+      "venue": "Nature Neuroscience",
+      "doi": "10.1038/4580",
+      "sourceIds": [
+        "citation-rao-ballard-1999-predictive-coding"
+      ],
+      "tags": [
+        "neuroscience",
+        "predictive-coding",
+        "vision"
       ]
     }
   ]
