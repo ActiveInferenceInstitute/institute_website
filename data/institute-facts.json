@@ -1045,7 +1045,7 @@
       "setting": "Public guide: published home",
       "category": "Links & channels",
       "type": "URL",
-      "value": "https://docs.superhuman.com/@active-inference/aii",
+      "value": "https://guide.activeinference.institute",
       "lastVerified": "2026-12-24"
     },
     {
@@ -1053,8 +1053,8 @@
       "setting": "Active Inference Publications Library",
       "category": "Links & channels",
       "type": "URL",
-      "value": "https://docs.superhuman.com/@active-inference/aii/active-inference-publications-library-171",
-      "lastVerified": "2026-12-22"
+      "value": "https://guide.activeinference.institute/active-inference-publications-library-171",
+      "lastVerified": "2026-12-24"
     },
     {
       "key": "links/reinference",
