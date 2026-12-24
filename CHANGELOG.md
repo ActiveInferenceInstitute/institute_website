@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- List the Active Inference Ontology and the Active Entity Ontology for Science
+  (AEOS) under EduActive, the education unit, on the Structure, EduActive, Projects
+  and AEOS pages, in all 12 languages. The Structure summary also places the Active
+  Inference Journal under EduActive, as the unit pages already did. Correct the
+  translated name of AEOS where its abbreviation or wording was garbled.
 - Show the past year of sessions for repeating calendar events, such as the Textbook
   Group and RxInfer.jl meetings. The calendar page now lists 444 events, up from 308.
 - Record that the first Textbook Group cohort on Fundamentals of Active Inference

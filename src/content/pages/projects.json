@@ -34,7 +34,7 @@
     },
     {
       "heading": "EduActive Unit — Institute Projects",
-      "body": "EduActive hosts education-focused Institute projects: the Textbook Group, Active Inference Ontology, Active Inference Journal, Educational Course Development, Audio-Visual Production, Applied Active Inference Symposium, Seasonal School, Physics Course, Active Inference for Social Sciences, and the Video Improvement Project.",
+      "body": "EduActive hosts education-focused Institute projects: the Textbook Group, Active Inference Ontology, Active Entity Ontology for Science (AEOS), Active Inference Journal, Educational Course Development, Audio-Visual Production, Applied Active Inference Symposium, Seasonal School, Physics Course, Active Inference for Social Sciences, and the Video Improvement Project.",
       "links": [
         {
           "label": "EduActive Unit",
@@ -51,6 +51,10 @@
         {
           "label": "Active Inference Ontology",
           "href": "/projects/active-inference-ontology/"
+        },
+        {
+          "label": "Active Entity Ontology for Science (AEOS)",
+          "href": "/projects/aeos/"
         },
         {
           "label": "Seasonal School",
