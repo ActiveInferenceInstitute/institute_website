@@ -315,6 +315,9 @@ translation. The Institute's President made this decision on 22 December 2026
 - After a speaker approves a translation, add it to `<code>.json` and delete the string from
   `_english_fallback.json` in the same change. `npm run check:i18n` fails if a string is in both, in
   neither, or no longer on the site.
+- One exception, decided by the Institute's President on 23 December 2026: with no Korean speaker
+  available, Claude (an AI model) reviewed the Korean sentence about the AEOS repository and
+  Zenodo record. A Korean speaker has not checked it. The other held strings still need a speaker.
 - English text shown this way has no separate `lang` attribute: `tr()` returns plain text that is
   also used in attributes, so the page keeps the language of its route.
 
