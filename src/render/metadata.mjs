@@ -1,5 +1,6 @@
 import { siteData, EXPORTED_AT } from "../data.mjs";
 import { absoluteUrl } from "./urls.mjs";
+import { domainPages } from "./domains.mjs";
 
 export function buildManifest() {
   return (
@@ -81,6 +82,10 @@ export function buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }) {
     page("Projects", "projects", "every Institute project, with status and links"),
     page("Bibliography", "bibliography", "publications and references"),
     page("Annual Reports", "years", "year-by-year record of Institute activity"),
+    "",
+    "## Active Inference by field",
+    "",
+    ...domainPages().map((entry) => page(entry.title, entry.slug, entry.subtitle)),
     "",
     "## Media and updates",
     "",
