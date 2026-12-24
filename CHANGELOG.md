@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show the descriptions that the facilitators approved for Geometric Inquiry Theory,
+  cpomdp and Model-Centric Cognition, on their pages and in the project list. Claude,
+  an AI model, wrote the 11 translations.
 - State on the Internship page that the Institute replies to each application by email
   within two weeks, in all 12 languages. Claude, an AI model, wrote the 11
   translations.
