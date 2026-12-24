@@ -10,7 +10,7 @@ import {
 } from "./data.mjs";
 import { LOCALES, DEFAULT_LOCALE, setActiveLocale, writeExtracted, extractedStrings, compareExtracted, activeLocale, EXTRACT_CHECK } from "./i18n/index.mjs";
 import { writeFile } from "./lib/output.mjs";
-import { absoluteUrl } from "./render/urls.mjs";
+import { absoluteUrl, rootAbsoluteReferences } from "./render/urls.mjs";
 import { layout } from "./render/layout.mjs";
 import { buildSearchIndex } from "./render/search.mjs";
 import { buildLlmsTxt, buildManifest, buildSecurityTxt } from "./render/metadata.mjs";
@@ -96,18 +96,18 @@ function build() {
   }
   setActiveLocale(DEFAULT_LOCALE);
   const aliases = buildRedirects(realFiles);
-  // 404 stays a flat root file (GitHub Pages requires /404.html). Its links use
-  // the root-relative clean paths (currentDir "").
+  // 404 stays a flat root file (GitHub Pages requires /404.html). The host serves
+  // it at the missing address, at any depth, so its references start at the root.
   writeFile(
     "404.html",
-    layout({
+    rootAbsoluteReferences(layout({
       title: "Page not found",
       currentDir: "",
       canonicalPath: "404.html",
       robots: "noindex",
       redirects: true,
       body: `<section class="page-hero compact"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="${hrefForSlug("index", "")}">Home</a><span aria-hidden="true">/</span><span aria-current="page">404</span></nav><p class="eyebrow">404</p><h1>Page not found</h1><p>That page has moved or never existed. Use the search box above, or jump to a main destination:</p><div class="mini-links"><a href="${hrefForSlug("index", "")}">Home</a><a href="${hrefForSlug("directory", "")}">Directory</a><a href="${hrefForSlug("resources", "")}">Resources</a><a href="${hrefForSlug("knowledge", "")}">Open Source Map</a><a href="${hrefForSlug("get-involved", "")}">Get involved</a><a href="${hrefForSlug("search", "")}">Search</a></div><a class="button primary" href="${hrefForSlug("index", "")}">Back to home</a></section>`,
-    }),
+    })),
   );
   writeFile(
     "robots.txt",
