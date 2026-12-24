@@ -2698,6 +2698,16 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "institute-guide",
+      "label": "Active Inference Institute Guide",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/",
+      "sourceBasis": "The Institute's public guide (Superhuman Docs) on its own subdomain, listed in the Institute's public settings as links/public_guide. Opened signed out over HTTPS on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:40:00Z"
+    },
+    {
       "id": "start-docs",
       "label": "START documentation site",
       "category": "Learning",

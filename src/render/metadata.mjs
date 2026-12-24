@@ -75,6 +75,7 @@ export function buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }) {
     "",
     source("newsletter-start-here", "where newcomers begin: programs, learning paths and how to take part"),
     page("Active Inference", "active-inference", "what Active Inference is, with domain overviews"),
+    source("institute-guide", "the full public guide: activities, projects, field reviews, and the publications library (its pages need JavaScript)"),
     page("Learning and Research", "learning", "learning pathways, courses and the textbook group"),
     page("Get Involved", "get-involved", "volunteering, working groups and programs"),
     "",

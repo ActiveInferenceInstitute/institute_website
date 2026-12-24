@@ -13,6 +13,8 @@ This project follows [Semantic Versioning](https://semver.org/).
   Neuroscience, Ecology, and Robotics pages with reviews of specific experiments. The
   five pages add 35 papers to the bibliography, each linked by DOI. English only for
   now; other languages show the English text.
+- Link the public guide at its new address, https://guide.activeinference.institute, from
+  the Learning page and `llms.txt`.
 
 - Show the descriptions that the facilitators approved for Geometric Inquiry Theory,
   cpomdp and Model-Centric Cognition, on their pages and in the project list. Claude,
