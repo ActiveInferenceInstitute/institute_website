@@ -2305,11 +2305,11 @@
     {
       "id": "symposium",
       "title": "Applied Active Inference Symposium",
-      "description": "The Applied Active Inference Symposium is the Institute's flagship annual event bringing together researchers, educators, practitioners, and community members applying Active Inference across scientific and practical domains. The event features talks, panels, workshops, and community sessions, with recordings made publicly available after each edition. The 6th Symposium was held on 12–13 November 2026 as a joint project of the EduActive and ReInference units. Its final presenter program and both recordings are available.",
+      "description": "The Applied Active Inference Symposium is the Institute's annual event for applied Active Inference research and practice. The project has put on the Symposium every year since 2021, with six editions so far: 2021, 2022, 2023, 2024, 2025, and 2026. It is a joint project of EduActive and ReInference, organized by a team of co-organizers for each edition. Recordings of every edition are public, and details of the next one are at symposium.activeinference.institute.",
       "version": "0.1",
       "status": "active",
       "category": "research",
-      "repository_url": null,
+      "repository_url": "https://github.com/ActiveInferenceInstitute/Symposium",
       "start_date": null,
       "end_date": null,
       "topics": [
@@ -2325,7 +2325,7 @@
         "robotics",
         "symposium"
       ],
-      "summary": "The annual online Symposium shares applied Active Inference research and practice. The 6th edition was held on 12–13 November 2026. Read the final presenter program (v3.4.0) on Zenodo and watch both recordings.",
+      "summary": "The Institute's annual online symposium on applied Active Inference, held every year since 2021.",
       "website_slug": "project-symposium",
       "links": {
         "symposium_website": "https://symposium.activeinference.institute/",
@@ -2338,7 +2338,9 @@
         "website": "project-symposium.html",
         "symposium_page": "https://activeinference.institute/projects/symposium/",
         "symposium_shortlink": "https://symposium.activeinference.institute/",
-        "github_repository": "https://github.com/ActiveInferenceInstitute/Symposium"
+        "github_repository": "https://github.com/ActiveInferenceInstitute/Symposium",
+        "project": "https://activeinference.institute/projects/symposium/",
+        "github": "https://github.com/ActiveInferenceInstitute/Symposium"
       },
       "tasks": [],
       "affiliation": "institute",
