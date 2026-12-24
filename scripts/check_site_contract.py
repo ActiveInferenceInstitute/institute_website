@@ -139,6 +139,11 @@ def dir_for_html_path(root: Path, html_path: Path) -> str:
     return "" if str(parent) == "." else parent.as_posix()
 
 
+def served_at_any_depth(root: Path, html_path: Path) -> bool:
+    """404.html answers for any missing address, so its references start at the root."""
+    return html_path == root / "404.html"
+
+
 def href_for_slug(target_slug: str, current_dir: str = "", anchor: str = "") -> str:
     """Caller-relative clean href from current_dir to target_slug (mirrors build.mjs).
 
@@ -1300,17 +1305,19 @@ def check_directory_page(root: Path, errors: list[str]) -> None:
             errors.append(f"directory.html missing {required_id}")
 
     # Every generated page must link to the directory and knowledge pages using a
-    # caller-relative clean URL computed from that page's own output directory.
+    # caller-relative clean URL computed from that page's own output directory. The
+    # 404 page starts at the site root instead.
     for html_path in generated_html_files(root):
         page_dir = dir_for_html_path(root, html_path)
         if page_dir == directory_dir:
             continue
         hrefs = {href for href, _class_name in parse_html(html_path).anchors}
-        directory_href = href_for_slug("directory", page_dir)
+        start = "/" if served_at_any_depth(root, html_path) else ""
+        directory_href = start + href_for_slug("directory", page_dir)
         if directory_href not in hrefs and not any(href.startswith(directory_href + "#") for href in hrefs):
             errors.append(f"{html_path.relative_to(root)} does not link to directory")
         if page_dir != url_dir_for_slug("knowledge"):
-            knowledge_href = href_for_slug("knowledge", page_dir)
+            knowledge_href = start + href_for_slug("knowledge", page_dir)
             if knowledge_href not in hrefs and not any(href.startswith(knowledge_href + "#") for href in hrefs):
                 errors.append(f"{html_path.relative_to(root)} does not link to knowledge")
 
@@ -1384,7 +1391,7 @@ def check_design_system_contract(root: Path, errors: list[str]) -> None:
 
     for html_path in generated_html_files(root):
         page_dir = dir_for_html_path(root, html_path)
-        prefix = rel_prefix(page_dir)
+        prefix = "/" if served_at_any_depth(root, html_path) else rel_prefix(page_dir)
         expected = [f"{prefix}{href}" for href in REQUIRED_CSS_LINK_ORDER]
         stylesheets = [
             attrs.get("href", "")
