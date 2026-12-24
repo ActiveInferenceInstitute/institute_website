@@ -136,8 +136,8 @@
     {
       "name": "calendar.json",
       "output_path": "src/content/instituteos/calendar.json",
-      "record_count": 308,
-      "sha256": "584334908ff67dc72d8032be55d6299f029721670a001840bdbc23818855f9d7",
+      "record_count": 444,
+      "sha256": "aa5aa3ce5cf8337f932dcefe8813c953f7535f64b9f5307399df330620c0a956",
       "target": "content"
     },
     {
@@ -338,6 +338,6 @@
     }
   ],
   "gate_version": "1.0.0",
-  "generated_at": "2026-12-23T18:28:18.836530+00:00",
-  "source_fingerprint": "551f6b73423d"
+  "generated_at": "2026-12-24T01:36:03.791773+00:00",
+  "source_fingerprint": "2f5c218be5a9"
 }
