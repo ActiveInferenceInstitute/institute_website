@@ -16,12 +16,13 @@ import {
   normalizeResource,
 } from "../lib/resources.mjs";
 import { resolveLinks } from "./links.mjs";
-import { actionButtons, linkChips, linkList } from "./page-sections.mjs";
+import { actionButtons, linkChips, linkList, pageActions } from "./page-sections.mjs";
 import { sectionHeading, cardGrid, breadcrumb, pageGuide } from "./components.mjs";
 import { renderNarrativeBody } from "./narrative.mjs";
 import { publicPagePager } from "./pager.mjs";
 import { resourceCards } from "./resources.mjs";
 import { layout } from "./layout.mjs";
+import { searchSummary } from "./seo.mjs";
 import { domainsSection } from "./domains.mjs";
 import { slugToHref, resolveInternalHref, relPrefix } from "./urls.mjs";
 import { instituteosFeatureSections } from "./feature-sections.mjs";
@@ -115,7 +116,7 @@ function externalResourceForPage(page) {
 }
 
 export function bestNextActions(page, currentDir = "") {
-  const primary = resolveLinks(page.primaryActions || []).slice(0, 3);
+  const primary = resolveLinks(pageActions(page)).slice(0, 3);
   if (!primary.some((link) => /^https?:\/\//.test(link.href))) {
     const external = externalResourceForPage(page);
     primary.push(external);
@@ -285,7 +286,7 @@ export function publicPage(page) {
     <p class="eyebrow">${escapeHtml(tr(page.audience || "Public guide"))}</p>
     <h1>${escapeHtml(tr(page.title))}</h1>
     <p>${escapeHtml(tr(page.subtitle))}</p>${projectLeadLine}${archivedProjectNotice}
-    ${actionButtons(page.primaryActions, currentDir)}
+    ${actionButtons(pageActions(page), currentDir)}
   </section>
   ${pageGuide(page, currentDir, surfaceIds)}${yearNewsletters ? "\n" + yearNewsletters : ""}
   ${page.syllabus ? syllabusGrid(page.syllabus, currentDir) : ""}
@@ -349,6 +350,8 @@ export function publicPage(page) {
   return layout({
     title: page.title,
     description: page.lede,
+    searchTitle: page.searchTitle ? tr(page.searchTitle) : "",
+    searchDescription: searchSummary([page.searchDescription, page.lede, page.subtitle].filter(Boolean).map((text) => tr(text))),
     currentDir,
     body,
     slug: page.slug,

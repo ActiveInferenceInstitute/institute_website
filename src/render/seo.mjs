@@ -312,6 +312,43 @@ export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", de
   return jsonLdScript({ "@context": "https://schema.org", "@graph": [breadcrumb, orgNode] });
 }
 
+const SNIPPET_LIMIT = 160;
+const collapse = (text) => String(text || "").replace(/\s+/g, " ").trim();
+
+// Whole sentences from the start of the text that fit in a search snippet.
+// A sentence ends at terminal punctuation followed by a space and a letter that
+// does not continue the sentence, or at CJK terminal punctuation.
+function leadingSentences(text) {
+  let end = 0;
+  for (const match of text.matchAll(/[.!?।؟]["'”’)»]*(?=\s+(?!\p{Ll})\S|$)|[。！？]["'”’」』）]*/gu)) {
+    const stop = match.index + match[0].length;
+    if (stop > SNIPPET_LIMIT) break;
+    end = stop;
+  }
+  return text.slice(0, end);
+}
+
+/**
+ * Choose a complete search description from localized texts, best first. The
+ * first text wins if it fits; otherwise its opening sentences, then a later text
+ * that fits, then the longest opening clause. Nothing ends in an ellipsis.
+ */
+export function searchSummary(texts) {
+  const list = texts.map(collapse).filter(Boolean);
+  if (!list.length) return "";
+  if (list[0].length <= SNIPPET_LIMIT) return list[0];
+  const dense = /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/u.test(list[0]);
+  const opening = leadingSentences(list[0]);
+  if (opening.length >= (dense ? 30 : 60)) return opening;
+  const whole = list.slice(1).find((text) => text.length <= SNIPPET_LIMIT);
+  if (whole) return whole;
+  const source = list[1] || list[0];
+  const window = source.slice(0, SNIPPET_LIMIT + 1);
+  const clauses = [...window.matchAll(/(?<=[?!.]["”»])\s|\s+[—–]\s|[,;:،؛]\s|[，、；：]/gu)].filter((match) => match.index >= (dense ? 25 : 50));
+  const cut = clauses.length ? clauses.at(-1).index : window.replace(/\s+\S*$/, "").length;
+  return source.slice(0, cut).trim();
+}
+
 // Search-snippet-safe meta description: collapse whitespace and clip to ~157
 // chars on a word boundary so SERPs don't truncate mid-word. The full lede
 // still renders in the visible page body — this only trims the <meta> value.

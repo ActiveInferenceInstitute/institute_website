@@ -52,7 +52,8 @@ export function breadcrumb(page, currentDir = "") {
   let parentLink = "";
   if (parts.length >= 2) {
     const section = parts[0];
-    const label = section.charAt(0).toUpperCase() + section.slice(1);
+    // "active-inference" needs its page title; the other sections read well as is.
+    const label = section === "active-inference" ? "Active Inference" : section.charAt(0).toUpperCase() + section.slice(1);
     parentLink = `<a href="${hrefForSlug(section, currentDir)}">${escapeHtml(tr(label))}</a>
     <span aria-hidden="true">/</span>
     `;
