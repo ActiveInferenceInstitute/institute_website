@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Fix the "Page not found" page at nested addresses such as `/projects/missing/`. It
+  loaded without styles and its links led to further missing pages, because they
+  were relative to the missing address. They now start at the site root.
 - List six Ecosystem projects from the Institute's project proposals: Active
   Inference Loop Architecture, ROC-GIT-EFE, Holographic Active Inference,
   Question42, One Operator, One Live Zone (AlphaDynamics) and the Thermodynamic
