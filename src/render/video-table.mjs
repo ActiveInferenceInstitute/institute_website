@@ -1,4 +1,4 @@
-import { escapeHtml } from "../lib/text.mjs";
+import { escapeHtml, sessionLabel } from "../lib/text.mjs";
 import { tr } from "../i18n/index.mjs";
 import { tableRows } from "./tables.mjs";
 import { sectionHeading } from "./components.mjs";
@@ -55,7 +55,7 @@ function videoLinkCell(url) {
 function videoColumns(currentDir) {
   return [
     { label: tr("Date"), sortKey: "date", render: (v) => escapeHtml(formatVideoDate(v.date)) },
-    { label: tr("Series"), sortKey: "series", render: (v) => escapeHtml([v.series, v.number].filter(Boolean).join(" ")) },
+    { label: tr("Series"), sortKey: "series", render: (v) => escapeHtml(sessionLabel(v)) },
     { label: tr("Title"), sortKey: "title", render: (v) => `<a href="${escapeHtml(hrefForSlug(`video-${v.id}`, currentDir))}">${escapeHtml(v.title || tr("Untitled"))}</a>` },
     { label: tr("Guests"), sortKey: "guests", render: (v) => escapeHtml(listText((v.guests || []).map((g) => g.name), "")) },
     { label: tr("Video"), render: (v) => videoLinkCell(v.youtubeUrl) },
@@ -131,7 +131,7 @@ function topTopics(videos, limit = 16) {
 
 export function videoTableSection(videos, currentDir = "") {
   const rows = videos.map((v) => {
-    const seriesLabel = [v.series, v.number].filter(Boolean).join(" ");
+    const seriesLabel = sessionLabel(v);
     const guestNames = (v.guests || []).map((g) => g.name).filter(Boolean);
     const types = (v.types || []).filter(Boolean);
     const topicIds = (v.ontologyTerms || []).filter(Boolean);

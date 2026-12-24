@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse, urljoin
 from public_link_policy import normalized_external_url
-from site_paths import site_paths
+from site_paths import newsletter_originals, site_paths
 from source_identity import website_source_fingerprint
 
 
@@ -1470,6 +1470,8 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
     # one <loc> per routed page (404 and noindex pages excluded, mirroring the
     # build), so a page added without sitemap entry — or removed while its
     # sitemap entry lingers — fails here instead of drifting silently.
+    # An archived issue that names its original post as canonical is excluded.
+    originals = newsletter_originals(root)
     expected_loc_urls: set[str] = set()
     # Every routed page (404 excluded) is rendered once per locale — including
     # noindex utility pages like /sitemap/, which the noindex filter below
@@ -1490,6 +1492,8 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
         locale_targets.add(page_dir)
         info = parse_html(html_path)
         if any("noindex" in attrs.get("content", "").lower() for attrs in info.metas if attrs.get("name", "").lower() == "robots"):
+            continue
+        if page_dir in originals:
             continue
         expected_loc_urls.add(f"{CANONICAL_BASE}{page_dir}/" if page_dir else CANONICAL_BASE)
     actual_loc_urls = {f"{loc.rstrip('/')}/" for loc in sitemap_locs if loc.startswith(CANONICAL_BASE)}
@@ -1526,8 +1530,11 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
                 english_dir = "/".join(parts[1:])
                 if english_dir.startswith("newsletter/") or (english_dir.startswith("video/") and english_dir != "video"):
                     expected_canonical = f"{CANONICAL_BASE}{english_dir}/"
+            else:
+                english_dir = page_dir
+            expected_canonical = originals.get(english_dir, expected_canonical)
         canonical = [attrs.get("href", "") for rel, attrs in info.links if rel.lower() == "canonical"]
-        if not canonical or not canonical[0].startswith(CANONICAL_BASE):
+        if not canonical or not canonical[0].startswith((CANONICAL_BASE, *originals.values())):
             errors.append(f"{html_path.relative_to(root)} has invalid canonical URL {canonical[:1]}")
         elif canonical[0] != expected_canonical:
             errors.append(

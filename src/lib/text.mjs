@@ -72,3 +72,11 @@ export function title_case_token_js(value = "") {
     .replaceAll("-", " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
+
+/** "Series #number" for a recorded session. A few exported numbers hold the
+ * source of a rich-text cell instead of its text; keep only the text inside. */
+export function sessionLabel(record) {
+  const raw = String(record.number || "");
+  const number = raw.startsWith("{") ? raw.match(/'text': '([^']*)'/)?.[1] || "" : raw;
+  return [record.series, number].filter(Boolean).join(" ");
+}

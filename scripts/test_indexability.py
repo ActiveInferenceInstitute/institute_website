@@ -45,6 +45,25 @@ class IndexabilityTests(unittest.TestCase):
         self.assertIn("not exported", text)
         self.assertIn("index-public-canonical", text)
 
+    def test_archived_issue_names_its_original_and_stays_out_of_the_sitemap(self):
+        post = "https://newsletter.activeinference.institute/p/may"
+        self.write("src/content/instituteos/newsletter.json", json.dumps({"records": [
+            {"route": "may", "url": post},
+            {"route": "june", "url": "https://activeinferenceinstitute.substack.com/p/june"},
+        ]}))
+        for prefix, lang in (("", "en"), ("es/", "es")):
+            self.write(f"{prefix}newsletter/may/index.html", self.page("x/", lang=lang).replace(f"{self.base}x/", post))
+        self.assertEqual(audit(self.root).errors, [])
+        self.write("newsletter/may/index.html", self.page("newsletter/may/"))
+        self.assertEqual(
+            audit(self.root).errors,
+            ["newsletter/may/index.html: archived issue must name its original post as canonical"],
+        )
+        # The older address does not become a canonical.
+        self.write("newsletter/may/index.html", self.page("x/").replace(f"{self.base}x/", post))
+        self.write("newsletter/june/index.html", self.page("x/").replace(f"{self.base}x/", "https://activeinferenceinstitute.substack.com/p/june"))
+        self.assertTrue(any("june" in error for error in audit(self.root).errors))
+
     def test_sitemap_must_be_declared_and_crawlable(self):
         for declaration in (
             "",

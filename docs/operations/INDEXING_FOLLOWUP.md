@@ -13,13 +13,21 @@ in [all 11 non-English locales](../../src/i18n/locales.json)
 ([#62](https://github.com/ActiveInferenceInstitute/institute_website/issues/62)).
 Readers can follow existing links and keep navigating in their chosen language.
 Individual videos and newsletter posts share an English body across locales,
-so their canonical links identify a single English version.
+so their canonical links identify a single version.
+
+On 24 December 2026, the maintainers chose Substack as the original version of
+each newsletter issue and announcement, from the date when the publication moves
+to `newsletter.activeinference.institute`. Until then each archive copy keeps its
+English page as canonical. The switch follows the `url` of the record in
+`newsletter.json`: refresh the export after the move, and every archive copy, in
+all 12 languages, names its post as canonical and leaves the XML sitemap.
 
 | Localized route | Canonical URL | `hreflang` in the page head and XML sitemap |
 | --- | --- | --- |
 | Section indexes for projects, strategy, grants, years, ecosystem, video and newsletter | The localized page itself | All locales and `x-default` |
 | Project, ecosystem and year details | The localized page itself | All locales and `x-default` |
-| Video and newsletter details | The corresponding English page | Omitted |
+| Video details | The corresponding English page | Omitted |
+| Newsletter details | The corresponding English page; after the move, the original post | Omitted |
 
 For example, `/es/video/` is its own canonical. A reader opening
 `/es/video/roundtable-2026-4/` stays on that URL with Spanish navigation,
@@ -45,7 +53,8 @@ Read `archives.groups` by section, level and locale. These rows cover
 projects, strategy, grants, years, ecosystem, video and newsletter. Each
 page contributes to one canonical category. The `self` count means the
 canonical URL matches the page. The `default_language` count requires the
-same route in the default locale. The `other` count includes missing,
+same route in the default locale. The `original` count covers newsletter copies
+that name their original post. The `other` count includes missing,
 ambiguous and unexpected targets. Review the main audit errors alongside
 these counts.
 
