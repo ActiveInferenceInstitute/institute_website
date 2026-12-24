@@ -17,6 +17,28 @@ All learning materials are free. This website's own content is licensed CC BY 4.
 - [Bibliography](https://activeinference.institute/bibliography/): publications and references
 - [Annual Reports](https://activeinference.institute/years/): year-by-year record of Institute activity
 
+## Active Inference by field
+
+- [Active Inference and Agriculture](https://activeinference.institute/active-inference/agriculture/): From battery-budgeted pest sensors to biosphere-scale Markov blankets, agriculture tests active inference across every scale of farming.
+- [Active Inference and Climate Science](https://activeinference.institute/active-inference/climate/): Earth-system data assimilation, generative climate emulation, and policy-under-uncertainty are already proto-active-inference — just not yet framed or unified that way.
+- [Active Inference and Computational Tools](https://activeinference.institute/active-inference/computational/): The software substrate that turns free energy minimization from equations into runnable models — Python, Julia, MATLAB, and symbolic toolchains
+- [Active Inference and Cybersecurity](https://activeinference.institute/active-inference/cybersecurity/): How the free energy principle reframes cyber defense as perception-action under uncertainty
+- [Active Inference and Ecology](https://activeinference.institute/active-inference/ecology/): Ecological systems as nested, self-organizing inference machines that minimize free energy across scales — from foragers to the biosphere.
+- [Active Inference and Economics](https://activeinference.institute/active-inference/economics/): Economics as continuous inference: how free energy minimization reframes utility, bias, markets, and policy under uncertainty.
+- [Active Inference and Education](https://activeinference.institute/active-inference/education/): Reframing classrooms as multi-agent generative models where students and teachers jointly minimize prediction error and expected free energy.
+- [Active Inference and Entomology](https://activeinference.institute/active-inference/entomology/): How ant colonies, honeybee foraging, and insect nervous systems test the free energy principle as a live, tractable domain.
+- [Active Inference and Healthcare](https://activeinference.institute/active-inference/healthcare/): Healthcare as an uncertainty-management problem: inferring hidden disease states and selecting actions under expected free energy.
+- [Active Inference and Law and Policy](https://activeinference.institute/active-inference/law/): Legal and regulatory systems as collective Bayesian inference: norms as priors, enforcement as belief updating, policy as expected free energy minimization.
+- [Active Inference and Linguistics](https://activeinference.institute/active-inference/linguistics/): Language as inference: speakers and listeners minimize free energy across dialogue, syntax, speech motor control, and LLM interaction.
+- [Active Inference and Medicine](https://activeinference.institute/active-inference/medicine/): Medicine as inference under uncertainty: generative models of patients, prediction-error-driven pathology, and expected-free-energy treatment planning.
+- [Active Inference and Music and Sound](https://activeinference.institute/active-inference/music/): Music and sound as a temporally rich testbed for active inference: prediction, precision-weighting, and motor engagement in one place.
+- [Active Inference and Neuroscience](https://activeinference.institute/active-inference/neuroscience/): The free energy principle as a candidate unified theory of perception, action, and learning — and the evidence still needed to test it.
+- [Active Inference and Psychology](https://activeinference.institute/active-inference/psychology/): Psychology's core problems—perception, affect, self, and psychopathology—recast as inference and control under generative models.
+- [Active Inference and Robotics](https://activeinference.institute/active-inference/robotics/): Robots as embodied, uncertainty-bound perceivers and actors — a natural testbed for expected free energy minimization
+- [Active Inference and Social](https://activeinference.institute/active-inference/social/): Group cognition recast as shared inference: how communities align belief models, narratives, and cognitive architectures at scale.
+- [Active Inference and the Scientific Method](https://activeinference.institute/active-inference/scientific-method/): Treating scientific inquiry itself as an inference process — from individual hypothesis testing to research teams, open science practice, and decentralized science (DeSci).
+- [Active Inference and Urban Planning](https://activeinference.institute/active-inference/urban-planning/): Cities as inference machines: generative models, expected free energy, and hierarchical policy selection for traffic, energy, water, and land use.
+
 ## Media and updates
 
 - [Videos and Podcasts](https://activeinference.institute/video/): livestream and course recordings
