@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Add Megan Shabram, Michał Piekarski and Victoria Klimaj to the 2027 Scientific
+  Advisory Board on the Structure and advisor pages, in all 12 languages. The list
+  now has 85 members.
 - State the Board term in the 2026 annual report as two years from 1 January 2027,
   in place of "2027–2029", in five summaries and their 11 translations. The archived
   newsletters keep their original wording.
