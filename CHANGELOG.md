@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Describe the 2026 Board in the past tense on the Structure and Board pages, in all
+  12 languages, now that its term ended on 31 December 2026.
 - State the Board term in the 2026 annual report as two years from 1 January 2027,
   in place of "2027–2029", in five summaries and their 11 translations. The archived
   newsletters keep their original wording.
