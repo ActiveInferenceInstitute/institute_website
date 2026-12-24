@@ -8,6 +8,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 - List the 19 Active Inference field pages in `llms.txt`, each with its one-line
   summary, so that AI assistants can find them. The list follows the field pages
   and updates with them.
+- Fix the "Page not found" page at nested addresses such as `/projects/missing/`. It
+  loaded without styles and its links led to further missing pages, because they
+  were relative to the missing address. They now start at the site root.
 - List six Ecosystem projects from the Institute's project proposals: Active
   Inference Loop Architecture, ROC-GIT-EFE, Holographic Active Inference,
   Question42, One Operator, One Live Zone (AlphaDynamics) and the Thermodynamic
