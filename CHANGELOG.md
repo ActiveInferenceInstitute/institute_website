@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Record that the first Textbook Group cohort on Fundamentals of Active Inference
+  finished in December 2026, and link its session recordings. Update the Textbook
+  Group, Fundamentals, Learning and 2026 pages and their 11 translations.
 - State the Board term in the 2026 annual report as two years from 1 January 2027,
   in place of "2027–2029", in five summaries and their 11 translations. The archived
   newsletters keep their original wording.
