@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show the descriptions that the facilitators approved for Geometric Inquiry Theory,
+  cpomdp and Model-Centric Cognition, on their pages and in the project list. Claude,
+  an AI model, wrote the 11 translations.
 - Fix the "Page not found" page at nested addresses such as `/projects/missing/`. It
   loaded without styles and its links led to further missing pages, because they
   were relative to the missing address. They now start at the site root.

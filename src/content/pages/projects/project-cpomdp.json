@@ -1,9 +1,9 @@
 {
   "slug": "project-cpomdp",
   "title": "cpomdp — Continuous Active Inference for Python",
-  "subtitle": "A tested, documented continuous-state Active Inference library in Python.",
+  "subtitle": "A tested, documented Python library that makes continuous active inference accessible, with reproducible linear-Gaussian results and state-dependent sensing.",
   "audience": "Python developers, researchers, and engineers implementing continuous-state Active Inference models.",
-  "lede": "cpomdp is an open-source Python library for continuous-state Active Inference. It provides factor-graph message passing, Kalman and reference filtering, state-dependent observation and process noise, certifiable tolerances, and matched classical control baselines.",
+  "lede": "cpomdp is a Python library for continuous active inference: agents keep Gaussian beliefs over continuous states, update them by message passing on a factor graph, and choose actions by minimizing expected free energy, with the epistemic and pragmatic terms reported separately. Correctness is a core design principle, with every inference kernel checked against an independent reference and clear statements of what is certified. It is the continuous linear-Gaussian counterpart to discrete tools such as pymdp, and aims to let anyone with a linear algebra background run a model.",
   "order": 94,
   "primaryActions": [
     {
