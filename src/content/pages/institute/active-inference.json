@@ -3,8 +3,14 @@
   "title": "Active Inference",
   "subtitle": "A framework for understanding perception, action, learning, cognition, and adaptive systems.",
   "audience": "Newcomers, learners, researchers, builders, and collaborators.",
-  "lede": "Active Inference is the central scientific and practical framework around which the Institute organizes education, research, applications, and ecosystem support.",
+  "searchTitle": "What is Active Inference?",
+  "searchDescription": "Active Inference is a theory of how living and artificial agents perceive, learn, and act. See how it works, where it is used, and how to start learning free.",
+  "lede": "Active Inference is a theory of how living and artificial agents perceive, learn, and act. An agent uses a model of its world to predict what it will sense, then closes the gap by updating its beliefs or by acting.",
   "primaryActions": [
+    {
+      "label": "Start learning",
+      "href": "/learning/"
+    },
     {
       "label": "Watch introduction",
       "sourceId": "youtube"
@@ -20,6 +26,14 @@
     "projects"
   ],
   "sections": [
+    {
+      "heading": "How it works",
+      "body": "Perception and action serve one aim. When what an agent senses differs from what it predicted, it can change its beliefs or change the world. If you feel cold, you can accept that the room is cold, or you can put on a sweater. Planning weighs two things: how likely an action is to bring about what the agent prefers, and how much the action will teach it. Formally, the agent minimizes variational free energy, an upper bound on how surprising its observations are under its model. When it plans, it favors the actions with the lowest expected free energy."
+    },
+    {
+      "heading": "Where it comes from",
+      "body": "Active Inference grew out of the free energy principle, developed by the neuroscientist Karl Friston. Researchers use it to model perception, decisions, and behavior in neuroscience, psychology, robotics, and other fields. How much it explains is still being tested. Each field page describes the evidence so far and the open problems."
+    },
     {
       "heading": "What Active Inference Provides",
       "body": "Active Inference connects perception, action, uncertainty, and model-based adaptation. The Institute presents it as a shared framework for scientific inquiry, engineering practice, education, and collective sensemaking."
