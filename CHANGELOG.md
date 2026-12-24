@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show the approved description of the Applied Active Inference Symposium, on its page
+  and in the project list: one project that has put on the Symposium every year since
+  2021. Link its public repository. Claude, an AI model, wrote the 11 translations.
 - Publish the Institute's 266 public facts as one file,
   [`data/institute-facts.json`](data/institute-facts.json), and link it from `llms.txt`.
   It includes the legal name, EIN, mailing address, officers, and official links, each
