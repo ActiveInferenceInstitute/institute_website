@@ -1568,6 +1568,20 @@
   <xhtml:link rel="alternate" hreflang="hi" href="https://activeinference.institute/hi/years/"/>
   <xhtml:link rel="alternate" hreflang="ar" href="https://activeinference.institute/ar/years/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://activeinference.institute/years/"/>  </url>
+  <url><loc>https://activeinference.institute/active-inference/quantum/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://activeinference.institute/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://activeinference.institute/es/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://activeinference.institute/fr/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://activeinference.institute/de/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="pt" href="https://activeinference.institute/pt/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="it" href="https://activeinference.institute/it/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://activeinference.institute/ru/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="zh" href="https://activeinference.institute/zh/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://activeinference.institute/ja/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="ko" href="https://activeinference.institute/ko/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://activeinference.institute/hi/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://activeinference.institute/ar/active-inference/quantum/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://activeinference.institute/active-inference/quantum/"/>  </url>
   <url><loc>https://activeinference.institute/communications/</loc><changefreq>weekly</changefreq><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="en" href="https://activeinference.institute/communications/"/>
   <xhtml:link rel="alternate" hreflang="es" href="https://activeinference.institute/es/communications/"/>
@@ -1596,6 +1610,20 @@
   <xhtml:link rel="alternate" hreflang="hi" href="https://activeinference.institute/hi/projects/tubs/"/>
   <xhtml:link rel="alternate" hreflang="ar" href="https://activeinference.institute/ar/projects/tubs/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://activeinference.institute/projects/tubs/"/>  </url>
+  <url><loc>https://activeinference.institute/active-inference/artificial-intelligence/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="en" href="https://activeinference.institute/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="es" href="https://activeinference.institute/es/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://activeinference.institute/fr/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="de" href="https://activeinference.institute/de/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="pt" href="https://activeinference.institute/pt/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="it" href="https://activeinference.institute/it/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="ru" href="https://activeinference.institute/ru/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="zh" href="https://activeinference.institute/zh/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="ja" href="https://activeinference.institute/ja/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="ko" href="https://activeinference.institute/ko/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="hi" href="https://activeinference.institute/hi/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="ar" href="https://activeinference.institute/ar/active-inference/artificial-intelligence/"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://activeinference.institute/active-inference/artificial-intelligence/"/>  </url>
   <url><loc>https://activeinference.institute/projects/digital-agents/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   <xhtml:link rel="alternate" hreflang="en" href="https://activeinference.institute/projects/digital-agents/"/>
   <xhtml:link rel="alternate" hreflang="es" href="https://activeinference.institute/es/projects/digital-agents/"/>

@@ -141,13 +141,13 @@
         <h2>部分</h2>
       </div>
       <nav aria-label="主动推理和生态学 页面部分">
-        <a href="#why-the-domain-fits">为什么这个域名合适</a><a href="#application-patterns-in-the-literature">文献中的应用模式</a><a href="#tools-and-institutional-infrastructure">工具和机构基础设施</a><a href="#open-problems">未解之题</a><a href="#reference-backbone">参考主干</a>
+        <a href="#why-the-domain-fits">为什么这个域名合适</a><a href="#when-an-organism-changes-what-it-is-trying-to-understand">When an organism changes what it is trying to understand</a><a href="#application-patterns-in-the-literature">文献中的应用模式</a><a href="#tools-and-institutional-infrastructure">工具和机构基础设施</a><a href="#from-models-to-monitoring">From models to monitoring</a><a href="#open-problems">未解之题</a><a href="#about-this-review">About this review</a><a href="#reference-backbone">参考主干</a>
         <a href="#next-actions">最佳下一步行动</a>
         <a href="#key-surfaces">关键表面</a>
         <a href="../../knowledge/">Open Source Map</a>
         <a href="#resources">相关资源</a>
 
-
+        <a href="#repositories">仓库</a>
         <a href="#related-pages">相关页面</a>
       </nav>
     </div>
@@ -159,18 +159,27 @@
       <article class="article-block" id="why-the-domain-fits">
             <h2>为什么这个域名合适</h2>
             <p>自由能原则描述了通过最小化生成模型下感官状态的变分自由能来维持非平衡稳态的随机动力系统，变分自由能是这些系统的感官惊喜的一个上界。生态系统在每一个尺度上都满足这个描述：生物体、种群和生态系统保持特征的状态分布（丰度、资源水平、气候变量）并表现出对扰动有自组织模式抵抗的能力。Ramstead 及其同事将“变分生态学”这一术语捕捉到，把生物体视为参数化它们生境生成模型的推理机器，而生境构造让环境成为同一个系统自身的同构“外部状态”。因为生态嵌套（种群在社区中、社区在生态系统中、生态系统在生物圈中）直接映射到一个马尔可夫毯子层次结构上，该领域的自身多尺度结构使其成为一个自然契合而非比喻性延伸。</p>
+          </article><article class="article-block" id="when-an-organism-changes-what-it-is-trying-to-understand">
+            <h2>When an organism changes what it is trying to understand</h2>
+            <p>A forager has to decide whether to keep searching a patch or move on. Davidson and El Hady (2019) model that choice as noisy evidence building toward a threshold. Gordon (2002) studied foraging in the field with red harvester ants. Foragers returning to the nest affected how fast others went out, yet the intensity of foraging did not track, hour by hour, how quickly the ants found food. The signal came from the colony’s own recent activity, which made it an indirect guide to conditions outside. Constant and colleagues (2018) describe niche construction as a feedback loop between organisms and their surroundings, and Bruineberg and colleagues (2018) simulate an agent and its environment changing together. Timescale matters for the observer too. A temporary change in behavior and a lasting change to a habitat can look alike in a short study.</p>
           </article><article class="article-block" id="application-patterns-in-the-literature">
             <h2>文献中的应用模式</h2>
             <p>Concrete modeling patterns recur across the corpus: generative models of ecological variables (resource states, predator cues, developmental environments), policy selection via expected free energy that trades off pragmatic value against epistemic (uncertainty-reducing) value, and hierarchical formulations where slow variables (climate, genetics) constrain fast ones (behavior, phenotype). Constant and colleagues formalized developmental niche construction as a slow gradient flow on time-averaged free energy, in which organisms modify environmental variables such as nest structures or parental-care environments to stabilize preferred developmental trajectories. Bruineberg, Rietveld, and Parr extended this to a joint agent-environment free energy measure of &quot;fit,&quot; and the &quot;cognitive ecology of surprise&quot; framework applies active inference to predator-prey dynamics, arguing that predators benefit from generating surprise while prey minimize it through vigilance and habitat choice. Heins and colleagues' PNAS paper on collective behavior from surprise minimization is the most fully developed simulation result, showing that continuous-time agents individually minimizing free energy reproduce flocking- and schooling-like group motion without hand-coded behavioral rules. At the largest scale, Rubin, Parr, Da Costa, and Friston model the biosphere's carbon cycle and metabolic rates as a planetary Markov blanket, describing Earth system resilience and climate regulation as if the biosphere were minimizing a free energy functional.</p>
           </article><article class="article-block" id="tools-and-institutional-infrastructure">
             <h2>工具和机构基础设施</h2>
-            <p>pymdp Python包实现了离散马尔可夫决策过程的主动推理，并支持本文中描述的一些生态应用模式（如巢穴选择、离散栖息地选择和简化觅食游戏），而SPM/MATLAB教程脚本以及Heins等人在GitHub上发布的连续时间集体行为模拟代码提供了适应性起点。Albarracin、Hiploto及其同事构建了对公共资源管理的主动推理模型，为社会-生态应用提供模板，尽管他们的研究重点是人类行为而非直接的生态系统。一个名为‘环境为中心的主动推理’的研究预印本提议从环境的角度定义马尔可夫毯子，这与生态建模相关但尚未有广泛可用的代码支持。<a href="../../about/">Active Inference Institute</a>是该研究计划的主要机构枢纽，自大约2021年以来运营了Active Inference实验室，并涵盖了在虚拟和机器人技术、生物地理学以及地球系统韧性方面的直播讨论和工作，它还维护着关于生态和进化动态的知识库条目。</p>
+            <p>The pymdp Python package implements discrete Markov-decision-process active inference and underlies several of the ecological application patterns described here (patch choice, discrete habitat selection, simplified foraging games), while SPM/MATLAB tutorial scripts and Heins et al's published GitHub code for continuous-time collective-behavior simulations provide adaptable starting points. Albarracin, Hipolito, and colleagues have built active inference models of common-pool resource management, offering templates for social-ecological applications even though their current focus is human behavior rather than ecological systems directly. An &quot;environment-centric active inference&quot; preprint proposes defining Markov blankets from the environment's perspective, a direction relevant to ecological modeling but not yet backed by widely available code. The <a href="../../about/">Active Inference Institute</a> has hosted livestreams and discussions in this area since 2021, spanning in silico and robotics work as well as biogeography and Earth system resilience.</p>
+          </article><article class="article-block" id="from-models-to-monitoring">
+            <h2>From models to monitoring</h2>
+            <p>A simulation that returns to a target state shows how a model behaves. A claim about restoring a real habitat needs field observations as well. Institute repositories such as GEO-INFER and Biofirm are open places to build predictions that can be compared with such records. People belong in the picture too. Fox (2021) argues that the preferences people form through ecosystem engineering can come apart from what helps them survive. McIntosh and colleagues (2026) suggest that sustainable eating depends on what a person’s surroundings make possible and reliable as well as on motivation. Their account is conceptual and awaits testing.</p>
           </article><article class="article-block" id="open-problems">
             <h2>未解之题</h2>
-            <p>报告明确指出，基于实证数据的应用相对理论和模拟文献来说仍然稀少：几乎没有发表过的测试将主动推理预测与替代生态模型（最优性模型、强化学习）进行比较，使用真实的行为或环境数据。第二个开放问题是，在不做出任意选择的情况下，从生物体到生态系统再到生物圈的规模扩展——报告指出不清楚一个生态系统应该被建模为单一的代理还是作为一个交互代理群体，其动态在聚合时看起来像是推理式的。第三个问题在于解释方面：将“信念”语言应用于植物、微生物群落或生物圈可能会夸大认知主张，报告建议将主动推理视为一种建模便利性而非非认知系统中的本体论承诺。最后，报告指出了具体的实施方法缺口（能够扩展到小离散MDP之外的软件，从嘈杂的生态时间序列中估计自由能代理的方法）和一旦社会-生态系统治理模型开始编码“偏好状态”时所引发的价值判断问题（关于增长还是生物多样性）。</p>
+            <p>Empirical, data-driven applications remain sparse relative to the theoretical and simulation literature: there are almost no published tests that compare active inference predictions against alternative ecological models (optimality models, reinforcement learning) using real behavioral or environmental data. A second open problem is scaling consistently from organisms to ecosystems and the biosphere without arbitrary choices about what counts as an &quot;internal state&quot; at each level — it is unclear whether an ecosystem should be modeled as a single agent or as a population of interacting agents whose dynamics only look inference-like in aggregate. A third is interpretive: applying &quot;belief&quot; language to plants, microbial communities, or the biosphere risks overstating cognitive claims, and a cautious reading treats active inference as a modeling convenience rather than an ontological commitment for non-cognitive systems. Finally, there are concrete methodological gaps (software that scales past small discrete MDPs, techniques for estimating free energy proxies from noisy ecological time series) and normative questions raised once social-ecological governance models start encoding &quot;preferred states&quot; that embed value judgments about growth versus biodiversity.</p>
+          </article><article class="article-block" id="about-this-review">
+            <h2>About this review</h2>
+            <p>This page was reviewed on 24 December 2026. The titles, authors, and DOIs below were checked against publisher records, and the findings against the papers’ abstracts. The review shares its source with the field pages of the Institute’s public guide, which also keep longer reading lists.</p>
           </article><article class="article-block" id="reference-backbone">
             <h2>参考主干</h2>
-            <p>Karl J. Friston (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience. DOI: 10.1038/nrn2787. Christopher L. Buckley, Chang Sub Kim, Simon McGregor, Anil K. Seth (2017). The free energy principle for action and perception: A mathematical review. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2017.09.004. Giovanni Pezzulo, Francesco Rigoli, Karl J. Friston (2015). Active Inference, homeostatic regulation and adaptive behavioural control. Progress in Neurobiology. DOI: 10.1016/j.pneurobio.2015.09.001. Maxwell J. D. Ramstead, Dalton A. R. Sakthivadivel, Conor Heins, Magnus Koudahl, Beren Millidge, Lancelot Da Costa, Brennan Klein, Karl J. Friston (2023). On Bayesian Mechanics: A Physics of and by Beliefs. arXiv.</p>
+            <p>Karl J. Friston (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience. DOI: 10.1038/nrn2787. Christopher L. Buckley, Chang Sub Kim, Simon McGregor, Anil K. Seth (2017). The free energy principle for action and perception: A mathematical review. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2017.09.004. Giovanni Pezzulo, Francesco Rigoli, Karl J. Friston (2015). Active Inference, homeostatic regulation and adaptive behavioural control. Progress in Neurobiology. DOI: 10.1016/j.pneurobio.2015.09.001. Maxwell J. D. Ramstead, Dalton A. R. Sakthivadivel, Conor Heins, Magnus Koudahl, Beren Millidge, Lancelot Da Costa, Brennan Klein, Karl J. Friston (2023). On Bayesian Mechanics: A Physics of and by Beliefs. arXiv. Jacob D. Davidson, Ahmed El Hady (2019). Foraging as an evidence accumulation process. PLOS Computational Biology. DOI: 10.1371/journal.pcbi.1007060. Deborah M. Gordon (2002). The Regulation of Foraging Activity in Red Harvester Ant Colonies. The American Naturalist. DOI: 10.1086/339461. Axel Constant, Maxwell J. D. Ramstead, Samuel P. L. Veissière, John O. Campbell, Karl J. Friston (2018). A variational approach to niche construction. Journal of The Royal Society Interface. DOI: 10.1098/rsif.2017.0685. Jelle Bruineberg, Erik Rietveld, Thomas Parr, Leendert van Maanen, Karl J. Friston (2018). Free-energy minimization in joint agent-environment systems: A niche construction perspective. Journal of Theoretical Biology. DOI: 10.1016/j.jtbi.2018.07.002. Maxwell J. D. Ramstead, Axel Constant, Paul B. Badcock, Karl J. Friston (2019). Variational ecology and the physics of sentient systems. Physics of Life Reviews. DOI: 10.1016/j.plrev.2018.12.002. Stephen Fox (2021). Multiscale Free Energy Analysis of Human Ecosystem Engineering. Entropy. DOI: 10.3390/e23040396. Abigail McIntosh, Amy R. Griffiths, Anthony Brennan, Hayley A. Young (2026). From intention–behavior gap to dietary affordances: an active inference account of sustainable eating. Frontiers in Psychology. DOI: 10.3389/fpsyg.2026.1779626.</p>
           </article>
     </div>
   </section>
@@ -199,7 +208,7 @@
         <p>Rubin，Parr，Da Costa 和 Friston 将地球系统的碳循环建模为行星马尔可夫毯子，描述了地球系统韧性的概念，仿佛生物圈在最小化自由能功能以保持气候处于一个适合生命的范围内。</p>
       </article><article class="info-card">
         <h3>理论领先于数据</h3>
-        <p>报告明确指出，基于经验、数据驱动的生态应用仍然稀少，相比丰富的理论和模拟文献；而对非认知系统使用的信念语言仍是一种建模比喻而非一个确定的本体论主张。</p>
+        <p>与丰富的理论和模拟文献相比，基于数据的实证生态学应用仍然很少；对非认知系统使用“信念”一词仍是一种建模隐喻，而不是已有定论的本体论主张。</p>
       </article></div>
   </section>
 
@@ -245,7 +254,22 @@
       </article></div>
   </section>
 
-
+  <section class="content-band" id="repositories">
+    <div class="section-heading">
+    <p class="eyebrow">仓库</p>
+    <h2>相关开源仓库</h2>
+  </div>
+    <div class="resource-grid compact-grid"><article class="resource-card" data-type="repository" data-category="projects" data-audience="developer" data-tags="project repository python" data-search="biofirm repository projects developer public biofirm repository in the activeinferenceinstitute github namespace. project repository python python">
+        <span class="resource-kicker">Repository / Projects</span>
+        <h3><a href="https://github.com/ActiveInferenceInstitute/Biofirm" target="_blank" rel="noopener noreferrer">Biofirm</a></h3>
+        <p class="resource-audience">Audience: Developer</p>
+        <p>Public Biofirm repository in the ActiveInferenceInstitute GitHub namespace.</p>
+        <p class="resource-meta">Python / 5 stars / updated 2025-06-15</p>
+        <div class="tag-row"><span>project</span><span>repository</span><span>python</span></div>
+        <div class="mini-links" aria-label="Related pages"><a href="../../projects/">Projects</a><a href="../../ecosystem/">Ecosystem</a></div>
+      </article></div>
+    <p class="section-link"><a href="../../directory/#repositories">查看所有35个公开仓库</a></p>
+  </section>
   <section class="content-band muted" id="related-pages">
     <div class="section-heading">
     <p class="eyebrow">相关页面</p>
@@ -290,7 +314,7 @@
     <div class="social-links" aria-label="验证过的公共链接">
       <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
     </div>
-    <p class="build-stamp">v4.0.5 · build f82ff9a37145</p>
+    <p class="build-stamp">v4.0.5 · build 897fd63e3de3</p>
   </footer>
   <script src="../../../assets/js/theme.js" defer></script>
   <script src="../../../assets/js/accent.js" defer></script>

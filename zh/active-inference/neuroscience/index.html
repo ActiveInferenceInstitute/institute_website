@@ -141,7 +141,7 @@
         <h2>部分</h2>
       </div>
       <nav aria-label="主动推理和神经科学 页面部分">
-        <a href="#why-the-domain-fits">为什么这个域名合适</a><a href="#state-of-the-literature">文献状态</a><a href="#application-patterns-and-tools">应用模式和工具</a><a href="#open-problems">未解之题</a><a href="#reference-backbone">参考主干</a>
+        <a href="#why-the-domain-fits">为什么这个域名合适</a><a href="#state-of-the-literature">文献状态</a><a href="#three-tests-of-the-theory">Three tests of the theory</a><a href="#what-the-tests-leave-open">What the tests leave open</a><a href="#application-patterns-and-tools">应用模式和工具</a><a href="#open-problems">未解之题</a><a href="#about-this-review">About this review</a><a href="#reference-backbone">参考主干</a>
         <a href="#next-actions">最佳下一步行动</a>
         <a href="#key-surfaces">关键表面</a>
         <a href="../../knowledge/">Open Source Map</a>
@@ -162,15 +162,24 @@
           </article><article class="article-block" id="state-of-the-literature">
             <h2>文献状态</h2>
             <p>文献以相对集中的基础和综述文章为中心——Friston的2010年《神经科学》杂志文章、关于感知和行动的变分自由能形式化的研究工作，以及后来旨在使原则的假设和范围对神经科学家显而易见的解释性评论。基于模拟的应用从那里扩展到深度的行为表证时序模型（例如阅读），眼动运动，工作记忆和注意力，多巴胺神经调控，以及通过反复政策优化出现的习惯。离散状态的形式化被作为部分可观测马尔可夫决策过程来建模认知任务如视觉搜索和目标导向规划，特别具有影响力。大多数这类工作源自以Karl Friston为中心的核心小组，来自伦敦大学学院和Wellcome中心神经影像学中心，Thomas Parr是离散状态形式化的关键合作者之一，并且正在越来越多地扩展到计算精神病学和形态发生学领域。</p>
+          </article><article class="article-block" id="three-tests-of-the-theory">
+            <h2>Three tests of the theory</h2>
+            <p>Vision. Rao and Ballard (1999) trained a hierarchical network on natural images, in which higher levels predicted the activity below and lower levels signaled the errors. Bastos and colleagues (2012) proposed how circuits in the cortex could carry that exchange. Kok, Jehee, and de Lange (2012) tested an expectation directly. Expected stimuli evoked a weaker response in primary visual cortex, yet the pattern of activity represented them more accurately. Movement. Adams and colleagues (2015) used pursuit eye movements to estimate how much weight a person gives to sensory evidence. When they recorded eye movements and brain activity together (2016), people whose estimated weighting rose more also showed a larger rise in modeled signal gain in primary visual cortex. Learning. Isomura, Kotani, and Jimbo (2015) found that cultured rat neurons could learn to separate mixed signals. Isomura, Shimazaki, and Friston (2022) showed that a class of neural networks can be read as performing active inference, and Isomura and colleagues (2023) then confirmed quantitative predictions of the theory in living networks as they learned.</p>
+          </article><article class="article-block" id="what-the-tests-leave-open">
+            <h2>What the tests leave open</h2>
+            <p>Each test bears on one part of the theory. A smaller response to an expected stimulus, taken alone, would have missed the sharper pattern that came with it. Cultured networks learn without a body, so they cannot show how an animal uses action to change its own evidence. Other models may also fit the same recordings. A useful next study would state in advance which result would count against the theory.</p>
           </article><article class="article-block" id="application-patterns-and-tools">
             <h2>应用模式和工具</h2>
             <p>最清晰的神经生理学上 grounded 演示是眼动：使用贝叶斯滤波进行规划作为推理生成扫视和平稳跟踪的眼球运动，其消息传递结构映射到已知的脑干和小脑连接，并与相关核团的单单元记录相似。多巴胺被建模为编码策略精度（信心）的信息，模拟中的 tonic 多巴胺水平塑造探索 versus 利用 和运动强度，中断作为审视帕金森病和精神分裂症的视角。实现主要依赖于基于 MATLAB 的 SPM 生态系统及其动态期望最大化 (DEM) 模块用于连续状态模型，以及用于认知任务模拟的离散状态 POMDP 式模型的 Python 库——这些工具仍然是研究代码而非标准化、广泛分发的软件。</p>
           </article><article class="article-block" id="open-problems">
             <h2>未解之题</h2>
-            <p>报告指出生物可塑性尚未解决：近似自由能梯度下降的网络模型能够重现振荡和吸引子动力学，但真实神经组织中的精确生化机制以及浅层锥体细胞编码预测误差等映射仍属假设且未得到充分测试。扩展生成模型以超越小状态空间到自然环境是第二个主要的计算挑战。第三个挑战是实证检验性——批评者认为自由能原则足够宽泛，难以被证伪，报告呼吁实验来区分主动推理（知识探索、精度加权神经调控）预测与强化学习和预测编码替代方案。在计算精神病学中的临床应用同样被认为是前景广阔但处于早期阶段，主要依赖于理论和模拟工作而非大规模验证的患者数据集。</p>
+            <p>Biological plausibility is unresolved: network models that approximate gradient descent on free energy reproduce oscillations and attractor dynamics, but the exact biophysical mechanisms in real neural tissue, and mappings like superficial pyramidal cells encoding prediction errors, remain hypothetical and largely untested. Scaling generative models beyond small state spaces to naturalistic, high-dimensional environments is a second open computational challenge. A third is empirical falsifiability — critics argue the free energy principle is broad enough to resist disconfirmation, and the field needs experiments that discriminate active inference's predictions (epistemic exploration, precision-weighted neuromodulation) from reinforcement learning and predictive coding alternatives. Clinical translation in computational psychiatry is likewise described as promising but early-stage, resting mainly on theoretical and simulation work rather than large validated patient datasets.</p>
+          </article><article class="article-block" id="about-this-review">
+            <h2>About this review</h2>
+            <p>This page was reviewed on 24 December 2026. The titles, authors, and DOIs below were checked against publisher records, and the findings against the papers’ abstracts. The review shares its source with the field pages of the Institute’s public guide, which also keep longer reading lists.</p>
           </article><article class="article-block" id="reference-backbone">
             <h2>参考主干</h2>
-            <p>卡尔·J. 弗里松 (2010). 自由能原理：一个统一的大脑理论？神经科学评论. DOI: 10.1038/nrn2787. 克里斯托斯·L. 布莱克韦尔，尚洙·金，西蒙·麦奎斯特，阿尼尔·K·塞特 (2017). 自由能原理对于行动和感知：一个数学评论. 数学心理学杂志. DOI: 10.1016/j.jmp.2017.09.004. 托马斯·帕尔，乔瓦尼奥·佩佐卢， 卡尔·J·弗里松 (2022). 积极推理：自由能原理在心智、大脑和行为中的应用. MIT出版社. 拉克森特·达萨多，托马斯·帕尔，诺尔·萨吉杜，塞巴杰安·维塞尔基，韦斯特卡塔娜·内恰苏 (2020). 积极推理在离散状态空间上的积极推理：一个综合. 数学心理学杂志. DOI: 10.1016/j.jmp.2020.102447.</p>
+            <p>Karl J. Friston (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience. DOI: 10.1038/nrn2787. Christopher L. Buckley, Chang Sub Kim, Simon McGregor, Anil K. Seth (2017). The free energy principle for action and perception: A mathematical review. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2017.09.004. Thomas Parr, Giovanni Pezzulo, Karl J. Friston (2022). Active Inference: The Free Energy Principle in Mind, Brain, and Behavior. MIT Press. Lancelot Da Costa, Thomas Parr, Noor Sajid, Sebastijan Veselic, Victorita Neacsu, Karl J. Friston (2020). Active inference on discrete state-spaces: A synthesis. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2020.102447. Rajesh P. N. Rao, Dana H. Ballard (1999). Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects. Nature Neuroscience. DOI: 10.1038/4580. Andre M. Bastos, W. Martin Usrey, Rick A. Adams, George R. Mangun, Pascal Fries, Karl J. Friston (2012). Canonical Microcircuits for Predictive Coding. Neuron. DOI: 10.1016/j.neuron.2012.10.038. Peter Kok, Janneke F. M. Jehee, Floris P. de Lange (2012). Less Is More: Expectation Sharpens Representations in the Primary Visual Cortex. Neuron. DOI: 10.1016/j.neuron.2012.04.034. Rick A. Adams, Eduardo Aponte, Louise Marshall, Karl J. Friston (2015). Active inference and oculomotor pursuit: The dynamic causal modelling of eye movements. Journal of Neuroscience Methods. DOI: 10.1016/j.jneumeth.2015.01.003. Rick A. Adams, Markus Bauer, Dimitris Pinotsis, Karl J. Friston (2016). Dynamic causal modelling of eye movements during pursuit: Confirming precision-encoding in V1 using MEG. NeuroImage. DOI: 10.1016/j.neuroimage.2016.02.055. Takuya Isomura, Kiyoshi Kotani, Yasuhiko Jimbo (2015). Cultured Cortical Neurons Can Perform Blind Source Separation According to the Free-Energy Principle. PLOS Computational Biology. DOI: 10.1371/journal.pcbi.1004643. Takuya Isomura, Hideaki Shimazaki, Karl J. Friston (2022). Canonical neural networks perform active inference. Communications Biology. DOI: 10.1038/s42003-021-02994-2. Takuya Isomura, Kiyoshi Kotani, Yasuhiko Jimbo, Karl J. Friston (2023). Experimental validation of the free-energy principle with in vitro neural networks. Nature Communications. DOI: 10.1038/s41467-023-40141-z.</p>
           </article>
     </div>
   </section>
@@ -196,7 +205,7 @@
         <p>脑干/小脑回路和单单元记录映射了眼动的主动推理模拟，使眼动成为该领域最神经生理学上扎根的示例。</p>
       </article><article class="info-card">
         <h3>多巴胺作为精准度</h3>
-        <p>多巴胺基底模型为策略编码信心（精度），报告将其与帕金森病和精神分裂症的关联，而非仅是经典的奖励预测误差账户。</p>
+        <p>在模型中，强直性多巴胺编码对策略的信心（精度），这可能与帕金森病和精神分裂症有关，而不仅限于经典的奖励预测误差解释。</p>
       </article><article class="info-card">
         <h3>临床证据尚不充分</h3>
         <p>Computational psychiatry applications of active inference are described as largely theoretical and simulation-based, not yet validated against large-scale patient data or deployed clinical tools.</p>
@@ -271,7 +280,7 @@
     <div class="social-links" aria-label="验证过的公共链接">
       <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
     </div>
-    <p class="build-stamp">v4.0.5 · build f82ff9a37145</p>
+    <p class="build-stamp">v4.0.5 · build 897fd63e3de3</p>
   </footer>
   <script src="../../../assets/js/theme.js" defer></script>
   <script src="../../../assets/js/accent.js" defer></script>

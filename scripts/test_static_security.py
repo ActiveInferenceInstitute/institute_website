@@ -58,6 +58,11 @@ class PiiFindingTests(unittest.TestCase):
     def test_allowlisted_public_address_is_not_reported(self):
         self.assertEqual(find_pii("write to blanket@activeinference.institute"), [])
 
+    def test_file_specific_email_is_allowed_only_with_its_list(self) -> None:
+        text = "write to wg-liaison@activeinference.institute"
+        self.assertEqual(len(find_pii(text)), 1)
+        self.assertEqual(find_pii(text, frozenset({"wg-liaison@activeinference.institute"})), [])
+
     def test_other_addresses_are_reported_verbatim(self):
         self.assertEqual(
             find_pii("mail someone@example.org please"),

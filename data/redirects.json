@@ -245,6 +245,16 @@
     "file": "active-inference-and-scientific-method/index.html"
   },
   {
+    "from": "active-inference-and-quantum",
+    "to": "active-inference/quantum/",
+    "file": "active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "active-inference-and-artificial-intelligence",
+    "to": "active-inference/artificial-intelligence/",
+    "file": "active-inference-and-artificial-intelligence/index.html"
+  },
+  {
     "from": "board-of-directors",
     "to": "structure/board-of-directors/",
     "file": "board-of-directors/index.html"
@@ -513,6 +523,16 @@
     "from": "es/active-inference-and-scientific-method",
     "to": "es/active-inference/scientific-method/",
     "file": "es/active-inference-and-scientific-method/index.html"
+  },
+  {
+    "from": "es/active-inference-and-quantum",
+    "to": "es/active-inference/quantum/",
+    "file": "es/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "es/active-inference-and-artificial-intelligence",
+    "to": "es/active-inference/artificial-intelligence/",
+    "file": "es/active-inference-and-artificial-intelligence/index.html"
   },
   {
     "from": "es/board-of-directors",
@@ -845,6 +865,16 @@
     "file": "fr/active-inference-and-scientific-method/index.html"
   },
   {
+    "from": "fr/active-inference-and-quantum",
+    "to": "fr/active-inference/quantum/",
+    "file": "fr/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "fr/active-inference-and-artificial-intelligence",
+    "to": "fr/active-inference/artificial-intelligence/",
+    "file": "fr/active-inference-and-artificial-intelligence/index.html"
+  },
+  {
     "from": "fr/board-of-directors",
     "to": "fr/structure/board-of-directors/",
     "file": "fr/board-of-directors/index.html"
@@ -1173,6 +1203,16 @@
     "from": "de/active-inference-and-scientific-method",
     "to": "de/active-inference/scientific-method/",
     "file": "de/active-inference-and-scientific-method/index.html"
+  },
+  {
+    "from": "de/active-inference-and-quantum",
+    "to": "de/active-inference/quantum/",
+    "file": "de/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "de/active-inference-and-artificial-intelligence",
+    "to": "de/active-inference/artificial-intelligence/",
+    "file": "de/active-inference-and-artificial-intelligence/index.html"
   },
   {
     "from": "de/board-of-directors",
@@ -1505,6 +1545,16 @@
     "file": "pt/active-inference-and-scientific-method/index.html"
   },
   {
+    "from": "pt/active-inference-and-quantum",
+    "to": "pt/active-inference/quantum/",
+    "file": "pt/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "pt/active-inference-and-artificial-intelligence",
+    "to": "pt/active-inference/artificial-intelligence/",
+    "file": "pt/active-inference-and-artificial-intelligence/index.html"
+  },
+  {
     "from": "pt/board-of-directors",
     "to": "pt/structure/board-of-directors/",
     "file": "pt/board-of-directors/index.html"
@@ -1833,6 +1883,16 @@
     "from": "it/active-inference-and-scientific-method",
     "to": "it/active-inference/scientific-method/",
     "file": "it/active-inference-and-scientific-method/index.html"
+  },
+  {
+    "from": "it/active-inference-and-quantum",
+    "to": "it/active-inference/quantum/",
+    "file": "it/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "it/active-inference-and-artificial-intelligence",
+    "to": "it/active-inference/artificial-intelligence/",
+    "file": "it/active-inference-and-artificial-intelligence/index.html"
   },
   {
     "from": "it/board-of-directors",
@@ -2165,6 +2225,16 @@
     "file": "ru/active-inference-and-scientific-method/index.html"
   },
   {
+    "from": "ru/active-inference-and-quantum",
+    "to": "ru/active-inference/quantum/",
+    "file": "ru/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "ru/active-inference-and-artificial-intelligence",
+    "to": "ru/active-inference/artificial-intelligence/",
+    "file": "ru/active-inference-and-artificial-intelligence/index.html"
+  },
+  {
     "from": "ru/board-of-directors",
     "to": "ru/structure/board-of-directors/",
     "file": "ru/board-of-directors/index.html"
@@ -2493,6 +2563,16 @@
     "from": "zh/active-inference-and-scientific-method",
     "to": "zh/active-inference/scientific-method/",
     "file": "zh/active-inference-and-scientific-method/index.html"
+  },
+  {
+    "from": "zh/active-inference-and-quantum",
+    "to": "zh/active-inference/quantum/",
+    "file": "zh/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "zh/active-inference-and-artificial-intelligence",
+    "to": "zh/active-inference/artificial-intelligence/",
+    "file": "zh/active-inference-and-artificial-intelligence/index.html"
   },
   {
     "from": "zh/board-of-directors",
@@ -2825,6 +2905,16 @@
     "file": "ja/active-inference-and-scientific-method/index.html"
   },
   {
+    "from": "ja/active-inference-and-quantum",
+    "to": "ja/active-inference/quantum/",
+    "file": "ja/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "ja/active-inference-and-artificial-intelligence",
+    "to": "ja/active-inference/artificial-intelligence/",
+    "file": "ja/active-inference-and-artificial-intelligence/index.html"
+  },
+  {
     "from": "ja/board-of-directors",
     "to": "ja/structure/board-of-directors/",
     "file": "ja/board-of-directors/index.html"
@@ -3153,6 +3243,16 @@
     "from": "ko/active-inference-and-scientific-method",
     "to": "ko/active-inference/scientific-method/",
     "file": "ko/active-inference-and-scientific-method/index.html"
+  },
+  {
+    "from": "ko/active-inference-and-quantum",
+    "to": "ko/active-inference/quantum/",
+    "file": "ko/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "ko/active-inference-and-artificial-intelligence",
+    "to": "ko/active-inference/artificial-intelligence/",
+    "file": "ko/active-inference-and-artificial-intelligence/index.html"
   },
   {
     "from": "ko/board-of-directors",
@@ -3485,6 +3585,16 @@
     "file": "hi/active-inference-and-scientific-method/index.html"
   },
   {
+    "from": "hi/active-inference-and-quantum",
+    "to": "hi/active-inference/quantum/",
+    "file": "hi/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "hi/active-inference-and-artificial-intelligence",
+    "to": "hi/active-inference/artificial-intelligence/",
+    "file": "hi/active-inference-and-artificial-intelligence/index.html"
+  },
+  {
     "from": "hi/board-of-directors",
     "to": "hi/structure/board-of-directors/",
     "file": "hi/board-of-directors/index.html"
@@ -3813,6 +3923,16 @@
     "from": "ar/active-inference-and-scientific-method",
     "to": "ar/active-inference/scientific-method/",
     "file": "ar/active-inference-and-scientific-method/index.html"
+  },
+  {
+    "from": "ar/active-inference-and-quantum",
+    "to": "ar/active-inference/quantum/",
+    "file": "ar/active-inference-and-quantum/index.html"
+  },
+  {
+    "from": "ar/active-inference-and-artificial-intelligence",
+    "to": "ar/active-inference/artificial-intelligence/",
+    "file": "ar/active-inference-and-artificial-intelligence/index.html"
   },
   {
     "from": "ar/board-of-directors",
