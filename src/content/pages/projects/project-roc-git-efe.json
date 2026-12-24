@@ -1,0 +1,67 @@
+{
+  "slug": "project-roc-git-efe",
+  "title": "ROC-GIT-EFE: Development of a Hybrid AI Agent for Autonomous Inquiry",
+  "subtitle": "A study of whether a hybrid AI agent can notice what it does not know, ask a question and judge when the evidence is sufficient.",
+  "audience": "Researchers and contributors interested in independent, open collaboration.",
+  "lede": "Bruce Tisler of Quantum Inquiry is developing a hybrid AI agent that combines Relational Observation Clustering (ROC), Geometric Inquiry Theory (GIT) and parts of Expected Free Energy (EFE), with a language model as its communication layer. Earlier experiments ran in a controlled setting without a language model. Whether the agent can find gaps in its own knowledge remains an open question. The project seeks mathematical review, independent replication and collaborators.",
+  "order": 102,
+  "primaryActions": [
+    {
+      "sourceId": "quantuminquiry-org"
+    },
+    {
+      "sourceId": "discord"
+    }
+  ],
+  "resourceGroups": [
+    "projects",
+    "research"
+  ],
+  "sections": [
+    {
+      "heading": "Participate",
+      "body": "Discuss the proposed scope, review available artifacts and agree on a bounded first milestone with the project facilitator. Progress and open questions can be shared through the Institute's project forms.",
+      "links": [
+        {
+          "sourceId": "discord"
+        },
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    },
+    {
+      "heading": "Publications and links",
+      "body": "These public materials are maintained by the project.",
+      "links": [
+        {
+          "sourceId": "quantuminquiry-org"
+        },
+        {
+          "sourceId": "research-zenodo-24948423"
+        }
+      ]
+    },
+    {
+      "heading": "About this listing",
+      "body": "This listing invites voluntary collaboration. It does not establish Institute funding, a partnership or endorsement of the project's claims. The Institute has not verified the project's results.",
+      "links": [
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    }
+  ],
+  "cards": [],
+  "relatedSlugs": [
+    "reinference",
+    "projects",
+    "project-geometric-inquiry"
+  ],
+  "externalSourceIds": [
+    "discord",
+    "prepareform",
+    "quantuminquiry-org",
+    "research-zenodo-24948423"
+  ]
+}
