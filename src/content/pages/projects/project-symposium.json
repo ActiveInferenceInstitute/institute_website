@@ -1,9 +1,9 @@
 {
   "slug": "project-symposium",
   "title": "Applied Active Inference Symposium",
-  "subtitle": "An annual gathering of Active Inference researchers, practitioners, and contributors from around the world.",
+  "subtitle": "The Institute's annual online symposium on applied Active Inference, held every year since 2021.",
   "audience": "Researchers, practitioners, speakers, sponsors, and participants interested in the annual Symposium.",
-  "lede": "The Applied Active Inference Symposium is a yearly online gathering of the global Active Inference community. The 6th Applied Active Inference Symposium took place online on 12–13 November 2026. Explore the program, read the book of abstracts, and watch the recordings from both days.",
+  "lede": "The Applied Active Inference Symposium is the Institute's annual event for applied Active Inference research and practice. The project has put on the Symposium every year since 2021, with six editions so far: 2021, 2022, 2023, 2024, 2025, and 2026. It is a joint project of EduActive and ReInference, organized by a team of co-organizers for each edition. Recordings of every edition are public, and details of the next one are at symposium.activeinference.institute.",
   "primaryActions": [
     {
       "sourceId": "official-symposium-involved-shortlink",
