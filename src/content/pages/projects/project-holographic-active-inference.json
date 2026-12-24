@@ -1,0 +1,63 @@
+{
+  "slug": "project-holographic-active-inference",
+  "title": "Holographic Active Inference: Thermodynamic Bounds & Finite-Bath AQEC Verification",
+  "subtitle": "An open framework linking Active Inference with quantum thermodynamics and approximate quantum error correction.",
+  "audience": "Researchers and contributors interested in independent, open collaboration.",
+  "lede": "Samet Karadag is developing an open mathematical framework that links Active Inference with quantum thermodynamics and approximate quantum error correction (AQEC). The preprint separates proved identities, reproducible numerical checks and conditional conjectures about quantum gravity. The manuscript and Python scripts are public under a CC BY 4.0 license. The project seeks independent runs of the scripts, mathematical review and collaborators. The preprint has not yet been peer reviewed.",
+  "order": 103,
+  "primaryActions": [
+    {
+      "sourceId": "research-zenodo-24732313"
+    },
+    {
+      "sourceId": "discord"
+    }
+  ],
+  "resourceGroups": [
+    "projects",
+    "research"
+  ],
+  "sections": [
+    {
+      "heading": "Participate",
+      "body": "Discuss the proposed scope, review available artifacts and agree on a bounded first milestone with the project facilitator. Progress and open questions can be shared through the Institute's project forms.",
+      "links": [
+        {
+          "sourceId": "discord"
+        },
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    },
+    {
+      "heading": "Publications and links",
+      "body": "These public materials are maintained by the project.",
+      "links": [
+        {
+          "sourceId": "research-zenodo-24732313"
+        }
+      ]
+    },
+    {
+      "heading": "About this listing",
+      "body": "This listing invites voluntary collaboration. It does not establish Institute funding, a partnership or endorsement of the project's claims. The Institute has not verified the project's results.",
+      "links": [
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    }
+  ],
+  "cards": [],
+  "relatedSlugs": [
+    "reinference",
+    "projects",
+    "ecosystem"
+  ],
+  "externalSourceIds": [
+    "discord",
+    "prepareform",
+    "research-zenodo-24732313"
+  ]
+}

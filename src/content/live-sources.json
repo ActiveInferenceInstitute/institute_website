@@ -3090,6 +3090,106 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-12-15T23:16:01Z"
+    },
+    {
+      "id": "dragolich-codeberg",
+      "label": "Dragolich Research Labs on Codeberg",
+      "category": "Projects",
+      "url": "https://codeberg.org/Dragolich_Research_Labs_LLC",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "research-zenodo-24948423",
+      "label": "Relational Observation Clustering (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/records/24948423",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "research-zenodo-24732313",
+      "label": "Holographic Active Inference, version 3.1 (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/records/24732313",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "question42-site",
+      "label": "Question42 website",
+      "category": "Projects",
+      "url": "https://question42.net/",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "question42-observatory",
+      "label": "Question42 Research Observatory",
+      "category": "Projects",
+      "url": "https://question42.net/research-observatory",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "question42-repo",
+      "label": "Question42 repository",
+      "category": "Repository",
+      "url": "https://github.com/btisler-DS/Question42",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "alphadynamics-zenodo",
+      "label": "AlphaDynamics records (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/communities/alphadynamics",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "research-zenodo-25138920",
+      "label": "AlphaDynamics Ground Zero Kit protocol (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/records/25138920",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "tssm-repo",
+      "label": "TSSM-FCABP repository",
+      "category": "Repository",
+      "url": "https://github.com/benrubixcubed/tssm-fcabp-experiment",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "research-zenodo-24412993",
+      "label": "TSSM Core v0.2.0 (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/records/24412993",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
     }
   ]
 }
