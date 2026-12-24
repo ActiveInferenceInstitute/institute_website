@@ -5,6 +5,15 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Publish the Institute's 237 public facts as one file,
+  [`data/institute-facts.json`](data/institute-facts.json), and link it from `llms.txt`.
+  It includes the legal name, EIN, mailing address, officers, and official links, each
+  with the date it was last checked. Approved by the President on 24 December 2026.
+- Add field pages for Quantum Information and Artificial Intelligence, and extend the
+  Neuroscience, Ecology, and Robotics pages with reviews of specific experiments. The
+  five pages add 35 papers to the bibliography, each linked by DOI. English only for
+  now; other languages show the English text.
+
 - Show the descriptions that the facilitators approved for Geometric Inquiry Theory,
   cpomdp and Model-Centric Cognition, on their pages and in the project list. Claude,
   an AI model, wrote the 11 translations.

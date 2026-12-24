@@ -111,7 +111,7 @@ Per-folder guides: [`src/AGENTS.md`](src/AGENTS.md) ·
 
 This is a public resource hub, not a working-material archive. Do not publish input artifacts, drafting screenshots, generated trace views, page extraction output, or downloadable working materials. Public copy may be informed by internal materials, but the current site must remain visitor-facing and navigable.
 
-Public structured content must be injected only through `scripts/sync_instituteos_public_data.py`. The generated public slices may include externally visible GitHub profile rows, public repository rows, concept rows, ontology relationships, research links, and approved brand marks. They must not include nonpublic rosters, nonpublic stewardship records, private operational fields, raw task detail, working documents, demos, recordings, or internal UI captures.
+Public structured content must be injected only through the producers in [GATING.md](GATING.md#producers-and-ownership): `scripts/sync_instituteos_public_data.py`, the InstituteOS export, and `scripts/sync_institute_facts.py`. The generated public slices may include externally visible GitHub profile rows, public repository rows, concept rows, ontology relationships, research links, and approved brand marks. They must not include nonpublic rosters, nonpublic stewardship records, private operational fields, raw task detail, working documents, demos, recordings, or internal UI captures.
 
 The canonical remote is `origin`:
 
@@ -167,6 +167,7 @@ Generated public files should be limited to:
 - `feed.xml` and `feed.json` (RSS + JSON feeds)
 - `manifest.webmanifest` (PWA manifest)
 - `version.json` (machine-readable version + provenance)
+- `llms.txt` (guide for AI assistants) and `data/institute-facts.json` (public Institute facts)
 - `.well-known/security.txt` (RFC 9116 responsible-disclosure contact)
 - static CSS and JavaScript assets
 - brand-only images under `assets/img/instituteos/`

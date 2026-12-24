@@ -1,0 +1,80 @@
+{
+  "slug": "active-inference-and-artificial-intelligence",
+  "title": "Active Inference and Artificial Intelligence",
+  "subtitle": "How artificial agents could learn what people want, and what would count as evidence that they had.",
+  "audience": "AI and alignment researchers, developers of agents, and learners comparing active inference with current approaches to artificial intelligence.",
+  "lede": "An AI system can do well on familiar tasks while relying on the wrong cues. Active inference offers one way to study that gap. Give an agent an explicit model of its world, of the other agents in it, and of the outcomes it prefers, then inspect what it learned. Most of the work on this page is theory, simulation, or method. None of it yet shows an aligned system at scale.",
+  "primaryActions": [
+    {
+      "label": "Research resources",
+      "sourceId": "journal"
+    },
+    {
+      "label": "Active Inference Alignment Coalition",
+      "href": "/projects/ai2c/"
+    }
+  ],
+  "resourceGroups": [
+    "research",
+    "projects"
+  ],
+  "sections": [
+    {
+      "heading": "Why the domain fits",
+      "body": "In active inference, perception, learning, and action all serve one generative model. An agent chooses the actions that it expects to bring preferred observations and to reduce its uncertainty. Two properties follow that matter for artificial intelligence. Preferences are written as beliefs about expected outcomes, so people can read and compare them. Curiosity comes from the same objective as goal seeking, so an agent has a reason to check what it does not know. Parr, Pezzulo, and Friston (2022) give the full account, and Da Costa and colleagues (2020) set out the discrete-state form used in many agent simulations."
+    },
+    {
+      "heading": "Learning what people want",
+      "body": "Da Costa and colleagues (2025) propose that an aligned agent needs a good model of the world that includes a good model of our preferences. They treat this as a problem of structure learning, in which the agent has to discover what its world contains, including other agents and how those agents see things. Taniguchi and colleagues (2026) start from the group. They describe people and machines adapting to each other, in a framework where a community can stay coherent while its members hold different beliefs. Both papers are proposals. They describe how alignment might work and leave the demonstration to later studies."
+    },
+    {
+      "heading": "When rules conflict",
+      "body": "Constant, Albarracin, and Friston (2025), in a preprint, simulate a self-driving car that must decide when to yield the right of way. The model weighs legal and practical demands, and its preferences change with the context. Because the preferences are explicit, a reader can see why the agent yielded. The simulation leaves open whose priorities should govern a real vehicle."
+    },
+    {
+      "heading": "What would count as evidence",
+      "body": "Millière and Rathkopf (2026) describe two ways in which tests of language models mislead. An unrelated obstacle can make a capable model fail, and a strategy that differs from a human one can be dismissed as incompetence. They recommend pairing behavioral experiments with studies of the model’s mechanisms. The same care applies to active inference agents. One useful test of alignment changes the context, corrects the agent, and asks whether its later behavior follows the correction."
+    },
+    {
+      "heading": "Open problems",
+      "body": "Three questions stand out. Agents with hand-written generative models stay easy to inspect but cover small worlds, while learned models cover more and are harder to read. Claims about performance need comparisons with reinforcement learning and language-model agents on shared tasks. And an agent that models human preferences still needs someone to decide which people, and which of their preferences, should count."
+    },
+    {
+      "heading": "About this review",
+      "body": "This page was reviewed on 24 December 2026. The titles, authors, and DOIs below were checked against publisher records, and the findings against the papers’ abstracts. The review shares its source with the field pages of the Institute’s public guide, which also keep longer reading lists."
+    },
+    {
+      "heading": "Reference Backbone",
+      "body": "Lancelot Da Costa, Tomáš Gavenčiak, David Hyland, Mandana Samiei, Cristian Dragos-Manta, Candice Pattisapu, Adeel Razi, Karl J. Friston (2025). Possible Principles for Aligned Structure Learning Agents. Neural Computation. DOI: 10.1162/NECO.a.39. Tadahiro Taniguchi, Yusuke Hayashi, Momoha Hirose, Mizuki Oka, Ken Suzuki, Olaf Witkowski, Audrey Tang (2026). Symbiotic Alignment via Collective Predictive Coding: A Theoretical Framework for Co-Creative Human–AI Ecosystems. Artificial Life. DOI: 10.1162/ARTL.a.475. Axel Constant, Mahault Albarracin, Karl J. Friston (2025). Normative active inference: A numerical proof of principle for a computational and economic legal analytic approach to AI governance. arXiv. DOI: 10.48550/arXiv.2511.19334. Raphaël Millière, Charles Rathkopf (2026). Anthropocentric Bias in Language Model Evaluation. Computational Linguistics. DOI: 10.1162/coli.a.582. Thomas Parr, Giovanni Pezzulo, Karl J. Friston (2022). Active Inference: The Free Energy Principle in Mind, Brain, and Behavior. MIT Press. Lancelot Da Costa, Thomas Parr, Noor Sajid, Sebastijan Veselic, Victorita Neacsu, Karl J. Friston (2020). Active inference on discrete state-spaces: A synthesis. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2020.102447."
+    }
+  ],
+  "cards": [
+    {
+      "title": "Preferences you can read",
+      "text": "An active inference agent states its goals as beliefs about expected outcomes, so its priorities can be inspected and challenged."
+    },
+    {
+      "title": "Alignment as structure learning",
+      "text": "One proposal asks agents to discover what their world contains, including other agents and what those agents want."
+    },
+    {
+      "title": "Test the correction",
+      "text": "Good scores on familiar tasks are weak evidence. Change the context, correct the agent, and see whether its behavior follows."
+    }
+  ],
+  "order": 91,
+  "relatedSlugs": [
+    "active-inference",
+    "project-ai2c",
+    "active-inference-and-robotics",
+    "active-inference-and-law"
+  ],
+  "externalSourceIds": [
+    "journal",
+    "citation-da-costa-2025-aligned-structure-learning",
+    "citation-taniguchi-2026-symbiotic-alignment",
+    "citation-constant-2025-normative-active-inference",
+    "citation-milliere-rathkopf-2026-anthropocentric-bias",
+    "citation-da-costa-2020-active-inference-discrete"
+  ]
+}

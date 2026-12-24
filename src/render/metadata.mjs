@@ -1,6 +1,7 @@
-import { siteData, EXPORTED_AT } from "../data.mjs";
+import { siteData, root, EXPORTED_AT } from "../data.mjs";
 import { absoluteUrl } from "./urls.mjs";
 import { domainPages } from "./domains.mjs";
+import { FACTS_FILE, readInstituteFacts } from "../lib/institute-facts.mjs";
 
 export function buildManifest() {
   return (
@@ -96,6 +97,7 @@ export function buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }) {
     "## Optional",
     "",
     page("About the Institute", "about", "mission, history and structure"),
+    `- [Institute facts](${absoluteUrl(FACTS_FILE)}): ${readInstituteFacts(root).count} public facts as JSON, including the legal name, EIN, mailing address, officers, and official links, each with the date it was last checked`,
     `- [Sitemap](${absoluteUrl("sitemap.xml")}): every public page`,
   ];
   return lines.filter((line) => line !== null).join("\n") + "\n";

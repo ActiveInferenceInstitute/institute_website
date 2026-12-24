@@ -141,13 +141,13 @@
         <h2>セクション</h2>
       </div>
       <nav aria-label="Active Inferenceと生態学 ページセクション">
-        <a href="#why-the-domain-fits">なぜそのドメインが合っている</a><a href="#application-patterns-in-the-literature">文献におけるパターン</a><a href="#tools-and-institutional-infrastructure">ツールと機関インフラ構築</a><a href="#open-problems">未解決の問題</a><a href="#reference-backbone">リファレンス・バックボーン</a>
+        <a href="#why-the-domain-fits">なぜそのドメインが合っている</a><a href="#when-an-organism-changes-what-it-is-trying-to-understand">When an organism changes what it is trying to understand</a><a href="#application-patterns-in-the-literature">文献におけるパターン</a><a href="#tools-and-institutional-infrastructure">ツールと機関インフラ構築</a><a href="#from-models-to-monitoring">From models to monitoring</a><a href="#open-problems">未解決の問題</a><a href="#about-this-review">About this review</a><a href="#reference-backbone">リファレンス・バックボーン</a>
         <a href="#next-actions">次の最適な行動</a>
         <a href="#key-surfaces">キーの表面</a>
         <a href="../../knowledge/">Open Source Map</a>
         <a href="#resources">関連リソース</a>
 
-
+        <a href="#repositories">リポジトリ</a>
         <a href="#related-pages">関連ページ</a>
       </nav>
     </div>
@@ -159,18 +159,27 @@
       <article class="article-block" id="why-the-domain-fits">
             <h2>なぜそのドメインが合っている</h2>
             <p>自由エネルギー原理は、生成モデルの下での感覚状態の驚きの変動自由エネルギー、つまり上限を最小化することによって非平衡定常状態を維持するエルゴード的ランダム力学系を記述します。生態系は、あらゆるスケールでこの記述を満たします。生物、個体群、生態系は、状態の特性分布（豊富さ、資源レベル、気候変数）を維持し、摂動に強い自己組織化パターンを示します。ラムステッドらは、これを捉えるために「変分生態学」という言葉を作り、生物をニッチの生成モデルをパラメータ化する推論マシンとして扱い、ニッチ構築によって環境がその同じシステムの共適応する「外部状態」として機能するようにしました。生態学的ネスト（生物圏内の生態系内のコミュニティ内の個体群）がマルコフブランケットの階層に直接マッピングされるため、この分野自身の多スケール構造が、比喩的な拡張ではなく自然な適合性を生み出しています。</p>
+          </article><article class="article-block" id="when-an-organism-changes-what-it-is-trying-to-understand">
+            <h2>When an organism changes what it is trying to understand</h2>
+            <p>A forager has to decide whether to keep searching a patch or move on. Davidson and El Hady (2019) model that choice as noisy evidence building toward a threshold. Gordon (2002) studied foraging in the field with red harvester ants. Foragers returning to the nest affected how fast others went out, yet the intensity of foraging did not track, hour by hour, how quickly the ants found food. The signal came from the colony’s own recent activity, which made it an indirect guide to conditions outside. Constant and colleagues (2018) describe niche construction as a feedback loop between organisms and their surroundings, and Bruineberg and colleagues (2018) simulate an agent and its environment changing together. Timescale matters for the observer too. A temporary change in behavior and a lasting change to a habitat can look alike in a short study.</p>
           </article><article class="article-block" id="application-patterns-in-the-literature">
             <h2>文献におけるパターン</h2>
             <p>具体的なモデリングパターンは、コーパス全体で繰り返されます。生態学的変数（資源の状態、捕食者の手がかり、発達環境）の生成モデル、実用的な価値と認識的（不確実性を低減する）価値をトレードオフする期待自由エネルギーによるポリシー選択、および遅い変数（気候、遺伝学）が速い変数（行動、表現型）を制約する階層的定式化です。Constantらは、発達ニッチ構築を、時間平均自由エネルギーの遅い勾配流として形式化しました。この中で、生物は、好ましい発達軌道を安定させるために、巣の構造や親の世話の環境などの環境変数を変更します。Bruineberg、Rietveld、Parrはこれを「適合」の共同エージェント-環境自由エネルギー測定に拡張し、「驚きの認知生態学」フレームワークは、捕食者-獲物ダイナミクスにアクティブインファレンスを適用し、捕食者は驚きを生成することで利益を得る一方、獲物は警戒と生息地の選択を通じてそれを最小限に抑えると主張しています。HeinsらのPNAS論文「驚きの最小化からの集合行動」は、最も完全に開発されたシミュレーション結果であり、連続時間エージェントが個別に自由エネルギーを最小化することで、手作業でコーディングされた行動ルールなしに、群れや学校のようなグループ運動を再現することを示しています。最大のスケールでは、Rubin、Parr、Da Costa、Fristonは、生物圏の炭素循環と代謝率を惑星マルコフブランケットとしてモデル化し、生物圏が自由エネルギー関数を最小化しているかのように、地球システムの回復力と気候調節を記述しています。</p>
           </article><article class="article-block" id="tools-and-institutional-infrastructure">
             <h2>ツールと機関インフラ構築</h2>
-            <p>pymdp Pythonパッケージは、離散マルコフ決定プロセスのアクティブ推論を実装しており、ここで説明されているいくつかの生態学的アプリケーションパターン（パッチ選択、離散生息地選択、単純化された採餌ゲーム）の基盤となっています。一方、SPM/MATLABチュートリアルスクリプトとHeinsらの発表した連続時間集団行動シミュレーション用のGitHubコードは、適応可能な出発点を提供します。Albarracin、Hipolito、および同僚は、共有資源管理のアクティブ推論モデルを構築しており、現在の焦点は生態系そのものではなく人間の行動であるものの、社会生態学的アプリケーションのテンプレートを提供しています。「環境中心のアクティブ推論」のプレプリントは、環境の視点からマルコフブランケットを定義することを提案しており、生態学的モデリングに関連する方向性ですが、まだ広く利用可能なコードに裏付けられていません。<a href="../../about/">Active Inference Institute</a>は、この研究プログラムの報告書で引用されている機関ハブであり、2021年頃からライブストリームと議論を伴うActive Inferenceラボを運営しており、インシリコおよびロボット工学の作業だけでなく、生物地理学と地球システムレジリエンスにも及んでいます。また、生態学的および進化的ダイナミクスに関する知識ベースのエントリを維持しています。</p>
+            <p>The pymdp Python package implements discrete Markov-decision-process active inference and underlies several of the ecological application patterns described here (patch choice, discrete habitat selection, simplified foraging games), while SPM/MATLAB tutorial scripts and Heins et al's published GitHub code for continuous-time collective-behavior simulations provide adaptable starting points. Albarracin, Hipolito, and colleagues have built active inference models of common-pool resource management, offering templates for social-ecological applications even though their current focus is human behavior rather than ecological systems directly. An &quot;environment-centric active inference&quot; preprint proposes defining Markov blankets from the environment's perspective, a direction relevant to ecological modeling but not yet backed by widely available code. The <a href="../../about/">Active Inference Institute</a> has hosted livestreams and discussions in this area since 2021, spanning in silico and robotics work as well as biogeography and Earth system resilience.</p>
+          </article><article class="article-block" id="from-models-to-monitoring">
+            <h2>From models to monitoring</h2>
+            <p>A simulation that returns to a target state shows how a model behaves. A claim about restoring a real habitat needs field observations as well. Institute repositories such as GEO-INFER and Biofirm are open places to build predictions that can be compared with such records. People belong in the picture too. Fox (2021) argues that the preferences people form through ecosystem engineering can come apart from what helps them survive. McIntosh and colleagues (2026) suggest that sustainable eating depends on what a person’s surroundings make possible and reliable as well as on motivation. Their account is conceptual and awaits testing.</p>
           </article><article class="article-block" id="open-problems">
             <h2>未解決の問題</h2>
-            <p>報告では、経験的・データ駆動のアプリケーションは、理論とシミュレーション文献との比較が少ないことが主張されており、実際の行動や環境データを使用してアクティブインフェリエンス予測を他の生態モデル（最適性モデル、再現学習）と比較する公開されたテストはほとんどない。二つ目の開かれた問題は、生物体から生態系、そして生物界までの一貫したスケーリングで、各レベルにおける「内部状態」がどのように選ばれるべきかについての任意の選択に依存することです。第三には解釈的な問題があります：植物や微生物コミュニティ、または生物界に対する「信念」言語を適用すると、知覚的主張を過度に強調する可能性があり、報告は非知覚系システムに対してアクティブインフェリエンスをモデル化の便宜性としてではなく、本質的な commitments として扱わないことを推奨しています。最後に、社会生態学的統治モデルが「希望の状態」をコード化し始めると、成長と多様性に対する価値判断に基づく評価が問題となるため、具体的なメソッド論的なギャップ（小離散MDPを超えるスケーリングするソフトウェア、ノイズ付き生態時系列から自由エネルギー代理を推定する技術）と Normative 問題が指摘されています。</p>
+            <p>Empirical, data-driven applications remain sparse relative to the theoretical and simulation literature: there are almost no published tests that compare active inference predictions against alternative ecological models (optimality models, reinforcement learning) using real behavioral or environmental data. A second open problem is scaling consistently from organisms to ecosystems and the biosphere without arbitrary choices about what counts as an &quot;internal state&quot; at each level — it is unclear whether an ecosystem should be modeled as a single agent or as a population of interacting agents whose dynamics only look inference-like in aggregate. A third is interpretive: applying &quot;belief&quot; language to plants, microbial communities, or the biosphere risks overstating cognitive claims, and a cautious reading treats active inference as a modeling convenience rather than an ontological commitment for non-cognitive systems. Finally, there are concrete methodological gaps (software that scales past small discrete MDPs, techniques for estimating free energy proxies from noisy ecological time series) and normative questions raised once social-ecological governance models start encoding &quot;preferred states&quot; that embed value judgments about growth versus biodiversity.</p>
+          </article><article class="article-block" id="about-this-review">
+            <h2>About this review</h2>
+            <p>This page was reviewed on 24 December 2026. The titles, authors, and DOIs below were checked against publisher records, and the findings against the papers’ abstracts. The review shares its source with the field pages of the Institute’s public guide, which also keep longer reading lists.</p>
           </article><article class="article-block" id="reference-backbone">
             <h2>リファレンス・バックボーン</h2>
-            <p>Karl J. Friston (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience. DOI: 10.1038/nrn2787. Christopher L. Buckley, Chang Sub Kim, Simon McGregor, Anil K. Seth (2017). The free energy principle for action and perception: A mathematical review. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2017.09.004. Giovanni Pezzulo, Francesco Rigoli, Karl J. Friston (2015). Active Inference, homeostatic regulation and adaptive behavioural control. Progress in Neurobiology. DOI: 10.1016/j.pneurobio.2015.09.001. Maxwell J. D. Ramstead, Dalton A. R. Sakthivadivel, Conor Heins, Magnus Koudahl, Beren Millidge, Lancelot Da Costa, Brennan Klein, Karl J. Friston (2023). On Bayesian Mechanics: A Physics of and by Beliefs. arXiv.</p>
+            <p>Karl J. Friston (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience. DOI: 10.1038/nrn2787. Christopher L. Buckley, Chang Sub Kim, Simon McGregor, Anil K. Seth (2017). The free energy principle for action and perception: A mathematical review. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2017.09.004. Giovanni Pezzulo, Francesco Rigoli, Karl J. Friston (2015). Active Inference, homeostatic regulation and adaptive behavioural control. Progress in Neurobiology. DOI: 10.1016/j.pneurobio.2015.09.001. Maxwell J. D. Ramstead, Dalton A. R. Sakthivadivel, Conor Heins, Magnus Koudahl, Beren Millidge, Lancelot Da Costa, Brennan Klein, Karl J. Friston (2023). On Bayesian Mechanics: A Physics of and by Beliefs. arXiv. Jacob D. Davidson, Ahmed El Hady (2019). Foraging as an evidence accumulation process. PLOS Computational Biology. DOI: 10.1371/journal.pcbi.1007060. Deborah M. Gordon (2002). The Regulation of Foraging Activity in Red Harvester Ant Colonies. The American Naturalist. DOI: 10.1086/339461. Axel Constant, Maxwell J. D. Ramstead, Samuel P. L. Veissière, John O. Campbell, Karl J. Friston (2018). A variational approach to niche construction. Journal of The Royal Society Interface. DOI: 10.1098/rsif.2017.0685. Jelle Bruineberg, Erik Rietveld, Thomas Parr, Leendert van Maanen, Karl J. Friston (2018). Free-energy minimization in joint agent-environment systems: A niche construction perspective. Journal of Theoretical Biology. DOI: 10.1016/j.jtbi.2018.07.002. Maxwell J. D. Ramstead, Axel Constant, Paul B. Badcock, Karl J. Friston (2019). Variational ecology and the physics of sentient systems. Physics of Life Reviews. DOI: 10.1016/j.plrev.2018.12.002. Stephen Fox (2021). Multiscale Free Energy Analysis of Human Ecosystem Engineering. Entropy. DOI: 10.3390/e23040396. Abigail McIntosh, Amy R. Griffiths, Anthony Brennan, Hayley A. Young (2026). From intention–behavior gap to dietary affordances: an active inference account of sustainable eating. Frontiers in Psychology. DOI: 10.3389/fpsyg.2026.1779626.</p>
           </article>
     </div>
   </section>
@@ -199,7 +208,7 @@
         <p>Rubin、Parr、Da Costa、およびFristonは、生物圏の炭素循環を惑星のマルコフブランケットとしてモデル化し、生物圏が自由エネルギー関数を最小化して気候を生命と両立可能な範囲に保つかのように、地球システムのレジリエンスを記述しています。</p>
       </article><article class="info-card">
         <h3>理論はデータの前にある</h3>
-        <p>報告書は、経験的でデータ駆動型の生態系適用が理論とシミュレーション文献よりもまだ稀であることを明確にし、非認知システムに対する信頼言語はモデル化のメタファーであり、決定的な本質論的な主張ではないという点を強調しています。</p>
+        <p>Empirical, data-driven ecological applications are still sparse compared to the rich theoretical and simulation literature, and belief language for non-cognitive systems remains a modeling metaphor rather than a settled ontological claim.</p>
       </article></div>
   </section>
 
@@ -245,7 +254,22 @@
       </article></div>
   </section>
 
-
+  <section class="content-band" id="repositories">
+    <div class="section-heading">
+    <p class="eyebrow">リポジトリ</p>
+    <h2>関連するオープンソースリポジトリ</h2>
+  </div>
+    <div class="resource-grid compact-grid"><article class="resource-card" data-type="repository" data-category="projects" data-audience="developer" data-tags="project repository python" data-search="biofirm repository projects developer public biofirm repository in the activeinferenceinstitute github namespace. project repository python python">
+        <span class="resource-kicker">Repository / Projects</span>
+        <h3><a href="https://github.com/ActiveInferenceInstitute/Biofirm" target="_blank" rel="noopener noreferrer">Biofirm</a></h3>
+        <p class="resource-audience">Audience: Developer</p>
+        <p>Public Biofirm repository in the ActiveInferenceInstitute GitHub namespace.</p>
+        <p class="resource-meta">Python / 5 stars / updated 2025-06-15</p>
+        <div class="tag-row"><span>project</span><span>repository</span><span>python</span></div>
+        <div class="mini-links" aria-label="Related pages"><a href="../../projects/">Projects</a><a href="../../ecosystem/">Ecosystem</a></div>
+      </article></div>
+    <p class="section-link"><a href="../../directory/#repositories">公開リポジトリ全35件を見る</a></p>
+  </section>
   <section class="content-band muted" id="related-pages">
     <div class="section-heading">
     <p class="eyebrow">関連ページ</p>
@@ -290,7 +314,7 @@
     <div class="social-links" aria-label="検証済みの公開リンク">
       <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
     </div>
-    <p class="build-stamp">v4.0.5 · build f82ff9a37145</p>
+    <p class="build-stamp">v4.0.5 · build 897fd63e3de3</p>
   </footer>
   <script src="../../../assets/js/theme.js" defer></script>
   <script src="../../../assets/js/accent.js" defer></script>
