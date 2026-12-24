@@ -136,6 +136,14 @@
         {
           "label": "Scientific Method",
           "href": "/active-inference/scientific-method/"
+        },
+        {
+          "label": "Quantum Information",
+          "href": "/active-inference/quantum/"
+        },
+        {
+          "label": "Artificial Intelligence",
+          "href": "/active-inference/artificial-intelligence/"
         }
       ]
     }

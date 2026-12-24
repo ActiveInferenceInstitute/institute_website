@@ -8,6 +8,7 @@ All learning materials are free. This website's own content is licensed CC BY 4.
 
 - [Start here](https://activeinferenceinstitute.substack.com/p/start-here): where newcomers begin: programs, learning paths and how to take part
 - [Active Inference](https://activeinference.institute/active-inference/): what Active Inference is, with domain overviews
+- [Active Inference Institute Guide](https://guide.activeinference.institute/): the full public guide: activities, projects, field reviews, and the publications library (its pages need JavaScript)
 - [Learning and Research](https://activeinference.institute/learning/): learning pathways, courses and the textbook group
 - [Get Involved](https://activeinference.institute/get-involved/): volunteering, working groups and programs
 
@@ -20,6 +21,7 @@ All learning materials are free. This website's own content is licensed CC BY 4.
 ## Active Inference by field
 
 - [Active Inference and Agriculture](https://activeinference.institute/active-inference/agriculture/): From battery-budgeted pest sensors to biosphere-scale Markov blankets, agriculture tests active inference across every scale of farming.
+- [Active Inference and Artificial Intelligence](https://activeinference.institute/active-inference/artificial-intelligence/): How artificial agents could learn what people want, and what would count as evidence that they had.
 - [Active Inference and Climate Science](https://activeinference.institute/active-inference/climate/): Earth-system data assimilation, generative climate emulation, and policy-under-uncertainty are already proto-active-inference — just not yet framed or unified that way.
 - [Active Inference and Computational Tools](https://activeinference.institute/active-inference/computational/): The software substrate that turns free energy minimization from equations into runnable models — Python, Julia, MATLAB, and symbolic toolchains
 - [Active Inference and Cybersecurity](https://activeinference.institute/active-inference/cybersecurity/): How the free energy principle reframes cyber defense as perception-action under uncertainty
@@ -34,6 +36,7 @@ All learning materials are free. This website's own content is licensed CC BY 4.
 - [Active Inference and Music and Sound](https://activeinference.institute/active-inference/music/): Music and sound as a temporally rich testbed for active inference: prediction, precision-weighting, and motor engagement in one place.
 - [Active Inference and Neuroscience](https://activeinference.institute/active-inference/neuroscience/): The free energy principle as a candidate unified theory of perception, action, and learning — and the evidence still needed to test it.
 - [Active Inference and Psychology](https://activeinference.institute/active-inference/psychology/): Psychology's core problems—perception, affect, self, and psychopathology—recast as inference and control under generative models.
+- [Active Inference and Quantum Information](https://activeinference.institute/active-inference/quantum/): How an observer chooses the next measurement, and what a physical system can learn across its boundary.
 - [Active Inference and Robotics](https://activeinference.institute/active-inference/robotics/): Robots as embodied, uncertainty-bound perceivers and actors — a natural testbed for expected free energy minimization
 - [Active Inference and Social](https://activeinference.institute/active-inference/social/): Group cognition recast as shared inference: how communities align belief models, narratives, and cognitive architectures at scale.
 - [Active Inference and the Scientific Method](https://activeinference.institute/active-inference/scientific-method/): Treating scientific inquiry itself as an inference process — from individual hypothesis testing to research teams, open science practice, and decentralized science (DeSci).
@@ -48,4 +51,5 @@ All learning materials are free. This website's own content is licensed CC BY 4.
 ## Optional
 
 - [About the Institute](https://activeinference.institute/about/): mission, history and structure
+- [Institute facts](https://activeinference.institute/data/institute-facts.json): 266 public facts as JSON, including the legal name, EIN, mailing address, officers, and official links, each with the date it was last checked
 - [Sitemap](https://activeinference.institute/sitemap.xml): every public page

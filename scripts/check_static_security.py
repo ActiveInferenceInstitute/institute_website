@@ -94,6 +94,11 @@ VETTED_PUBLIC_EMAILS = {
     "blanket@activeinference.institute",
     "theoreticalneurobiology@gmail.com",
 }
+# Role addresses that only the published facts file may carry. The Institute marks
+# each one Public in its settings register (keys contact/*).
+VETTED_FILE_EMAILS = {
+    "institute-facts.json": frozenset({"wg-liaison@activeinference.institute"}),
+}
 REQUIRED_CSP_DIRECTIVES = {
     "default-src 'self'",
     "script-src 'self'",
@@ -248,11 +253,11 @@ def _redact(value: str) -> str:
     return f"<redacted, len={len(value)}, fingerprint={digest}>"
 
 
-def find_pii(text: str) -> list[tuple[str, str]]:
+def find_pii(text: str, also_allowed: frozenset[str] = frozenset()) -> list[tuple[str, str]]:
     """Return (kind, matched-value) pairs for emails/phones not on the allowlist."""
     findings: list[tuple[str, str]] = []
     for email in EMAIL_RE.findall(text):
-        if email.lower() not in {allowed.lower() for allowed in VETTED_PUBLIC_EMAILS}:
+        if email.lower() not in {allowed.lower() for allowed in VETTED_PUBLIC_EMAILS | also_allowed}:
             findings.append(("email", email))
     for phone in PHONE_RE.findall(text):
         findings.append(("phone", phone))
@@ -444,7 +449,10 @@ def check_security() -> int:
             )
 
     for data_path in pii_data_files():
-        findings = find_pii(data_path.read_text(encoding="utf-8", errors="replace"))
+        findings = find_pii(
+            data_path.read_text(encoding="utf-8", errors="replace"),
+            VETTED_FILE_EMAILS.get(data_path.name, frozenset()),
+        )
         for kind, value in sorted(set(findings)):
             errors.append(
                 f"{data_path.relative_to(PROJECT_ROOT)}: possible {kind} address found in committed data {_redact(value)} — "

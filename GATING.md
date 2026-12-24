@@ -28,6 +28,12 @@ before selecting any of its terms for a new public projection.
   citation, calendar, video, project and domain-page projections. Its
   `data/export-manifest.json` owns the export inventory.
 
+- `scripts/sync_institute_facts.py` publishes `data/institute-facts.json`: every
+  setting that the Institute marks Public in its settings register, including the
+  EIN and the mailing address. It reads a reviewed capture and writes no
+  notes or sources. It refuses any other visibility, repeated keys, and blank values.
+  Links in this file keep the exact registered destination.
+
 Each public file has one producer. Unknown slices and overlapping ownership
 fail validation. Edit canonical sources or generators, then regenerate;
 `src/content/instituteos/*.json` is generated data.
