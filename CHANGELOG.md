@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show the approved description of the Applied Active Inference Symposium, on its page
+  and in the project list: one project that has put on the Symposium every year since
+  2021. Link its public repository. Claude, an AI model, wrote the 11 translations.
 - Count the projects newly linked to the Active Inference and Free Energy Principle
   topic maps in the public ontology data. No page text changes.
 - Show the descriptions that the facilitators approved for Geometric Inquiry Theory,
