@@ -3002,6 +3002,16 @@
       "checkedAt": "2026-12-10T21:58:00Z"
     },
     {
+      "id": "youtube-fundamentals-cohort-1-playlist",
+      "label": "Fundamentals of Active Inference session recordings",
+      "category": "Media",
+      "url": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdrpoTg-9l37YIBiDrrOzTw-",
+      "sourceBasis": "Public playlist of the first 2026 Textbook Group cohort, verified directly on YouTube on 23 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T00:50:00Z"
+    },
+    {
       "id": "official-working-groups-link-overview",
       "label": "Working Groups overview",
       "category": "Programs",
