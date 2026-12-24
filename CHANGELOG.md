@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- State the Board term in the 2026 annual report as two years from 1 January 2027,
+  in place of "2027–2029", in five summaries and their 11 translations. The archived
+  newsletters keep their original wording.
 - Refresh the calendar from the public feed. Correct the CogNarr meeting time and
   add recent streams and the January to March sessions. Describe the date on the
   calendar page as the site's last data update.
