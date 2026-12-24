@@ -5,7 +5,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-- Publish the Institute's 237 public facts as one file,
+- Publish the Institute's 266 public facts as one file,
   [`data/institute-facts.json`](data/institute-facts.json), and link it from `llms.txt`.
   It includes the legal name, EIN, mailing address, officers, and official links, each
   with the date it was last checked. Approved by the President on 24 December 2026.
