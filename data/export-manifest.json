@@ -172,7 +172,7 @@
       "name": "narratives_public.json",
       "output_path": "src/content/instituteos/narratives_public.json",
       "record_count": 42,
-      "sha256": "11dac3ed2420051aeb9a8f51ea89afe08e44baa6c9a4e226a51869c162ffc07b",
+      "sha256": "36d5bce0ac279a8754e510a7f22ce15b2495e6cc5a99eb8d680a52bd1c503b68",
       "target": "content"
     },
     {
@@ -338,6 +338,6 @@
     }
   ],
   "gate_version": "1.0.0",
-  "generated_at": "2026-12-24T01:36:03.791773+00:00",
-  "source_fingerprint": "2f5c218be5a9"
+  "generated_at": "2026-12-24T02:14:01.225111+00:00",
+  "source_fingerprint": "5cec404796b2"
 }
