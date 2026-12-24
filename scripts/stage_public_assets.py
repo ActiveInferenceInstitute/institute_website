@@ -61,7 +61,7 @@ def stage(root: Path, destination: Path, *, commit: str | None = None, run_url: 
             raise ValueError("Public deployment assets cannot contain symlinks")
         if path.is_file() and path.suffix in allowed_assets:
             files.add(path.relative_to(root))
-    for name in ["robots.txt", "sitemap.xml", "feed.xml", "feed.json", "manifest.webmanifest", "version.json", ".nojekyll", "CNAME", ".well-known/security.txt", "data/redirects.json", "data/public-html-files.json"]:
+    for name in ["robots.txt", "sitemap.xml", "feed.xml", "feed.json", "manifest.webmanifest", "version.json", ".nojekyll", "CNAME", ".well-known/security.txt", "llms.txt", "data/redirects.json", "data/public-html-files.json", "data/institute-facts.json"]:
         path = root / name
         if not path.is_file():
             raise FileNotFoundError(f"Missing built public artifact: {name}")

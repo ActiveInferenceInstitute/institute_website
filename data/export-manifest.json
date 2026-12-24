@@ -8,6 +8,13 @@
       "target": "pages_domains"
     },
     {
+      "name": "active-inference-and-artificial-intelligence.json",
+      "output_path": "src/content/pages/domains/active-inference-and-artificial-intelligence.json",
+      "record_count": 1,
+      "sha256": "3e64a561eb5ba0409d461fd502250519821694343c9c239ee3ba535d3f8c2265",
+      "target": "pages_domains"
+    },
+    {
       "name": "active-inference-and-climate.json",
       "output_path": "src/content/pages/domains/active-inference-and-climate.json",
       "record_count": 1,
@@ -32,7 +39,7 @@
       "name": "active-inference-and-ecology.json",
       "output_path": "src/content/pages/domains/active-inference-and-ecology.json",
       "record_count": 1,
-      "sha256": "4139a7a4b441c23509fc61d2448852358c43c5cc23a7016bc5b824f1f46bed66",
+      "sha256": "48351aea9ae5a1fd619792eed25340d820593c75e945c6544745fa2ee21142ac",
       "target": "pages_domains"
     },
     {
@@ -95,7 +102,7 @@
       "name": "active-inference-and-neuroscience.json",
       "output_path": "src/content/pages/domains/active-inference-and-neuroscience.json",
       "record_count": 1,
-      "sha256": "be0c541e65dd65a3a4f652ab615ac01f41998ff1d701ef5a8a86c45308d99ecb",
+      "sha256": "441a09bb3fba29e782bbc6f221441454faafa0f5fdb09da3266f33520f5c1e33",
       "target": "pages_domains"
     },
     {
@@ -106,10 +113,17 @@
       "target": "pages_domains"
     },
     {
+      "name": "active-inference-and-quantum.json",
+      "output_path": "src/content/pages/domains/active-inference-and-quantum.json",
+      "record_count": 1,
+      "sha256": "a61246622897045e08cb4aaad563b1ed2a981029701c97a9408ee9483d8ae348",
+      "target": "pages_domains"
+    },
+    {
       "name": "active-inference-and-robotics.json",
       "output_path": "src/content/pages/domains/active-inference-and-robotics.json",
       "record_count": 1,
-      "sha256": "ba5f93897b4113a1c9e1cfbe4f4575fd1d16c13d162f93d7fe2e345b44ebc215",
+      "sha256": "82afa07273523d51651859e9a81cb428d3c08e4084206efdea1a123f5b50dd68",
       "target": "pages_domains"
     },
     {
@@ -143,8 +157,8 @@
     {
       "name": "citations.json",
       "output_path": "src/content/instituteos/citations.json",
-      "record_count": 17,
-      "sha256": "f51de0409ef727272515655e0c0f29f20fb4d137e48597a4ef6a051dbf1919f6",
+      "record_count": 52,
+      "sha256": "adb03dda49bf7a3f37adf4976c6675c868ea87b80e7ec278ae85c8b9db516cb7",
       "target": "content"
     },
     {
@@ -339,5 +353,5 @@
   ],
   "gate_version": "1.0.0",
   "generated_at": "2026-12-24T23:24:24.473165+00:00",
-  "source_fingerprint": "5c46c0f32667"
+  "source_fingerprint": "cd4778cfa691"
 }

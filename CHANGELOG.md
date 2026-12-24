@@ -8,6 +8,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Show the approved description of the Applied Active Inference Symposium, on its page
   and in the project list: one project that has put on the Symposium every year since
   2021. Link its public repository. Claude, an AI model, wrote the 11 translations.
+- Publish the Institute's 266 public facts as one file,
+  [`data/institute-facts.json`](data/institute-facts.json), and link it from `llms.txt`.
+  It includes the legal name, EIN, mailing address, officers, and official links, each
+  with the date it was last checked. Approved by the President on 24 December 2026.
+- Add field pages for Quantum Information and Artificial Intelligence, and extend the
+  Neuroscience, Ecology, and Robotics pages with reviews of specific experiments. The
+  five pages add 35 papers to the bibliography, each linked by DOI. Titles and summaries
+  are translated in 11 locales by Claude, an AI model. The reviews, and five reworded
+  passages on the three older pages, show in English until a speaker reviews a translation.
+- Link the public guide at its new address, https://guide.activeinference.institute, from
+  the Learning page and `llms.txt`.
 - Count the projects newly linked to the Active Inference and Free Energy Principle
   topic maps in the public ontology data. No page text changes.
 - Show the descriptions that the facilitators approved for Geometric Inquiry Theory,
