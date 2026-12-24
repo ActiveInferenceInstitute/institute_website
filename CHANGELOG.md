@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Describe the 2026 Board in the past tense on the Structure and Board pages, in all
+  12 languages, now that its term ended on 31 December 2026.
 - Add Megan Shabram, Michał Piekarski and Victoria Klimaj to the 2027 Scientific
   Advisory Board on the Structure and advisor pages, in all 12 languages. The list
   now has 85 members.
