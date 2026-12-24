@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show the AEOS resources sentence in Korean. Claude, an AI model, reviewed the
+  translation because no Korean speaker was available.
 - List the Active Inference Ontology and the Active Entity Ontology for Science
   (AEOS) under EduActive, the education unit, on the Structure, EduActive, Projects
   and AEOS pages, in all 12 languages. The Structure summary also places the Active
