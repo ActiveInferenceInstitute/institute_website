@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show the past year of sessions for repeating calendar events, such as the Textbook
+  Group and RxInfer.jl meetings. The calendar page now lists 444 events, up from 308.
 - Record that the first Textbook Group cohort on Fundamentals of Active Inference
   finished in December 2026, and link its session recordings. Update the Textbook
   Group, Fundamentals, Learning and 2026 pages and their 11 translations.
