@@ -16,6 +16,28 @@ import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+import { isIdentifierTranslation } from "../src/i18n/identifiers.mjs";
+
+test("a translation must not turn ordinary text or dates into identifiers", () => {
+  for (const [source, value] of [
+    ["Surprise over value", "surprise_over_value"],
+    ["16 August 2023", "16_8_2023"],
+    ["10 August 2023", " date_korean "],
+    ["Where to watch and listen", "where_to_watch_and_listen_in_korean"],
+    ["Weekly Announcements", "週報_announcements"],
+    ["Heading", "a__second_label"],
+  ]) assert.ok(isIdentifierTranslation(source, value), value);
+  for (const [source, value] of [
+    ["Working_Groups", "Working_Groups"],
+    ["record_id", "registro_id"],
+    ["See the source", "Voir le dépôt Working_Groups"],
+    ["Project", "https://example.org/foo_bar"],
+    ["{page_title}", "{page_title}"],
+    ["Emphasis", "_emphasis_"],
+    ["10 August 2023", "2023-08-10"],
+    ["Heading", null],
+  ]) assert.ok(!isIdentifierTranslation(source, value), String(value));
+});
 
 test("strict CLI rejects real HTTP failures and truncated/empty responses without saving English", async (t) => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "i18n-strict-"));
@@ -24,6 +46,7 @@ test("strict CLI rejects real HTTP failures and truncated/empty responses withou
   await fs.mkdir(path.join(root, "scripts"));
   await fs.mkdir(path.join(root, "src/content/i18n"), { recursive: true });
   await fs.mkdir(path.join(root, "src/i18n"));
+  await fs.copyFile(new URL("../src/i18n/identifiers.mjs", import.meta.url), path.join(root, "src/i18n/identifiers.mjs"));
   await fs.copyFile(new URL("./i18n_translate.mjs", import.meta.url), path.join(root, "scripts/i18n_translate.mjs"));
   await fs.copyFile(new URL("./i18n_check_terminology.mjs", import.meta.url), path.join(root, "scripts/i18n_check_terminology.mjs"));
   await fs.writeFile(path.join(root, "src/i18n/locales.json"), JSON.stringify({ defaultLocale: "en", locales: [{ code: "de", name: "German" }] }));
@@ -61,6 +84,8 @@ test("strict CLI rejects real HTTP failures and truncated/empty responses withou
     { status: 200, body: { done: true, done_reason: "stop", message: { content: "" } } },
     { status: 200, body: { done: true, done_reason: "stop", message: { content: "Page moved" } } },
     { status: 200, body: { done: true, done_reason: "stop", message: { content: "Page moved — translated" } } },
+    { status: 200, body: { done: true, done_reason: "stop", message: { content: "page_moved" } } },
+    { source: "16 August 2023", status: 200, body: { done: true, done_reason: "stop", message: { content: "16_8_2023" } } },
     { source: "Active Inference meeting.", status: 200, body: { done: true, done_reason: "stop", message: { content: "Treffen." } } },
     { source: "Active Inference Institute meeting.", status: 200, body: { done: true, done_reason: "stop", message: { content: "Treffen zur aktiven Inferenz." } } },
     { source: "{n} upcoming events", status: 200, body: { done: true, done_reason: "stop", message: { content: "Künftige Ereignisse" } } },
@@ -141,6 +166,23 @@ test("strict CLI rejects real HTTP failures and truncated/empty responses withou
   response = { status: 200, body: { done: true, done_reason: "stop", message: { content: "GitHub" } } };
   await execute();
   assert.equal(JSON.parse(await fs.readFile(catalogPath, "utf8"))["GitHub"], "GitHub");
+
+  await fs.writeFile(path.join(root, "src/content/i18n/_strings.json"), JSON.stringify(["Page moved"]));
+  const cached = JSON.stringify({ Existing: "Vorhanden", "Page moved": "page_moved" });
+  await fs.writeFile(catalogPath, cached);
+  const requestCount = requests.length;
+  await assert.rejects(execute(), error => error.code === 1 && error.stderr.includes("Cached identifier"));
+  assert.equal(requests.length, requestCount);
+  assert.equal(await fs.readFile(catalogPath, "utf8"), cached);
+  response = { status: 200, body: { done: true, done_reason: "stop", message: { content: "Seite verschoben" } } };
+  await execute(["--retry-incomplete"]);
+  assert.deepEqual(JSON.parse(await fs.readFile(catalogPath, "utf8")), catalog);
+
+  // The ordinary path keeps its English fallback, never the rejected token.
+  response.body.message.content = "page_moved";
+  await fs.writeFile(catalogPath, original);
+  await promisify(execFile)(process.execPath, [path.join(root, "scripts/i18n_translate.mjs"), "--locale", "de"], { env });
+  assert.deepEqual(JSON.parse(await fs.readFile(catalogPath, "utf8")), { Existing: "Vorhanden", "Page moved": "Page moved" });
 });
 
 import {

@@ -4,10 +4,14 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { projectCatalogFixture } from "./project_catalog_fixture.mjs";
+import { isIdentifierTranslation } from "../src/i18n/identifiers.mjs";
 
-// Capture real renderer requests in memory; never invoke the build or write extraction output.
+// Keep these synthetic project states separate from the real extraction pass.
 process.env.I18N_EXTRACT = "1";
-const { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, extractedStrings, governanceCopy, setActiveLocale, tr } = await import("../src/i18n/index.mjs");
+const {
+  DEFAULT_LOCALE, NON_DEFAULT_LOCALES, checkExtracted, extractedStrings,
+  governanceCopy, serializeExtraction, setActiveLocale, tr,
+} = await import("../src/i18n/index.mjs");
 const { loadProjectsData, siteData } = await import("../src/data.mjs");
 const { urlDirForSlug } = await import("../src/url-taxonomy.mjs");
 const { projectCatalogSection } = await import("../src/pages/projects.mjs");
@@ -32,6 +36,40 @@ const placeholders = text => (text.match(/\{[A-Za-z]\w*\}/gu) || []).sort();
 const paragraphs = text => text.trim().split(/\n\s*\n/u);
 const listItems = text => (renderNarrativeBody(text).match(/<li>/gu) || []).length;
 
+test("the complete renderer extraction matches the committed worklist without updating it", () => {
+  // A new process isolates production requests from the synthetic project fixture.
+  const cli = fileURLToPath(new URL("../src/build.mjs", import.meta.url));
+  const worklist = new URL("../src/content/i18n/_strings.json", import.meta.url);
+  const before = readFileSync(worklist, "utf8");
+  const output = execFileSync(process.execPath, [cli], {
+    encoding: "utf8", env: { ...process.env, I18N_EXTRACT: "check" },
+  });
+  assert.match(output, /Checked \d+ extracted source strings/);
+  assert.equal(readFileSync(worklist, "utf8"), before);
+});
+
+test("extraction rejects additions, removals, replacements, duplicates and noncanonical order", () => {
+  const current = ["Alpha", "Beta"];
+  const original = serializeExtraction(current);
+  assert.doesNotThrow(() => checkExtracted(original, ["Beta", "Alpha"]));
+  assert.throws(() => checkExtracted(original, [...current, "New label"]), /Added 1, removed 0.*\n\+ "New label"/);
+  assert.throws(() => checkExtracted(original, ["Alpha"]), /Added 0, removed 1.*\n- "Beta"/);
+  assert.throws(() => checkExtracted(original, ["Alpha", "New label"]), /Added 1, removed 1/);
+  assert.throws(() => checkExtracted(serializeExtraction(["Alpha", ...current]), current), /duplicates 1/);
+  assert.throws(() => checkExtracted(JSON.stringify(["Beta", "Alpha"], null, 2) + "\n", current), /Stale/);
+});
+
+test("localized-only labels never enter the English worklist", () => {
+  const before = extractedStrings();
+  try {
+    setActiveLocale(NON_DEFAULT_LOCALES[0].code);
+    tr("A localized-only test label");
+    assert.deepEqual(extractedStrings(), before);
+  } finally {
+    setActiveLocale(DEFAULT_LOCALE);
+  }
+});
+
 test("the audit uses reviewed wording and accounts for every curated archive body", () => {
   const cli = fileURLToPath(new URL("./i18n_audit.mjs", import.meta.url));
   const report = JSON.parse(execFileSync(process.execPath, [cli, "--json", "--archives"], {
@@ -42,6 +80,8 @@ test("the audit uses reviewed wording and accounts for every curated archive bod
     /^(?:projects|ecosystem|strategy|grants|years|video|newsletter)(?:\/|$)/u.test(urlDirForSlug(slug)));
   const bodies = pages.flatMap(({ sections }) => sections.filter(section => section.body?.trim()));
   for (const { code, findings, archives } of report.locales) {
+    const catalog = reviewedCatalog(code);
+    assert.deepEqual(findings.identifier, Object.keys(catalog).filter(key => isIdentifierTranslation(key, catalog[key])));
     for (const key of Object.keys(governanceCopy(code))) {
       assert.ok(!findings.missing.includes(key), code + ": missed reviewed copy");
     }
@@ -61,7 +101,7 @@ test("the audit uses reviewed wording and accounts for every curated archive bod
     assert.equal(archives.fallbacks.length, fallbacks);
     for (const gap of archives.fallbacks) {
       assert.ok(gap.route.startsWith("/" + code + "/"));
-      assert.ok(["missing", "empty", "placeholderMismatch"].includes(gap.reason));
+      assert.ok(["missing", "empty", "placeholderMismatch", "identifier"].includes(gap.reason));
       assert.equal(typeof gap.extracted, "boolean");
     }
   }
@@ -81,19 +121,23 @@ function reviewedCatalog(code) {
 for (const { code } of NON_DEFAULT_LOCALES) {
   test(`${code}: every current extracted and rendered UI key has committed copy`, () => {
     const catalog = reviewedCatalog(code);
-    for (const source of requiredKeys) {
-      assert.equal(typeof catalog[source], "string", `${code}: absent key ${source}`);
-      assert.ok(catalog[source].trim(), `${code}: empty key ${source}`);
-    }
+    const missing = [...requiredKeys].filter(key => typeof catalog[key] !== "string" || !catalog[key].trim());
+    assert.deepEqual(missing, [], `${code}: ${missing.length} missing or empty translations`);
   });
-  test(`${code}: translation cannot introduce slots into plain text`, () => {
+  test(`${code}: no catalog value substitutes an identifier for text`, () => {
+    const catalog = reviewedCatalog(code);
+    const invalid = Object.keys(catalog).filter(key => isIdentifierTranslation(key, catalog[key]));
+    assert.deepEqual(invalid, [], `${code}: identifiers require translation review`);
+  });
+  test(`${code}: missing copy, unexpected slots and identifiers fall back to the English source`, () => {
     const catalog = reviewedCatalog(code);
     try {
       setActiveLocale(code);
       for (const source of requiredKeys) {
         if (source.includes("{")) continue;
         const value = catalog[source];
-        assert.equal(tr(source), placeholders(value).length ? source : value, source);
+        const rejected = typeof value !== "string" || !value.trim() || placeholders(value).length || isIdentifierTranslation(source, value);
+        assert.equal(tr(source), rejected ? source : value, source);
       }
     } finally {
       setActiveLocale(DEFAULT_LOCALE);
@@ -104,7 +148,8 @@ for (const { code } of NON_DEFAULT_LOCALES) {
     for (const source of requiredKeys) {
       if (!source.includes("\n") && !source.includes("{")) continue;
       const translated = catalog[source];
-      assert.equal(typeof translated, "string", `${code}: missing ${source}`);
+      // Coverage above reports every missing entry. Check all remaining structures.
+      if (typeof translated !== "string" || !translated.trim()) continue;
       assert.equal(paragraphs(translated).length, paragraphs(source).length, `${code}: paragraph loss/duplication: ${source}`);
       assert.equal(listItems(translated), listItems(source), `${code}: rendered list item loss/duplication: ${source}`);
       assert.deepEqual(placeholders(translated), placeholders(source), `${code}: interpolation slots changed: ${source}`);

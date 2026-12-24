@@ -4,8 +4,19 @@
 
 # Internationalization & Locales
 
+Run `npm run check:i18n` to compare the committed worklist with a fresh
+in-memory extraction. This runs in both the fast and full checks. For the
+read-only comparison alone, run `I18N_EXTRACT=check node src/build.mjs`.
+It uses the normal default-language renderers, including dynamic labels,
+detail pages, redirects and the 404 page. It leaves all files in place.
+If the list has changed, `npm run i18n:extract` rebuilds the site and writes
+the updated list. Review the additions in every locale and rebuild after
+updating translations. Keep catalog entries that are used only in other
+languages, even when they do not appear in the English worklist.
+
 Run `npm run i18n:audit` after extracting source keys to count missing, empty,
-and obsolete keys, placeholder mismatches, and changed paragraph counts.
+and obsolete keys, identifier substitutions, placeholder mismatches and
+changed paragraph counts.
 Use `npm run i18n:audit -- --json` to review the source keys per locale.
 Findings are review inputs. The audit writes no translations.
 
@@ -36,6 +47,16 @@ change. This guard also applies to plain source strings, so an unrecovered
 model mask such as `{K1}` cannot appear in a translated link label. The
 original catalog entry remains available for language review. Correct it in
 the source catalog, then rebuild and check the generated pages.
+
+The same fallback applies if a whole translation is an underscore-separated
+identifier such as `16_8_2023` and the source is ordinary text. The check and
+audit inspect every catalog entry for this pattern, including numeric and
+mixed-script values outside the worklist. A source identifier, a URL or
+an identifier within prose does not trigger this rule. The translator rejects
+these responses in strict mode and uses its English fallback otherwise.
+Strict runs also reject cached substitutions in the selected keys. Use
+`--retry-incomplete` to include them in an intentional repair. Review any
+proposed wording with a fluent reader before publishing.
 
 
 ## Overview

@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isIdentifierTranslation } from "./identifiers.mjs";
 
 const _dir = path.dirname(fileURLToPath(import.meta.url));
 const _config = JSON.parse(fs.readFileSync(path.join(_dir, "locales.json"), "utf8"));
@@ -61,7 +62,7 @@ function catalogFor(code) {
       const entries = { ...JSON.parse(fs.readFileSync(file, "utf8")), ...governanceCopy(code) };
       // Filter once in memory and keep the original file available for review.
       catalog = Object.fromEntries(Object.entries(entries).filter(([source, value]) =>
-        typeof value === "string" && slots(source) === slots(value)
+        typeof value === "string" && slots(source) === slots(value) && !isIdentifierTranslation(source, value)
       ));
     } catch {
       catalog = {};
@@ -91,18 +92,39 @@ export function formatNumber(value) {
 // ── Extraction mode ──────────────────────────────────────────────────────────
 // When I18N_EXTRACT is set, every tr() source string is recorded so the
 // translate pipeline knows the exact set of strings that need translating.
-const _extract = process.env.I18N_EXTRACT === "1";
+export const CHECK_EXTRACTION = process.env.I18N_EXTRACT === "check";
+const _extract = CHECK_EXTRACTION || process.env.I18N_EXTRACT === "1";
 const _extracted = new Set();
 
 export function extractedStrings() {
   return [..._extracted];
 }
 
+export function serializeExtraction(strings) {
+  const sorted = [...strings].sort((a, b) => a.localeCompare(b, DEFAULT_LOCALE));
+  return `${JSON.stringify(sorted, null, 2)}\n`;
+}
+
+export function checkExtracted(committed, strings) {
+  if (committed === serializeExtraction(strings)) return;
+  const listed = JSON.parse(committed);
+  if (!Array.isArray(listed)) throw new Error("Expected an array in _strings.json");
+  const previous = new Set(listed);
+  const current = new Set(strings);
+  const added = [...current].filter(key => !previous.has(key));
+  const removed = [...previous].filter(key => !current.has(key));
+  throw new Error([
+    "Stale src/content/i18n/_strings.json. Run npm run i18n:extract and review the catalog changes.",
+    `Added ${added.length}, removed ${removed.length}, duplicates ${listed.length - previous.size}.`,
+    ...added.map(key => "+ " + JSON.stringify(key)),
+    ...removed.map(key => "- " + JSON.stringify(key)),
+  ].join("\n"));
+}
+
 export function writeExtracted(file) {
-  const sorted = [..._extracted].sort((a, b) => a.localeCompare(b));
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify(sorted, null, 2)}\n`, "utf8");
-  return sorted.length;
+  fs.writeFileSync(file, serializeExtraction(_extracted), "utf8");
+  return _extracted.size;
 }
 
 // ── tr(): translate a user-visible English source string ─────────────────────

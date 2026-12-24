@@ -1,6 +1,5 @@
 import path from "node:path";
 import fs from "node:fs";
-import { fileURLToPath } from "node:url";
 import { outputPathForSlug, hrefForSlug } from "./url-taxonomy.mjs";
 import {
   SITE_VERSION,
@@ -9,8 +8,8 @@ import {
   siteData,
   root,
 } from "./data.mjs";
-import { LOCALES, DEFAULT_LOCALE, setActiveLocale, writeExtracted, extractedStrings } from "./i18n/index.mjs";
-import { writeFile } from "./lib/output.mjs";
+import { CHECK_EXTRACTION, LOCALES, DEFAULT_LOCALE, setActiveLocale, writeExtracted, extractedStrings, checkExtracted } from "./i18n/index.mjs";
+import { writeFile as writeOutput } from "./lib/output.mjs";
 import { absoluteUrl } from "./render/urls.mjs";
 import { layout } from "./render/layout.mjs";
 import { buildSearchIndex } from "./render/search.mjs";
@@ -32,6 +31,9 @@ import { newsletterIssuePages, newsletterPage, newsletterIssueOutputPath } from 
 import { videoDetailPage, videoRecordBySlug, allVideoSlugs } from "./pages/video-detail.mjs";
 
 function build() {
+  // Use the production page list, redirects and singletons for the read-only
+  // extraction check. No HTML, metadata, docs or catalogs are written there.
+  const writeFile = CHECK_EXTRACTION ? () => {} : writeOutput;
   // Every routed page maps to <dir>/index.html via the clean-URL taxonomy.
   // The home page is the only root index.html; 404.html is the only flat file.
   const slugRenderers = [
@@ -58,30 +60,29 @@ function build() {
   const realFiles = new Set();
   for (const locale of LOCALES) {
     setActiveLocale(locale.code);
-    for (const [slug, render] of slugRenderers) {
-      writeFile(outputPathForSlug(slug), render());
-      realFiles.add(outputPathForSlug(slug));
+    // Only the default pass contributes source text. Keep every route in
+    // realFiles so redirect detection sees the same targets in both modes.
+    const page = (file, render) => {
+      if (!CHECK_EXTRACTION || locale.code === DEFAULT_LOCALE) writeFile(file, render());
+      realFiles.add(file);
       pageCount += 1;
+    };
+    for (const [slug, render] of slugRenderers) {
+      page(outputPathForSlug(slug), render);
     }
     for (const issue of newsletterIssuePages()) {
-      writeFile(newsletterIssueOutputPath(issue.route), issue.render());
-      realFiles.add(newsletterIssueOutputPath(issue.route));
-      pageCount += 1;
+      page(newsletterIssueOutputPath(issue.route), issue.render);
     }
     // Per-video detail pages: each carries its own transcript excerpt and
     // metadata from the ActiveInferenceJournal. All video-* slugs route under
     // /video/ per url-taxonomy.json.
     for (const slug of allVideoSlugs()) {
       const record = videoRecordBySlug(slug);
-      if (record) {
-        writeFile(outputPathForSlug(slug), videoDetailPage(record));
-        realFiles.add(outputPathForSlug(slug));
-        pageCount += 1;
-      }
+      if (record) page(outputPathForSlug(slug), () => videoDetailPage(record));
     }
   }
   setActiveLocale(DEFAULT_LOCALE);
-  const aliases = buildRedirects(realFiles);
+  const aliases = buildRedirects(realFiles, writeFile);
   // 404 stays a flat root file (GitHub Pages requires /404.html). Its links use
   // the root-relative clean paths (currentDir "").
   writeFile(
@@ -160,8 +161,28 @@ function build() {
       )
       .join("\n")}\n</urlset>\n`,
   );
-  // Machine-readable site version + public-safe provenance. built_at mirrors the
-  // export timestamp (not a live clock) so the file stays byte-stable per export.
+  // Subscription (RSS + JSON Feed of Institute updates), installable web app
+  // manifest, and a responsible-disclosure contact.
+  writeFile("feed.xml", buildRssFeed());
+  writeFile("feed.json", buildJsonFeed());
+  writeFile("manifest.webmanifest", buildManifest());
+  writeFile(path.join(".well-known", "security.txt"), buildSecurityTxt());
+  writeFile("llms.txt", buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }));
+  writeFile(path.join("assets", "js", "search-data.js"), buildSearchIndex());
+  const simulationFiles = fs.readdirSync(path.join(root, "simulations")).filter(name => name.endsWith(".html") && name !== "index.html").map(name => `simulations/${name}`);
+  writeFile("data/public-html-files.json", JSON.stringify([...new Set([...realFiles, "404.html", ...aliases.map(entry => entry.file), ...simulationFiles])].sort(), null, 2) + "\n");
+  const stringsFile = path.join(root, "src/content/i18n/_strings.json");
+  if (CHECK_EXTRACTION) {
+    const strings = extractedStrings();
+    checkExtracted(fs.readFileSync(stringsFile, "utf8"), strings);
+    console.log(`Checked ${strings.length} extracted source strings without writing files.`);
+    return;
+  }
+  if (process.env.I18N_EXTRACT === "1") {
+    const count = writeExtracted(stringsFile);
+    console.log(`Extracted ${count} translatable strings -> ${path.relative(process.cwd(), stringsFile)} (${extractedStrings().length} unique)`);
+  }
+  // The worklist is part of the source fingerprint. Compute it after extraction.
   writeFile(
     "version.json",
     JSON.stringify(
@@ -178,25 +199,9 @@ function build() {
       2,
     ) + "\n",
   );
-  // Subscription (RSS + JSON Feed of Institute updates), installable web app
-  // manifest, and a responsible-disclosure contact.
-  writeFile("feed.xml", buildRssFeed());
-  writeFile("feed.json", buildJsonFeed());
-  writeFile("manifest.webmanifest", buildManifest());
-  writeFile(path.join(".well-known", "security.txt"), buildSecurityTxt());
-  writeFile("llms.txt", buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }));
-  writeFile(path.join("assets", "js", "search-data.js"), buildSearchIndex());
-  const simulationFiles = fs.readdirSync(path.join(root, "simulations")).filter(name => name.endsWith(".html") && name !== "index.html").map(name => `simulations/${name}`);
-  writeFile("data/public-html-files.json", JSON.stringify([...new Set([...realFiles, "404.html", ...aliases.map(entry => entry.file), ...simulationFiles])].sort(), null, 2) + "\n");
   const localeNote = LOCALES.length > 1 ? ` across ${LOCALES.length} locales (${LOCALES.map((l) => l.code).join(", ")})` : "";
+  console.log(`Built ${aliases.length} static redirect stubs; preserved real routes.`);
   console.log(`Built ${pageCount} public pages${localeNote} plus 404.html`);
-  // Extraction mode: dump the exact set of translatable source strings collected
-  // during this build so the translate pipeline knows what to translate.
-  if (process.env.I18N_EXTRACT === "1") {
-    const stringsFile = path.join(path.dirname(fileURLToPath(import.meta.url)), "content", "i18n", "_strings.json");
-    const count = writeExtracted(stringsFile);
-    console.log(`Extracted ${count} translatable strings -> ${path.relative(process.cwd(), stringsFile)} (${extractedStrings().length} unique)`);
-  }
 }
 
 build();

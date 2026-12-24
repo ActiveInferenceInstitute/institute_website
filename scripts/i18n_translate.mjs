@@ -33,6 +33,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isIdentifierTranslation } from "../src/i18n/identifiers.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const I18N_DIR = path.join(ROOT, "src", "content", "i18n");
@@ -501,6 +502,10 @@ export async function translateString(text, languageName, model, { strict = fals
     const literals = text.match(/[\w.+-]+@[\w.-]+\.[A-Za-z]+|\[[A-Z][A-Z ]+\]/gu) ?? [];
     if (literals.some(literal => !restored.includes(literal))) throw new Error("Translation changed a contact address or subject tag");
   }
+  if (isIdentifierTranslation(text, restored)) {
+    if (strict) throw new Error("Translation returned an identifier instead of text");
+    return "";
+  }
   if (isDegenerate(restored, text)) {
     if (strict) throw new Error("Degenerate translation response");
     return "";
@@ -521,7 +526,13 @@ async function translateLocale(code, sources, opts) {
   const model = modelFor(code, opts.model);
   const catalog = opts.force ? {} : readCatalog(code);
   const todo = sources.filter((text) => opts.force || !(text in catalog)
-    || (opts.retryIncomplete && hasMissingParagraphs(text, catalog[text]))).slice(0, opts.limit);
+    || (opts.retryIncomplete && (hasMissingParagraphs(text, catalog[text])
+      || isIdentifierTranslation(text, catalog[text])))).slice(0, opts.limit);
+  if (opts.strict) {
+    const pending = new Set(todo);
+    const invalid = sources.find(key => !pending.has(key) && isIdentifierTranslation(key, catalog[key]));
+    if (invalid) throw new Error(`[${code}] Cached identifier for ${JSON.stringify(invalid)}. Review it or use --retry-incomplete.`);
+  }
   console.log(`\n[${code}] ${meta.name} via ${PROVIDER}:${model} — ${todo.length} to translate (${Object.keys(catalog).length} cached)`);
   let done = 0;
   const translations = await mapWithConcurrency(todo, opts.concurrency, async (text) => {

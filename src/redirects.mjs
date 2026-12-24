@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import { siteData, root } from "./data.mjs";
 import { LOCALES, DEFAULT_LOCALE, tr, setActiveLocale } from "./i18n/index.mjs";
-import { writeFile } from "./lib/output.mjs";
 import { layout } from "./render/layout.mjs";
 import { escapeHtml } from "./lib/text.mjs";
 import { baseDirForSlug } from "./url-taxonomy.mjs";
@@ -43,7 +42,7 @@ export function validateRedirect(entry, realFiles, stubs, outputRoot = root) {
   }
 }
 
-export function buildRedirects(realFiles) {
+export function buildRedirects(realFiles, writeFile) {
   const stubs = redirectEntries().filter((entry) => !realFiles.has(entry.file));
   for (const entry of stubs) validateRedirect(entry, realFiles, stubs);
   for (const entry of stubs) {
@@ -71,6 +70,5 @@ export function buildRedirects(realFiles) {
   const table = ["<!-- inbound-forwards:start -->", "| Subdomain | On-site destination |", "|---|---|", ...Object.entries(forwards).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([host, target]) => `| \`${host}\` | \`${target}\` |`), "<!-- inbound-forwards:end -->"].join("\n");
   if (!doc.includes("<!-- inbound-forwards:start -->") || !doc.includes("<!-- inbound-forwards:end -->")) throw new Error("Missing inbound-forward documentation markers");
   writeFile(docPath, doc.replace(/<!-- inbound-forwards:start -->[\s\S]*?<!-- inbound-forwards:end -->/, table));
-  console.log(`Built ${stubs.length} static redirect stubs; preserved real routes.`);
   return stubs;
 }

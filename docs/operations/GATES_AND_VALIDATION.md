@@ -41,7 +41,7 @@ npm run check:sources      # check_live_sources.py -- bounded network probe, sep
 npm run check:sources -- --offline  # manifest-shape validation without network access
 npm run check:projects     # check_project_discoverability.py
 npm run check:catalog      # check_project_catalog_coverage.mjs
-npm run check:i18n         # test_i18n_translate.mjs + test_i18n_terminology.mjs (node --test)
+npm run check:i18n         # translation helpers, terminology, catalog coverage and fresh extraction
 npm run check:standalone   # check_standalone_payloads.py (CI-only sync branch)
 # Separate real-browser check; CHROME_BIN must name a Chrome/Chromium executable
 npm run check:browser      # calendar filters/counts in all locales + runtime-error control
@@ -742,9 +742,16 @@ Gate 6 (`check:projects`) verifies that each destination page exists.
 
 ## Gate 8: Translation Pipeline Helpers (`check:i18n`)
 
-**File:** `scripts/test_i18n_translate.mjs` + `scripts/test_i18n_terminology.mjs` (run with `node --test`, no dependencies)
+The Node test suite runs the translator, terminology and catalog review modules.
 
 **What it enforces:**
+- A read-only production extraction must match `src/content/i18n/_strings.json`.
+  Run `I18N_EXTRACT=check node src/build.mjs` to isolate this check.
+  Regenerate stale keys with `npm run i18n:extract`, then review the catalog
+  coverage and generated changes in the [language guide](../authoring/INTERNATIONALIZATION.md).
+- Every required key needs a nonempty value. The catalog gate rejects whole
+  identifier substitutions even for entries outside the current worklist.
+  The renderer falls back to the source while those entries await review.
 - Protected terms (`KEEP_VERBATIM`) round-trip through masking unchanged, and the longest term
   masks before its own substring, so "Active Inference Institute" cannot decay into
   "{K0} Institute".
@@ -757,18 +764,14 @@ Gate 6 (`check:projects`) verifies that each destination page exists.
   per-locale renderings pass, lost/garbled concept terms flag as `omitted`, English fallbacks
   (value equals key) and brand-term renderings classify per the `KEEP_VERBATIM`-derived glossary.
 
-**Why it exists:** these helpers decide what reaches a public page in ten languages, and each one
-exists because a small local model failed in a specific way — gemma3:4b rendered "Research Fellows"
-as "Forschungsprofessoren", and qwen2.5:3b emitted several hundred characters of a repeated syllable
-for one Japanese string. Both are well-formed text, so nothing downstream would have rejected them,
-and neither is easy to spot in a diff of 3,400 strings. The gate runs no model and touches no
-network: it pins the pure logic only.
+The gate exercises the translator against temporary catalogs and a local
+loopback HTTP fixture. It needs no model, credentials or external service.
 
 **How to run:**
 ```bash
 npm run check:i18n
 # or directly:
-node --test scripts/test_i18n_translate.mjs scripts/test_i18n_terminology.mjs
+node --test scripts/test_i18n_translate.mjs scripts/test_i18n_terminology.mjs scripts/test_i18n_catalog_review.mjs
 ```
 
 **To fix a failure:** a change to `KEEP_VERBATIM`, the masking functions, or the degeneration

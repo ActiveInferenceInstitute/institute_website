@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { DEFAULT_LOCALE, NON_DEFAULT_LOCALES, governanceCopy, setActiveLocale, tr } from "../src/i18n/index.mjs";
+import { isIdentifierTranslation } from "../src/i18n/identifiers.mjs";
 import { urlDirForSlug } from "../src/url-taxonomy.mjs";
 
 const catalogs = new URL("../src/content/i18n/", import.meta.url);
@@ -44,7 +45,8 @@ function auditArchives(code, catalog) {
           row.fallback++;
           const value = catalog[body];
           const reason = !Object.hasOwn(catalog, body) ? "missing"
-            : typeof value !== "string" || !value.trim() ? "empty" : "placeholderMismatch";
+            : typeof value !== "string" || !value.trim() ? "empty"
+            : isIdentifierTranslation(body, value) ? "identifier" : "placeholderMismatch";
           fallbacks.push({ route: "/" + urlDirForSlug(slug) + "/", heading, reason, extracted: keys.has(body) });
         }
       }
@@ -79,7 +81,9 @@ const summary = NON_DEFAULT_LOCALES.map(({ code }) => {
     if (paragraphs(key) !== paragraphs(value)) paragraphMismatch.push(key);
   }
   const obsolete = Object.keys(catalog).filter((key) => !keys.has(key)).sort();
-  const row = { code, findings: { missing, empty, obsolete, placeholderMismatch, paragraphMismatch } };
+  // Include non-default-only lookups and retained entries outside the worklist.
+  const identifier = Object.keys(catalog).filter(key => isIdentifierTranslation(key, catalog[key]));
+  const row = { code, findings: { missing, empty, obsolete, placeholderMismatch, paragraphMismatch, identifier } };
   if (includeArchives) row.archives = auditArchives(code, catalog);
   return row;
 });
