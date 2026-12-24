@@ -16,7 +16,8 @@ This project follows [Semantic Versioning](https://semver.org/).
   passages on the three older pages, show in English until a speaker reviews a translation.
 - Link the public guide at its new address, https://guide.activeinference.institute, from
   the Learning page and `llms.txt`.
-
+- Count the projects newly linked to the Active Inference and Free Energy Principle
+  topic maps in the public ontology data. No page text changes.
 - Show the descriptions that the facilitators approved for Geometric Inquiry Theory,
   cpomdp and Model-Centric Cognition, on their pages and in the project list. Claude,
   an AI model, wrote the 11 translations.
