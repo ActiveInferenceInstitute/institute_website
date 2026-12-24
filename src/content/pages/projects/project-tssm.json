@@ -1,0 +1,67 @@
+{
+  "slug": "project-tssm",
+  "title": "Thermodynamic State-Space Model (TSSM): Neuroenergetics of Doxastic States and Active Inference",
+  "subtitle": "Models belief, disbelief and epistemic neutrality as metabolically constrained control policies, integrating Active Inference with neuroenergetics.",
+  "audience": "Researchers and contributors interested in independent, open collaboration.",
+  "lede": "The Thermodynamic State-Space Model (TSSM) treats belief, disbelief and epistemic neutrality as metabolically constrained control policies, integrating the Free Energy Principle and Active Inference with neuroenergetics. It provides pymdp-compatible Python libraries, BIDS-compliant behavioral benchmarks and falsifiable neuroimaging paradigms.",
+  "order": 106,
+  "primaryActions": [
+    {
+      "sourceId": "tssm-repo"
+    },
+    {
+      "sourceId": "discord"
+    }
+  ],
+  "resourceGroups": [
+    "projects",
+    "research"
+  ],
+  "sections": [
+    {
+      "heading": "Participate",
+      "body": "Discuss the proposed scope, review available artifacts and agree on a bounded first milestone with the project facilitator. Progress and open questions can be shared through the Institute's project forms.",
+      "links": [
+        {
+          "sourceId": "discord"
+        },
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    },
+    {
+      "heading": "Publications and links",
+      "body": "These public materials are maintained by the project.",
+      "links": [
+        {
+          "sourceId": "tssm-repo"
+        },
+        {
+          "sourceId": "research-zenodo-24412993"
+        }
+      ]
+    },
+    {
+      "heading": "About this listing",
+      "body": "This listing invites voluntary collaboration. It does not establish Institute funding, a partnership or endorsement of the project's claims. The Institute has not verified the project's results.",
+      "links": [
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    }
+  ],
+  "cards": [],
+  "relatedSlugs": [
+    "reinference",
+    "projects",
+    "ecosystem"
+  ],
+  "externalSourceIds": [
+    "discord",
+    "prepareform",
+    "tssm-repo",
+    "research-zenodo-24412993"
+  ]
+}

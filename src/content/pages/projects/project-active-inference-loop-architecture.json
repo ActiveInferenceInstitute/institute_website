@@ -1,0 +1,63 @@
+{
+  "slug": "project-active-inference-loop-architecture",
+  "title": "Active Inference Loop Architecture: A bare-metal approach to the FEP",
+  "subtitle": "An independent proposal to test Active Inference loops that run directly on older computers, without an operating system.",
+  "audience": "Researchers and contributors interested in independent, open collaboration.",
+  "lede": "Daniel Dragolich proposes open testing of Active Inference loops written in assembly and C. He describes the code as running directly on x86-64 hardware without an operating system and using only integer arithmetic. It was developed on a 2012 laptop. The project asks others to run the code, try to break it and report their own measurements of speed and energy use. Independent measurements are still needed.",
+  "order": 101,
+  "primaryActions": [
+    {
+      "sourceId": "dragolich-codeberg"
+    },
+    {
+      "sourceId": "discord"
+    }
+  ],
+  "resourceGroups": [
+    "projects",
+    "research"
+  ],
+  "sections": [
+    {
+      "heading": "Participate",
+      "body": "Discuss the proposed scope, review available artifacts and agree on a bounded first milestone with the project facilitator. Progress and open questions can be shared through the Institute's project forms.",
+      "links": [
+        {
+          "sourceId": "discord"
+        },
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    },
+    {
+      "heading": "Publications and links",
+      "body": "These public materials are maintained by the project.",
+      "links": [
+        {
+          "sourceId": "dragolich-codeberg"
+        }
+      ]
+    },
+    {
+      "heading": "About this listing",
+      "body": "This listing invites voluntary collaboration. It does not establish Institute funding, a partnership or endorsement of the project's claims. The Institute has not verified the project's results.",
+      "links": [
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    }
+  ],
+  "cards": [],
+  "relatedSlugs": [
+    "reinference",
+    "projects",
+    "project-active-inference-softmax-extensions"
+  ],
+  "externalSourceIds": [
+    "discord",
+    "prepareform",
+    "dragolich-codeberg"
+  ]
+}

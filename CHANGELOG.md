@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- List six Ecosystem projects from the Institute's project proposals: Active
+  Inference Loop Architecture, ROC-GIT-EFE, Holographic Active Inference,
+  Question42, One Operator, One Live Zone (AlphaDynamics) and the Thermodynamic
+  State-Space Model (TSSM). Each page links public materials checked in a browser
+  and states that a listing is not funding, partnership or endorsement. Claude, an
+  AI model, wrote the 11 translations.
 - Show the AEOS resources sentence in Korean. Claude, an AI model, reviewed the
   translation because no Korean speaker was available.
 - List the Active Inference Ontology and the Active Entity Ontology for Science
