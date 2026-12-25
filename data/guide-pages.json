@@ -551,7 +551,7 @@
     {
       "number": 167,
       "title": "GEO-INFER",
-      "description": "Open source geospatial methods for Active Inference, from farms and watersheds to logistics",
+      "description": "Open source Python software for modeling places with Active Inference, from one river to a whole state",
       "section": "Institute & Ecosystem › The Active Inference Institute › Institute Projects",
       "url": "https://guide.activeinference.institute/geo-infer-167"
     },
