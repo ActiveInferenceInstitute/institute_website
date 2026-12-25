@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Add the guide's ten new software pages to its page list and sitemap: ActiveInference.jl,
+  JAX, NumPyro, PyTorch, Stan, DisCoPy, bnlearn, ngc-learn, cpomdp, and THRML. Refresh two
+  descriptions. Document how to confirm a page's number without a browser.
 - Give every public Institute video a page. The video list grows from 694 to 947
   records, and 929 pages play their video. Existing pages keep their addresses; one
   page of a video that was listed twice redirects to the other. Pages of private
