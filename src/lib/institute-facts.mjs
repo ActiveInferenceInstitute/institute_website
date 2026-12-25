@@ -5,6 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const FACTS_FILE = "data/institute-facts.json";
+export const BINDINGS_FILE = "src/content/fact-bindings.json";
+const SOURCES_FILE = "src/content/live-sources.json";
 
 export function readInstituteFacts(root) {
   const payload = JSON.parse(fs.readFileSync(path.join(root, FACTS_FILE), "utf8"));
@@ -18,4 +20,51 @@ export function readInstituteFacts(root) {
     throw new Error(`${FACTS_FILE} has missing, repeated or miscounted facts`);
   }
   return payload;
+}
+
+// The same page can be written in several ways: youtu.be and youtube.com, a
+// Zenodo record and its DOI, with and without https:// or a last slash.
+export function addressKey(address) {
+  const bare = String(address).trim().replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/$/, "");
+  const video = bare.match(/^(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([\w-]{11})/);
+  if (video) return `youtube:${video[1]}`;
+  return bare.replace(/^(?:zenodo\.org\/records?\/|doi\.org\/10\.5281\/zenodo\.)/, "zenodo:");
+}
+
+// Words only, so that a dash and a comma count as the same sentence.
+function words(text) {
+  return ` ${String(text).replace(/[^\p{L}\p{N}$@]+/gu, " ").trim()} `;
+}
+
+// Lists each place where the site and the public facts disagree. The bindings
+// name the fact that an external source or a wording repeats.
+export function factBindingProblems(root) {
+  const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+  const facts = readInstituteFacts(root).facts;
+  const values = new Map(facts.map((fact) => [fact.key, fact.value]));
+  const sources = new Map(JSON.parse(read(SOURCES_FILE)).sources.map((source) => [source.id, source.url]));
+  const bindings = JSON.parse(read(BINDINGS_FILE));
+  const problems = [];
+  for (const [id, key] of Object.entries(bindings.sources)) {
+    if (!sources.has(id)) problems.push(`${id} is bound to ${key} but is not in ${SOURCES_FILE}`);
+    else if (!values.has(key)) problems.push(`${id} is bound to ${key}, which is not a public fact`);
+    else if (addressKey(sources.get(id)) !== addressKey(values.get(key))) {
+      problems.push(`${id} opens ${sources.get(id)}, but ${key} is ${values.get(key)}`);
+    }
+  }
+  const linked = new Map(
+    facts.filter((fact) => ["URL", "Short link"].includes(fact.type)).map((fact) => [addressKey(fact.value), fact.key]),
+  );
+  for (const [id, url] of sources) {
+    const key = linked.get(addressKey(url));
+    if (key && !(id in bindings.sources)) problems.push(`${id} repeats ${key}: add it to ${BINDINGS_FILE}`);
+  }
+  for (const [file, keys] of Object.entries(bindings.wording)) {
+    const text = words(read(file));
+    for (const key of keys) {
+      if (!values.has(key)) problems.push(`${file} is bound to ${key}, which is not a public fact`);
+      else if (!text.includes(words(values.get(key)))) problems.push(`${file} no longer says ${key}: ${values.get(key)}`);
+    }
+  }
+  return problems;
 }

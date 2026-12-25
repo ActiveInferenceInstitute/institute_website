@@ -6,7 +6,7 @@
   "url": "https://activeinference.institute/data/institute-facts.json",
   "license": "CC-BY-4.0",
   "exportedAt": "2026-12-25",
-  "count": 325,
+  "count": 390,
   "facts": [
     {
       "key": "address/mailing/block",
@@ -377,6 +377,294 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "events/symposium/2021/dates",
+      "setting": "Symposium 2021: dates",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "June 21, 2021",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2021/transcript",
+      "setting": "Symposium 2021: transcript",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://doi.org/10.5281/zenodo.5797072",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2021/video_1",
+      "setting": "Symposium 2021: recording, part 1",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=INRaCBikpso",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2021/video_2",
+      "setting": "Symposium 2021: recording, part 2",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=X2GwqUVLlcs",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2021/video_3",
+      "setting": "Symposium 2021: recording, part 3",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=hW9IiOujS1E",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2022/dates",
+      "setting": "Symposium 2022: dates",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "July 31, 2022",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2022/playlist",
+      "setting": "Symposium 2022: playlist",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdqjr0ytFJ-SJRG5riQBfA36",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2022/program",
+      "setting": "Symposium 2022: program (short link)",
+      "category": "Events & programs",
+      "type": "Short link",
+      "value": "2022symposium.activeinference.institute",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2022/theme",
+      "setting": "Symposium 2022: theme",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Robotics",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2022/transcript",
+      "setting": "Symposium 2022: transcript",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://doi.org/10.5281/zenodo.7402485",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2022/video_1",
+      "setting": "Symposium 2022: recording, interval 1",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=zm2d9o5n0PU",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2022/video_2",
+      "setting": "Symposium 2022: recording, interval 2",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=dTVHHenms_Y",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2023/dates",
+      "setting": "Symposium 2023: dates",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "August 22, 2023",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2023/program",
+      "setting": "Symposium 2023: program (short link)",
+      "category": "Events & programs",
+      "type": "Short link",
+      "value": "2023symposium.activeinference.institute",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2023/theme",
+      "setting": "Symposium 2023: theme",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Enacting Ecosystems of Shared Intelligence",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2023/video_1",
+      "setting": "Symposium 2023: recording, part 1",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=rIemcswLfGg",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2023/video_2",
+      "setting": "Symposium 2023: recording, part 2",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=PVeyvHSAwmk",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2024/abstracts",
+      "setting": "Symposium 2024: book of abstracts",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://doi.org/10.5281/zenodo.14106553",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2024/dates",
+      "setting": "Symposium 2024: dates",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "November 13–15, 2024",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2024/playlist",
+      "setting": "Symposium 2024: playlist",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdpENtnBVYd3qpDyVuV9ePfw",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2024/program",
+      "setting": "Symposium 2024: program (short link)",
+      "category": "Events & programs",
+      "type": "Short link",
+      "value": "2024symposium.activeinference.institute",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2024/video_1",
+      "setting": "Symposium 2024: recording, part 1",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=cIBIecj7UZE",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2024/video_2",
+      "setting": "Symposium 2024: recording, part 2",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=nCZZBuk_wmU",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2024/video_3",
+      "setting": "Symposium 2024: recording, part 3",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=PnwqqLE10K8",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2025/abstracts",
+      "setting": "Symposium 2025: book of abstracts",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://doi.org/10.5281/zenodo.17555266",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2025/dates",
+      "setting": "Symposium 2025: dates",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "November 12–14, 2025",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2025/program",
+      "setting": "Symposium 2025: program (short link)",
+      "category": "Events & programs",
+      "type": "Short link",
+      "value": "2025symposium.activeinference.institute",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2025/theme",
+      "setting": "Symposium 2025: theme",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Industry",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2025/video_1",
+      "setting": "Symposium 2025: recording, part 1",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=VTivWre-8Kk",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2025/video_2",
+      "setting": "Symposium 2025: recording, part 2",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=5uTr029Vzkg",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2025/video_3",
+      "setting": "Symposium 2025: recording, part 3",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=v7aSUMX1nfs",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2026/abstracts",
+      "setting": "Symposium 2026: book of abstracts",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://doi.org/10.5281/zenodo.23986504",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2026/dates",
+      "setting": "Symposium 2026: dates",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "November 12–13, 2026",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2026/program",
+      "setting": "Symposium 2026: program (short link)",
+      "category": "Events & programs",
+      "type": "Short link",
+      "value": "2026symposium.activeinference.institute",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2026/video_1",
+      "setting": "Symposium 2026: recording, day 1",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=-v4IaFY9MZI",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "events/symposium/2026/video_2",
+      "setting": "Symposium 2026: recording, day 2",
+      "category": "Events & programs",
+      "type": "URL",
+      "value": "https://www.youtube.com/watch?v=ccze9ay8D0o",
+      "lastVerified": "2026-12-25"
+    },
+    {
       "key": "events/symposium/edition_number",
       "setting": "Symposium: edition number",
       "category": "Events & programs",
@@ -455,6 +743,54 @@
       "type": "Number",
       "value": "2027",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "geo_infer/description",
+      "setting": "GEO-INFER: one-sentence description",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "GEO-INFER is open source Python software that brings Active Inference to maps: it turns places and dates into models that hold beliefs, take in observations, and choose what to do next.",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "geo_infer/doi",
+      "setting": "GEO-INFER: DOI for all versions",
+      "category": "Events & programs",
+      "type": "Identifier",
+      "value": "10.5281/zenodo.23661635",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "geo_infer/doi_release",
+      "setting": "GEO-INFER: DOI of the newest release",
+      "category": "Events & programs",
+      "type": "Identifier",
+      "value": "10.5281/zenodo.25615551",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "geo_infer/license",
+      "setting": "GEO-INFER: license",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "AGPL-3.0-only",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "geo_infer/release_date",
+      "setting": "GEO-INFER: date of the newest release",
+      "category": "Events & programs",
+      "type": "Date",
+      "value": "2026-12-24",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "geo_infer/version",
+      "setting": "GEO-INFER: newest release",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "0.5.1",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "gnn/description",
@@ -641,6 +977,14 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "key": "links/active_blockference",
+      "setting": "Active Blockference (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "active-blockference.activeinference.institute",
+      "lastVerified": "2026-12-25"
+    },
+    {
       "key": "links/activities",
       "setting": "Activities (short link)",
       "category": "Links & channels",
@@ -657,6 +1001,14 @@
       "lastVerified": "2026-12-24"
     },
     {
+      "key": "links/affordances",
+      "setting": "Affordances (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "affordances.activeinference.institute",
+      "lastVerified": "2026-12-25"
+    },
+    {
       "key": "links/agent_guide_public",
       "setting": "Institute Agent Guide (public)",
       "category": "Links & channels",
@@ -671,6 +1023,14 @@
       "type": "URL",
       "value": "https://coda.io/form/AI-C-Active-Inference-Alignment-Coalition_d5TAINqUY54",
       "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/aicacp",
+      "setting": "AICACP (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "aicacp.activeinference.institute",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/battleship_game",
@@ -751,6 +1111,22 @@
       "type": "URL",
       "value": "https://calendar.google.com/calendar/u/0?cid=Y184ODY0MzdkYTAzZDU1MWRkY2IxOTNjOTYyMjhlYTY3ODI4Y2NhYTA5M2RhNTE4OGNiZjBhNmJkY2QzZWM3ODNhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20",
       "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "links/calendar_embed",
+      "setting": "Public events calendar (to embed)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://calendar.google.com/calendar/embed?src=c_886437da03d551ddcb193c96228ea67828ccaa093da5188cbf0a6bdcd3ec783a%40group.calendar.google.com&ctz=UTC",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/calendar_ics",
+      "setting": "Public events calendar (iCal feed)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://calendar.google.com/calendar/ical/c_886437da03d551ddcb193c96228ea67828ccaa093da5188cbf0a6bdcd3ec783a%40group.calendar.google.com/public/basic.ics",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/chat",
@@ -865,6 +1241,14 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "links/eduactive",
+      "setting": "EduActive (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "eduactive.activeinference.institute",
+      "lastVerified": "2026-12-25"
+    },
+    {
       "key": "links/facebook",
       "setting": "Facebook",
       "category": "Links & channels",
@@ -902,7 +1286,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://github.com/ActiveInferenceInstitute/GEO_INFER",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/get_involved",
@@ -1031,6 +1415,14 @@
       "type": "URL",
       "value": "https://github.com/ActiveInferenceInstitute/Journal-Utilities",
       "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/knowledge_engineering",
+      "setting": "Knowledge Engineering (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "knowledge-engineering.activeinference.institute",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/knowledge_engineering_repo",
@@ -1201,6 +1593,14 @@
       "lastVerified": "2026-12-24"
     },
     {
+      "key": "links/playlist_geo_infer",
+      "setting": "Playlist: GEO-INFER",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLW-K7Xm_BZk0",
+      "lastVerified": "2026-12-25"
+    },
+    {
       "key": "links/playlist_gueststream",
       "setting": "Playlist: GuestStream",
       "category": "Links & channels",
@@ -1247,6 +1647,78 @@
       "type": "URL",
       "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdrw4Mc-k4KCWSRc0an1Hjy2",
       "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_1",
+      "setting": "Playlist: Textbook Group, cohort 1",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdq74rPEYLx4VwYCI_QiXbEd",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_2",
+      "setting": "Playlist: Textbook Group, cohort 2",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdrnPDKke26QaATAKc-L19xA",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_3",
+      "setting": "Playlist: Textbook Group, cohort 3",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdob1pSM1q9yzDboE3uvQqq-",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_4",
+      "setting": "Playlist: Textbook Group, cohort 4",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdpm1wcq9DOGSdKDDvnEt_xG",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_5",
+      "setting": "Playlist: Textbook Group, cohort 5",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdqflC8oVfAqw6frUrmaDS0Y",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_6",
+      "setting": "Playlist: Textbook Group, cohort 6",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdoD8jZkdbZQgLyerXCbGsA_",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_7",
+      "setting": "Playlist: Textbook Group, cohort 7",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdpx8_PMXvrxOuUlRnm7QX3c",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_8",
+      "setting": "Playlist: Textbook Group, cohort 8",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdpOulDCiHFBqxoQ9SBETCWf",
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "links/playlist_textbook_cohort_9",
+      "setting": "Playlist: Textbook Group, cohort 9",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdp-zsO0PPl9CQTVM9PVSZSo",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/podcast",
@@ -1319,6 +1791,14 @@
       "type": "URL",
       "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdo8Qyqv2osSRw5yasvIxc-Y",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/rxinfer",
+      "setting": "RxInfer.jl Learning Group (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "rxinfer.activeinference.institute",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/rxinfer_repo",
@@ -1529,12 +2009,28 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "key": "links/textbook_parr_open_access",
+      "setting": "Active Inference (2022 book, free to read)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://direct.mit.edu/books/oa-monograph/5299/Active-InferenceThe-Free-Energy-Principle-in-Mind",
+      "lastVerified": "2026-12-25"
+    },
+    {
       "key": "links/textbook_register",
       "setting": "Textbook group registration",
       "category": "Links & channels",
       "type": "Short link",
       "value": "textbookregister.activeinference.institute",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/tnb",
+      "setting": "Theoretical Neurobiology Group (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "tnb.activeinference.institute",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/video",
@@ -1567,6 +2063,14 @@
       "type": "Short link",
       "value": "volunteer-form.activeinference.institute",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wave_hypothesis",
+      "setting": "Wave Hypothesis (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "wave-hypothesis.activeinference.institute",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/website",
@@ -1615,6 +2119,14 @@
       "type": "Short link",
       "value": "welcome.activeinference.institute",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/wg_background",
+      "setting": "Working groups: background paper (short link)",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "workinggroupsbackground.activeinference.institute",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/wg_charter",
@@ -1815,6 +2327,14 @@
       "type": "URL",
       "value": "https://x.com/InferenceActive",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/year_2025",
+      "setting": "2025 at the Institute",
+      "category": "Links & channels",
+      "type": "Short link",
+      "value": "2025.activeinference.institute",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/year_2026",

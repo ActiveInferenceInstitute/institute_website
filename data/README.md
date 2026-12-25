@@ -20,7 +20,9 @@ Four committed inputs consumed by the build.
   and commit the regenerated HTML together with the data edit.
 - Do not edit `institute-facts.json` by hand. Capture the settings marked Public, review
   the capture, then run `python3 scripts/sync_institute_facts.py --input capture.json`
-  and rebuild. `--check` validates the committed file.
+  and rebuild. `--check` validates the committed file. If a changed fact is also typed on
+  the site, `scripts/test_institute_facts.mjs` names the place. The list of those places is
+  [`../src/content/fact-bindings.json`](../src/content/fact-bindings.json).
 - Do not edit `guide-pages.json` by hand. Capture the guide's visible pages when a page is
   added, renamed, or hidden, then run `python3 scripts/sync_guide_pages.py --input capture.json`
   and rebuild. `--check` validates the committed file.

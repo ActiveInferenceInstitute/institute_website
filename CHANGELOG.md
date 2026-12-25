@@ -5,6 +5,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Compare the site with the public facts. [`src/content/fact-bindings.json`](src/content/fact-bindings.json)
+  names the fact behind 121 links and 19 wordings, and the checks fail when the two differ.
+  Refresh the facts file from 325 to 390 facts: the archive of all six Symposia, the
+  cohort playlists of the Textbook Group, the calendar feeds, and facts on GEO-INFER.
+- Link version 3.4.1 of the 2026 Presenter Program, which corrects one abstract at the
+  presenter's request. Add the books of abstracts of 2024 and 2025 and the third
+  recording of 2021 to the Symposium page.
 - Make the refresh of the video list repeatable. A script copies the YouTube dates and
   thumbnails from the Institute's resource catalog and refuses a partial read. Another
   keeps new video titles in English. A transcript run keeps the excerpts that pages
@@ -61,12 +68,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Show the approved description of the Applied Active Inference Symposium, on its page
   and in the project list: one project that has put on the Symposium every year since
   2021. Link its public repository. Claude, an AI model, wrote the 11 translations.
-- Publish the Institute's 325 public facts as one file,
+- Publish the Institute's 390 public facts as one file,
   [`data/institute-facts.json`](data/institute-facts.json), and link it from `llms.txt`.
   It includes the legal name, EIN, mailing address, officers, and official links, each
   with the date it was last checked. Approved by the President on 24 December 2026.
-  The last 59 are facts that the public guide states, such as the working group rules,
-  the terms editions, the addresses of project workspaces, and the version, DOIs, and
+  Many are facts that the public guide states, such as the working group rules, the
+  terms editions, the addresses of project workspaces, and the version, DOIs, and
   licenses of Generalized Notation Notation.
 - Add field pages for Quantum Information and Artificial Intelligence, and extend the
   Neuroscience, Ecology, and Robotics pages with reviews of specific experiments. The
