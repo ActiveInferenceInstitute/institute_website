@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Give every public Institute video a page. The video list grows from 694 to 947
+  records, and 929 pages play their video. Existing pages keep their addresses; one
+  page of a video that was listed twice redirects to the other. Pages of private
+  videos stay, without a player. Fourteen older pages now link to the right recording.
+  New titles are held in English until a speaker reviews a translation, and speaker
+  labels such as `SPEAKER_00:` no longer appear in new transcript excerpts.
 - Help search engines and AI assistants find the pages of the public Institute guide. Its
   host serves no sitemap, and its pages need JavaScript. Publish `sitemap-guide.xml` and
   the page list [`data/guide-pages.json`](data/guide-pages.json), announce them in

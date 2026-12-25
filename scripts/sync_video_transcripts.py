@@ -153,6 +153,7 @@ def excerpt_from_transcript(text: str, max_chars: int = MAX_EXCERPT_CHARS) -> st
         for line in text.splitlines()
         if line.strip() and not line.startswith("## ")
     )
+    content = re.sub(r"\bSPEAKER_\d+:\s*", "", content)
     if len(content) > max_chars:
         content = content[:max_chars].rsplit(" ", 1)[0] + "…"
     return sanitize_public_text(content)
