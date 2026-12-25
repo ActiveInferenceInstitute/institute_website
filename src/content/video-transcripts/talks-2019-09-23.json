@@ -1,0 +1,24 @@
+{
+  "id": "talks-2019-09-23",
+  "title": "Karl Friston \"Active inference and deep temporal models\" 23.09.19",
+  "series": "Talks",
+  "number": "2019-09-23",
+  "date": "2019-09-23",
+  "youtubeUrl": "https://youtu.be/QmVuId8SY8k",
+  "youtubeId": "QmVuId8SY8k",
+  "guests": [],
+  "types": [],
+  "keywords": [],
+  "ontologyTerms": [
+    "term-active-inference",
+    "term-factor-graph",
+    "term-mean-field-approximation"
+  ],
+  "summary": "",
+  "hasTimestamps": true,
+  "hasTranscript": true,
+  "transcriptExcerpt": "Please share with us today with our Please share with us today with our Kremlin and its museums. And I've never seen so many beautiful things in my life in one day before. So, to thank you, I'm going to show you my most beautiful formula, the mathematical equations. And we're going to spend the next two hours deconstructing them. I'm joking. I have been told that not everybody here is a mathematician. So, I will be showing you my favourite equations, but I'm using them as pictures to remind me what to say, and just to rehearse the formal structure of the arguments. This lecture is really an invitation for us to think about what the brain is doing. And I'm going to take the perspective that the brain is optimising something. The question is, what is it optimising? So, I'm going to ask you to stand back from psychology, or machine learning, or education, or artificial intelligence, and just ask a simple question. What is it that we want to achieve? What quantity do we want to optimise? And I'm going to offer an answer, which is indeed borrowed from statistical physics, a very interesting free energy, but it has a very different meaning and interpretation for us. And so what I want to do is to walk through the interpretations and the meanings of that from the psychological, cognitive, and sentiment perspective. Further to that, if we understand the mathematical principles of higher brain function, or indeed just perception and action, then it should be possible to shine a new light on message passing in the brain, on the aeronautonomics, on the anatomy of the brain, the functional anatomy or the computational anatomy. So much of my lecture will be trying to rehearse the general idea in some abstract terms, but illustrating how far one can take the formal principles in understanding the empirical brain responses that a lot of us measure. Say for example, the e-engine, electric magnetic brain responses, or indeed just our choices and our decisions on our behaviour. So if the agenda is ambitious, I'm going to address a very deep and big question, what do our brains do, and provide a potential answer, but use the answer to illustrate to you how far one can get in simulating or understanding quite high level of sophisticated behaviour. I want to eventually end with an example of reading and language understanding and its brain response correlates. So that's where we're going to try and go. If I take too long, you're going to stop me, and then we'll have a conversation, which is usually the best part of these lectures, because of the questions that that's is. So I'm not going to talk for more than an hour, thankfully, and then I look forward to having a conversation about some of these lectures. Now, have you all read this? I will be asking questions. This is what I'm going to be talking about. I'm going to introduce the question at hand, and then provide this answer in terms of something called active inference, closely related to things like active learning, machine learning, or active vision in visual world sciences. This is putting perception in an inactive context that we are actively perceiving, and we are in charge of the way that we palpate or sample the world, in order to optimize our perceptual synthesis. I'm going to show that mathematically that's just the same as gathering evidence for one's own existence. And I'll explain that connection in about five or six slides. All of this self-evidencing, this active perception, this active inference, rests upon predicting worlds actively, having a model of how the world works, and how the world supplies our sensory organs with sensations and stipulation and observable outcomes. And that's known as a generative model, a model that generates sensory consequences from the causes out there which we want to understand. So I'm going to spend some time illustrating the kinds of generative models that we use to simulate behaviors, either in animal studies or economic gains, and the…",
+  "transcriptSource": "https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/main/data/video/activeinferenceinstitute/Other/Karl_Friston_Active_inference_and_deep_temporal_models_23/transcript.txt",
+  "paperTitle": "",
+  "githubUrl": "https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/tree/main/data/video/activeinferenceinstitute/Other/Karl_Friston_Active_inference_and_deep_temporal_models_23"
+}

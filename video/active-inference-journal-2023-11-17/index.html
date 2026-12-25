@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Introduction to recording &amp; livestreaming with OBS (Active Inference Journal 2023-11-17) | Active Inference Institute</title>
+  <meta name="description" content="Introduction to recording &amp; livestreaming with OBS — Active Inference Journal 2023-11-17 session, recorded Nov 17, 2023.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/video/active-inference-journal-2023-11-17/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Introduction to recording &amp; livestreaming with OBS (Active Inference Journal 2023-11-17) | Active Inference Institute">
+  <meta property="og:description" content="Introduction to recording &amp; livestreaming with OBS — Active Inference Journal 2023-11-17 session, recorded Nov 17, 2023.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/video/active-inference-journal-2023-11-17/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Introduction to recording &amp; livestreaming with OBS">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Introduction to recording &amp; livestreaming with OBS (Active Inference Journal 2023-11-17) | Active Inference Institute">
+  <meta name="twitter:description" content="Introduction to recording &amp; livestreaming with OBS — Active Inference Journal 2023-11-17 session, recorded Nov 17, 2023.">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Introduction to recording &amp; livestreaming with OBS">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/video/active-inference-journal-2023-11-17/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Videos and Podcasts","item":"https://activeinference.institute/video/"},{"@type":"ListItem","position":3,"name":"Introduction to recording & livestreaming with OBS","item":"https://activeinference.institute/video/active-inference-journal-2023-11-17/"}]},{"@type":"VideoObject","name":"Introduction to recording & livestreaming with OBS","description":"Introduction to recording & livestreaming with OBS — Active Inference Journal 2023-11-17 session, recorded Nov 17, 2023.","url":"https://activeinference.institute/video/active-inference-journal-2023-11-17/","embedUrl":"https://www.youtube-nocookie.com/embed/wNCZmPM0V44","sameAs":"https://youtu.be/wNCZmPM0V44","uploadDate":"2023-11-17","thumbnailUrl":"https://i.ytimg.com/vi/wNCZmPM0V44/hqdefault.jpg"},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="./" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/video/active-inference-journal-2023-11-17/">Español</a><a hreflang="fr" lang="fr" href="../../fr/video/active-inference-journal-2023-11-17/">Français</a><a hreflang="de" lang="de" href="../../de/video/active-inference-journal-2023-11-17/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/video/active-inference-journal-2023-11-17/">Português</a><a hreflang="it" lang="it" href="../../it/video/active-inference-journal-2023-11-17/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/video/active-inference-journal-2023-11-17/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/video/active-inference-journal-2023-11-17/">中文</a><a hreflang="ja" lang="ja" href="../../ja/video/active-inference-journal-2023-11-17/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/video/active-inference-journal-2023-11-17/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/video/active-inference-journal-2023-11-17/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/video/active-inference-journal-2023-11-17/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <section class="page-hero compact watch">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../">Videos and Podcasts</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Introduction to recording &amp; livestreaming with OBS</span>
+    </nav>
+    <p class="eyebrow">Active Inference Journal 2023-11-17</p>
+    <h1>Introduction to recording &amp; livestreaming with OBS</h1>
+    <p>Nov 17, 2023</p>
+    <iframe class="video-player" src="https://www.youtube-nocookie.com/embed/wNCZmPM0V44" title="Video player: Introduction to recording &amp; livestreaming with OBS" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+    <p class="video-note">This player loads from YouTube.</p>
+    <a class="button primary" href="https://youtu.be/wNCZmPM0V44" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube ↗</a>
+  </section>
+
+  <section class="content-band muted">
+    <div class="resource-grid compact-grid">
+      <article class="info-card">
+        <h2>Session details</h2>
+        <p><strong>Date:</strong> Nov 17, 2023</p>
+        <p><strong>Series:</strong> Active Inference Journal 2023-11-17</p>
+
+
+      </article>
+      <article class="info-card">
+        <h2>Watch and follow up</h2>
+        <p><a href="https://youtu.be/wNCZmPM0V44" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube ↗</a></p>
+        <p><a href="https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/tree/main/data/video/activeinferenceinstitute/Other/Introduction_to_recording_and_livestreaming_with_OBS" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></p>
+        <p><a href="../">← Back to video library</a></p>
+      </article>
+    </div>
+
+  </section>
+
+
+  <section class="content-band" id="transcript">
+    <div class="section-heading">
+    <p class="eyebrow">Transcript</p>
+    <h2>AI-generated transcript excerpt</h2>
+    <p>The full transcript is available on GitHub. This excerpt is generated by automated speech recognition and may contain errors.</p>
+  </div>
+    <div class="transcript-block">
+      <p>the approach of this video is to provide the minimum information needed to start experimenting with recording and live streaming with OBS and then go a little bit further from there this is a screen capture of OBS 30.0 being recorded with OBS 29.1 from a second monitor download this free open source software OBS from OBS pro.com there are going to be three sections to this video the first is the recording live streaming equation which is going to introduce the fundamental equation the second section is going to be step by- step getting ready to go live in OBS recording or live streaming and then the third section is going to be live streaming lessons and checklists so first the recording live streaming equation video equals Audio Plus visual visual in OBS is what you see is what you get what is inside of the black rectangle will be included in the recording or in the live stream what is not in the Black Box will not be included that's the visual Rule and the audio rule is capture and balance the correct audio sources which we'll look at in the second section so let's go to the second section getting ready to go live in OBS so a few things about the interface of OBS first it's very flexible and customizable and there's different themes we'll look in the end at the settings about adjusting themes but your version of OBS may or may not have the same theme and may or may not have the same starting layout as mine here however different sections are able to be moved and dragged around so it's very flexible and you can find out what works for you one of the most important things are the scenes and the sources so the scenes are like the different zones or moods that you want to be in and I put scenes and sources in the same window because once I'm in a given scene I'm only interested in looking at the sources and the sources are broadly audio and visual contributions to the video so the approach that we're going to take in this step by step is start with a fully working setup and then do a few actions that are important and see how to reconstruct those actions also from a blank slate but here in the context of a working setup and on the controls side we'll look at the settings last as well and the studio mode penultimate streaming and recording do what you think recording saves it locally only streaming sends it remotely only and you can hit both buttons at the same time so first let's balance the audio in the audio mixer section there are two audios here condenser microphone and desktop audio so I'm speaking locally on a physical condenser microphone phone so it is spiking and then here I'm going to bring in another audio Source that's going to play locally so this is connected to desktop audio which means all outputs from desktop audio right click add and then audio capture depending on the options audio input or output capture audio input capture is more like a microphone audio output capture is more like a local source so let's balance the audio between the condenser and the desk top the general principle is to going to be first to have them balanced but second to have them near their full dynamic range rightclick Advanced Audio properties and I'm just going to resize this and move this window slightly if it's quieter than peaking that could be fine but it might be too quiet and you might miss out dynamic range and if it's too loud then it's going to be too loud so first I'm going to set the condenser microphone phone and I'm changing the percentage volume just speaking in a normal way until it's peing red 4 149% in this setting and then just pulling back a little bit 383 per. now desktop audio but it still peaked a little bit because I moved position so I'm just going to pull it back more uh this composite no this gold observation node with a goal prior so what this says is um do GV based optimization around this note this just because it was playing out loud at my computer it also spiked the condenser which it wouldn't do if…</p>
+    </div>
+    <p class="section-link"><a href="https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/main/data/video/activeinferenceinstitute/Other/Introduction_to_recording_and_livestreaming_with_OBS/transcript.txt" target="_blank" rel="noopener noreferrer">View full transcript on GitHub ↗</a></p>
+  </section>
+
+  <section class="content-band" id="related">
+    <div class="section-heading">
+    <p class="eyebrow">Continue</p>
+    <h2>More from the video library</h2>
+    <p>Browse the complete library or find more sessions in this series.</p>
+  </div>
+    <div class="link-chips">
+      <a href="../"><span>All videos</span></a>
+      <a href="../../activities/"><span>Activities</span></a>
+      <a href="../../learning/"><span>Learning</span></a>
+    </div>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 63518668f459</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+</body>
+</html>

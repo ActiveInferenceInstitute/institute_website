@@ -346,12 +346,12 @@
     {
       "name": "videos.json",
       "output_path": "src/content/instituteos/videos.json",
-      "record_count": 694,
-      "sha256": "91ddc8b5d40b10a7a9971779f7d25d7e1903af0b767661f6e05945be0edd2c10",
+      "record_count": 947,
+      "sha256": "d808988f5aeacc47ebd08929a699e94162e3af399ee17332d551b6725733cdba",
       "target": "content"
     }
   ],
   "gate_version": "1.0.0",
-  "generated_at": "2026-12-24T23:24:24.473165+00:00",
-  "source_fingerprint": "cd4778cfa691"
+  "generated_at": "2026-12-25T04:21:48.269789+00:00",
+  "source_fingerprint": "63518668f459"
 }

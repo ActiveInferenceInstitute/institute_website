@@ -73,6 +73,10 @@ class TranscriptProjectionTest(unittest.TestCase):
             self.assertNotIn(field, plain)
             self.assertFalse(sync.validate_record({**plain, field: None}, self.video))
 
+    def test_excerpt_leaves_out_machine_speaker_labels(self):
+        text = "## video id\nSPEAKER_00: Hello.\nSPEAKER_01: Speaker 2 agrees."
+        self.assertEqual(sync.excerpt_from_transcript(text), "Hello. Speaker 2 agrees.")
+
     def test_check_reports_explicit_source_drift_without_rewriting(self):
         self.set_index(ROW)
         self.set_transcript("## video id\nA source-backed example.")
