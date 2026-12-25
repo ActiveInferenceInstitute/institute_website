@@ -6,7 +6,7 @@
   "url": "https://activeinference.institute/data/institute-facts.json",
   "license": "CC-BY-4.0",
   "exportedAt": "2026-12-24",
-  "count": 266,
+  "count": 310,
   "facts": [
     {
       "key": "address/mailing/block",
@@ -257,6 +257,30 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "brand/handle/bluesky",
+      "setting": "Handle on Bluesky",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "@activeinference.bsky.social",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "brand/handle/x",
+      "setting": "Handle on X",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "@InferenceActive",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "brand/handle/youtube",
+      "setting": "Handle on YouTube",
+      "category": "Brand & style",
+      "type": "Text",
+      "value": "@ActiveInference",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "brand/link_style",
       "setting": "Link style in communications",
       "category": "Brand & style",
@@ -433,12 +457,44 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "governance/board_meeting_frequency",
+      "setting": "How often the Board meets",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "quarterly",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "governance/code_of_conduct_adopted",
+      "setting": "Code of Conduct: date adopted",
+      "category": "Officers & governance",
+      "type": "Date",
+      "value": "2025-11-20",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "governance/director_election_rule",
+      "setting": "How Directors are elected",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "Directors are elected by a majority vote of the Members.",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "governance/members",
       "setting": "Institute Members",
       "category": "Officers & governance",
       "type": "List",
       "value": "Virginia Bleu Knight; Daniel Ari Friedman; Karl John Friston",
       "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "governance/officers_on_board_rule",
+      "setting": "Officers on the Board",
+      "category": "Officers & governance",
+      "type": "Text",
+      "value": "From 2027, the Officers serve as ex officio, non-voting Directors.",
+      "lastVerified": "2026-12-24"
     },
     {
       "key": "infra/donations",
@@ -470,6 +526,30 @@
       "category": "Infrastructure",
       "type": "Text",
       "value": "CC BY-NC-SA 4.0",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "infra/license/materials_name",
+      "setting": "Default license for Institute materials: full name",
+      "category": "Infrastructure",
+      "type": "Text",
+      "value": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "infra/license/recordings",
+      "setting": "License of the YouTube recordings",
+      "category": "Infrastructure",
+      "type": "Text",
+      "value": "CC BY",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "infra/license/wg_outputs",
+      "setting": "License of working group outputs",
+      "category": "Infrastructure",
+      "type": "Text",
+      "value": "CC BY 4.0",
       "lastVerified": "2026-12-24"
     },
     {
@@ -505,6 +585,22 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "links/aeos_repo",
+      "setting": "Repository: Active Entity Ontology for Science",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/AEOS",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/agent_guide_public",
+      "setting": "Institute Agent Guide (public)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dVMY2tkNck4",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "links/ai2c_form",
       "setting": "AI Alignment Coalition: join form",
       "category": "Links & channels",
@@ -526,6 +622,14 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://github.com/ActiveInferenceInstitute/active_inference_battleship",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/biofirm_repo",
+      "setting": "Repository: Biofirm",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Biofirm",
       "lastVerified": "2026-12-24"
     },
     {
@@ -753,11 +857,27 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "links/gnn_replication_repo",
+      "setting": "Repository: GNN models of replication design",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/gnn-domain-replication-design",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "links/gnn_repo",
       "setting": "Repository: Generalized Notation Notation",
       "category": "Links & channels",
       "type": "URL",
       "value": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/gnn_transit_repo",
+      "setting": "Repository: GNN models of transit",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/gnn-domain-transit",
       "lastVerified": "2026-12-24"
     },
     {
@@ -951,6 +1071,14 @@
       "type": "Short link",
       "value": "ontology.activeinference.institute",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/ontology_definitions",
+      "setting": "Active Inference Ontology: definitions for readers",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_d8dI_NCEcb3",
+      "lastVerified": "2026-12-24"
     },
     {
       "key": "links/ontology_repo",
@@ -1529,6 +1657,78 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "links/workspace_aeos",
+      "setting": "Workspace: Active Entity Ontology for Science",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dJ8N7zZ70JB",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/workspace_blockference",
+      "setting": "Workspace: Active Blockference",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dIvNESFmyj6",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/workspace_journal",
+      "setting": "Workspace: Active Inference Journal",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dwYsKMwppRN",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/workspace_literature",
+      "setting": "Workspace: literature analysis (Knowledge Engineering)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dqNOxMaId-M",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/workspace_ontology",
+      "setting": "Workspace: Active Inference Ontology",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_djD38E5fJk_",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/workspace_robotics",
+      "setting": "Workspace: Robotics & Embodied",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dl3nNmei2EF",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/workspace_rxinfer",
+      "setting": "Workspace: RxInfer.jl Learning Group",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_ddtS-XZ4BJb",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/workspace_textbook_fundamentals",
+      "setting": "Workspace: Textbook Group, Fundamentals of Active Inference",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_dZHp_UGhVZE",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/workspace_textbook_parr",
+      "setting": "Workspace: Textbook Group, Active Inference (2022)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://docs.superhuman.com/d/_d4CkUI-iA_K",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "links/x",
       "setting": "X (Twitter) account",
       "category": "Links & channels",
@@ -1625,12 +1825,28 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "org/active_inference_definition",
+      "setting": "Definition of Active Inference (one sentence)",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "Active Inference is a framework for modeling how an agent makes sense of its surroundings and chooses what to do.",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "org/ca_qualified_date",
       "setting": "California qualification date",
       "category": "Identity & legal",
       "type": "Date",
       "value": "2023-09-28",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "org/description_short",
+      "setting": "Description of the Institute (one sentence)",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "The Active Inference Institute is a participatory Open Science institute dedicated to improving the accessibility, rigor, and applicability of the Active Inference framework.",
+      "lastVerified": "2026-12-24"
     },
     {
       "key": "org/ein",
@@ -1761,6 +1977,30 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "org/time_zone",
+      "setting": "Time zone of the public calendar",
+      "category": "Address & contact",
+      "type": "Text",
+      "value": "US Pacific time",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "org/units",
+      "setting": "Organizational units",
+      "category": "Identity & legal",
+      "type": "List",
+      "value": "Administrative; EduActive (Education); ReInference (Research)",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "org/welcome_statement",
+      "setting": "Welcome sentence",
+      "category": "Identity & legal",
+      "type": "Text",
+      "value": "All backgrounds, experience levels, and time zones are welcome.",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "people/fellows",
       "setting": "People: Fellows",
       "category": "People counts",
@@ -1777,6 +2017,14 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "key": "programs/courses_access",
+      "setting": "Recorded courses: cost and language",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Free to watch, in English.",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "programs/fellows_abstract_max_words",
       "setting": "Research Fellow abstract limit (words)",
       "category": "Events & programs",
@@ -1791,6 +2039,22 @@
       "type": "Text",
       "value": "Research Fellow, Active Inference Institute",
       "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/fellows_application_window",
+      "setting": "Research Fellow applications: when they are open",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "always open and considered on a rolling basis",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/fellows_compensation",
+      "setting": "Research Fellow position: pay and status",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "an unpaid, non-employee position",
+      "lastVerified": "2026-12-24"
     },
     {
       "key": "programs/fellows_email_subject",
@@ -1841,6 +2105,14 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "key": "programs/fellows_terms_edition",
+      "setting": "Research Fellows Terms: edition",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "version 1, April 2024",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "programs/guide_latest_edition",
       "setting": "Public guide: name of latest edition",
       "category": "Events & programs",
@@ -1854,6 +2126,14 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "two weeks",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/intern_duration",
+      "setting": "Internship: usual length",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "several months to years",
       "lastVerified": "2026-12-24"
     },
     {
@@ -1921,11 +2201,51 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "key": "programs/partners_terms_edition",
+      "setting": "Partnership Terms: edition",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "version 1, April 2024",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_active_member_rule",
+      "setting": "Working groups: who counts as an active member",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "An active member has attended at least one meeting and contributed to at least one deliverable activity in the preceding six months.",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "programs/wg_adoption_date",
       "setting": "Working groups: provisional adoption date",
       "category": "Events & programs",
       "type": "Date",
       "value": "2026-11-13",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_charter_version",
+      "setting": "Working Group Charter: current version",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "version 1.0.2, revised 19 December 2026",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_continuation_floor",
+      "setting": "Working groups: active members needed to continue",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "3",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_email_subject",
+      "setting": "Working groups: email subject tag",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "[WORKING GROUPS]",
       "lastVerified": "2026-12-24"
     },
     {
@@ -1945,6 +2265,30 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "key": "programs/wg_participation_terms",
+      "setting": "Working groups: cost and who can join",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Joining is free and open to people outside the Institute.",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_pilot_months",
+      "setting": "Working groups: pilot evaluation due within (months)",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "12",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_ratification_days",
+      "setting": "Working groups: length of the ratification period (days)",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "90",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "programs/wg_ratification_deadline",
       "setting": "Working groups: ratification deadline",
       "category": "Events & programs",
@@ -1958,6 +2302,14 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "a two-thirds majority of the combined active membership of all constituted groups",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "programs/wg_sunset_years",
+      "setting": "Working groups: sunset review every (years)",
+      "category": "Events & programs",
+      "type": "Number",
+      "value": "5",
       "lastVerified": "2026-12-24"
     },
     {
