@@ -39,8 +39,8 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-25T21:57:35.263063+00:00",
-  "command_source_sha256": "cc584b92576b23efcb4f32d2fbe7b2bc0a648c2f64b583fdff7a0b34b29063bc",
+  "refreshed_at": "2026-12-25T23:08:17.266574+00:00",
+  "command_source_sha256": "dc3f1d5d05eba0010473b382317aba6d8e57e7691f1915ab08c524ee943b7043",
   "after": {
     "lint": {
       "seconds": 0.276,
