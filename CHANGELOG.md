@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Help search engines and AI assistants find the pages of the public Institute guide. Its
+  host serves no sitemap, and its pages need JavaScript. Publish `sitemap-guide.xml` and
+  the page list [`data/guide-pages.json`](data/guide-pages.json), announce them in
+  `robots.txt` and `llms.txt`, and link each field page to the guide's page on the same
+  field or to its list of fields. Refresh five guide addresses in the public facts file.
+  Claude, an AI model, wrote the 22 translations of the two labels.
 - Play each public video on its own page, in YouTube's privacy-enhanced player, and
   describe it to search engines with its YouTube date and thumbnail. The player is the
   site's only embedded third party. The security policy opens to it on those pages

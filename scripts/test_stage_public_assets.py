@@ -49,7 +49,7 @@ class StageTests(unittest.TestCase):
         self.root.mkdir()
         for folder in ["src", "assets", "data", ".well-known", "scripts", "docs", "simulations"]:
             (self.root / folder).mkdir()
-        for name in ["package.json", "src/page.mjs", "index.html", "robots.txt", "sitemap.xml", "feed.xml", "feed.json", "manifest.webmanifest", ".nojekyll", "CNAME", ".well-known/security.txt", "llms.txt", "data/redirects.json", "data/institute-facts.json"]:
+        for name in ["package.json", "src/page.mjs", "index.html", "robots.txt", "sitemap.xml", "sitemap-guide.xml", "feed.xml", "feed.json", "manifest.webmanifest", ".nojekyll", "CNAME", ".well-known/security.txt", "llms.txt", "data/redirects.json", "data/institute-facts.json", "data/guide-pages.json"]:
             (self.root / name).write_text("{}")
         (self.root / "data/public-html-files.json").write_text('["index.html"]')
         (self.root / "docs/private-audit.html").write_text("must not ship")
