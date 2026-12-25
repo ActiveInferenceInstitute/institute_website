@@ -25,6 +25,7 @@ import { searchPage } from "./pages/search.mjs";
 import { simulationsPage } from "./pages/simulations.mjs";
 import { buildRedirects } from "./redirects.mjs";
 import { websiteSourceFingerprint } from "./build-identity.mjs";
+import { GUIDE_SITEMAP_FILE, buildGuideSitemap } from "./lib/guide-pages.mjs";
 import { calendarPage } from "./pages/calendar.mjs";
 import { sitemapPage } from "./pages/sitemap.mjs";
 import { newsletterIssuePages, newsletterPage, newsletterIssueOutputPath } from "./pages/newsletter.mjs";
@@ -111,8 +112,10 @@ function build() {
   );
   writeFile(
     "robots.txt",
-    `User-agent: *\nAllow: /\nSitemap: ${absoluteUrl("sitemap.xml")}\n`,
+    `User-agent: *\nAllow: /\nSitemap: ${absoluteUrl("sitemap.xml")}\nSitemap: ${absoluteUrl(GUIDE_SITEMAP_FILE)}\n`,
   );
+  // The public guide's pages, on a separate host that serves no sitemap.
+  writeFile(GUIDE_SITEMAP_FILE, buildGuideSitemap(root));
   // Sitemap + version urls: one clean directory URL per routed page (404 excluded).
   // absoluteUrl collapses <dir>/index.html to /<dir>/ (and root to /).
   const urls = [

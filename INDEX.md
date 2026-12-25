@@ -11,7 +11,7 @@ Static, zero-runtime-dependency site for the Active Inference Institute. `node s
 | `src/` | SOURCE | yes | Build engine + content. `build.mjs`, `data.mjs`, `feeds.mjs`, `render/`, `pages/`, `lib/`, `i18n/`, `content/`. See [src/AGENTS.md](src/AGENTS.md) |
 | `scripts/` | SOURCE | yes | Build/gate/sync scripts (`check_*.py`, `sync_instituteos_public_data.py`, `i18n_translate.mjs`). See [scripts/AGENTS.md](scripts/AGENTS.md) |
 | `assets/` | SOURCE | yes | CSS / JS / images (`css/styles.css`, `css/graphs.css`, `js/site.js`). See [assets/AGENTS.md](assets/AGENTS.md) |
-| `data/` | CONFIG | yes | Build provenance (`export-manifest.json`) + `projects.json` feed + `institute-facts.json` (public facts). See [data/README.md](data/README.md) |
+| `data/` | CONFIG | yes | Build provenance (`export-manifest.json`) + `projects.json` feed + `institute-facts.json` (public facts) + `guide-pages.json` (page list of the public guide). See [data/README.md](data/README.md) |
 | `docs/` | DOCS | yes | Conceptual guides — **start at [docs/README.md](docs/README.md)**; flat inventory in [documentation-index.md](docs/documentation-index.md) |
 | `.agents/` | TOOLING | yes | `skills/institute-website/` skill + Workflows |
 | `.github/` | CONFIG | yes | CI (builds, runs `npm run check`, asserts committed HTML parity) |
