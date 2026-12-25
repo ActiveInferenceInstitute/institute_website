@@ -40,6 +40,7 @@ reachable public links should be promoted. Redirect targets are resolved live by
 | [`social.json`](social.json) | Ordered social channels as `{label, sourceId}` pairs (resolved through `live-sources.json`). |
 | [`metrics.json`](metrics.json) | Headline `{value, label}` stat cards (nonprofit status, verified link count, repo count, community size, recordings). |
 | [`audience-pathways.json`](audience-pathways.json) | Audience-specific routes (`newcomer`, `learner`, `researcher`, …), each with a `primaryHref` and `links[]` of `{label, sourceId}`. |
+| [`youtube-publication.json`](youtube-publication.json) | Institute videos that are public on YouTube, by YouTube ID: `uploadDate` (Pacific date) and `thumbnailUrl`. A video listed here gets a player and VideoObject markup on its page. Copied from the Institute's resource catalog; correct a date there. |
 | [`narrative-corrections.json`](narrative-corrections.json) | Repairs to exported narrative prose with missing words, each tied to the hash of the body it replaces. Fix the private source too. The repair stops applying when the export changes, and can then be deleted. |
 
 Resource-system files compose: `official-pages.json` + `resources.json` +

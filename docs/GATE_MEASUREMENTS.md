@@ -10,18 +10,17 @@ Before/after failures are partial runs, not comparable full-suite timings. No sp
 The historical baseline build/full used the default temporary directory.
 Current observations use the selected local environments listed above.
 The GNN before arm fetches the pinned exemplar itself, so its time includes that download.
-The GNN after arm receives pre-fetched exemplar bytes (`--exemplar`), so its time excludes that download.
 Parser installation is excluded from the recorded GNN arms.
 
 | Arm | Before (s) | Exit | After (s) | Exit |
 | --- | ---: | ---: | ---: | ---: |
-| lint | 0.539 | 0 | 0.248 | 0 |
-| fast | 17.481 | 0 | 6.807 | 0 |
-| full | 607.560 | 1 | 354.204 | 0 |
-| docs | 1.218 | 0 | 0.248 | 0 |
-| gnn | 5.663 | 0 | 0.990 | 0 |
-| build | 38.010 | 0 | 14.567 | 0 |
-| browser | 27.400 | 1 | 115.971 | 0 |
+| lint | 0.539 | 0 | 0.330 | 0 |
+| fast | 17.481 | 0 | 6.871 | 0 |
+| full | 607.560 | 1 | 375.333 | 0 |
+| docs | 1.218 | 0 | 0.268 | 0 |
+| gnn | 5.663 | 0 | not measured | — |
+| build | 38.010 | 0 | 14.467 | 0 |
+| browser | 27.400 | 1 | 112.915 | 0 |
 
 ## Scope
 

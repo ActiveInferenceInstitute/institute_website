@@ -9,7 +9,6 @@ The command writes only when run without --check.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -62,40 +61,6 @@ def extract_youtube_id(url: str) -> str | None:
     else:
         return None
     return candidate if YOUTUBE_ID.fullmatch(candidate) else None
-
-
-def publication_evidence(video: dict) -> dict | None:
-    """Admit only a complete publisher-reviewed pair bound to this video's URL.
-
-    The public export owns verification. An offline match cannot establish when
-    YouTube published a video or whether a thumbnail exists and represents it.
-    """
-    if "youtubePublication" not in video:
-        return None
-    evidence = video["youtubePublication"]
-    youtube_id = extract_youtube_id(video.get("youtubeUrl", ""))
-    if (
-        not youtube_id
-        or urlsplit(video["youtubeUrl"]).scheme != "https"
-        or not isinstance(evidence, dict)
-        or evidence.keys() != {"youtubeId", "uploadDate", "thumbnailUrl"}
-        or evidence["youtubeId"] != youtube_id
-    ):
-        raise ValueError(f"Invalid YouTube publication evidence for {video['id']}")
-    stamp = evidence["uploadDate"]
-    if not isinstance(stamp, str) or not re.fullmatch(
-        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?"
-        r"(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", stamp, re.ASCII
-    ):
-        raise ValueError(f"Missing or incomplete upload timestamp for {video['id']}")
-    datetime.fromisoformat(stamp)  # Reject impossible calendar dates and times.
-    thumbnail = evidence["thumbnailUrl"]
-    if not isinstance(thumbnail, str) or not re.fullmatch(
-        rf"https://i\.ytimg\.com/vi/{re.escape(youtube_id)}/"
-        r"(?:default|mqdefault|hqdefault|sddefault|maxresdefault)\.jpg", thumbnail
-    ):
-        raise ValueError(f"Invalid YouTube thumbnail for {video['id']}")
-    return evidence.copy()
 
 
 def public_item_path(path: object) -> bool:
@@ -219,9 +184,6 @@ def project_record(
         "paperTitle": "",
         "githubUrl": video.get("githubUrl", ""),
     }
-    publication = publication_evidence(video)
-    if publication is not None:
-        record["youtubePublication"] = publication
     item = journal_index.get(youtube_id)
     if item is None:
         return record
@@ -272,13 +234,8 @@ def validate_record(record: dict, video: dict) -> bool:
     youtube_id = extract_youtube_id(video.get("youtubeUrl", ""))
     if youtube_id and record.get("youtubeId") != youtube_id:
         return False
-    publication = publication_evidence(video)
-    if (
-        ("youtubePublication" in record) != (publication is not None)
-        or record.get("youtubePublication") != publication
-        or "uploadDate" in record
-        or "thumbnailUrl" in record
-    ):
+    # Publication dates and thumbnails live in youtube-publication.json only.
+    if record.keys() & {"youtubePublication", "uploadDate", "thumbnailUrl"}:
         return False
     source = record.get("transcriptSource")
     excerpt = record.get("transcriptExcerpt")

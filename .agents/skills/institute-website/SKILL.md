@@ -44,7 +44,8 @@ base was `https://activeinferenceinstitute.github.io/institute_website/`.
    and at least one primaryAction backed by a registered `sourceId` (a "verified
    external action").
 4. **Strict CSP.** No inline `<script>`/`<style>`, no `iframe`/`object`/`embed`/
-   `form`, no client-side `fetch` (`connect-src 'none'`). Page-specific JS is an
+   `form` (except the YouTube player that `src/render/youtube.mjs` adds to video
+   detail pages), no client-side `fetch` (`connect-src 'none'`). Page-specific JS is an
    external `assets/js/*.js` file conditionally referenced from `layout.mjs`.
 5. **Public-safety.** No private emails, rosters, `coda.io` data payloads, or
    internal material. Structured InstituteOS data enters ONLY via
