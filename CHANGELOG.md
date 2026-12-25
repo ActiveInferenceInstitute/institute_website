@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Correct the translated title of the Applied Active Inference Symposium in eight
+  languages. Five had an opening quotation mark with no closing one. Claude, an AI
+  model, wrote the new titles.
 - Link the 2026 year in review from the 2026 page, the annual reports list, and the
   communications page, with the Battleship game and the Battleship, chess, and
   FEP_Formal repositories it features. Register those links and the Institute's Telegram
