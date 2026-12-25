@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Let links follow the public facts. When a fact has a new address,
+  `scripts/apply_institute_facts.mjs` gives it to every link that repeats it, in all
+  languages, and keeps the old address working. A changed sentence is only listed, because
+  a person approves it with its translations. The facts file can now be refreshed from a
+  saved read, which stops if a row is missing or a fact disappeared.
 - Compare the site with the public facts. [`src/content/fact-bindings.json`](src/content/fact-bindings.json)
   names the fact behind 121 links and 19 wordings, and the checks fail when the two differ.
   Refresh the facts file from 325 to 390 facts: the archive of all six Symposia, the
