@@ -6,7 +6,7 @@ import path from "node:path";
 
 export const FACTS_FILE = "data/institute-facts.json";
 export const BINDINGS_FILE = "src/content/fact-bindings.json";
-const SOURCES_FILE = "src/content/live-sources.json";
+export const SOURCES_FILE = "src/content/live-sources.json";
 
 export function readInstituteFacts(root) {
   const payload = JSON.parse(fs.readFileSync(path.join(root, FACTS_FILE), "utf8"));
@@ -36,6 +36,48 @@ function words(text) {
   return ` ${String(text).replace(/[^\p{L}\p{N}$@]+/gu, " ").trim()} `;
 }
 
+const LINK_TYPES = ["URL", "Short link"];
+
+// The address of a link fact as a page writes it. Short links are held without https://.
+function factAddress(fact) {
+  return /^https?:\/\//.test(fact.value) ? fact.value : `https://${fact.value.replace(/\/$/, "")}/`;
+}
+
+// Carries the public facts to the sources that repeat them. A source whose fact
+// has a new address gets that address, and its old one stays in previousUrls, so
+// links written in page text still arrive. A source that repeats a fact and is
+// not bound yet is bound. Wording is only listed: a person approves a new
+// sentence together with its translations.
+export function applyFacts(facts, sources, bindings) {
+  const byKey = new Map(facts.map((fact) => [fact.key, fact]));
+  const byAddress = new Map();
+  for (const fact of facts.filter((entry) => LINK_TYPES.includes(entry.type))) {
+    const address = addressKey(fact.value);
+    if (!byAddress.has(address)) byAddress.set(address, fact.key);
+  }
+  const bound = { ...bindings.sources };
+  const added = [];
+  const changed = [];
+  const nextSources = sources.map((source) => {
+    if (!(source.id in bound)) {
+      const key = byAddress.get(addressKey(source.url));
+      if (key) {
+        bound[source.id] = key;
+        added.push({ id: source.id, key });
+      }
+      return source;
+    }
+    const fact = byKey.get(bound[source.id]);
+    if (!fact || addressKey(source.url) === addressKey(fact.value)) return source;
+    const url = factAddress(fact);
+    changed.push({ id: source.id, key: fact.key, from: source.url, to: url });
+    const previousUrls = [source.url, ...(source.previousUrls || [])].filter((previous) => previous !== url);
+    return { ...source, url, checkedAt: `${fact.lastVerified}T00:00:00Z`, previousUrls };
+  });
+  const sorted = Object.fromEntries(Object.entries(bound).sort(([left], [right]) => (left < right ? -1 : 1)));
+  return { sources: nextSources, bindings: { ...bindings, sources: sorted }, added, changed };
+}
+
 // Lists each place where the site and the public facts disagree. The bindings
 // name the fact that an external source or a wording repeats.
 export function factBindingProblems(root) {
@@ -53,7 +95,7 @@ export function factBindingProblems(root) {
     }
   }
   const linked = new Map(
-    facts.filter((fact) => ["URL", "Short link"].includes(fact.type)).map((fact) => [addressKey(fact.value), fact.key]),
+    facts.filter((fact) => LINK_TYPES.includes(fact.type)).map((fact) => [addressKey(fact.value), fact.key]),
   );
   for (const [id, url] of sources) {
     const key = linked.get(addressKey(url));

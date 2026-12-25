@@ -40,7 +40,8 @@ local runtime pins and the measurement producer. No separate Python/JavaScript t
 | `npm run check:projects` | [`check_project_discoverability.py`](check_project_discoverability.py) — every project page linked from `/projects/` |
 | `npm run check:catalog` | [`check_project_catalog_coverage.mjs`](check_project_catalog_coverage.mjs) — `data/projects.json` vs rendered project pages |
 | `npm run sync:instituteos` | `sync_instituteos_public_data.py` (writes) |
-| `python3 scripts/sync_institute_facts.py` | [`sync_institute_facts.py`](sync_institute_facts.py) `--input` writes the public facts file from a reviewed capture; `--check` validates it. Tests run in `check:source-controls` |
+| `python3 scripts/sync_institute_facts.py` | [`sync_institute_facts.py`](sync_institute_facts.py) `--input` writes the public facts file from a reviewed capture, and `--pages` from the saved pages of one read; `--check` validates it. Tests run in `check:source-controls` |
+| `node scripts/apply_institute_facts.mjs` | [`apply_institute_facts.mjs`](apply_institute_facts.mjs) — gives a link its new address when its public fact changed, binds new repeats, and lists the wording that a person has to approve; `--check` only reports |
 | `npm run i18n:extract` | `I18N_EXTRACT=1 node src/build.mjs` → `src/content/i18n/_strings.json` |
 | `npm run i18n:translate` | [`i18n_translate.mjs`](i18n_translate.mjs) |
 | `npm run i18n:check-terms` | [`i18n_check_terminology.mjs`](i18n_check_terminology.mjs) — terminology QA report over the committed catalogs (`--fix` re-translates findings offline) |

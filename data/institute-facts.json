@@ -710,7 +710,7 @@
       "category": "Events & programs",
       "type": "URL",
       "value": "https://doi.org/10.5281/zenodo.23986504",
-      "lastVerified": "2026-12-10"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "events/symposium/previous_edition",
@@ -1942,7 +1942,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://www.youtube.com/watch?v=-v4IaFY9MZI",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/symposium_previous_day2_video",
@@ -1950,15 +1950,15 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://www.youtube.com/watch?v=ccze9ay8D0o",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/symposium_previous_program",
       "setting": "Previous Symposium: program page",
       "category": "Links & channels",
       "type": "URL",
-      "value": "https://docs.superhuman.com/d/_dfDPUsAuSgQ/Symposium-Program_surazvwP",
-      "lastVerified": "2026-12-22"
+      "value": "https://2026symposium.activeinference.institute/",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/symposium_sponsor",
