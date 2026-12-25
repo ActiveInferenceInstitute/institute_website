@@ -23,7 +23,41 @@ from xml.etree import ElementTree as ET
 
 from public_link_policy import email_as_page
 from site_paths import newsletter_originals, site_paths
-from sync_video_transcripts import extract_youtube_id, load_videos, publication_evidence
+from sync_video_transcripts import YOUTUBE_ID, extract_youtube_id, load_videos
+
+
+PLAYER_URL = "https://www.youtube-nocookie.com/embed/"
+
+
+def load_publications(root: Path) -> dict[str, dict[str, str]]:
+    """Read the public video list and refuse a malformed entry.
+
+    An offline check cannot establish when YouTube published a video, or that a
+    thumbnail exists. The publisher's catalog owns both.
+    """
+    data = json.loads((root / "src/content/youtube-publication.json").read_text(encoding="utf-8"))
+    for key, entry in data["videos"].items():
+        thumbnail = rf"https://i\.ytimg\.com/vi/{re.escape(key)}/(?:default|mqdefault|hqdefault|sddefault|maxresdefault)\.jpg"
+        if (
+            not YOUTUBE_ID.fullmatch(key)
+            or not isinstance(entry, dict)
+            or entry.keys() != {"uploadDate", "thumbnailUrl"}
+            or not all(isinstance(value, str) for value in entry.values())
+            or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", entry["uploadDate"], re.ASCII)
+            or not re.fullmatch(thumbnail, entry["thumbnailUrl"])
+        ):
+            raise ValueError(f"Invalid YouTube publication entry {key}")
+        date.fromisoformat(entry["uploadDate"])
+    return data["videos"]
+
+
+def published_video(video: dict | None, publications: dict[str, dict[str, str]]) -> dict[str, str] | None:
+    """Return the markup a session's page must carry, or None when it is not listed."""
+    url = video.get("youtubeUrl", "") if video else ""
+    youtube_id = extract_youtube_id(url)
+    if not youtube_id or youtube_id not in publications or urlsplit(url).scheme != "https":
+        return None
+    return {**publications[youtube_id], "embedUrl": PLAYER_URL + youtube_id, "sameAs": url}
 
 
 def video_objects(value: object) -> Iterator[dict]:
@@ -170,7 +204,7 @@ def audit(root: Path) -> Audit:
         page.close()
         result.pages[url] = page
         result.files[url] = relative
-    videos = None
+    videos = publications = None
     originals = newsletter_originals(root)
     for url, page in result.pages.items():
         relative = result.files[url]
@@ -183,21 +217,17 @@ def audit(root: Path) -> Audit:
             if videos is None:
                 try:
                     videos = load_videos(root / "src/content/instituteos/videos.json")
-                except (OSError, ValueError) as error:
+                    publications = load_publications(root)
+                except (OSError, ValueError, KeyError) as error:
                     result.errors.append(f"VideoObject registry unavailable: {error}")
-                    videos = {}
+                    videos, publications = {}, {}
             match = re.fullmatch(r"video/([^/]+)/index\.html", route)
-            video = videos.get(match[1]) if match else None
-            try:
-                evidence = publication_evidence(video) if video else None
-            except ValueError as error:
-                result.errors.append(f"{relative}: invalid VideoObject evidence: {error}")
-                evidence = None
+            expected = published_video(videos.get(match[1]), publications) if match else None
             for node in page.videos:
                 if (
-                    not evidence
-                    or node.get("url") != video["youtubeUrl"]
-                    or any(node.get(key) != evidence[key] for key in ("uploadDate", "thumbnailUrl"))
+                    not expected
+                    or [node.get("url")] != page.canonicals
+                    or any(node.get(key) != value for key, value in expected.items())
                 ):
                     result.errors.append(f"{relative}: VideoObject lacks matching YouTube publication evidence")
         simulation = relative.startswith("simulations/") and not relative.endswith("/index.html")
@@ -472,7 +502,8 @@ def archive_summary(root: Path, result: Audit) -> dict:
     locales = {item["code"] for item in config["locales"]}
     registry = source / "instituteos"
     videos = load_videos(registry / "videos.json")
-    pairs = sum(publication_evidence(video) is not None for video in videos.values())
+    publications = load_publications(root)
+    pairs = sum(published_video(video, publications) is not None for video in videos.values())
     posts, newsletter = _newsletter_evidence(registry / "newsletter.json")
     expected = {"video": set(videos), "newsletter": posts}
     sections = {"projects", "strategy", "grants", "years", "ecosystem", *expected}

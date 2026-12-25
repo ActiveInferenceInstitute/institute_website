@@ -117,42 +117,27 @@ controls in seven demos. Original model scripts and desktop calculations remain
 unchanged. Simulation bodies retain their vendored security behavior, while indexability checks now
 require their metadata instead of exempting it.
 
-Video detail pages are transcript/reference archives linking to external watch
-pages. Their current public records contain session dates, not verified upload
-timestamps. The renderer no longer invents a default upload date, appends a
-fabricated timezone, assumes a thumbnail exists, or substitutes a generic social
-card into VideoObject metadata. Normal page metadata and English archive
-canonicals remain. Restoring rich-result markup requires authentic publication
-timestamps, verified representative thumbnails and a deliberate watch-page
-experience; metadata alone cannot establish eligibility or Google indexing.
+Each video detail page plays its video in YouTube's privacy-enhanced player and
+describes it in a VideoObject, when the video is listed in
+[`youtube-publication.json`](../../src/content/youtube-publication.json). The list
+holds each public video's YouTube date (Pacific time) and thumbnail address, copied
+from the Institute's resource catalog. The President approved the player on
+24 December 2026. It is the one exception to the rule against frames.
 
-The public export may supply `youtubePublication` on a `videos.json` record
-after the publisher confirms the exact `youtubeId`, original `uploadDate`
-(timestamp with seconds and a UTC offset or `Z`), and a representative
-`thumbnailUrl` (HTTPS `i.ytimg.com/vi/<same-id>/<size>.jpg`). Omit the whole
-object until all three fields are confirmed. Do not edit the generated registry
-or infer a URL from the video ID. The transcript projection preserves the
-reviewed object even for sessions without a Journal transcript.
+- **Refresh the list** when new videos appear: copy the catalog's public videos
+  again, set `asOf`, rebuild and run the gates. Correct a wrong date in the catalog,
+  never in the list alone. Session dates only describe the recording, so never use
+  one as an upload date.
+- **Not listed**: a page whose video is private, unlisted or removed keeps its text
+  and shows no player and no VideoObject.
+- **Listed without a title**: the page plays the video but has no VideoObject.
+- **Archives**: localized video pages keep the English canonical.
 
-`npm run check:transcripts` detects stale or partial evidence. After a build,
-`npm run check:indexability` checks each JSON-LD VideoObject against the public
-registry for that route, including localized archives. These offline checks
-cannot verify the publisher's timestamp or thumbnail availability.
-
-The renderer adds a video description to the existing JSON-LD graph only
-when the registry and transcript projection agree on the reviewed fields,
-the session has a title and the HTTPS watch link identifies that video.
-The transcript checker rejects publication evidence on HTTP links and
-on watch URLs with repeated video parameters, including blank duplicates.
-The graph uses the public watch URL. The watch link remains prominent in
-the page header. The site embeds no player and supplies no direct media URL.
-The archive retains its English canonical across locales.
-
-Run `node --test scripts/test_video_metadata.mjs` to exercise both outcomes
-in memory. The synthetic pair checks the renderer without adding examples
-to the public export. Before publication, review each real date and image
-at the source, rebuild, run the offline gates and inspect the rendered page.
-Assess watch-page eligibility separately after deployment.
+`npm run check:indexability` compares each VideoObject with the list and with that
+session's watch link, and refuses a malformed entry. `npm run check:security` refuses
+any other frame, and this one on any other page. These offline checks cannot verify a
+date or whether a thumbnail exists. Metadata cannot establish indexing: check the
+Video pages report in Search Console after deployment.
 
 ## Current participation information
 

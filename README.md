@@ -286,7 +286,7 @@ see [`CONTRIBUTING.md`](CONTRIBUTING.md) and the
 - The repository view must support local sorting by updated date, stars, language, and group.
 - The global directory must index every curated page, page section, resource group, official page, official shortlink, verified external link, and public repository.
 - The Open Source Map must expose searchable/filterable structured tables for public GitHub people, repositories, research links, ideas, and ontology relationships, with Directory links to every table and row anchor.
-- Static security must remain simple: local scripts/styles only, CSP and referrer meta tags present, no forms, no embedded frames, and external anchors backed by `src/content/live-sources.json`.
+- Static security must remain simple: local scripts/styles only, CSP and referrer meta tags present, no forms, no embedded frames except the YouTube player on video detail pages, and external anchors backed by `src/content/live-sources.json`.
 - External public links should render only internal GitHub Pages links, official Institute domains or shortlinks, GitHub repositories/pages, papers and research records, media/social/donation/contact links, or other verified public resources.
 
 ## InstituteOS sidecar

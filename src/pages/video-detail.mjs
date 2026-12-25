@@ -5,6 +5,7 @@ import { hrefForSlug, urlDirForSlug } from "../url-taxonomy.mjs";
 import { escapeHtml, sessionLabel } from "../lib/text.mjs";
 import { sectionHeading } from "../render/components.mjs";
 import { layout } from "../render/layout.mjs";
+import { publishedVideo } from "../render/youtube.mjs";
 import { tr } from "../i18n/index.mjs";
 
 const _dir = path.dirname(fileURLToPath(import.meta.url));
@@ -53,10 +54,6 @@ export function videoRecordBySlug(slug) {
 export function allVideoSlugs() {
   return loadVideoRecords().map((r) => `video-${r.id}`);
 }
-
-// These pages are transcript/reference archives linking to an external watch
-// page. Session dates only describe the recording. The SEO renderer separately
-// checks publisher-reviewed metadata against the corresponding public record.
 
 // Some source titles end in a detached full stop.
 const sessionTitle = (record) => tr(record.title || "Untitled session").trim().replace(/\s+\.$/, "");
@@ -123,6 +120,14 @@ export function videoDetailPage(record) {
     ? `<a class="button primary" href="${escapeHtml(record.youtubeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tr("▶ Watch on YouTube ↗"))}</a>`
     : "";
 
+  // Present in the served HTML, not added by a script, so crawlers find the video.
+  const published = publishedVideo(record);
+  const player = published
+    ? `
+    <iframe class="video-player" src="${escapeHtml(published.embedUrl)}" title="${escapeHtml(`${tr("Video player")}: ${record.title || seriesLabel}`)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+    <p class="video-note">${escapeHtml(tr("This player loads from YouTube."))}</p>`
+    : "";
+
   // Transcript section
   let transcriptSection = "";
   if (record.hasTranscript && record.transcriptExcerpt) {
@@ -168,7 +173,7 @@ export function videoDetailPage(record) {
       : "";
 
   const body = `
-  <section class="page-hero compact">
+  <section class="page-hero compact${published ? " watch" : ""}">
     <nav class="breadcrumb" aria-label="${escapeHtml(tr("Breadcrumb"))}">
       <a href="${hrefForSlug("index", currentDir)}">${escapeHtml(tr("Home"))}</a>
       <span aria-hidden="true">/</span>
@@ -178,7 +183,7 @@ export function videoDetailPage(record) {
     </nav>
     <p class="eyebrow">${escapeHtml(seriesLabel || tr("Video session"))}</p>
     <h1>${escapeHtml(record.title || tr("Untitled"))}</h1>
-    <p>${escapeHtml(dateStr)}${guestList ? ` · ${tr("with")} ${guestList}` : ""}</p>
+    <p>${escapeHtml(dateStr)}${guestList ? ` · ${tr("with")} ${guestList}` : ""}</p>${player}
     ${youtubeLink}
   </section>
 

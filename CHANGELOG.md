@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Play each public video on its own page, in YouTube's privacy-enhanced player, and
+  describe it to search engines with its YouTube date and thumbnail. The player is the
+  site's only embedded third party. The security policy opens to it on those pages
+  only. Private and unlisted videos get no player. Claude, an AI model, wrote the 11
+  translations of its two labels.
 - Correct the translated title of the Applied Active Inference Symposium in eight
   languages. Five had an opening quotation mark with no closing one. Claude, an AI
   model, wrote the new titles.

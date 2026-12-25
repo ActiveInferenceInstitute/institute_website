@@ -3,6 +3,7 @@ import { escapeHtml } from "../lib/text.mjs";
 import { hrefForSlug, crossLocaleHref, localeOutputPathForSlug } from "../url-taxonomy.mjs";
 import { metaDescription, ogImageForSlug, structuredData } from "./seo.mjs";
 import { cspContent } from "./security.mjs";
+import { PLAYER_ORIGIN, publishedVideo } from "./youtube.mjs";
 import { absoluteUrl, relPrefix } from "./urls.mjs";
 import { nav, socialLinks } from "./page-sections.mjs";
 import { tr, activeLocale, localeMeta, isDefaultLocale, LOCALES, DEFAULT_LOCALE } from "../i18n/index.mjs";
@@ -157,7 +158,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="${escapeHtml(cspContent())}">
+  <meta http-equiv="Content-Security-Policy" content="${escapeHtml(cspContent({ frameSource: publishedVideo(video) ? PLAYER_ORIGIN : "" }))}">
   <meta name="referrer" content="strict-origin-when-cross-origin">${robotsTag}${refreshTag}
   <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(pageDescription)}">
