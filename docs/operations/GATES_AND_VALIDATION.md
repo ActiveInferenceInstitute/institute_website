@@ -544,6 +544,7 @@ The strict **Content Security Policy (CSP)** and static-asset safety contract. A
   - `base-uri 'self'` — `<base href>` only to same-origin
   - `form-action 'none'` — no form submissions
   - `upgrade-insecure-requests` — auto-upgrade `http://` to `https://`
+- `frame-src https://www.youtube-nocookie.com` appears on the pages that hold the video player, and on no others
 
 **Failure messages:**
 ```
@@ -574,13 +575,13 @@ The strict **Content Security Policy (CSP)** and static-asset safety contract. A
 
 **Enforces:**
 - No `<form>` tags (CSP forbids `form-action`)
-- No `<iframe>` tags (CSP forbids object-src)
+- No `<iframe>` tags, except one sandboxed `youtube-nocookie.com` player on a `video/<id>/` page
 - No `<object>` or `<embed>` tags (CSP forbids object-src)
 - No inline event handlers (`onclick=`, `onmouseover=`, etc.)
 
 **Failure messages:**
 ```
-- pages/learning/index.html: disallowed <iframe> tag
+- learning/index.html: a frame is allowed only once, on a video detail page
 - pages/learning/index.html: inline event handler attribute onclick
 ```
 

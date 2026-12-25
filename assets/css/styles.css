@@ -1945,6 +1945,22 @@ body{transition:background-color 200ms,color 200ms}
 .cohort-block h3 { margin: 0; font-size: 1.05rem; letter-spacing: -0.01em; }
 .roster-link:hover { color: inherit; }
 
+/* YouTube player on per-video detail pages */
+.video-player {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 4px);
+  background: #000;
+}
+.page-hero.watch { min-height: 0; padding-block: clamp(1.25rem, 3vw, 2.5rem); }
+.page-hero.watch h1 { margin-block: 0.25rem; font-size: clamp(1.35rem, 2.6vw, 2.1rem); }
+.page-hero.watch p { margin-block: 0.25rem 0.75rem; font-size: 1rem; }
+.page-hero.watch .video-note { margin-block: 0.5rem 1rem; font-size: 0.85rem; color: var(--muted); }
+.page-hero.watch .button { justify-self: start; }
+
 /* Transcript excerpt block on per-video detail pages */
 .transcript-block {
   padding: 1.25rem 1.5rem;

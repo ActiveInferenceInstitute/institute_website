@@ -74,6 +74,7 @@ export const siteData = {
   audiencePathways: loadJson("audience-pathways.json"),
   ontologyTerms: loadJson("ontology-terms.json"),
   narrativeCorrections: loadJson("narrative-corrections.json"),
+  youtubePublication: loadJson("youtube-publication.json"),
   instituteos: {
     projects: loadJson(path.join("instituteos", "projects.json")),
     ideas: loadJson(path.join("instituteos", "ideas.json")),

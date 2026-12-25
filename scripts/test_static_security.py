@@ -20,6 +20,7 @@ from check_static_security import (
     check_svg,
     external_url,
     find_pii,
+    frame_errors,
     jsonld_blocks,
     local_url,
     parse_html,
@@ -52,6 +53,44 @@ class UrlClassificationTests(unittest.TestCase):
             "",
         ):
             self.assertFalse(vetted_anchor_host(value), value)
+
+
+class VideoFrameTests(unittest.TestCase):
+    CSP = {"object-src 'none'", "frame-src https://www.youtube-nocookie.com"}
+    FRAME = {
+        "class": "video-player", "src": "https://www.youtube-nocookie.com/embed/synthetic01",
+        "title": "Video player: Demo", "loading": "lazy",
+        "referrerpolicy": "strict-origin-when-cross-origin",
+        "sandbox": "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation",
+        "allow": "fullscreen; picture-in-picture; encrypted-media", "allowfullscreen": "",
+    }
+
+    def test_one_player_is_allowed_on_a_video_detail_page_only(self):
+        for route in ("video/demo/index.html", "es/video/demo/index.html"):
+            self.assertEqual(frame_errors(route, [self.FRAME], self.CSP), [])
+            self.assertTrue(frame_errors(route, [self.FRAME] * 2, self.CSP))
+        for route in ("index.html", "video/index.html", "es/video/index.html", "about/video/demo/index.html"):
+            self.assertTrue(frame_errors(route, [self.FRAME], self.CSP), route)
+
+    def test_frame_sources_open_only_with_the_player(self):
+        route = "video/demo/index.html"
+        self.assertEqual(frame_errors(route, [], {"object-src 'none'"}), [])
+        self.assertTrue(frame_errors(route, [], self.CSP))
+        for csp in (
+            {"object-src 'none'"}, {"frame-src *"}, self.CSP | {"child-src *"},
+            {"frame-src https://www.youtube-nocookie.com https://example.org"},
+        ):
+            self.assertTrue(frame_errors(route, [self.FRAME], csp), csp)
+
+    def test_other_frames_are_refused(self):
+        for change in (
+            {"src": "https://www.youtube.com/embed/synthetic01"},
+            {"src": "https://www.youtube-nocookie.com.evil.example/embed/synthetic01"},
+            {"src": self.FRAME["src"] + "?autoplay=1"}, {"title": " "}, {"srcdoc": "<p>x</p>"},
+            {"sandbox": self.FRAME["sandbox"] + " allow-top-navigation"}, {"allow": "autoplay"},
+        ):
+            with self.subTest(change=change):
+                self.assertTrue(frame_errors("video/demo/index.html", [{**self.FRAME, **change}], self.CSP))
 
 
 class PiiFindingTests(unittest.TestCase):
