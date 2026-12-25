@@ -63,7 +63,7 @@ separate. Use `npm run check:sources` for the full registry or check
 
 The canonical [pin](../.github/gnn-pin.json) uses schema `gnn-importer-pin/v1`:
 `ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v6.0.0`, revision
-`574a43ed25670d52e1e6c0a8418ab25cb2f47041`. The
+`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`. The
 [`.github/GNN.md` pointer](../.github/GNN.md) records exactly what is parsed.
 The job key is `gnn-conformance`; its display name is `gnn conformance (pinned)`.
 
