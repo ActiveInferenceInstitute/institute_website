@@ -124,18 +124,29 @@ holds each public video's YouTube date (Pacific time) and thumbnail address, cop
 from the Institute's resource catalog. The President approved the player on
 24 December 2026. It is the one exception to the rule against frames.
 
-- **Refresh the list** when new videos appear: copy the catalog's public videos
-  again, set `asOf`, rebuild and run the gates. Correct a wrong date in the catalog,
-  never in the list alone. Session dates only describe the recording, so never use
-  one as an upload date.
-- **New videos** reach the site in this order: the InstituteOS video registry, its
-  export (`instituteos export-website --only videos`), this list, then
-  `npm run sync:transcripts` with a current ActiveInferenceJournal checkout.
-  InstituteOS records every page ID, so an address stays when a session is renumbered.
+- **Dates**: correct a wrong date in the catalog, never in the list alone. Session
+  dates only describe the recording, so never use one as an upload date.
+- **Addresses**: InstituteOS records every page ID, so an address stays when a session
+  is renumbered. The capture stops if a published row disappears.
 - **Not listed**: a page whose video is private, unlisted or removed keeps its text
   and shows no player and no VideoObject.
 - **Listed without a title**: the page plays the video but has no VideoObject.
 - **Archives**: localized video pages keep the English canonical.
+
+To bring new recordings to the site, work in this order:
+
+1. In InstituteOS, refresh the video registry and run
+   `instituteos export-website --only videos`. Never run a full export for this.
+2. Run [`sync_youtube_publication.py`](../../scripts/sync_youtube_publication.py) on a
+   saved read of the whole catalog table. It lists the public videos that have no
+   YouTube date, and leaves them out.
+3. Run `npm run sync:transcripts -- --journal-root <path>` with a current
+   ActiveInferenceJournal checkout. Pages keep the transcript excerpt they have. Add
+   `--refresh-excerpts` only to replace them all.
+4. Run `npm run i18n:extract`, then
+   [`hold_video_titles.py`](../../scripts/hold_video_titles.py). New titles stay in
+   English in every language. If the command lists other new text, translate that text.
+5. Run `npm run build`, review the diff, and run the gates on the exact commit.
 
 `npm run check:indexability` compares each VideoObject with the list and with that
 session's watch link, and refuses a malformed entry. `npm run check:security` refuses

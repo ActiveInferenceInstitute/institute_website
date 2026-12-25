@@ -312,6 +312,7 @@ translation. The Institute's President made this decision on 22 December 2026
 
 The titles of recordings added since 24 December 2026 are also held here. The recordings
 are in English, and nobody has reviewed a translation of their titles.
+[`hold_video_titles.py`](../../scripts/hold_video_titles.py) adds new titles after `npm run i18n:extract`.
 
 - A routine translation run skips these strings, so a model cannot refill them. Name them with
   `--keys-file` to draft them for a reviewer.

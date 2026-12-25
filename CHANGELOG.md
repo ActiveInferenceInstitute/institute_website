@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Make the refresh of the video list repeatable. A script copies the YouTube dates and
+  thumbnails from the Institute's resource catalog and refuses a partial read. Another
+  keeps new video titles in English. A transcript run keeps the excerpts that pages
+  already have, and the number of recordings no longer needs a new translation.
+- Keep the browser check from failing when a redirect page leaves while it is being read,
+  and keep the timing of gates that were not measured again.
 - Add the guide's ten new software pages to its page list and sitemap: ActiveInference.jl,
   JAX, NumPyro, PyTorch, Stan, DisCoPy, bnlearn, ngc-learn, cpomdp, and THRML. Refresh two
   descriptions. Document how to confirm a page's number without a browser.
