@@ -3,7 +3,8 @@
 
 Use --check for a checkout-independent record check. Add --journal-root (or
 JOURNAL_ROOT) to compare against a fresh projection of that Journal checkout.
-The command writes only when run without --check.
+The command writes only when run without --check. A page keeps the excerpt it has;
+--refresh-excerpts replaces every excerpt with the one in the Journal checkout.
 """
 
 from __future__ import annotations
@@ -297,8 +298,23 @@ def check_transcripts(
     return 0
 
 
-def write_transcripts(records: dict[str, dict]) -> None:
+def keep_excerpt(record: dict, published: dict) -> dict:
+    """Keep the published excerpt of an unchanged video, so a routine run edits no page text."""
+    same_video = published.get("youtubeId") == record["youtubeId"]
+    if same_video and record["hasTranscript"] and published.get("transcriptExcerpt"):
+        return {**record, "transcriptExcerpt": published["transcriptExcerpt"]}
+    return record
+
+
+def write_transcripts(records: dict[str, dict], *, refresh_excerpts: bool) -> None:
     existing = read_output()
+    if not refresh_excerpts:
+        records = {
+            key: keep_excerpt(record, json.loads(existing[key].read_text(encoding="utf-8")))
+            if key in existing
+            else record
+            for key, record in records.items()
+        }
     TRANSCRIPTS_OUT.mkdir(parents=True, exist_ok=True)
     for key, record in records.items():
         content = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
@@ -332,6 +348,11 @@ def main() -> int:
         "--journal-root", type=Path, help="Select the ActiveInferenceJournal checkout"
     )
     parser.add_argument("--check", action="store_true", help="Validate without writing")
+    parser.add_argument(
+        "--refresh-excerpts",
+        action="store_true",
+        help="Also replace the excerpts of pages that already have one",
+    )
     args = parser.parse_args()
     journal_root = args.journal_root or os.environ.get("JOURNAL_ROOT")
 
@@ -348,7 +369,7 @@ def main() -> int:
         }
         if args.check:
             return check_transcripts(videos, projected)
-        write_transcripts(projected)
+        write_transcripts(projected, refresh_excerpts=args.refresh_excerpts)
     except (OSError, ValueError) as error:
         print(f"Video transcript projection failed: {error}", file=sys.stderr)
         return 1

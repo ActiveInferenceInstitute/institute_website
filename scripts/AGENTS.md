@@ -44,7 +44,9 @@ local runtime pins and the measurement producer. No separate Python/JavaScript t
 | `npm run i18n:extract` | `I18N_EXTRACT=1 node src/build.mjs` → `src/content/i18n/_strings.json` |
 | `npm run i18n:translate` | [`i18n_translate.mjs`](i18n_translate.mjs) |
 | `npm run i18n:check-terms` | [`i18n_check_terminology.mjs`](i18n_check_terminology.mjs) — terminology QA report over the committed catalogs (`--fix` re-translates findings offline) |
-| `npm run sync:transcripts` | [`sync_video_transcripts.py`](sync_video_transcripts.py) — syncs video transcript excerpts from ActiveInferenceJournal |
+| `npm run sync:transcripts` | [`sync_video_transcripts.py`](sync_video_transcripts.py) — syncs video transcript excerpts from ActiveInferenceJournal; keeps existing excerpts unless `--refresh-excerpts` is given |
+| `python3 scripts/sync_youtube_publication.py` | [`sync_youtube_publication.py`](sync_youtube_publication.py) — copies YouTube dates and thumbnails from a saved read of the resource catalog; `--check` reports differences |
+| `python3 scripts/hold_video_titles.py` | [`hold_video_titles.py`](hold_video_titles.py) — keeps new video titles in English after `npm run i18n:extract` |
 | `npm run check:transcripts` | `sync_video_transcripts.py --check` — validates published transcript records and their provenance |
 | `npm run check:i18n` | `node --test` over the `test_i18n_*.mjs` files: translation-helper logic (masking, degeneration guard), terminology-QA classification rules, catalog review and [`test_i18n_extraction.mjs`](test_i18n_extraction.mjs), which fails when `_strings.json` no longer matches the text the site renders |
 | `npm run check:standalone` | [`check_standalone_payloads.py`](check_standalone_payloads.py) — exercises the CI-only (no-InstituteOS-root) fallback branch of the sync `--check` |
