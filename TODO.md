@@ -29,14 +29,16 @@ for the dated review history. Run local checks using [the run guide](docs/RUN_GU
   `Repositories (52)`) before any pruning. Accept with catalog checks and
   rendered desktop/mobile language controls. See
   [internationalization](INTERNATIONALIZATION.md).
-- [ ] **Reconcile release metadata after maintainer approval.** Identify the
-  exact source for the missing historical tags and the next version. The
-  historical 4.0.1 candidate has inconsistent package and lock versions.
-  The live 4.0.4 release at `ae74478729` has consistent version metadata. Review
-  the annotated tags, GitHub release records, package/lockfile versions,
-  `version.json` and `CITATION.cff` together. Accept when each new tag
-  resolves to its qualified commit and the live version matches the release.
+- [x] **Reconcile release metadata before the next tag.** The release ledger
+  (`data/release-ledger.json`) records each changelog release, annotated tag
+  object ID, peeled commit, and historical metadata; `npm run check:release`
+  validates current package/lock/version.json/CITATION.cff agreement and every
+  recorded/actual `v*` tag. `CITATION.cff` is reconciled to live `4.0.5` /
+  2026-11-28. Historical untagged releases (4.0.1/4.0.4/4.0.5) and the 4.0.2/
+  4.0.3 citation mismatches are documented as migration notes, not rewritten.
   See [RELEASING.md](RELEASING.md).
+- [ ] **Decide whether to backfill annotated tags for 4.0.1, 4.0.4, or 4.0.5.**
+  Owner decision; the ledger records them as untagged until then.
 - [ ] **Resolve upstream public-content gaps.** Obtain approved destinations
   for archived dead hosts and former document hubs, replace the concluded Symposium's
   presenter call with an approved recap or next-cycle interest link and
