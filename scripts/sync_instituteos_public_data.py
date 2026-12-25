@@ -435,8 +435,10 @@ def sanitize_sab_cohorts(cohorts_data: dict[str, Any]) -> dict[str, Any]:
     roster. Only the published shape crosses -- name, that one public URL, and
     the entity id when the member is on record, which lets the rendered roster
     link a past member to their public directory entry. No contact of any other
-    kind, and no membership claim about the CURRENT cohort, which the site reads
-    from the person's institute role instead.
+    kind, and no membership claim about the CURRENT cohort: directory roles
+    select the current profiles rather than this archive, while the dated
+    articles establish the annual appointments and the site reads the current
+    cohort from the person's institute role instead.
 
     Cohorts and members arrive already ordered (newest year first, members by
     name) and that order is preserved so the rendered page is deterministic.
@@ -472,9 +474,10 @@ def sanitize_sab_cohorts(cohorts_data: dict[str, Any]) -> dict[str, Any]:
             cohorts.append({"year": year, "members": members})
     return {
         "description": (
-            "Public past Scientific Advisory Board cohorts. The current cohort is not listed "
-            "here -- it is derived from the Scientific Advisory Board institute role on the "
-            "public entity records."
+            "Public past Scientific Advisory Board cohorts. Directory roles select current "
+            "profiles; the dated articles establish the annual appointments. The current "
+            "cohort is not listed here -- it is derived from the Scientific Advisory Board "
+            "institute role on the public entity records."
         ),
         "source": "instituteos/library/registries/sab_cohorts.json",
         "cohorts": cohorts,
