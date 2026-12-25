@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Bring the History, About, and Ecosystem texts in line with the corrected public guide.
+  Claims without a record are gone, such as *dozens of individuals* and *cutting-edge*.
+  The largest Advisory Board cohort is described for its year, 2024. The first Board
+  meeting has its date, and the newsletter text says which months the archive holds.
+  The eleven translations of the History page match.
 - Let links follow the public facts. When a fact has a new address,
   `scripts/apply_institute_facts.mjs` gives it to every link that repeats it, in all
   languages, and keeps the old address working. A changed sentence is only listed, because
