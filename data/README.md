@@ -18,11 +18,14 @@ Four committed inputs consumed by the build.
   declared export. Do not hand-edit hashes.
 - Changing `projects.json` is a content change: rebuild (`node src/build.mjs`)
   and commit the regenerated HTML together with the data edit.
-- Do not edit `institute-facts.json` by hand. Capture the settings marked Public, review
-  the capture, then run `python3 scripts/sync_institute_facts.py --input capture.json`
-  and rebuild. `--check` validates the committed file. If a changed fact is also typed on
-  the site, `scripts/test_institute_facts.mjs` names the place. The list of those places is
-  [`../src/content/fact-bindings.json`](../src/content/fact-bindings.json).
+- Do not edit `institute-facts.json` by hand. Read the settings marked Public, save the
+  pages of that read, and run `python3 scripts/sync_institute_facts.py --pages` (its help
+  has the full command). It stops at a partial read and at a fact that disappeared.
+- Then run `node scripts/apply_institute_facts.mjs`, and rebuild. A link follows its fact by
+  itself, in every language, and its old address still works in page text. A sentence does
+  not: the command lists it, and a person approves the new English text together with its
+  11 translations. [`../src/content/fact-bindings.json`](../src/content/fact-bindings.json)
+  lists which fact each link and sentence repeats.
 - Do not edit `guide-pages.json` by hand. Capture the guide's visible pages when a page is
   added, renamed, or hidden, then run `python3 scripts/sync_guide_pages.py --input capture.json`
   and rebuild. `--check` validates the committed file.

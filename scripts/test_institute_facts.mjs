@@ -9,6 +9,7 @@ import {
   BINDINGS_FILE,
   FACTS_FILE,
   addressKey,
+  applyFacts,
   factBindingProblems,
   readInstituteFacts,
 } from "../src/lib/institute-facts.mjs";
@@ -100,4 +101,38 @@ test("a changed address, an unbound repeat and a changed wording are reported", 
   assert.match(problems(right, good, "Write first.")[0], /no longer says brand\/tagline/);
   assert.match(problems([], good, "Read, then write.")[0], /is not in/);
   assert.match(problems(right, { ...good, sources: { video: "links/gone" } }, "Read, then write.")[0], /not a public fact/);
+});
+
+test("a new address reaches its link, and the old one still leads there", () => {
+  const facts = [
+    { key: "links/guide", type: "Short link", value: "new-guide.example.org", lastVerified: "2027-01-12" },
+    { key: "links/video", type: "URL", value: "https://www.youtube.com/watch?v=hW9IiOujS1E", lastVerified: "2027-01-12" },
+  ];
+  const guide = { id: "guide", url: "https://guide.example.org/", ok: true, previousUrls: ["https://first.example.org/"] };
+  const video = { id: "video", url: "https://youtu.be/hW9IiOujS1E", ok: true };
+  const other = { id: "other", url: "https://other.example.org/", ok: true };
+  const bindings = { description: "", sources: { guide: "links/guide" }, wording: {} };
+  const result = applyFacts(facts, [guide, video, other], bindings);
+  assert.deepEqual(result.sources, [
+    {
+      ...guide,
+      url: "https://new-guide.example.org/",
+      checkedAt: "2027-01-12T00:00:00Z",
+      previousUrls: ["https://guide.example.org/", "https://first.example.org/"],
+    },
+    video,
+    other,
+  ]);
+  assert.deepEqual(result.bindings.sources, { guide: "links/guide", video: "links/video" });
+  assert.deepEqual(result.changed.map((change) => change.id), ["guide"]);
+  assert.deepEqual(result.added, [{ id: "video", key: "links/video" }]);
+  const again = applyFacts(facts, result.sources, result.bindings);
+  assert.deepEqual([again.changed, again.added], [[], []]);
+});
+
+test("a fact that is gone leaves its link alone", () => {
+  const facts = [{ key: "org/name", type: "Name", value: "Example", lastVerified: "2027-01-12" }];
+  const sources = [{ id: "guide", url: "https://guide.example.org/", ok: true }];
+  const bindings = { description: "", sources: { guide: "links/guide" }, wording: {} };
+  assert.deepEqual(applyFacts(facts, sources, bindings).sources, sources);
 });

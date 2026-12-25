@@ -10,7 +10,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sync_institute_facts import FACTS_PATH, FactsError, build_payload, check_payload
+from sync_institute_facts import (
+    FACTS_PATH,
+    READ_FIELDS,
+    FactsError,
+    build_payload,
+    capture_from_pages,
+    check_payload,
+    compare,
+)
 
 
 def setting(**changes: str) -> dict[str, str]:
@@ -70,6 +78,59 @@ class CaptureContract(unittest.TestCase):
             bad = {**copy.deepcopy(good), **change}
             with self.subTest(change=change), self.assertRaises(FactsError):
                 check_payload(bad)
+
+
+class SavedPages(unittest.TestCase):
+    """The pages that a table read returns: option cells, link cells and date cells."""
+
+    def page(self, total: int = 1, **changes: object) -> dict[str, object]:
+        cells: dict[str, object] = {
+            "key": "links/video",
+            "setting": "Video",
+            "category": {"name": "Links"},
+            "type": {"name": "URL"},
+            "value": {"name": "", "url": "https://video.example.org/"},
+            "lastVerified": {"type": "dt", "epoch": 1798156800, "input": "2026-12-25"},
+            "visibility": {"name": "Public"},
+            "check": "OK",
+            **changes,
+        }
+        values = {field: {"value": cells[field]} for field in READ_FIELDS}
+        return {"result": {"totalRows": total, "rows": [{"rowId": "row", "values": values}]}}
+
+    def test_reads_options_links_and_dates(self) -> None:
+        payload = build_payload(capture_from_pages([self.page()], list(READ_FIELDS), "2026-12-26"))
+        self.assertEqual(payload["exportedAt"], "2026-12-26")
+        self.assertEqual(
+            payload["facts"],
+            [
+                {
+                    "key": "links/video",
+                    "setting": "Video",
+                    "category": "Links",
+                    "type": "URL",
+                    "value": "https://video.example.org/",
+                    "lastVerified": "2026-12-25",
+                }
+            ],
+        )
+
+    def test_refuses_partial_failing_or_mislabelled_reads(self) -> None:
+        cases = {
+            "read 1 rows of": ([self.page(total=2)], list(READ_FIELDS)),
+            "own check": ([self.page(check="Empty value")], list(READ_FIELDS)),
+            "--columns": ([self.page()], ["key"]),
+        }
+        for message, (pages, columns) in cases.items():
+            with self.subTest(message=message), self.assertRaisesRegex(FactsError, message):
+                capture_from_pages(pages, columns, "2026-12-26")
+
+    def test_compares_two_exports(self) -> None:
+        before = build_payload(capture(setting(), setting(key="address/city", value="Exampleville")))
+        after = build_payload(capture(setting(value="New name"), setting(key="address/zip", value="1")))
+        self.assertEqual(
+            compare(before, after), {"added": ["address/zip"], "removed": ["address/city"], "changed": ["org/name"]}
+        )
 
 
 if __name__ == "__main__":
