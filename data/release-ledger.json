@@ -206,11 +206,11 @@
       "tag": null,
       "tag_object": null,
       "tag_commit": null,
-      "candidate_commit": "e4e8fc1968fa234242a8fc8c5f53eaa42f5b39c5",
+      "candidate_commit": "4fd593fcdc545a179c1e439f7f1893c323524e3d",
       "package_version": "4.0.4",
       "version_json": "4.0.4",
       "citation_version": "4.0.0",
-      "notes": "Release commit e4e8fc1968f has consistent package/lock/version.json 4.0.4; CFF was still 4.0.0 and no annotated tag exists. Not backfilled; migration note records the gap."
+      "notes": "Release commit 4fd593fcdc5 has consistent package/lock/version.json 4.0.4; CFF was still 4.0.0 and no annotated tag exists. Not backfilled; migration note records the gap."
     },
     {
       "version": "4.0.5",

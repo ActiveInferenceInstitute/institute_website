@@ -11,12 +11,15 @@ export const PROFILE_NOTE = "These are selected public profiles. See Institute S
 // site across the site (dozens of literal eyebrows/titles) becomes localized
 // from a single place. Each input is the English source string; tr() returns the
 // active-locale translation or falls back to English.
-export function sectionHeading({ eyebrow, title, text }) {
+// `titleValues` fills the placeholders of an English title after it is translated,
+// so a changing count needs no new translation.
+export function sectionHeading({ eyebrow, title, titleValues = {}, text }) {
   const parts = ['<div class="section-heading">'];
   if (eyebrow) {
     parts.push(`    <p class="eyebrow">${escapeHtml(tr(eyebrow))}</p>`);
   }
-  parts.push(`    <h2>${escapeHtml(tr(title))}</h2>`);
+  const heading = Object.entries(titleValues).reduce((filled, [name, value]) => filled.replace(`{${name}}`, value), tr(title));
+  parts.push(`    <h2>${escapeHtml(heading)}</h2>`);
   if (text) {
     parts.push(`    <p>${escapeHtml(tr(text))}</p>`);
   }
