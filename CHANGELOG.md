@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Bring the History, About, and Ecosystem texts in line with the corrected public guide.
+  Claims without a record are gone, such as *dozens of individuals* and *cutting-edge*.
+  The largest Advisory Board cohort is described for its year, 2024. The first Board
+  meeting has its date, and the newsletter text says which months the archive holds.
+  The eleven translations of the History page match.
 - Compare the site with the public facts. [`src/content/fact-bindings.json`](src/content/fact-bindings.json)
   names the fact behind 121 links and 19 wordings, and the checks fail when the two differ.
   Refresh the facts file from 325 to 390 facts: the archive of all six Symposia, the
