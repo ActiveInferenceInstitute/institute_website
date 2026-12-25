@@ -184,7 +184,8 @@ export function videoTableSection(videos, currentDir = "") {
   return `<section class="content-band" id="video-library">
     ${sectionHeading({
       eyebrow: tr("Video & podcast library"),
-      title: tr("All {n} recorded sessions").replace("{n}", String(rows.length)),
+      title: "All {n} recorded sessions",
+      titleValues: { n: rows.length },
       text: tr("Every recorded livestream, learning-group session, interview, and presentation the Institute has published, in one searchable, sortable table. Select ▶ Watch to open a session on YouTube."),
     })}
     <div id="video-table-mount">
