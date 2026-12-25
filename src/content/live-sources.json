@@ -2759,6 +2759,156 @@
       "checkedAt": "2026-12-24T22:40:00Z"
     },
     {
+      "id": "guide-fields",
+      "label": "Institute guide: Domains of Application",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/domains-of-application-126",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-artificial-intelligence",
+      "label": "Institute guide: Artificial Intelligence and AI Alignment",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/artificial-intelligence-and-ai-alignment-199",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-computational",
+      "label": "Institute guide: Computational",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/computational-132",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-cybersecurity",
+      "label": "Institute guide: Security and Information Integrity",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/security-and-information-integrity-226",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-ecology",
+      "label": "Institute guide: Ecology and Environment",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/ecology-and-environment-202",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-economics",
+      "label": "Institute guide: Economics",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/economics-138",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-education",
+      "label": "Institute guide: Education",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/education-139",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-law",
+      "label": "Institute guide: Legal",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/legal-143",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-linguistics",
+      "label": "Institute guide: Language and Communication",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/language-and-communication-205",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-music",
+      "label": "Institute guide: Music and Sound",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/music-and-sound-208",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-neuroscience",
+      "label": "Institute guide: Neuroscience",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/neuroscience-182",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-quantum",
+      "label": "Institute guide: Quantum",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/quantum-197",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-robotics",
+      "label": "Institute guide: Robotics",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/robotics-142",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-scientific-method",
+      "label": "Institute guide: Scientific Method",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/scientific-method-146",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-social",
+      "label": "Institute guide: Social",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/social-144",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
       "id": "start-docs",
       "label": "START documentation site",
       "category": "Learning",

@@ -167,7 +167,9 @@ Generated public files should be limited to:
 - `feed.xml` and `feed.json` (RSS + JSON feeds)
 - `manifest.webmanifest` (PWA manifest)
 - `version.json` (machine-readable version + provenance)
-- `llms.txt` (guide for AI assistants) and `data/institute-facts.json` (public Institute facts)
+- `sitemap-guide.xml` (pages of the public guide, which is on another host with no sitemap)
+- `llms.txt` (guide for AI assistants), `data/institute-facts.json` (public Institute facts),
+  and `data/guide-pages.json` (page list of the public guide)
 - `.well-known/security.txt` (RFC 9116 responsible-disclosure contact)
 - static CSS and JavaScript assets
 - brand-only images under `assets/img/instituteos/`

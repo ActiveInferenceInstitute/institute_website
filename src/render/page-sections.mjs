@@ -2,7 +2,7 @@ import { siteData } from "../data.mjs";
 import { escapeHtml, slugifyAnchor } from "../lib/text.mjs";
 import { hrefForSlug } from "../url-taxonomy.mjs";
 import { tr } from "../i18n/index.mjs";
-import { linkAttrs, resolveLink, resolveLinks } from "./links.mjs";
+import { linkAttrs, resolveLink, resolveLinks, sourceFor } from "./links.mjs";
 import { resolveInternalHref } from "./urls.mjs";
 
 export function nav(currentDir = "") {
@@ -52,10 +52,24 @@ const FIELD_PAGE_ACTIONS = [
   { label: "Get Involved", href: "/get-involved/" },
 ];
 
+// The public guide reviews many of the same fields, each with a reading list. A
+// registered source named guide-field-<field> marks a guide page on the same
+// field. Every other field page links to the guide's list of fields.
+function guideAction(slug) {
+  const sourceId = `guide-field-${slug.slice("active-inference-and-".length)}`;
+  return sourceFor(sourceId)
+    ? { label: "Reading list in the Institute guide", sourceId }
+    : { label: "All fields in the Institute guide", sourceId: "guide-fields" };
+}
+
 export function pageActions(page) {
   const actions = page.primaryActions || [];
   if (!page.slug.startsWith("active-inference-and-")) return actions;
-  return [...FIELD_PAGE_ACTIONS, ...actions.filter((action) => action.href !== "/active-inference/")];
+  return [
+    ...FIELD_PAGE_ACTIONS,
+    ...actions.filter((action) => action.href !== "/active-inference/"),
+    guideAction(page.slug),
+  ];
 }
 
 export function actionButtons(links = [], currentDir = "") {

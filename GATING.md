@@ -34,6 +34,10 @@ before selecting any of its terms for a new public projection.
   notes or sources. It refuses any other visibility, repeated keys, and blank values.
   Links in this file keep the exact registered destination.
 
+- `scripts/sync_guide_pages.py` publishes `data/guide-pages.json`: the number, title,
+  description, section, and address of every visible page of the public guide. It reads
+  a reviewed capture and refuses hidden pages, repeated numbers, and blank text.
+
 Each public file has one producer. Unknown slices and overlapping ownership
 fail validation. Edit canonical sources or generators, then regenerate;
 `src/content/instituteos/*.json` is generated data.
