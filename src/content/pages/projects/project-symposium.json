@@ -55,6 +55,10 @@
           "label": "Recording — part 2"
         },
         {
+          "sourceId": "symposium-2021-video-3",
+          "label": "Recording — part 3"
+        },
+        {
           "sourceId": "symposium-2021-transcript"
         }
       ]
@@ -114,6 +118,9 @@
         },
         {
           "sourceId": "symposium-2024-program"
+        },
+        {
+          "sourceId": "symposium-2024-abstracts"
         }
       ]
     },
@@ -135,12 +142,15 @@
         },
         {
           "sourceId": "symposium-2025-program"
+        },
+        {
+          "sourceId": "symposium-2025-abstracts"
         }
       ]
     },
     {
       "heading": "6th Symposium (2026)",
-      "body": "The 6th Applied Active Inference Symposium took place online on 12–13 November 2026. Karl Friston joined the keynote and panel.\n\nThe final program lists 55 contributions across 19 scheduled sessions, with 53 supplied abstracts and two pending abstracts. The program explorer lists sessions in UTC.\n\nThe final 2026 Presenter Program (v3.4.0) was published on November 21, 2026. The final book of abstracts is available on Zenodo as a PDF and an editable Word document. DOI 10.5281/zenodo.24409077.",
+      "body": "The 6th Applied Active Inference Symposium took place online on 12–13 November 2026. Karl Friston joined the keynote and panel.\n\nThe final program lists 55 contributions across 19 scheduled sessions, with 53 supplied abstracts and two pending abstracts. The program explorer lists sessions in UTC.\n\nThe final 2026 Presenter Program (v3.4.1) was published on December 4, 2026. The final book of abstracts is available on Zenodo as a PDF and an editable Word document. DOI 10.5281/zenodo.24838459.",
       "links": [
         {
           "sourceId": "symposium-2026-presenter-program"
@@ -277,7 +287,9 @@
     "symposium-2022-program",
     "symposium-2023-program",
     "symposium-2024-program",
+    "symposium-2024-abstracts",
     "symposium-2025-program",
+    "symposium-2025-abstracts",
     "repo-symposium",
     "youtube",
     "donate",
