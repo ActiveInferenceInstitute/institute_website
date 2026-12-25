@@ -85,7 +85,7 @@ Historical gaps recorded without rewriting tags:
   lockfile root stayed `4.0.0`; no annotated tag exists.
 - `4.0.2` and `4.0.3`: annotated tags exist; `CITATION.cff` at those tags still
   said `4.0.0`.
-- `4.0.4`: release commit `e4e8fc1968f` is consistent at `4.0.4`; no annotated
+- `4.0.4`: release commit `4fd593fcdc5` is consistent at `4.0.4`; no annotated
   tag exists and `CITATION.cff` still said `4.0.0`.
 - `4.0.5`: current release commit `56d82c97a24` is consistent at `4.0.5`
   (changelog notes remain under `Unreleased`); no annotated tag exists yet.
