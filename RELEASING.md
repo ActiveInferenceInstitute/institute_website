@@ -22,7 +22,13 @@ for changes spanning multiple sites, annual rosters, translation checks and reco
 The gate `check_site_contract.py` (`check:site`) requires `package.json` and
 both root package version fields in `package-lock.json` to agree. It also asserts
 `version.json.site_version == package.json.version`, so a version bump and its
-regenerated site belong in the same change. Use
+regenerated site belong in the same change. `scripts/check_release_metadata.py`
+(`check:release`) binds the current `package.json`, `package-lock.json`,
+`version.json`, and `CITATION.cff` versions and release date to the release
+ledger, and verifies every recorded annotated `vX.Y.Z` tag object ID and peeled
+commit. Any new `v*` tag must be annotated and recorded in
+[`data/release-ledger.json`](data/release-ledger.json); the ledger also records
+the untagged historical gaps rather than recreating them. Use
 `npm version X.Y.Z --no-git-tag-version` to update the package and lockfile together;
 a version mismatch fails `npm run check` before publication.
 
@@ -63,6 +69,31 @@ preparing the change.
   a versioned changelog section.
 - Contributors must always commit the rebuilt HTML (see
   [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## Release ledger and migration note
+
+[`data/release-ledger.json`](data/release-ledger.json) lists every changelog
+release with its annotated tag object ID, peeled commit, and the metadata at
+that commit. `npm run check:release` fails on an unrecorded `v*` tag, a
+lightweight tag, a tag/ledger object-ID or commit disagreement, a historical
+citation mismatch without a note, or current metadata that disagrees across
+`package.json`, `package-lock.json`, `version.json`, and `CITATION.cff`.
+
+Historical gaps recorded without rewriting tags:
+
+- `4.0.1`: candidate commit `301d5b1e701` has package/version `4.0.1` but the
+  lockfile root stayed `4.0.0`; no annotated tag exists.
+- `4.0.2` and `4.0.3`: annotated tags exist; `CITATION.cff` at those tags still
+  said `4.0.0`.
+- `4.0.4`: release commit `4fd593fcdc5` is consistent at `4.0.4`; no annotated
+  tag exists and `CITATION.cff` still said `4.0.0`.
+- `4.0.5`: current release commit `56d82c97a24` is consistent at `4.0.5`
+  (changelog notes remain under `Unreleased`); no annotated tag exists yet.
+  `CITATION.cff` is reconciled to `4.0.5` / `2026-11-28` here.
+
+Whether to backfill tags for `4.0.1`, `4.0.4`, or `4.0.5` remains a maintainer
+decision; the validator treats the documented untagged status as the current
+truth.
 
 ## History note
 

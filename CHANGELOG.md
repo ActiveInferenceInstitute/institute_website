@@ -5,6 +5,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Make the refresh of the video list repeatable. A script copies the YouTube dates and
+  thumbnails from the Institute's resource catalog and refuses a partial read. Another
+  keeps new video titles in English. A transcript run keeps the excerpts that pages
+  already have, and the number of recordings no longer needs a new translation.
+- Keep the browser check from failing when a redirect page leaves while it is being read,
+  and keep the timing of gates that were not measured again.
+- Name the release commit of 4.0.4 as it is in the rewritten history, so that the release
+  check passes in a new clone. Both commits hold the same files.
+- Add the guide's ten new software pages to its page list and sitemap: ActiveInference.jl,
+  JAX, NumPyro, PyTorch, Stan, DisCoPy, bnlearn, ngc-learn, cpomdp, and THRML. Refresh two
+  descriptions. Document how to confirm a page's number without a browser.
 - Give every public Institute video a page. The video list grows from 694 to 947
   records, and 929 pages play their video. Existing pages keep their addresses; one
   page of a video that was listed twice redirects to the other. Pages of private
@@ -50,12 +61,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Show the approved description of the Applied Active Inference Symposium, on its page
   and in the project list: one project that has put on the Symposium every year since
   2021. Link its public repository. Claude, an AI model, wrote the 11 translations.
-- Publish the Institute's 310 public facts as one file,
+- Publish the Institute's 325 public facts as one file,
   [`data/institute-facts.json`](data/institute-facts.json), and link it from `llms.txt`.
   It includes the legal name, EIN, mailing address, officers, and official links, each
   with the date it was last checked. Approved by the President on 24 December 2026.
-  The last 44 are statements that the public guide used to type by hand, such as the
-  working group rules, the terms editions, and the addresses of project workspaces.
+  The last 59 are facts that the public guide states, such as the working group rules,
+  the terms editions, the addresses of project workspaces, and the version, DOIs, and
+  licenses of Generalized Notation Notation.
 - Add field pages for Quantum Information and Artificial Intelligence, and extend the
   Neuroscience, Ecology, and Robotics pages with reviews of specific experiments. The
   five pages add 35 papers to the bibliography, each linked by DOI. Titles and summaries

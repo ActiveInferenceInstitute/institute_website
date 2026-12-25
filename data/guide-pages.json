@@ -6,8 +6,8 @@
   "url": "https://activeinference.institute/data/guide-pages.json",
   "guideUrl": "https://guide.activeinference.institute/",
   "license": "CC-BY-4.0",
-  "exportedAt": "2026-12-24",
-  "count": 181,
+  "exportedAt": "2026-12-25",
+  "count": 191,
   "pages": [
     {
       "number": 1,
@@ -544,14 +544,14 @@
     {
       "number": 110,
       "title": "Generalized Notation Notation",
-      "description": "GNN: a text format for writing, sharing and checking Active Inference generative models",
+      "description": "GNN: a text format for Active Inference models that software can check, draw and run",
       "section": "Institute & Ecosystem › The Active Inference Institute › Institute Projects",
       "url": "https://guide.activeinference.institute/generalized-notation-notation-110"
     },
     {
       "number": 167,
       "title": "GEO-INFER",
-      "description": "Open source geospatial methods for Active Inference, from farms and watersheds to logistics",
+      "description": "Open source Python software for modeling places with Active Inference, from one river to a whole state",
       "section": "Institute & Ecosystem › The Active Inference Institute › Institute Projects",
       "url": "https://guide.activeinference.institute/geo-infer-167"
     },
@@ -747,7 +747,7 @@
     {
       "number": 133,
       "title": "Implementations of Active Inference",
-      "description": "Choosing an implementation by the question a model needs to answer",
+      "description": "Compare software for Active Inference, pick a tool for your question and check its results",
       "section": "Institute & Ecosystem › The Active Inference Ecosystem",
       "url": "https://guide.activeinference.institute/implementations-of-active-inference-133"
     },
@@ -764,6 +764,76 @@
       "description": "Modeling perception and action in discrete state spaces with Python",
       "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
       "url": "https://guide.activeinference.institute/pymdp-135"
+    },
+    {
+      "number": 242,
+      "title": "ActiveInference.jl",
+      "description": "A Julia library for discrete Active Inference agents that can also be fitted to data",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/activeinference-jl-242"
+    },
+    {
+      "number": 243,
+      "title": "JAX",
+      "description": "Array programs for discrete and continuous models, with the widest coverage of GNN examples",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/jax-243"
+    },
+    {
+      "number": 244,
+      "title": "NumPyro",
+      "description": "Probabilistic programs in Python that compare a filter with Markov chain Monte Carlo sampling",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/numpyro-244"
+    },
+    {
+      "number": 245,
+      "title": "PyTorch",
+      "description": "Tensor programs for discrete agents and Gaussian filters, ready to sit beside neural networks",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/pytorch-245"
+    },
+    {
+      "number": 246,
+      "title": "Stan",
+      "description": "Bayesian estimation of a model's parameters from a recorded sequence of actions and observations",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/stan-246"
+    },
+    {
+      "number": 247,
+      "title": "DisCoPy",
+      "description": "String diagrams that show how the parts of a generative model connect",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/discopy-247"
+    },
+    {
+      "number": 248,
+      "title": "bnlearn",
+      "description": "Exact inference in Bayesian networks, used to follow beliefs about a small discrete model",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/bnlearn-248"
+    },
+    {
+      "number": 249,
+      "title": "ngc-learn",
+      "description": "A Python library for predictive coding and spiking neural circuits, and its place in GNN",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/ngc-learn-249"
+    },
+    {
+      "number": 250,
+      "title": "cpomdp",
+      "description": "Active Inference agents for continuous states, with an exact filter and scored plans",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/cpomdp-250"
+    },
+    {
+      "number": 251,
+      "title": "THRML",
+      "description": "Gibbs sampling on graphical models, used to look back over a whole sequence of observations",
+      "section": "Institute & Ecosystem › The Active Inference Ecosystem › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/thrml-251"
     },
     {
       "number": 136,
