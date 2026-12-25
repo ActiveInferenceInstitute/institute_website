@@ -1,7 +1,7 @@
 {
-  "host": "Darwin 27.0.0 arm64 (historical before), Darwin 27.3.0 arm64 (gnn measurement retained from 21 Dec 2026), Linux x86_64 shared host (lint, fast, full, docs, build and browser, 25 Dec 2026)",
+  "host": "Darwin 27.0.0 arm64 (historical before), Linux x86_64 shared host (lint, fast, full, docs, build and browser, 25 Dec 2026), separate Linux x86_64 host (gnn, 25 Dec 2026)",
   "node": "v26.13.0 (historical before); v24.22.3 (current measurements)",
-  "python": "3.15.2 (historical before); 3.14.10 (current measurements)",
+  "python": "3.15.2 (historical before); 3.14.10 (current measurements); 3.12.3 (gnn)",
   "before": {
     "lint": {
       "seconds": 0.539,
@@ -39,8 +39,8 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-25T17:20:38.055292+00:00",
-  "command_source_sha256": "319fbfce2a87ac7f63437b354fc3ea314f8c3f9efd25130ee6227828af2c00d3",
+  "refreshed_at": "2026-12-25T19:31:41.774844+00:00",
+  "command_source_sha256": "322ff17353abcbdfbb6667f3e2f80dde21a0bd43f2a31af48595f090656b9cae",
   "after": {
     "lint": {
       "seconds": 0.275,
@@ -73,9 +73,9 @@
       "command": "./run.sh full"
     },
     "gnn": {
-      "seconds": 0.99,
+      "seconds": 0.779,
       "exit_code": 0,
-      "command": "./run.sh gnn --exemplar PINNED_FILE"
+      "command": "./run.sh gnn"
     }
   }
 }
