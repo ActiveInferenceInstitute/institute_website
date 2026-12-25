@@ -23,7 +23,19 @@ CONTENT_DIR = PROJECT_ROOT / "src" / "content"
 # intentionally exempt from the first-party CSP/no-inline-script contract; only
 # generated, first-party pages are validated here.
 EXCLUDED_PARTS = {".git", ".cache", ".graft", "graft", "node_modules", "__pycache__", "src", "scripts", "simulations"}
-DISALLOWED_TAGS = {"form", "iframe", "object", "embed"}
+DISALLOWED_TAGS = {"form", "object", "embed"}
+# The one permitted frame: YouTube's privacy-enhanced player, once, on a video
+# detail page. Such a page, and no other, opens frame-src to that origin.
+PLAYER_ORIGIN = "https://www.youtube-nocookie.com"
+PLAYER_ROUTE_RE = re.compile(r"(?:[a-z]{2}/)?video/[^/]+/index\.html")
+PLAYER_SRC_RE = re.compile(re.escape(PLAYER_ORIGIN) + r"/embed/[A-Za-z0-9_-]{11}")
+PLAYER_SANDBOX = {
+    "allow-scripts", "allow-same-origin", "allow-presentation",
+    "allow-popups", "allow-popups-to-escape-sandbox",
+}
+PLAYER_ATTRS = {
+    "class", "src", "title", "loading", "referrerpolicy", "sandbox", "allow", "allowfullscreen",
+}
 # Public, well-known destination hosts that may back an external anchor WITHOUT a
 # per-URL live-sources.json entry. Used for data-driven links from public feeds
 # (e.g. per-event YouTube/Zoom livestream links on the calendar) where the exact
@@ -264,6 +276,27 @@ def find_pii(text: str, also_allowed: frozenset[str] = frozenset()) -> list[tupl
     return findings
 
 
+def frame_errors(route: str, frames: list[dict[str, str]], csp_parts: set[str]) -> list[str]:
+    """Report any frame other than one YouTube player on a video detail page."""
+    errors = []
+    allowed = {f"frame-src {PLAYER_ORIGIN}"} if frames else set()
+    sources = {part for part in csp_parts if part.startswith(("frame-src", "child-src"))}
+    if sources != allowed:
+        errors.append(f"CSP frame sources must be {sorted(allowed)}, found {sorted(sources)}")
+    if frames and (len(frames) > 1 or not PLAYER_ROUTE_RE.fullmatch(route)):
+        errors.append("a frame is allowed only once, on a video detail page")
+    for frame in frames:
+        if (
+            frame.keys() != PLAYER_ATTRS
+            or not PLAYER_SRC_RE.fullmatch(frame["src"])
+            or not frame["title"].strip()
+            or set(frame["sandbox"].split()) != PLAYER_SANDBOX
+            or "autoplay" in frame["allow"]
+        ):
+            errors.append("frame is not the approved YouTube player")
+    return errors
+
+
 def live_urls() -> set[str]:
     manifest = json.loads((CONTENT_DIR / "live-sources.json").read_text(encoding="utf-8"))
     urls: set[str] = set()
@@ -335,6 +368,8 @@ def check_security() -> int:
             missing = REQUIRED_CSP_DIRECTIVES - csp_parts
             if missing:
                 errors.append(f"{relative}: CSP missing directives {sorted(missing)}")
+            frames = [attrs for tag, attrs in parser.tags if tag == "iframe"]
+            errors.extend(f"{relative}: {error}" for error in frame_errors(relative.as_posix(), frames, csp_parts))
 
         referrers = [attrs.get("content", "") for attrs in parser.metas if attrs.get("name", "").lower() == "referrer"]
         if "strict-origin-when-cross-origin" not in referrers:

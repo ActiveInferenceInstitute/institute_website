@@ -113,7 +113,8 @@ The strict CSP/static-safety gate. Every generated page must carry the
 `connect-src 'none'`, `object-src 'none'`, `form-action 'none'`,
 `upgrade-insecure-requests`, …) and a `strict-origin-when-cross-origin`
 referrer. Rejects inline `<script>`/style, inline `on*` handlers,
-`<form>/<iframe>/<object>/<embed>`, external scripts/stylesheets/images, images
+`<form>/<iframe>/<object>/<embed>` (except one `youtube-nocookie.com` player on a
+video detail page), external scripts/stylesheets/images, images
 without `alt`, direct Coda anchors, and external anchors missing
 `target="_blank"` + `rel="noopener noreferrer"` or not backed by
 `live-sources.json` / a vetted host (`youtube.com`, `zoom.us`, `github.com`, …).
