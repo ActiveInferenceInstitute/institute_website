@@ -5,8 +5,8 @@
   "publisher": "Active Inference Institute",
   "url": "https://activeinference.institute/data/institute-facts.json",
   "license": "CC-BY-4.0",
-  "exportedAt": "2026-12-24",
-  "count": 310,
+  "exportedAt": "2026-12-25",
+  "count": 325,
   "facts": [
     {
       "key": "address/mailing/block",
@@ -457,6 +457,70 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "gnn/description",
+      "setting": "GNN: one-sentence description",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Generalized Notation Notation (GNN) is a text format for Active Inference models.",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "gnn/doi",
+      "setting": "GNN: DOI for all versions",
+      "category": "Events & programs",
+      "type": "Identifier",
+      "value": "10.5281/zenodo.7803313",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "gnn/doi_paper",
+      "setting": "GNN: DOI of the 2023 paper",
+      "category": "Events & programs",
+      "type": "Identifier",
+      "value": "10.5281/zenodo.7803328",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "gnn/doi_release",
+      "setting": "GNN: DOI of the newest release",
+      "category": "Events & programs",
+      "type": "Identifier",
+      "value": "10.5281/zenodo.25306355",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "gnn/license/code",
+      "setting": "GNN: license of the software",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Apache-2.0",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "gnn/license/docs",
+      "setting": "GNN: license of the text",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "CC BY 4.0",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "gnn/release_date",
+      "setting": "GNN: date of the newest release",
+      "category": "Events & programs",
+      "type": "Date",
+      "value": "2026-12-16",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "gnn/version",
+      "setting": "GNN: newest release",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "2026.12.16",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "governance/board_meeting_frequency",
       "setting": "How often the Board meets",
       "category": "Officers & governance",
@@ -857,6 +921,14 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "links/gnn_registry",
+      "setting": "GNN: registry of repositories that use it",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/main/docs/downstream",
+      "lastVerified": "2026-12-24"
+    },
+    {
       "key": "links/gnn_replication_repo",
       "setting": "Repository: GNN models of replication design",
       "category": "Links & channels",
@@ -870,6 +942,14 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "lastVerified": "2026-12-24"
+    },
+    {
+      "key": "links/gnn_talk",
+      "setting": "GNN: overview talk",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://youtu.be/sK37fIWrbDk",
       "lastVerified": "2026-12-24"
     },
     {
@@ -1793,12 +1873,28 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "officers/president_since",
+      "setting": "President: in office since",
+      "category": "Officers & governance",
+      "type": "Number",
+      "value": "2022",
+      "lastVerified": "2026-12-25"
+    },
+    {
       "key": "officers/secretary",
       "setting": "Secretary",
       "category": "Officers & governance",
       "type": "Name",
       "value": "Alexandra Mikhailova",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "officers/secretary_since",
+      "setting": "Secretary: in office since",
+      "category": "Officers & governance",
+      "type": "Number",
+      "value": "2025",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "officers/summary",
@@ -1817,12 +1913,28 @@
       "lastVerified": "2026-12-10"
     },
     {
+      "key": "officers/treasurer_since",
+      "setting": "Treasurer: in office since",
+      "category": "Officers & governance",
+      "type": "Number",
+      "value": "2022",
+      "lastVerified": "2026-12-25"
+    },
+    {
       "key": "officers/vice_president",
       "setting": "Vice President",
       "category": "Officers & governance",
       "type": "Name",
       "value": "Alexandra Mikhailova",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "officers/vice_president_since",
+      "setting": "Vice-President: in office since",
+      "category": "Officers & governance",
+      "type": "Number",
+      "value": "2025",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "org/active_inference_definition",
@@ -2199,6 +2311,14 @@
       "type": "Text",
       "value": "1–5",
       "lastVerified": "2026-12-22"
+    },
+    {
+      "key": "programs/partners_term",
+      "setting": "Partnership: length of an agreement",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "One calendar year",
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/partners_terms_edition",
