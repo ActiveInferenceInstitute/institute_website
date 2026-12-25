@@ -603,7 +603,7 @@
   "Active Inference in String Diagrams": "Active Inference في مخططات السلسلة",
   "Active Inference in String Diagrams — MathStream #006.1 session, recorded Sep 1, 2023, with Sean Tull.": "في مخططات السلاسل — MathStream #006.1 جلسة، تم تسجيلها في 1 سبتمبر 2023 مع شون تول.",
   "Active Inference Insights": "Active Inference Insights",
-  "Active Inference Institute": "المعهد الإنفعالي النشط",
+  "Active Inference Institute": "Active Inference Institute",
   "Active Inference Institute — 2025 Annual Review": "Active Inference Institute — المراجعة السنوية لعام 2025",
   "Active Inference Institute — 2026 Annual Preview & Strategic Plan": "Active Inference Institute — معاينة سنوية وخطة استراتيجية لعام 2026",
   "Active Inference Institute — June 2026 Newsletter": "Active Inference Institute — نشرة يونيو 2026 الإخبارية",
@@ -5141,5 +5141,8 @@
   "How it works": "كيف يعمل",
   "Perception and action serve one aim. When what an agent senses differs from what it predicted, it can change its beliefs or change the world. If you feel cold, you can accept that the room is cold, or you can put on a sweater. Planning weighs two things: how likely an action is to bring about what the agent prefers, and how much the action will teach it. Formally, the agent minimizes variational free energy, an upper bound on how surprising its observations are under its model. When it plans, it favors the actions with the lowest expected free energy.": "يخدم الإدراك والفعل غاية واحدة. عندما يختلف ما يحسه الوكيل عما تنبأ به، يمكنه أن يغيّر معتقداته أو أن يغيّر العالم. إذا شعرت بالبرد، يمكنك أن تتقبل أن الغرفة باردة، أو أن ترتدي سترة. ويوازن التخطيط بين أمرين: مدى احتمال أن يحقق الفعل ما يفضله الوكيل، ومقدار ما سيتعلمه منه. ومن الناحية الرياضية، يقلّل الوكيل الطاقة الحرة التباينية، وهي حد أعلى لمدى مفاجأة ملاحظاته وفق نموذجه. وعندما يخطط، يفضّل الأفعال ذات أدنى طاقة حرة متوقعة.",
   "Where it comes from": "من أين جاء",
-  "Active Inference grew out of the free energy principle, developed by the neuroscientist Karl Friston. Researchers use it to model perception, decisions, and behavior in neuroscience, psychology, robotics, and other fields. How much it explains is still being tested. Each field page describes the evidence so far and the open problems.": "نشأ الاستدلال النشط من مبدأ الطاقة الحرة الذي طوّره عالم الأعصاب كارل فريستون. ويستخدمه الباحثون لنمذجة الإدراك والقرارات والسلوك في علم الأعصاب وعلم النفس والروبوتات ومجالات أخرى. ولا يزال مقدار ما يفسره قيد الاختبار. وتصف صفحة كل مجال الأدلة المتاحة حتى الآن والمسائل المفتوحة."
+  "Active Inference grew out of the free energy principle, developed by the neuroscientist Karl Friston. Researchers use it to model perception, decisions, and behavior in neuroscience, psychology, robotics, and other fields. How much it explains is still being tested. Each field page describes the evidence so far and the open problems.": "نشأ الاستدلال النشط من مبدأ الطاقة الحرة الذي طوّره عالم الأعصاب كارل فريستون. ويستخدمه الباحثون لنمذجة الإدراك والقرارات والسلوك في علم الأعصاب وعلم النفس والروبوتات ومجالات أخرى. ولا يزال مقدار ما يفسره قيد الاختبار. وتصف صفحة كل مجال الأدلة المتاحة حتى الآن والمسائل المفتوحة.",
+  "2026 in review": "ملخص عام 2026",
+  "Read the year in review": "اقرأ ملخص العام",
+  "The Institute's year in one post, published on December 24, 2026: a new textbook read together, 55 Symposium contributions, the first Working Groups, and open games, models, and papers.": "عام المعهد في منشور واحد نُشر في 24 ديسمبر 2026: كتاب مدرسي جديد قُرئ جماعيًا، و55 مساهمة في الندوة، وأولى مجموعات العمل، وألعاب ونماذج وأوراق بحثية مفتوحة."
 }

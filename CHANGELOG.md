@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Link the 2026 year in review from the 2026 page, the annual reports list, and the
+  communications page, with the Battleship game and the Battleship, chess, and
+  FEP_Formal repositories it features. Register those links and the Institute's Telegram
+  channel. Claude, an AI model, wrote the 11 translations.
+- Show the Institute's name as "Active Inference Institute" in Arabic, German, French,
+  and Russian, where one page carried a wrong machine translation of it.
 - Open the Active Inference page with a plain definition, a short account of how the
   theory works and where it comes from, and a "Start learning" button. Search results
   now show it as "What is Active Inference?". Claude, an AI model, wrote the 11
