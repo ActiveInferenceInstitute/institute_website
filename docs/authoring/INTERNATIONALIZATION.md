@@ -310,6 +310,9 @@ garbled. The site shows the English text for them until a speaker of the languag
 translation. The Institute's President made this decision on 22 December 2026
 ([issue #117](https://github.com/ActiveInferenceInstitute/institute_website/issues/117)).
 
+The titles of recordings added since 24 December 2026 are also held here. The recordings
+are in English, and nobody has reviewed a translation of their titles.
+
 - A routine translation run skips these strings, so a model cannot refill them. Name them with
   `--keys-file` to draft them for a reviewer.
 - After a speaker approves a translation, add it to `<code>.json` and delete the string from

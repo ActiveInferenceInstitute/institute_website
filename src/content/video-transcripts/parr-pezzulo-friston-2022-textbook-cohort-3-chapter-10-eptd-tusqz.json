@@ -2,10 +2,10 @@
   "id": "parr-pezzulo-friston-2022-textbook-cohort-3-chapter-10-eptd-tusqz",
   "title": "Textbook Group meeting for Parr, Pezzulo, Friston 2022 .",
   "series": "Parr, Pezzulo, Friston 2022 Textbook",
-  "number": "Cohort 3, Chapter 10",
+  "number": "Cohort 3, Chapter 10 part 1",
   "date": "2023-08-08",
-  "youtubeUrl": "https://youtu.be/2UBBVXykuTMz",
-  "youtubeId": "2UBBVXykuTMz",
+  "youtubeUrl": "https://youtu.be/2UBBVXykuTM",
+  "youtubeId": "2UBBVXykuTM",
   "guests": [],
   "types": [
     "Group"
@@ -14,9 +14,9 @@
   "ontologyTerms": [],
   "summary": "",
   "hasTimestamps": false,
-  "hasTranscript": false,
-  "transcriptExcerpt": "",
-  "transcriptSource": "",
-  "paperTitle": "",
-  "githubUrl": ""
+  "hasTranscript": true,
+  "transcriptExcerpt": "Hi everyone it's cohort three August 8th and we're in our first discussion on chapter 10. so before we look to the text or any of the specific questions um would anyone like to just give any comments or thoughts on 10. Daniel, I'm pretty. Yeah. I'm not prepared for chapter 10. So it's better. I'll read later. It's all good. Sounds good. Thank you. Sorry. Sorry. No, sorry. Bye-bye. Well, chapter 10 has no David Price- figures or equations it's it's a lot of. David Price- synthesis and overview. David Price- Anyone want to give any comments or or we can like look over it and try to pull out some questions pull out some thoughts. What do you think is the relevance of this quotation? In general, we are least aware of what our minds do best. Is that true? Okay. I think we should first know what he mean about awareness. What is awareness? Because we just supposed to this world, but you know, we have so much different approach about awareness, about consciousness, about mind. Some philosopher Reza Azard, They they don't accept this. Reza Azard, Assumption they think this is a we should just work with neuron and bearing network neuron synapse and no. Reza Azard, Extra work because. Reza Azard, Nobody can exactly know what is awareness. Reza Azard, We have different. Reza Azard, introduction about awareness. Why would Minsky say this? It reminds me of the discussion of the transparent and opaque mental processes, where transparent mental processes are like air, like you see through them, which is to say you can't see them. opaque you can see them by virtue of them blocking the something of light so it's kind of like the fish in the water doesn't know about the water and so the processes that are transparent to us the things that are the most routine the most mundane we have this at least quote is saying we're going to have the least awareness of these I'm not fully sure because I believe there are certain things we are unaware of that our minds do well. But also I believe there are things our minds do well that we are aware of. So I don't know if the general claim can be said that we're least aware of what we do best. since I think there's things that we're aware of or not that we do well or not but it's kind of a side point but but it's a you know as with all these quotes they just start the chapter with kind of a fun provocative declaration All right, well, Chapter 10 is a really interesting chapter. They wrap up Active Inference's main theoretical points, that's Part 1, Chapters 1 through 5, and the practical implementations, Chapters 6 through 10. Then they connect the dots, abstract away from the specific Active Inference models discussed in previous chapters to focus on integrative aspects of the framework. All right. This is another, another spicy piece, spicy and contentious. Does active inference provide a complete solution to the adaptive problems that sentient organisms have to solve? Is active inference a complete solution at all of anything? I mean, we can vote and decide. But what would be another way to say it or how would people? Yeah, Esmail, please. Yeah, you ask amazing question about This approach, I mean, an active inference can solve everything. But if nobody knows about the future, but at least this optimistic approach is so better than we just suppose. Everything is like a mystery. With this assumption, we can order so much thing for research, and scientists and philosophers can research about that. But if we think everything is mystery, just we forbid people for researching, and in the end, we can't achieve anything. So my approach is optimistic, but not in the moment. This will be long procedure, and future is open. Great. Yeah. treating things as a mystery or somewhere on the mystery continuum there with some amount of uncertainty then it plus action so let's let's figure it out and then this is kind of like do we think that we're on the path to achieving a solution to the adaptive problems that sentient…",
+  "transcriptSource": "https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/blob/main/data/video/activeinferenceinstitute/TextbookGroup/ParrPezzuloFriston2022/Cohort_3/Meeting_022/transcript.txt",
+  "paperTitle": "Active Inference: The Free Energy Principle in Mind, Brain, and Behavior",
+  "githubUrl": "https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal/tree/main/data/video/activeinferenceinstitute/TextbookGroup/ParrPezzuloFriston2022/Cohort_3/Meeting_022"
 }

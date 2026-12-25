@@ -150,6 +150,11 @@
     "file": "tnb/index.html"
   },
   {
+    "from": "video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
+  },
+  {
     "from": "active-inference-and-healthcare",
     "to": "active-inference/healthcare/",
     "file": "active-inference-and-healthcare/index.html"
@@ -428,6 +433,11 @@
     "from": "es/tnb",
     "to": "es/projects/theoretical-neurobiology/",
     "file": "es/tnb/index.html"
+  },
+  {
+    "from": "es/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "es/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "es/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
   },
   {
     "from": "es/active-inference-and-healthcare",
@@ -770,6 +780,11 @@
     "file": "fr/tnb/index.html"
   },
   {
+    "from": "fr/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "fr/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "fr/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
+  },
+  {
     "from": "fr/active-inference-and-healthcare",
     "to": "fr/active-inference/healthcare/",
     "file": "fr/active-inference-and-healthcare/index.html"
@@ -1108,6 +1123,11 @@
     "from": "de/tnb",
     "to": "de/projects/theoretical-neurobiology/",
     "file": "de/tnb/index.html"
+  },
+  {
+    "from": "de/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "de/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "de/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
   },
   {
     "from": "de/active-inference-and-healthcare",
@@ -1450,6 +1470,11 @@
     "file": "pt/tnb/index.html"
   },
   {
+    "from": "pt/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "pt/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "pt/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
+  },
+  {
     "from": "pt/active-inference-and-healthcare",
     "to": "pt/active-inference/healthcare/",
     "file": "pt/active-inference-and-healthcare/index.html"
@@ -1788,6 +1813,11 @@
     "from": "it/tnb",
     "to": "it/projects/theoretical-neurobiology/",
     "file": "it/tnb/index.html"
+  },
+  {
+    "from": "it/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "it/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "it/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
   },
   {
     "from": "it/active-inference-and-healthcare",
@@ -2130,6 +2160,11 @@
     "file": "ru/tnb/index.html"
   },
   {
+    "from": "ru/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "ru/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "ru/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
+  },
+  {
     "from": "ru/active-inference-and-healthcare",
     "to": "ru/active-inference/healthcare/",
     "file": "ru/active-inference-and-healthcare/index.html"
@@ -2468,6 +2503,11 @@
     "from": "zh/tnb",
     "to": "zh/projects/theoretical-neurobiology/",
     "file": "zh/tnb/index.html"
+  },
+  {
+    "from": "zh/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "zh/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "zh/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
   },
   {
     "from": "zh/active-inference-and-healthcare",
@@ -2810,6 +2850,11 @@
     "file": "ja/tnb/index.html"
   },
   {
+    "from": "ja/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "ja/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "ja/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
+  },
+  {
     "from": "ja/active-inference-and-healthcare",
     "to": "ja/active-inference/healthcare/",
     "file": "ja/active-inference-and-healthcare/index.html"
@@ -3148,6 +3193,11 @@
     "from": "ko/tnb",
     "to": "ko/projects/theoretical-neurobiology/",
     "file": "ko/tnb/index.html"
+  },
+  {
+    "from": "ko/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "ko/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "ko/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
   },
   {
     "from": "ko/active-inference-and-healthcare",
@@ -3490,6 +3540,11 @@
     "file": "hi/tnb/index.html"
   },
   {
+    "from": "hi/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "hi/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "hi/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
+  },
+  {
     "from": "hi/active-inference-and-healthcare",
     "to": "hi/active-inference/healthcare/",
     "file": "hi/active-inference-and-healthcare/index.html"
@@ -3828,6 +3883,11 @@
     "from": "ar/tnb",
     "to": "ar/projects/theoretical-neurobiology/",
     "file": "ar/tnb/index.html"
+  },
+  {
+    "from": "ar/video/theoretical-neurobiology-group-lvcvpqsyiw",
+    "to": "ar/video/theoretical-neurobiology-group-a7azwr-bee/",
+    "file": "ar/video/theoretical-neurobiology-group-lvcvpqsyiw/index.html"
   },
   {
     "from": "ar/active-inference-and-healthcare",

@@ -2350,6 +2350,8 @@
   </url>
   <url><loc>https://activeinference.institute/newsletter/2021-november-coming-soon/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/active-blockference-2023-06-05/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/active-inferant-stream-001-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/active-inferant-stream-001-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
@@ -2420,17 +2422,199 @@
   </url>
   <url><loc>https://activeinference.institute/video/active-inference-for-the-social-sciences-social-constraints-lecture/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/active-inference-journal-2023-05-22/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/active-inference-journal-2023-07-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/active-inference-journal-2023-07-31/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/active-inference-journal-2023-11-17/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/active-inference-journal-2023-11-19/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/active-inference-journal-2024-07-15/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/active-inference-journal-2026-02-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/active-inference-ontology-2023-06-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2023-11-20/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2023-12-31/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2024-02-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2024-02-26/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2024-04-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2024-04-30/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2024-11-12/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2025-01-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2025-11-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/announcements-2026-12-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-part-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-part-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-part-3/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-02/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-03/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-05/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-06/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-07/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-09/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-12/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-13/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-14/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-15/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-16/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-17/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-19/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-20/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-21/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-22/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-23/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-24/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-25/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-26/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-27/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-28/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-30/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2024-talk-31/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2025-part-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2025-part-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2025-part-3/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-part-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-part-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-05/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-06/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-07/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-09/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-12/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-13/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-14/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-15/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-16/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-17/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-19/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-20/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-21/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-22/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-23/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-24/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-25/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-26/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-27/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-28/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-29/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-30/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-31/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-32/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-33/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-34/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-35/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-36/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-37/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-38/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-39/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-40/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-41/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-42/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-43/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-talk-44/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-2026-trailer/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/applied-active-inference-symposium-enacting-ecosystems-2023-g0xcjrdgos/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
@@ -2478,9 +2662,29 @@
   </url>
   <url><loc>https://activeinference.institute/video/bookstream-001-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-01-chapter-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-01-chapter-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-01-chapter-3/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-01-chapter-6/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/bookstream-002-01/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-02-chapter-4/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-02-chapter-5/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-02-chapter-7/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-02-chapter-8/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/bookstream-002-02/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-03-chapter-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/bookstream-002-03-chapter-9/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/bookstream-002-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
@@ -2508,7 +2712,139 @@
   </url>
   <url><loc>https://activeinference.institute/video/chris-fields-physics-as-information-processing-2023-lecture-6/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-04-24/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-04-28/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-04-30/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-01/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-05/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-12/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-15/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-19/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-22/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-26/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-05-29/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-01/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-02/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-05/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-09/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-12/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-16/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-19/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-23/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-26/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-06-30/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-03/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-07/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-14/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-17/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-21/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-24/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-28/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-07-31/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-08-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-08-07/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-08-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-08-14/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-08-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-08-21/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-08-25/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-08-28/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-01/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-15/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-22/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-25/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-09-29/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-10-02/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-10-06/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-10-09/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-10-20/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-10-23/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-10-27/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-10-30/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-11-03/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-11-06/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-11-17/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-11-20/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-11-24/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-11-27/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-12-01/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/fundamentals-2026-12-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/fundamentals/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/geo-infer-2026-10-13/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/geo-infer-2026-10-20/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/gueststream-001-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
@@ -2774,6 +3110,8 @@
   </url>
   <url><loc>https://activeinference.institute/video/gueststream-115-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/gueststream-115-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/gueststream-116-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/gueststream-117-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
@@ -2799,6 +3137,14 @@
   <url><loc>https://activeinference.institute/video/gueststream-127-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/gueststream-128-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/gueststream-131-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/gueststream-132-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/gueststream-135-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/gueststream-136-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/gueststream-96fcvwigai/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
@@ -3304,6 +3650,12 @@
   </url>
   <url><loc>https://activeinference.institute/video/modelstream-021-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/modelstream-024-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/modelstream-025-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/modelstream-026-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/morphstream-001-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/morphstream-002-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
@@ -3520,6 +3872,8 @@
   </url>
   <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-5-chapter-5-part-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-5-chapter-5-part-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-5-chapter-6-part-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-5-chapter-6-part-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
@@ -3536,7 +3890,11 @@
   </url>
   <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-5-chapter-9-part-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-5-onboarding-and-overview/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-5-onboarding/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-6-announcement/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-6-chapter-1-part-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
@@ -3614,6 +3972,46 @@
   </url>
   <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-7-meeting-9-chapter-4-part-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-1-onboarding-and-chapter-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-12-chapter-6-and-overall/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-13-chapter-6-and-overall/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-14-chapter-7/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-16-chapter-8/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-18-chapter-9-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-2-onboarding-and-chapter-1/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-3-chapter-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-4-chapter-2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-5-chapter-3/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-6-chapter-3/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-7-chapter-4/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-8-chapter-4/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-8-session-9-chapter-5/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-9-session-1-chapter-1-and-overall/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-9-session-3-chapter-2-and-3/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-9-session-4-chapter-2-and-3/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-9-session-5-chapter-4/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-9-session-6-chapter-4/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/parr-pezzulo-friston-2022-textbook-cohort-9-session-7-chapter-5/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/reviewstream-2022/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/reviewstream-2023/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
@@ -3670,9 +4068,119 @@
   </url>
   <url><loc>https://activeinference.institute/video/roundtable-2026-4/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
+  <url><loc>https://activeinference.institute/video/rxinfer-2025-08-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/talks-2019-09-23/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/talks-2026-02-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
   <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-0lpqpbxiga/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-0wzzojiupj/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2024-04-29/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2024-10-15/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2024-10-28/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2024-11-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2024-11-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2024-12-09/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2024-12-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2024-12-17/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-01-06/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-01-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-01-14/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-01-20/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-01-21/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-02-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-02-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-02-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-02-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-03-03/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-03-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-03-17/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-03-18/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-04-01/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-04-15/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-05-13/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-05-27/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2025-11-04/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-01-13/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-01-26/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-02-12/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-02-28/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-03-02/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-03-31-6i4-puzwrq/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-03-31-pgbo6m6h-k/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-04-07-j9khbnjopt/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-04-07-lh6oyzdo3v/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-04-14/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-04-15/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-04-21/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-05-14/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-05-20/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-05-26/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-06-01/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-06-03/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-06-08/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-06-10/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-06-21/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-06-28/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-06-30/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-07-14/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-07-17/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-09-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
+  </url>
+  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-2026-11-11/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-3bierk-kdi/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
@@ -3701,8 +4209,6 @@
   <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-ll75e4p2j2/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-lsvvxuftvs/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
-  </url>
-  <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-lvcvpqsyiw/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>
   <url><loc>https://activeinference.institute/video/theoretical-neurobiology-group-ntcl0q8amc/</loc><changefreq>monthly</changefreq><priority>0.6</priority>
   </url>

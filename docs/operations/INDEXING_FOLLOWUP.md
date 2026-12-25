@@ -128,6 +128,10 @@ from the Institute's resource catalog. The President approved the player on
   again, set `asOf`, rebuild and run the gates. Correct a wrong date in the catalog,
   never in the list alone. Session dates only describe the recording, so never use
   one as an upload date.
+- **New videos** reach the site in this order: the InstituteOS video registry, its
+  export (`instituteos export-website --only videos`), this list, then
+  `npm run sync:transcripts` with a current ActiveInferenceJournal checkout.
+  InstituteOS records every page ID, so an address stays when a session is renumbered.
 - **Not listed**: a page whose video is private, unlisted or removed keeps its text
   and shows no player and no VideoObject.
 - **Listed without a title**: the page plays the video but has no VideoObject.
