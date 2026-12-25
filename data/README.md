@@ -24,3 +24,6 @@ Four committed inputs consumed by the build.
 - Do not edit `guide-pages.json` by hand. Capture the guide's visible pages when a page is
   added, renamed, or hidden, then run `python3 scripts/sync_guide_pages.py --input capture.json`
   and rebuild. `--check` validates the committed file.
+  A new page takes the next number in creation order. Without a browser, confirm it by
+  opening the expected address: the guide's host sends the page's own title, description,
+  and canonical address before any JavaScript runs.

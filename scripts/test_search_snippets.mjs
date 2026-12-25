@@ -6,6 +6,7 @@ import { sessionLabel } from "../src/lib/text.mjs";
 import { newsletterIssuePage, newsletterOriginalUrl } from "../src/pages/newsletter.mjs";
 import { loadVideoRecords, videoSearchDescription, videoSearchTitle } from "../src/pages/video-detail.mjs";
 import { sourceFor } from "../src/render/links.mjs";
+import { sectionHeading } from "../src/render/components.mjs";
 import { pageActions } from "../src/render/page-sections.mjs";
 import { publicPage } from "../src/render/pages.mjs";
 import { searchSummary } from "../src/render/seo.mjs";
@@ -48,6 +49,13 @@ test("no two video sessions share a search title or description", () => {
     }
   }
   assert.ok(records.every((record) => videoSearchDescription(record).length <= 160));
+});
+
+test("a count in a heading needs no translation of its own", () => {
+  const heading = { title: "All {n} recorded sessions", titleValues: { n: 1234 } };
+  assert.match(sectionHeading(heading), /<h2>All 1234 recorded sessions<\/h2>/);
+  setActiveLocale("es");
+  assert.match(sectionHeading(heading), /<h2>Todas las 1234 sesiones grabadas<\/h2>/);
 });
 
 test("field pages offer a next step on this site before an external link", () => {

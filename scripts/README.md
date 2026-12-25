@@ -30,10 +30,12 @@ The enforced contract and full command table for this folder are in
   (`npm run check:sources` / `--offline`) verifies the external-link registry.
 - **Sync** — [`sync_instituteos_public_data.py`](sync_instituteos_public_data.py),
   [`sync_video_transcripts.py`](sync_video_transcripts.py),
+  [`sync_youtube_publication.py`](sync_youtube_publication.py),
   [`sync_institute_facts.py`](sync_institute_facts.py),
   [`generate_bibliography.py`](generate_bibliography.py).
 - **i18n** — [`i18n_translate.mjs`](i18n_translate.mjs),
-  [`i18n_check_terminology.mjs`](i18n_check_terminology.mjs).
+  [`i18n_check_terminology.mjs`](i18n_check_terminology.mjs),
+  [`hold_video_titles.py`](hold_video_titles.py).
 - **Generators (not gates)** — [`generate-cards.mjs`](generate-cards.mjs),
   [`generate-icons.sh`](generate-icons.sh). Project page JSON is maintained source.
 - **Browser checks** — `check_*browser*.mjs` / `browser_*.mjs` need a real

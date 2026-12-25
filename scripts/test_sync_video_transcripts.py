@@ -91,6 +91,28 @@ class TranscriptProjectionTest(unittest.TestCase):
         self.assertEqual(record.read_bytes(), before)
         self.assertEqual(self.run_projection("--check"), 0)
 
+    def test_a_routine_run_keeps_the_published_excerpt_of_the_same_video(self):
+        source = ("--journal-root", str(self.journal))
+        record = self.output / "session-1.json"
+        excerpt = lambda: json.loads(record.read_text())["transcriptExcerpt"]
+        self.set_index({**ROW, "has_transcript": False})
+        self.assertEqual(self.run_projection(*source), 0)
+        self.assertEqual(excerpt(), "")
+        self.set_index(ROW)
+        self.set_transcript("The first transcript.")
+        self.assertEqual(self.run_projection(*source), 0)
+        self.assertEqual(excerpt(), "The first transcript.")
+        self.set_transcript("A newer transcript.")
+        self.assertEqual(self.run_projection(*source), 0)
+        self.assertEqual(excerpt(), "The first transcript.")
+        self.assertEqual(self.run_projection("--refresh-excerpts", *source), 0)
+        self.assertEqual(excerpt(), "A newer transcript.")
+        # Another video on the same page must never keep the old words.
+        record.write_text(json.dumps({**json.loads(record.read_text()), "youtubeId": "anothervid1"}))
+        self.set_transcript("The words of the new video.")
+        self.assertEqual(self.run_projection(*source), 0)
+        self.assertEqual(excerpt(), "The words of the new video.")
+
     def test_standalone_check_rejects_inconsistent_published_record(self):
         self.set_index(ROW)
         self.set_transcript("An example.")
