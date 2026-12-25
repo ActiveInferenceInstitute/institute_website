@@ -5,6 +5,7 @@ import { DEFAULT_LOCALE, setActiveLocale } from "../src/i18n/index.mjs";
 import { sessionLabel } from "../src/lib/text.mjs";
 import { newsletterIssuePage, newsletterOriginalUrl } from "../src/pages/newsletter.mjs";
 import { loadVideoRecords, videoSearchDescription, videoSearchTitle } from "../src/pages/video-detail.mjs";
+import { sourceFor } from "../src/render/links.mjs";
 import { pageActions } from "../src/render/page-sections.mjs";
 import { publicPage } from "../src/render/pages.mjs";
 import { searchSummary } from "../src/render/seo.mjs";
@@ -56,8 +57,15 @@ test("field pages offer a next step on this site before an external link", () =>
     const actions = pageActions(page);
     assert.deepEqual(actions.slice(0, 2).map((action) => action.href), ["/learning/", "/get-involved/"]);
     assert.ok(actions[2].sourceId, page.slug);
-    assert.deepEqual(actions.slice(2), page.primaryActions.filter((action) => action.href !== "/active-inference/"));
+    assert.deepEqual(actions.slice(2, -1), page.primaryActions.filter((action) => action.href !== "/active-inference/"));
+    // The last button leads to the public guide: its page on the same field, or its list of fields.
+    const guide = sourceFor(actions.at(-1).sourceId);
+    assert.ok(guide?.url.startsWith("https://guide.activeinference.institute/"), page.slug);
   }
+  const quantum = pageActions(fields.find((page) => page.slug === "active-inference-and-quantum")).at(-1);
+  assert.equal(quantum.sourceId, "guide-field-quantum");
+  const climate = pageActions(fields.find((page) => page.slug === "active-inference-and-climate")).at(-1);
+  assert.equal(climate.sourceId, "guide-fields");
   const about = siteData.pages.find((page) => page.slug === "about");
   assert.deepEqual(pageActions(about), about.primaryActions);
 });
