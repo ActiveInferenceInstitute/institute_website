@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Refresh the page list of the public guide after its sections were rebuilt and put in
+  alphabetical order. It holds 187 pages: four were merged into others and are retired,
+  seven have new titles, and most have a new section. Every page keeps its number, so
+  older addresses still open.
 - Bring the History, About, and Ecosystem texts in line with the corrected public guide.
   Claims without a record are gone, such as *dozens of individuals* and *cutting-edge*.
   The largest Advisory Board cohort is described for its year, 2024. The first Board
