@@ -94,6 +94,14 @@ function build() {
         emit(outputPathForSlug(slug), () => videoDetailPage(record));
       }
     }
+    // Each locale ships its own search index so results and destinations stay
+    // in that locale. Layout points to <locale>/assets/js/search-data.js from
+    // pages inside the locale subtree.
+    const localeSearchAsset = locale.code === DEFAULT_LOCALE
+      ? path.join("assets", "js", "search-data.js")
+      : path.join(locale.code, "assets", "js", "search-data.js");
+    const searchIndex = buildSearchIndex();
+    if (!EXTRACT_CHECK) writeFile(localeSearchAsset, searchIndex);
   }
   setActiveLocale(DEFAULT_LOCALE);
   const aliases = buildRedirects(realFiles);
@@ -203,7 +211,6 @@ function build() {
   writeFile("manifest.webmanifest", buildManifest());
   writeFile(path.join(".well-known", "security.txt"), buildSecurityTxt());
   writeFile("llms.txt", buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }));
-  writeFile(path.join("assets", "js", "search-data.js"), buildSearchIndex());
   const simulationFiles = fs.readdirSync(path.join(root, "simulations")).filter(name => name.endsWith(".html") && name !== "index.html").map(name => `simulations/${name}`);
   writeFile("data/public-html-files.json", JSON.stringify([...new Set([...realFiles, "404.html", ...aliases.map(entry => entry.file), ...simulationFiles])].sort(), null, 2) + "\n");
   const stringsFile = path.join(root, "src", "content", "i18n", "_strings.json");

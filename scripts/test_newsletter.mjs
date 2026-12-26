@@ -16,6 +16,7 @@ test("the archive exposes every published record once to the search controls", (
   assert.match(page, /id="newsletter-controls"[^>]*hidden/);
   assert.match(page, /id="newsletter-count"[^>]*role="status"/);
   assert.match(page, /assets\/js\/newsletter\.js/);
+  assert.doesNotMatch(page, /clicks\.aweber\.com|click\.convertkit-mail\.com|email\.mg\.substack\.com/i);
 });
 
 test("issue navigation reaches its real chronological neighbors in each locale", () => {
@@ -55,6 +56,48 @@ test("archive prose decodes producer entities once and preserves escaped punctua
     body_markdown: String.raw`Public text &amp; café. &lt;tag&gt; &amp;amp; \_name\_ \[label\] \*literal\*`,
   }, "");
   assert.equal(body, '<div class="newsletter-body"><p>Public text &amp; café. &lt;tag&gt; &amp;amp; _name_ [label] *literal*</p></div>');
+});
+
+test("email click trackers never publish as anchors and retired hosts resolve", () => {
+  const tracked = newsletterBody({
+    body_markdown: "[first roundtable](https://clicks.aweber.com/y/ct/?l=tracked) and https://clicks.aweber.com/y/ct/?l=bare",
+  }, "");
+  assert.doesNotMatch(tracked, /clicks\.aweber\.com/);
+  assert.match(tracked, /first roundtable/);
+  const dead = newsletterBody({
+    body_markdown: "[Measurement form](https://measure.activeinference.org/) and [activities](http://onboard.activeinference.org/)",
+  }, "");
+  assert.match(dead, /href="\/measure\/"/);
+  assert.match(dead, /href="\/get-involved\/"/);
+});
+
+test("generic link labels and image fallbacks describe their destination", () => {
+  const body = newsletterBody({
+    body_markdown: "[Register here](https://textbookregister.activeinference.institute) ![Substack image](media/x.png)",
+    media: ["media/x.png"],
+    title: "November newsletter",
+  }, "");
+  assert.doesNotMatch(body, />[^<]*\bhere\b[^<]*</i);
+  assert.match(body, /textbookregister\.activeinference\.institute/);
+  assert.match(body, /alt="November newsletter illustration"/);
+  for (const locale of ["en", "es", "fr", "ar", "ja", "zh"]) {
+    setActiveLocale(locale);
+    const april = siteData.instituteos.newsletter.records.find(record => record.route === "2025-april");
+    const html = newsletterBody(april, "");
+    assert.doesNotMatch(html, />\s*(?:this link|here)\s*</i, locale);
+    assert.match(html, /href="http:\/\/meet\.google\.com\/jbt-pnyq-xdy"[^>]*>Open meet\.google\.com</, locale);
+  }
+  setActiveLocale(DEFAULT_LOCALE);
+});
+
+test("newsletter headings never skip a level and issues carry Article markup", () => {
+  const body = newsletterBody({ body_markdown: "### Deep\n\n#### Deeper\n\n## Top" }, "");
+  assert.match(body, /<h3>Deep<\/h3>/);
+  assert.match(body, /<h4>Deeper<\/h4>/);
+  const record = siteData.instituteos.newsletter.records[0];
+  const page = newsletterIssuePage(record);
+  assert.match(page, /"@type":"BlogPosting"|"@type":"Article"/);
+  assert.match(page, /"datePublished":/);
 });
 
 test("escaped Markdown and encoded HTML cannot become active markup", () => {

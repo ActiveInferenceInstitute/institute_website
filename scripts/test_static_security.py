@@ -13,16 +13,20 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from check_internal_links import LinkParser
 from check_static_security import (
     PROJECT_ROOT,
     StaticHtmlParser,
     _redact,
+    check_simulation_demo,
     check_svg,
     external_url,
     find_pii,
     frame_errors,
     jsonld_blocks,
     local_url,
+    newsletter_anchor_allowed,
+    newsletter_host_allowed,
     parse_html,
     vetted_anchor_host,
 )
@@ -53,6 +57,79 @@ class UrlClassificationTests(unittest.TestCase):
             "",
         ):
             self.assertFalse(vetted_anchor_host(value), value)
+
+
+class NewsletterAllowlistTests(unittest.TestCase):
+    def test_archive_exception_is_scoped_to_marked_issue_links(self):
+        link = {"href": "https://measure.activeinference.institute/", "data-newsletter-link": "true"}
+        issue = Path("newsletter/2022-june/index.html")
+        self.assertTrue(newsletter_anchor_allowed(issue, link))
+        self.assertTrue(newsletter_anchor_allowed(Path("ar") / issue, link))
+        self.assertFalse(newsletter_anchor_allowed(Path("about/index.html"), link))
+        self.assertFalse(newsletter_anchor_allowed(Path("newsletter/index.html"), link))
+        self.assertFalse(newsletter_anchor_allowed(issue, {"href": link["href"]}))
+
+    def test_only_reviewed_archive_hosts_are_published(self):
+        self.assertTrue(newsletter_host_allowed("https://youtube.com/watch?v=abc"))
+        self.assertTrue(newsletter_host_allowed("https://measure.activeinference.institute/"))
+        for value in (
+            "https://clicks.aweber.com/y/ct/?l=tracked",
+            "https://evil.example/redirect",
+            "https://youtube.com.evil.example/watch",
+        ):
+            self.assertFalse(newsletter_host_allowed(value), value)
+
+
+class DuplicateIdTests(unittest.TestCase):
+    def test_duplicate_ids_are_reported(self):
+        parser = LinkParser()
+        parser.feed('<section id="resources"></section><article id="resources"></article>')
+        self.assertEqual(parser.duplicate_ids, ["resources"])
+
+
+class SimulationSecurityTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.directory = tempfile.TemporaryDirectory(prefix="website-simulation-", dir=PROJECT_ROOT)
+        self.addCleanup(self.directory.cleanup)
+
+    def demo(self, body: str) -> Path:
+        path = Path(self.directory.name) / "demo.html"
+        path.write_text(body, encoding="utf-8")
+        return path
+
+    def test_clean_demo_passes(self):
+        self.assertEqual(
+            check_simulation_demo(
+                self.demo(
+                    '<html><head>'
+                    '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; connect-src \'none\'; object-src \'none\'">'
+                    '<meta name="referrer" content="strict-origin-when-cross-origin">'
+                    '</head><body><a href="https://example.org" target="_blank" rel="noopener noreferrer">x</a></body></html>'
+                )
+            ),
+            [],
+        )
+
+    def test_remote_resources_and_unsafe_anchors_are_refused(self):
+        cases = {
+            "fonts": '<style>@import url("https://fonts.googleapis.com/css2?family=Roboto");</style>',
+            "script": '<script src="https://cdn.example/app.js"></script>',
+            "anchor": '<a href="https://example.org" target="_blank">x</a>',
+        }
+        for name, body in cases.items():
+            markup = (
+                '<html><head>'
+                '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; connect-src \'none\'; object-src \'none\'">'
+                '<meta name="referrer" content="strict-origin-when-cross-origin">'
+                + (body if name == "fonts" else "")
+                + "</head><body>"
+                + (body if name != "fonts" else "")
+                + "</body></html>"
+            )
+            self.assertTrue(check_simulation_demo(self.demo(markup)), name)
+
+    def test_missing_csp_is_refused(self):
+        self.assertTrue(check_simulation_demo(self.demo("<html><head></head><body></body></html>")))
 
 
 class VideoFrameTests(unittest.TestCase):

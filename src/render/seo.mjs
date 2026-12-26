@@ -3,7 +3,7 @@ import path from "node:path";
 import { loadProjectsData, pageBySlug, siteData } from "../data.mjs";
 import { out } from "../lib/paths.mjs";
 import { outputPathForSlug, urlDirForSlug, stripLocalePrefix, localeOutputPathForSlug } from "../url-taxonomy.mjs";
-import { tr } from "../i18n/index.mjs";
+import { lookupTranslation, tr } from "../i18n/index.mjs";
 import { resolveLink } from "./links.mjs";
 import { absoluteUrl } from "./urls.mjs";
 import { publishedVideo } from "./youtube.mjs";
@@ -89,7 +89,7 @@ export function collectionStructuredNode(currentDir, canonicalUrl, rawTitle, des
   const itemListElement = childPages.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: p.title,
+    name: lookupTranslation(p.title),
     url: absoluteUrl(outputPathForSlug(p.slug)),
   }));
   const itemList = {
@@ -157,8 +157,8 @@ export function faqStructuredNode(canonicalUrl, qanda) {
     "@id": `${canonicalUrl}#faq`,
     mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: item.title,
-      acceptedAnswer: { "@type": "Answer", text: item.body },
+      name: lookupTranslation(item.title),
+      acceptedAnswer: { "@type": "Answer", text: lookupTranslation(item.body) },
     })),
   };
 }
@@ -172,6 +172,31 @@ function videoStructuredNode(record, description, pageUrl) {
     embedUrl: published.embedUrl, sameAs: record.youtubeUrl,
     uploadDate: published.uploadDate, thumbnailUrl: published.thumbnailUrl,
   };
+}
+
+// schema.org Article/BlogPosting node for an archived newsletter issue. The
+// route is the source of truth for the date, author and type; every URL derives
+// from the chosen canonical so an issue hosted at its publication address keeps
+// its Article markup pointed at the same URL as <link rel=canonical> and og:url.
+function newsletterStructuredNode(slug, rawTitle, canonicalUrl, description, lang) {
+  if (!slug.startsWith("newsletter/")) return null;
+  const route = slug.slice("newsletter/".length);
+  const record = (siteData.instituteos.newsletter?.records || []).find((item) => item.route === route);
+  if (!record) return null;
+  const node = {
+    "@type": record.type === "newsletter" ? "BlogPosting" : "Article",
+    "@id": `${canonicalUrl}#article`,
+    headline: rawTitle,
+    url: canonicalUrl,
+    mainEntityOfPage: { "@id": canonicalUrl },
+    author: { "@type": "Organization", name: record.author || siteData.site.name },
+    publisher: { "@id": `${absoluteUrl("index.html")}#org` },
+  };
+  if (record.date) node.datePublished = record.date;
+  if (record.updatedAt || record.date) node.dateModified = record.updatedAt || record.date;
+  if (description) node.description = description;
+  if (lang) node.inLanguage = lang;
+  return node;
 }
 
 export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", description = "", minimalSeo = false, lang = "", video) {
@@ -250,6 +275,10 @@ export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", de
   }
   items.push({ "@type": "ListItem", position, name: rawTitle, item: canonicalUrl });
   const breadcrumb = { "@type": "BreadcrumbList", "@id": `${canonicalUrl}#breadcrumb`, itemListElement: items };
+  const article = newsletterStructuredNode(slug, rawTitle, canonicalUrl, description, lang);
+  if (article) {
+    return jsonLdScript({ "@context": "https://schema.org", "@graph": [breadcrumb, article, orgNode] });
+  }
   if (video && slug === `video-${video.id}`) {
     const node = videoStructuredNode(video, description, canonicalUrl);
     if (node) return jsonLdScript({ "@context": "https://schema.org", "@graph": [breadcrumb, node, orgNode] });

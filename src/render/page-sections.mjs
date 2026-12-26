@@ -1,7 +1,7 @@
 import { siteData } from "../data.mjs";
 import { escapeHtml, slugifyAnchor } from "../lib/text.mjs";
 import { hrefForSlug } from "../url-taxonomy.mjs";
-import { tr } from "../i18n/index.mjs";
+import { lookupTranslation, tr } from "../i18n/index.mjs";
 import { linkAttrs, resolveLink, resolveLinks, sourceFor } from "./links.mjs";
 import { resolveInternalHref } from "./urls.mjs";
 
@@ -17,14 +17,14 @@ export function nav(currentDir = "") {
           // raw hrefs, so they pass the same link gates as content links.
           if (item.sourceId) {
             const link = resolveLink(item);
-            return link ? `<a href="${escapeHtml(link.href)}"${linkAttrs(link.href)}>${escapeHtml(tr(item.label))}</a>` : "";
+            return link ? `<a href="${escapeHtml(link.href)}"${linkAttrs(link.href)}>${escapeHtml(lookupTranslation(item.label))}</a>` : "";
           }
-          return `<a href="${escapeHtml(hrefForSlug(item.slug, currentDir, item.anchor || ""))}">${escapeHtml(tr(item.label))}</a>`;
+          return `<a href="${escapeHtml(hrefForSlug(item.slug, currentDir, item.anchor || ""))}">${escapeHtml(lookupTranslation(item.label))}</a>`;
         })
         .join("");
       return `<div class="nav-group">
         <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="${id}" data-nav-toggle>
-          <span>${escapeHtml(tr(group.label))}</span>
+          <span>${escapeHtml(lookupTranslation(group.label))}</span>
           <span aria-hidden="true">+</span>
         </button>
         <div class="nav-menu" id="${id}">${items}</div>
@@ -93,9 +93,9 @@ export function linkChips(links = [], currentDir = "") {
   }
   return `<div class="link-chips">${resolved
     .map((link) => {
-      const meta = link.meta ? `<em>${escapeHtml(link.meta)}</em>` : "";
+      const meta = link.meta ? `<em>${escapeHtml(lookupTranslation(link.meta))}</em>` : "";
       const href = resolveInternalHref(link.href, currentDir);
-      return `<a href="${escapeHtml(href)}"${linkAttrs(href)}><span>${escapeHtml(link.label)}</span>${meta}</a>`;
+      return `<a href="${escapeHtml(href)}"${linkAttrs(href)}><span>${escapeHtml(lookupTranslation(link.label))}</span>${meta}</a>`;
     })
     .join("")}</div>`;
 }
@@ -108,7 +108,7 @@ export function linkList(links = [], currentDir = "") {
   return `<div class="mini-links">${resolved
     .map((link) => {
       const href = resolveInternalHref(link.href, currentDir);
-      return `<a href="${escapeHtml(href)}"${linkAttrs(href)}>${escapeHtml(link.label)}</a>`;
+      return `<a href="${escapeHtml(href)}"${linkAttrs(href)}>${escapeHtml(lookupTranslation(link.label))}</a>`;
     })
     .join("")}</div>`;
 }

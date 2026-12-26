@@ -1,5 +1,5 @@
 import { urlDirForSlug, hrefForSlug } from "../url-taxonomy.mjs";
-import { escapeHtml, slugifyAnchor } from "../lib/text.mjs";
+import { escapeHtml, contentSectionId } from "../lib/text.mjs";
 import { tr } from "../i18n/index.mjs";
 import { newsletterYearSection } from "../pages/newsletter.mjs";
 import {
@@ -304,13 +304,13 @@ export function publicPage(page) {
           if (section.image && section.image.src) {
             const alt = (section.image.alt && tr(section.image.alt)) || tr(section.heading);
             const img = `<img class="article-figure" src="${escapeHtml(relPrefix(currentDir) + section.image.src)}" alt="${escapeHtml(alt)}" width="${Number(section.image.width) || 600}" height="${Number(section.image.height) || 600}" loading="lazy" decoding="async">`;
-            return `<article class="article-block has-figure" id="${escapeHtml(slugifyAnchor(section.heading))}">
+            return `<article class="article-block has-figure" id="${escapeHtml(contentSectionId(section.heading))}">
             ${img}
             <div class="article-figure-body">${heading}
             ${para}${chips}</div>
           </article>`;
           }
-          return `<article class="article-block" id="${escapeHtml(slugifyAnchor(section.heading))}">
+          return `<article class="article-block" id="${escapeHtml(contentSectionId(section.heading))}">
             ${heading}
             ${para}${chips}
           </article>`;

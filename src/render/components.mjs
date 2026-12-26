@@ -1,4 +1,4 @@
-import { escapeHtml, slugifyAnchor } from "../lib/text.mjs";
+import { escapeHtml, contentSectionId } from "../lib/text.mjs";
 import { hrefForSlug, stripLocalePrefix } from "../url-taxonomy.mjs";
 import { tr } from "../i18n/index.mjs";
 import { linkChips, linkList } from "./page-sections.mjs";
@@ -80,7 +80,7 @@ export function pageGuide(page, currentDir = "", surfaceIds = []) {
     return "";
   }
   const sectionLinks = page.sections
-    .map((section) => `<a href="#${escapeHtml(slugifyAnchor(section.heading))}">${escapeHtml(tr(section.heading))}</a>`)
+    .map((section) => `<a href="#${escapeHtml(contentSectionId(section.heading))}">${escapeHtml(tr(section.heading))}</a>`)
     .join("");
   return `<section class="content-band page-index-band">
     <div class="page-index">

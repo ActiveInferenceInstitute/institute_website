@@ -103,9 +103,19 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   // searchTitle and searchDescription are already localized. They replace the
   // visible title and lede in the <head> only.
   const headTitle = searchTitle || localizedTitle;
-  const pageTitle = headTitle.startsWith(siteData.site.name)
-    ? headTitle
-    : `${headTitle} | ${siteData.site.name}`;
+  // Never repeat the brand when the page title already names it, and keep the
+  // rendered <title> within a search-result-friendly length.
+  const TITLE_LIMIT = 70;
+  const truncateTitle = (value, limit) => {
+    if (value.length <= limit) return value;
+    const cut = value.slice(0, Math.max(1, limit - 1));
+    const lastSpace = cut.lastIndexOf(" ");
+    return `${(lastSpace > limit * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+  };
+  const brandSuffix = ` | ${siteData.site.name}`;
+  const pageTitle = headTitle.includes(siteData.site.name)
+    ? truncateTitle(headTitle, TITLE_LIMIT)
+    : `${truncateTitle(headTitle, TITLE_LIMIT - brandSuffix.length)}${brandSuffix}`;
   // Social-card alt text (og:image:alt / twitter:image:alt): the bare page
   // title WITHOUT the "| <site>" suffix — the site name itself on home.
   const socialImageAlt = localizedTitle;
@@ -119,6 +129,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   const robotsTag = robots ? `\n  <meta name="robots" content="${escapeHtml(robots)}">` : "";
   // canonicalPath overrides for the flat 404 file; otherwise derive from the dir.
   const canonicalUrl = absoluteUrl(canonicalPath ?? (currentDir ? `${currentDir}/index.html` : "index.html"));
+  const chosenCanonical = originalUrl || canonicalUrl;
   const normalizedBody = body.trim();
   // Only pages that embed at least one .graph-mount load the graph renderer and
   // its stylesheet (both 'self' origin, satisfying script-src/style-src 'self').
@@ -133,10 +144,11 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   // other 10,000+ pages is a meaningful page-weight win. Both scripts are 'self'
   // origin, satisfying script-src 'self' (no fetch, CSP-safe).
   const hasSearchPage = normalizedBody.includes("search-page-mount");
-  const searchPageScript = hasSearchPage ? `\n  <script src="${prefix}assets/js/search-data.js" defer></script>\n  <script src="${prefix}assets/js/search-page.js" defer></script>` : "";
-  // Pass the (locale-relative) search-data path to the header quick-search so it
-  // can lazy-inject the index on demand; it degrades to no-op if absent.
-  const searchDataSrc = `${prefix}assets/js/search-data.js`;
+  // Each locale ships its own translated index under its subtree, so a visitor
+  // on /es/ searches Spanish entries and destinations. The default locale keeps
+  // the root asset path.
+  const searchDataSrc = `${prefix}${isDefaultLocale(lang) ? "" : `${lang}/`}assets/js/search-data.js`;
+  const searchPageScript = hasSearchPage ? `\n  <script src="${searchDataSrc}" defer></script>\n  <script src="${prefix}assets/js/search-page.js" defer></script>` : "";
   // Only the /video/ page (which embeds a #video-table-mount region) loads the
   // client-side row filter. It filters DOM rows already rendered server-side —
   // no fetch, no external index, CSP-safe.
@@ -170,13 +182,13 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   <link rel="manifest" href="${prefix}manifest.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(siteData.site.name)} — Updates" href="${prefix}feed.xml">
   <link rel="alternate" type="application/feed+json" title="${escapeHtml(siteData.site.name)} — Updates" href="${prefix}feed.json">
-  <link rel="canonical" href="${escapeHtml(originalUrl || canonicalUrl)}">${hreflangLinks}
+  <link rel="canonical" href="${escapeHtml(chosenCanonical)}">${hreflangLinks}
   <meta property="og:type" content="${escapeHtml(resolvedOgType)}">
   <meta property="og:site_name" content="${escapeHtml(siteData.site.name)}">
   <meta property="og:title" content="${escapeHtml(pageTitle)}">
   <meta property="og:description" content="${escapeHtml(pageDescription)}">
   <meta property="og:locale" content="${escapeHtml(ogLocaleFor(lang))}">${hreflangEligible ? ogLocaleAlternatesFor(lang) : ""}
-  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:url" content="${escapeHtml(chosenCanonical)}">
   <meta property="og:image" content="${escapeHtml(ogImage)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -190,7 +202,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}">
   <meta name="generator" content="institute_website v${SITE_VERSION}">
   <link rel="stylesheet" href="${prefix}assets/css/instituteos-ds.css">
-  <link rel="stylesheet" href="${prefix}assets/css/styles.css">${graphStyle}${structuredData(localizedTitle, currentDir, canonicalUrl, slug, pageDescription, /noindex/.test(robots || ""), lang, video)}
+  <link rel="stylesheet" href="${prefix}assets/css/styles.css">${graphStyle}${structuredData(localizedTitle, currentDir, chosenCanonical, slug, pageDescription, /noindex/.test(robots || ""), lang, video)}
 </head>
 <body class="${bodyClass}" data-backtotop-label="${escapeHtml(tr("Back to top"))}">
   <a class="skip-link" href="#main">${escapeHtml(tr("Skip to content"))}</a>

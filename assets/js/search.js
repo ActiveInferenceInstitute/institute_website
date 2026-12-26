@@ -275,7 +275,7 @@
             '" aria-selected="false" tabindex="-1" href="' +
             encodeURI(match.entry.u) +
             '"><span class="site-search-kind">' +
-            escapeHtml(match.entry.c) +
+            escapeHtml(match.entry.cl || match.entry.c) +
             '</span><span class="site-search-title">' +
             highlight(match.entry.t, terms) +
             "</span></a>"
