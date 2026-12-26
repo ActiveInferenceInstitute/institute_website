@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Say on the Fellowship page how a Research Fellow asks for computing resources, facilities, and
+  training workshops: by email, with each request handled individually. The Programs page no
+  longer promises these to every Fellow. The new section is in English in every language until a
+  speaker reviews a translation.
 - Refresh the page list of the public guide after its sections were rebuilt and put in
   alphabetical order. It holds 187 pages: four were merged into others and are retired,
   seven have new titles, and most have a new section. Every page keeps its number, so
