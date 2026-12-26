@@ -11,7 +11,14 @@ for (const [from, to] of Object.entries(redirects.map)) {
   if (!publicRoutes.has(from)) routeAliases.set(from, to.replace(/\/$/, ""));
 }
 const instituteHost = (host) => /(^|\.)activeinference\.(institute|org)$/.test(host);
-const deadHosts = new Set(["measure.activeinference.org", "onboard.activeinference.org", "octopus.activeinference.institute"]);
+const deadHosts = new Set(["octopus.activeinference.institute"]);
+// Former hosts whose public equivalents are known. Archived newsletters keep
+// the old URLs in source; render them at the working destination instead of
+// silently stripping them to plain text.
+const legacyHostDestinations = new Map([
+  ["measure.activeinference.org", "https://measure.activeinference.institute/"],
+  ["onboard.activeinference.org", "https://activeinference.institute/get-involved/"],
+]);
 const secureProfileHosts = new Set(["adeelrazi.org", "www.adeelrazi.org", "faculty.washington.edu", "jakubsmekal.com", "sandeepramesh.com", "www.sandeepramesh.com", "alvaradolab.com", "www.alvaradolab.com", "crowdsmart.ai"]);
 const previousUrlDestinations = new Map(siteData.liveSources.sources
   .filter((source) => source.ok === true)
@@ -19,9 +26,14 @@ const previousUrlDestinations = new Map(siteData.liveSources.sources
 
 export function normalizePublicUrl(value) {
   const input = String(value || "");
-  const raw = previousUrlDestinations.get(input) || input;
+  let raw = previousUrlDestinations.get(input) || input;
   if (!/^https?:\/\//i.test(raw)) return raw;
-  const url = new URL(raw);
+  let url = new URL(raw);
+  const replacement = legacyHostDestinations.get(url.hostname.toLowerCase());
+  if (replacement) {
+    raw = replacement;
+    url = new URL(raw);
+  }
   if (deadHosts.has(url.hostname)) return "";
   if (instituteHost(url.hostname) || secureProfileHosts.has(url.hostname)) url.protocol = "https:";
   if (url.hostname === "www.activeinference.institute") url.hostname = "activeinference.institute";

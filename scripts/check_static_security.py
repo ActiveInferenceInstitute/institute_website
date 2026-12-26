@@ -60,6 +60,158 @@ VETTED_ANCHOR_HOST_SUFFIXES = (
     "beren.io",
 )
 ALLOWED_INSTITUTEOS_ASSETS = {"ActInferServe.png", "Dark_ActInfServe.png"}
+# Email-provider click trackers are never published anywhere in generated HTML,
+# including searchable data-* attributes such as newsletter hubs' data-search.
+NEWSLETTER_TRACKER_HOSTS = (
+    "clicks.aweber.com",
+    "click.convertkit-mail.com",
+    "email.mg.substack.com",
+)
+# Explicit destinations permitted inside archived newsletter bodies. This is a
+# reviewed allowlist of public hosts, not a scrape of whatever URLs the archive
+# happens to contain: an unreviewed host or click tracker must be registered
+# here before its anchors can publish.
+NEWSLETTER_ALLOWED_HOSTS = frozenset({
+    "2025.activeinference.institute",
+    "2026.activeinference.institute",
+    "2026present.activeinference.institute",
+    "2026symposium.activeinference.institute",
+    "academic.oup.com",
+    "activeinference.institute",
+    "activeinference.podbean.com",
+    "activeinferenceinstitute.github.io",
+    "activeinferenceinstitute.substack.com",
+    "activities.activeinference.institute",
+    "adeelrazi.substack.com",
+    "affordances.activeinference.institute",
+    "agi-conference.org",
+    "aicacp.activeinference.institute",
+    "apps.okn.us",
+    "artificial-sentience.blogspot.com",
+    "arxiv.org",
+    "bod.activeinference.institute",
+    "bodform.activeinference.institute",
+    "bsky.app",
+    "cadcad.org",
+    "careers.withwaymo.com",
+    "chrisfieldsresearch.com",
+    "cimc.ai",
+    "cohere.com",
+    "cpomdp.inferogenesis.com",
+    "daveey.github.io",
+    "direct.mit.edu",
+    "discord.activeinference.institute",
+    "discord.com",
+    "discord.gg",
+    "docs.google.com",
+    "doi.org",
+    "donate.activeinference.institute",
+    "drive.google.com",
+    "ecosystem.activeinference.institute",
+    "eduactive.activeinference.institute",
+    "explore-the-unknown.vercel.app",
+    "explorer.gitcoin.co",
+    "fellows.activeinference.institute",
+    "forms.gle",
+    "github.com",
+    "groups.google.com",
+    "hjpae.github.io",
+    "hyperfy.io",
+    "ic2s2-2024.org",
+    "intern.activeinference.institute",
+    "isef.net",
+    "iwaiworkshop.github.io",
+    "kairos-research.org",
+    "lazydynamics.com",
+    "learnableloop.com",
+    "learninglab.emmersionpublishing.com",
+    "link.springer.com",
+    "linktr.ee",
+    "measure.activeinference.institute",
+    "meet.google.com",
+    "michelevannucci.me",
+    "mitpress.mit.edu",
+    "neuremind.com",
+    "newsletter.activeinference.institute",
+    "obsidian.activeinference.institute",
+    "oncyber.io",
+    "ontology.activeinference.institute",
+    "open.spotify.com",
+    "openneuro.org",
+    "osf.io",
+    "papers.ssrn.com",
+    "partnership.activeinference.institute",
+    "partnerships.activeinference.institute",
+    "philarchive.org",
+    "podcasts.apple.com",
+    "podcasts.google.com",
+    "preciousadeniyi.github.io",
+    "prepare.activeinference.institute",
+    "psyarxiv.com",
+    "psychology.org.au",
+    "pubs.acs.org",
+    "pymdp-rtd.readthedocs.io",
+    "quantuminquiry.org",
+    "registersymposium2026.activeinference.institute",
+    "reinference.activeinference.institute",
+    "royalsocietypublishing.org",
+    "rxinfer.activeinference.institute",
+    "rxinfer.com",
+    "rxinfer.ml",
+    "sab.activeinference.institute",
+    "sabform.activeinference.institute",
+    "scholar.google.com",
+    "shianghuacheng.notion.site",
+    "shocklab.net",
+    "sotensional.github.io",
+    "structure.activeinference.institute",
+    "substack.com",
+    "symposium.activeinference.institute",
+    "symposiumsponsor.activeinference.institute",
+    "textbook-group.activeinference.institute",
+    "textbookregister.activeinference.institute",
+    "theconversation.com",
+    "tnb.activeinference.institute",
+    "v2.oncyber.io",
+    "waymo.com",
+    "workinggroups.activeinference.institute",
+    "workinggroupsbackground.activeinference.institute",
+    "workinggroupscharter.activeinference.institute",
+    "workinggroupsip.activeinference.institute",
+    "workinggroupsjoin.activeinference.institute",
+    "workinggroupsprocedures.activeinference.institute",
+    "workinggroupspropose.activeinference.institute",
+    "workinggroupspublic.activeinference.institute",
+    "workinggroupsupdates.activeinference.institute",
+    "www.actincycle.com",
+    "www.activeinference.institute",
+    "www.activeinference.org",
+    "www.adamsafron.com",
+    "www.authorea.com",
+    "www.bayeslanguage.org",
+    "www.dmagazine.com",
+    "www.facebook.com",
+    "www.figma.com",
+    "www.fp1.ai",
+    "www.frontiersin.org",
+    "www.frontline-associates.org",
+    "www.linkedin.com",
+    "www.mdpi.com",
+    "www.mlss-melbourne.com",
+    "www.nature.com",
+    "www.nsf.gov",
+    "www.openearth.org",
+    "www.podbean.com",
+    "www.schmidtsciences.org",
+    "www.sciencedirect.com",
+    "www.shahmaitraresearch.com",
+    "www.youtube.com",
+    "www.zeffy.com",
+    "x.com",
+    "youtu.be",
+    "youtube.com",
+    "zenodo.org",
+})
 # Same patterns used by scripts/sync_instituteos_public_data.py's PII gate,
 # reused here against rendered *text* (not JSON string values) so both gates
 # stay in lockstep. Generic email pattern; tight NANP phone grouping to avoid
@@ -208,6 +360,62 @@ def shipped_svg_files() -> list[Path]:
     return sorted(assets.glob("*.svg"))
 
 
+def check_simulation_demo(path: Path) -> list[str]:
+    """Validate the vendored simulation demos against the static security floor.
+
+    The demos keep their self-contained inline scripts and styles (explicitly
+    permitted by their own CSP), but must not load remote resources, must carry
+    a CSP and referrer policy, and external new-tab anchors must be safe.
+    """
+    errors: list[str] = []
+    relative = path.relative_to(PROJECT_ROOT)
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    parser = parse_html(path)
+    csp_values = [
+        attrs.get("content", "")
+        for attrs in parser.metas
+        if attrs.get("http-equiv", "").lower() == "content-security-policy"
+    ]
+    if not csp_values:
+        errors.append(f"{relative}: missing Content-Security-Policy meta tag")
+    else:
+        csp_parts = {part.strip() for part in csp_values[0].split(";") if part.strip()}
+        missing = {"default-src 'self'", "connect-src 'none'", "object-src 'none'"} - csp_parts
+        if missing:
+            errors.append(f"{relative}: CSP missing directives {sorted(missing)}")
+    referrers = [attrs.get("content", "") for attrs in parser.metas if attrs.get("name", "").lower() == "referrer"]
+    if "strict-origin-when-cross-origin" not in referrers:
+        errors.append(f"{relative}: missing strict referrer policy")
+    for script in parser.scripts:
+        src = script.get("src", "")
+        if src and not local_url(src):
+            errors.append(f"{relative}: external script is not allowed: {src}")
+    for image in parser.images:
+        src = image.get("src", "")
+        if src and not local_url(src) and not src.startswith("data:"):
+            errors.append(f"{relative}: external image is not allowed: {src}")
+    for link in parser.links:
+        href = link.get("href", "")
+        rel = link.get("rel", "").lower()
+        if rel in {"canonical", "alternate"}:
+            continue
+        if href and not local_url(href):
+            errors.append(f"{relative}: external link resource is not allowed: {href}")
+    if re.search(r"@import\s+url\(\s*['\"]?https?://", raw, re.IGNORECASE):
+        errors.append(f"{relative}: remote CSS import is not allowed")
+    for anchor in parser.anchors:
+        href = anchor.get("href", "")
+        if not external_url(href):
+            continue
+        if anchor.get("target") == "_blank":
+            rel_tokens = set(anchor.get("rel", "").split())
+            if not {"noopener", "noreferrer"}.issubset(rel_tokens):
+                errors.append(f"{relative}: external anchor missing noopener noreferrer: {href}")
+        elif not {"noopener", "noreferrer"}.issubset(set(anchor.get("rel", "").split())):
+            errors.append(f"{relative}: external anchor missing rel=noopener noreferrer: {href}")
+    return errors
+
+
 def check_svg(path: Path) -> list[str]:
     """Deterministic text-level scan of an SVG for script injection vectors.
 
@@ -312,29 +520,24 @@ def live_urls() -> set[str]:
     return urls | {normalized_external_url(url) for url in urls}
 
 
-def newsletter_urls() -> set[str]:
-    """Return external URLs explicitly projected from the public archive feed."""
-    path = CONTENT_DIR / "instituteos" / "newsletter.json"
-    if not path.exists():
-        return set()
-    data = json.loads(path.read_text(encoding="utf-8"))
-    urls: set[str] = set()
-    for record in data.get("records", []):
-        values = [record.get("url", ""), record.get("body_markdown", "")]
-        for value in values:
-            for match in re.findall(r"https?://[^\s<>\])]+", str(value)):
-                clean = match.rstrip(".,;:!?\\")
-                urls.add(normalized_external_url(clean))
-                urls.add(clean)
-                urls.add(clean.rstrip("/"))
-                urls.add(f"{clean.rstrip('/')}/")
-    return urls
+def newsletter_host_allowed(value: str) -> bool:
+    """True when a newsletter anchor points at a reviewed public archive host."""
+    return (urlparse(value).hostname or "").lower() in NEWSLETTER_ALLOWED_HOSTS
+
+
+def newsletter_anchor_allowed(relative: Path, anchor: dict[str, str]) -> bool:
+    """Limit the archive exception to marked links inside individual issues."""
+    return (
+        relative.parts[-3:-2] == ("newsletter",)
+        and relative.name == "index.html"
+        and anchor.get("data-newsletter-link") == "true"
+        and newsletter_host_allowed(anchor.get("href", ""))
+    )
 
 
 def check_security() -> int:
     errors: list[str] = []
     allowed_live_urls = live_urls()
-    allowed_newsletter_urls = newsletter_urls()
     known_institute_hosts = {urlparse(url).hostname for url in allowed_live_urls}
     known_institute_hosts.update({"activeinference.institute", "activeinference.org"})
     known_institute_hosts.update(json.loads((CONTENT_DIR / "inbound-forwards.json").read_text())["knownExternalHosts"])
@@ -351,9 +554,19 @@ def check_security() -> int:
 
     for svg_path in shipped_svg_files():
         errors.extend(check_svg(svg_path))
+    simulation_dir = PROJECT_ROOT / "simulations"
+    if simulation_dir.exists():
+        for simulation in sorted(simulation_dir.glob("*.html")):
+            if simulation.name == "index.html":
+                continue
+            errors.extend(check_simulation_demo(simulation))
 
     for html_path in html_files:
         relative = html_path.relative_to(PROJECT_ROOT)
+        raw_html = html_path.read_text(encoding="utf-8").lower()
+        for tracker_host in NEWSLETTER_TRACKER_HOSTS:
+            if tracker_host in raw_html:
+                errors.append(f"{relative}: click tracker host is published in generated HTML: {tracker_host}")
         parser = parse_html(html_path)
 
         csp_values = [
@@ -423,8 +636,7 @@ def check_security() -> int:
             backed = (
                 href in allowed_live_urls
                 or href.rstrip("/") in allowed_live_urls
-                or href in allowed_newsletter_urls
-                or href.rstrip("/") in allowed_newsletter_urls
+                or newsletter_anchor_allowed(relative, anchor)
                 or vetted_anchor_host(href)
                 or (institute_host(urlparse(href).hostname) and urlparse(href).hostname in known_institute_hosts)
             )

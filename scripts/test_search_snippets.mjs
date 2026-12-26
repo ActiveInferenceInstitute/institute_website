@@ -27,6 +27,20 @@ test("a search summary is complete, short and never ends in an ellipsis", () => 
   assert.doesNotMatch(searchSummary([`${opening.slice(0, -1)}, e.g. this one, ${long}.`, "Fallback text."]), /e\.g\.$/);
 });
 
+test("page titles never repeat the brand and stay within the search length budget", () => {
+  const sample = siteData.instituteos.newsletter.records[0];
+  const branded = head(
+    newsletterIssuePage({ ...sample, title: "Active Inference Institute newsletter" }),
+    /<title>([^<]*)<\/title>/,
+  );
+  assert.equal(branded.split("Active Inference Institute").length - 1, 1, branded);
+  const long = head(
+    newsletterIssuePage({ ...sample, title: "A very long newsletter issue title that runs well past the search result limit " + "with many words" }),
+    /<title>([^<]*)<\/title>/,
+  );
+  assert.ok(long.length <= 70, long);
+});
+
 test("every curated page has a complete description in every language", () => {
   for (const locale of ["en", "de", "ja", "ar"]) {
     setActiveLocale(locale);
@@ -83,7 +97,10 @@ test("an archived issue names its original only at the publication's own address
   const canonical = (issue) => head(newsletterIssuePage(issue), /<link rel="canonical" href="([^"]*)">/);
   const moved = { ...record, url: "https://newsletter.activeinference.institute/p/an-issue" };
   assert.equal(canonical(moved), moved.url);
-  assert.match(head(newsletterIssuePage(moved), /<meta property="og:url" content="([^"]*)">/), /\/newsletter\/[^/]+\/$/);
+  const movedPage = newsletterIssuePage(moved);
+  assert.equal(head(movedPage, /<meta property="og:url" content="([^"]*)">/), moved.url);
+  assert.match(movedPage, /"@type":"BlogPosting"|"@type":"Article"/);
+  assert.match(movedPage, new RegExp(`"@id":"${moved.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}#breadcrumb"`));
   const older = { ...record, url: "https://activeinferenceinstitute.substack.com/p/an-issue" };
   assert.match(canonical(older), /^https:\/\/activeinference\.institute\/newsletter\/[^/]+\/$/);
   for (const url of ["", older.url, "http://newsletter.activeinference.institute/p/x", "https://example.org/p/x", "https://newsletter.activeinference.institute/archive"]) {

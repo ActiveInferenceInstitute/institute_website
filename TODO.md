@@ -31,11 +31,13 @@ for the dated review history. Run local checks using [the run guide](docs/RUN_GU
   [internationalization](INTERNATIONALIZATION.md).
 - [x] **Reconcile release metadata before the next tag.** The release ledger
   (`data/release-ledger.json`) records each changelog release, annotated tag
-  object ID, peeled commit, and historical metadata; `npm run check:release`
-  validates current package/lock/version.json/CITATION.cff agreement and every
-  recorded/actual `v*` tag. `CITATION.cff` is reconciled to live `4.0.5` /
-  2026-11-28. Historical untagged releases (4.0.1/4.0.4/4.0.5) and the 4.0.2/
-  4.0.3 citation mismatches are documented as migration notes, not rewritten.
+  object ID, peeled commit, and historical metadata. `npm run check:release`
+  validates current version agreement across `package.json`, `package-lock.json`,
+  `version.json`, and `CITATION.cff`, as well as every recorded or actual `v*` tag.
+  `check:site` also enforces citation and package version agreement.
+  `CITATION.cff` is reconciled to live `4.0.5` / 2026-11-28. Historical untagged
+  releases (4.0.1/4.0.4/4.0.5) and the 4.0.2/4.0.3 citation mismatches are
+  documented as migration notes, not rewritten.
   See [RELEASING.md](RELEASING.md).
 - [ ] **Decide whether to backfill annotated tags for 4.0.1, 4.0.4, or 4.0.5.**
   Owner decision; the ledger records them as untagged until then.

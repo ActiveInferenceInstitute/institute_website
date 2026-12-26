@@ -186,6 +186,7 @@ class ReleaseMetadataTests(unittest.TestCase):
         for folder in ("src", "assets", "simulations"):
             (self.root / folder).mkdir()
         (self.root / "package.json").write_text(json.dumps({"version": "1.2.3"}), encoding="utf-8")
+        (self.root / "CITATION.cff").write_text("version: 1.2.3\n", encoding="utf-8")
         self.lock = {"version": "1.2.3", "packages": {"": {"version": "1.2.3"}}}
         self.save_lock()
         (self.root / "sitemap.xml").write_text(

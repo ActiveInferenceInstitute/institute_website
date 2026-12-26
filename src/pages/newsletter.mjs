@@ -6,7 +6,7 @@ import { layout } from "../render/layout.mjs";
 import { sectionHeading } from "../render/components.mjs";
 import { resolveLink } from "../render/links.mjs";
 import { tr, activeLocale, localeMeta } from "../i18n/index.mjs";
-import { newsletterBody } from "./newsletter-content.mjs";
+import { newsletterBody, sanitizeNewsletterSearch } from "./newsletter-content.mjs";
 
 const MONTHS = [
   "January",
@@ -78,7 +78,7 @@ function originalLink(record, label = tr("Read the original on Substack ↗")) {
 }
 
 function issueCard(record, currentDir, filterable = false) {
-  const search = [record.title, record.author, record.date, displayDate(record.date), typeLabel(record), ...(record.tags || []), record.body_markdown].filter(Boolean).join(" ");
+  const search = sanitizeNewsletterSearch([record.title, record.author, record.date, displayDate(record.date), typeLabel(record), ...(record.tags || []), record.body_markdown].filter(Boolean).join(" "));
   const attributes = filterable ? ` data-newsletter-card data-newsletter-id="${escapeHtml(record.id)}" data-year="${escapeHtml(record.date.slice(0, 4))}" data-type="${escapeHtml(record.type)}" data-search="${escapeHtml(search)}"` : "";
   return `<article class="info-card newsletter-card"${attributes}>
     <p class="eyebrow">${escapeHtml(typeLabel(record))} · ${escapeHtml(displayDate(record.date))}</p>

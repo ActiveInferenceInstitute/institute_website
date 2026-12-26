@@ -20,11 +20,13 @@ provenance and simulation behavior. The indexability gate checks those fields;
 the vendored scientific/UI implementation remains outside first-party CSP and
 design-system contracts.
 
-This directory is **intentionally excluded** from the first-party
-site/security/link contracts (`scripts/check_*.py`) because the vendored demos do
-not follow the site's CSP/token/slug rules. Index card links point to literal
-filenames on purpose — routing `Ink.html` through the clean-URL resolver would
-mis-parse the filename as a slug.
+The vendored demos are excluded from the first-party generated-page contracts
+(they carry their own inline scripts/styles and token-free CSS), but they now
+obey the static security floor enforced by `check_static_security.py`: each file
+carries its own CSP and referrer meta, loads fonts and other assets only from
+this origin, and marks external new-tab anchors with `rel="noopener noreferrer"`.
+Index card links point to literal filenames on purpose — routing `Ink.html`
+through the clean-URL resolver would mis-parse the filename as a slug.
 
 ## To add or update a simulation
 

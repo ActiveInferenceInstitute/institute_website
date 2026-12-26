@@ -5,6 +5,54 @@ import { relPrefix } from "../render/urls.mjs";
 import { normalizePublicUrl } from "../public-links.mjs";
 
 const TEXT_ENTITIES = { amp: "&", lt: "<", gt: ">" };
+// Archived newsletters can contain email-provider click tracking redirectors.
+// They are never published as anchors; the readable link text is kept.
+const TRACKING_HOSTS = new Set(["clicks.aweber.com", "click.convertkit-mail.com", "email.mg.substack.com"]);
+const FRIENDLY_HOSTS = [
+  [/^(?:www\.|m\.)?(?:youtube\.com|youtu\.be)$/i, "YouTube"],
+  [/^(?:www\.)?github\.com$/i, "GitHub"],
+  [/^(?:open\.)?spotify\.com$/i, "Spotify"],
+  [/^(?:[a-z0-9-]+\.)?substack\.com$/i, "Substack"],
+  [/^(?:[a-z0-9-]+\.)?activeinference\.(?:institute|org)$/i, "the Institute website"],
+];
+function trackingHost(target) {
+  try {
+    return TRACKING_HOSTS.has(new URL(target).hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+const TRACKING_HOST_PATTERN = [...TRACKING_HOSTS].map((host) => host.replace(/\./g, "\\.")).join("|");
+// Remove email-provider click trackers from searchable archive text. Anchors
+// already drop tracker destinations; the archive hub's data-search attribute
+// must not republish the tracker URLs either.
+export function sanitizeNewsletterSearch(text) {
+  return String(text || "")
+    .replace(/https?:\/\/[^\s)\]"'<>]+/gi, (raw) => (trackingHost(raw) ? " " : raw))
+    .replace(new RegExp(`\\b(?:${TRACKING_HOST_PATTERN})\\b`, "gi"), " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function friendlyHost(target) {
+  try {
+    const host = new URL(target).hostname;
+    return FRIENDLY_HOSTS.find(([pattern]) => pattern.test(host))?.[1] || host.replace(/^www\./, "");
+  } catch {
+    return "the linked page";
+  }
+}
+// Replace generic "here" link text with the destination name so screen readers
+// and search engines get a meaningful link label.
+function descriptiveLabel(label, href) {
+  const text = String(label || "");
+  if (!/\b(?:here|this link|click here)\b/i.test(text)) return text;
+  const host = friendlyHost(href);
+  if (text.toLowerCase().includes(host.toLowerCase())) return text;
+  const replaced = text
+    .replace(/\b(?:this link|click here)\b/gi, `on ${host}`)
+    .replace(/\bhere\b/gi, `on ${host}`);
+  return /^on\b/i.test(replaced) ? `Open ${host}` : replaced;
+}
 
 function decodeTextEntities(value) {
   return String(value || "").replace(/&(amp|lt|gt);/g, (_match, name) => TEXT_ENTITIES[name]);
@@ -31,6 +79,9 @@ function mediaHref(target, record, currentDir) {
 
 function safeHref(target, record, currentDir) {
   const clean = String(target || "").trim();
+  if (trackingHost(clean)) {
+    return "";
+  }
   if (clean === "site-contact") {
     return `mailto:${siteData.site.email}`;
   }
@@ -52,9 +103,9 @@ function linkMarkup(label, target, record, currentDir, image = false) {
   if (image) {
     // A bare filename (e.g. "image.png", "Screenshot 2023-...png") or the
     // auto-generated "Substack image" boilerplate label is not meaningful alt
-    // text for screen readers, so fall back to the descriptive site default.
+    // text for screen readers, so fall back to the issue context.
     // (Non-empty alt is required by the static-security gate.)
-    const alt = meaningfulAlt(label);
+    const alt = meaningfulAlt(label, record);
     return `<img class="newsletter-image" src="${escapeHtml(href)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">`;
   }
   // Keep the historical platform name as text. The current link should
@@ -64,7 +115,8 @@ function linkMarkup(label, target, record, currentDir, image = false) {
   const attrs = external
     ? ' data-newsletter-link="true" target="_blank" rel="noopener noreferrer"'
     : "";
-  const anchor = `<a href="${escapeHtml(href)}"${attrs}>${legacyAudio ? "video archive" : formatText(label)}</a>`;
+  const shown = descriptiveLabel(label, href);
+  const anchor = `<a href="${escapeHtml(href)}"${attrs}>${legacyAudio ? "video archive" : formatText(shown)}</a>`;
   return legacyAudio ? `${formatText(label)} (see the ${anchor})` : anchor;
 }
 
@@ -72,11 +124,12 @@ function linkMarkup(label, target, record, currentDir, image = false) {
 // image filename or the generic "image"/"Substack image" boilerplate (no real
 // description), fall back to the meaningful site-wide default so every image has
 // non-empty, sensible alt text (required by check:security).
-function meaningfulAlt(label) {
+function meaningfulAlt(label, record) {
   const clean = String(label || "").trim();
-  if (!clean) return "Newsletter image";
-  if (/^[\w\-. ]+\.(png|jpe?g|gif|webp|avif|svg|bmp)$/i.test(clean)) return "Newsletter image";
-  if (/^(image|substack image|picture|photo|screenshot)$/i.test(clean)) return "Newsletter image";
+  const fallback = `${record?.title || "Newsletter issue"} illustration`;
+  if (!clean) return fallback;
+  if (/^[\w\-. ]+\.(png|jpe?g|gif|webp|avif|svg|bmp)$/i.test(clean)) return fallback;
+  if (/^(image|substack image|picture|photo|screenshot)$/i.test(clean)) return fallback;
   return clean;
 }
 
@@ -108,6 +161,7 @@ function inlineMarkdown(value, record, currentDir) {
     const trailing = raw.match(/[.,;:!?]+$/)?.[0] || "";
     const label = trailing ? raw.slice(0, -trailing.length) : raw;
     const target = decodeTextEntities(plainText(label));
+    if (trackingHost(target)) return formatText(trailing);
     return `${stash(linkMarkup(label, target, record, currentDir), label)}${formatText(trailing)}`;
   });
   return restoreTokens(formatText(source), tokens, prefix);
@@ -120,6 +174,9 @@ function renderNewsletterBody(markdown, record, currentDir) {
   let list = null;
   let quote = [];
   let code = null;
+  // The issue page's section heading is an h2, so body headings start at h2 and
+  // never skip a level (e.g. ## followed directly by ####).
+  let lastHeading = 2;
 
   const flushParagraph = () => {
     if (paragraph.length) {
@@ -182,7 +239,9 @@ function renderNewsletterBody(markdown, record, currentDir) {
     const heading = line.match(/^\s*(#{1,6})\s+(.+)$/);
     if (heading) {
       flushAll();
-      const level = Math.min(heading[1].length + 1, 6);
+      let level = Math.min(heading[1].length + 1, 6);
+      level = Math.max(2, Math.min(level, lastHeading + 1));
+      lastHeading = level;
       output.push(`<h${level}>${inlineMarkdown(heading[2], record, currentDir)}</h${level}>`);
       continue;
     }

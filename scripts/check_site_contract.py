@@ -123,6 +123,26 @@ def slugify_anchor(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", str(value).lower()).strip("-")
 
 
+# Page-level surface sections own fixed ids enforced below and in the page guide.
+# Content section headings share the document id namespace, so src/lib/text.mjs
+# disambiguates collisions; keep this mirror in sync with contentSectionId().
+RESERVED_PAGE_SECTION_IDS = {
+    "next-actions",
+    "key-surfaces",
+    "resources",
+    "official-pages",
+    "repositories",
+    "related-pages",
+    "latest-newsletters",
+}
+
+
+def content_section_id(heading: str) -> str:
+    """Mirror of contentSectionId() in src/lib/text.mjs."""
+    slug = slugify_anchor(heading)
+    return f"section-{slug}" if slug in RESERVED_PAGE_SECTION_IDS else slug
+
+
 def html_path_for_slug(root: Path, slug: str) -> Path:
     return root / output_path_for_slug(slug)
 
@@ -1327,7 +1347,7 @@ def check_directory_page(root: Path, errors: list[str]) -> None:
         if f'href="{page_href}"' not in html:
             errors.append(f"directory.html missing page {page['slug']}")
         for section in page.get("sections", []):
-            anchor = re.sub(r"[^a-z0-9]+", "-", section["heading"].lower()).strip("-")
+            anchor = content_section_id(section["heading"])
             section_href = href_for_slug(page["slug"], directory_dir, anchor)
             if f'href="{section_href}"' not in html:
                 errors.append(f"directory.html missing section link {page['slug']}:{section['heading']}")
@@ -1660,6 +1680,21 @@ def check_version(root: Path, errors: list[str]) -> None:
             f"version.json site_version {version.get('site_version')!r} does not match "
             f"package.json version {package.get('version')!r}"
         )
+    citation_path = root / "CITATION.cff"
+    if not citation_path.exists():
+        errors.append("CITATION.cff is missing")
+    else:
+        citation_match = re.search(
+            r'^version:\s*"?([^"\n]+)"?\s*$',
+            citation_path.read_text(encoding="utf-8"),
+            re.MULTILINE,
+        )
+        citation_version = citation_match.group(1).strip() if citation_match else None
+        if citation_version != package.get("version"):
+            errors.append(
+                f"CITATION.cff version {citation_version!r} does not match "
+                f"package.json version {package.get('version')!r}"
+            )
     sitemap_route_count = (root / "sitemap.xml").read_text(encoding="utf-8").count("<loc>")
     if version.get("pages") != sitemap_route_count:
         errors.append(

@@ -41,6 +41,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Add the guide's ten new software pages to its page list and sitemap: ActiveInference.jl,
   JAX, NumPyro, PyTorch, Stan, DisCoPy, bnlearn, ngc-learn, cpomdp, and THRML. Refresh two
   descriptions. Document how to confirm a page's number without a browser.
+- Translate the programmatic directory, resources, shared tables and link lists in
+  every locale; emit a locale-specific search index and search URL; mirror the
+  layout with logical CSS properties for right-to-left Arabic; keep titles within
+  search length limits without repeating the brand; publish Article structured
+  data and a canonical `og:url` on archived newsletter issues; strip archived
+  email click-tracker links and replace retired hosts; validate the vendored
+  simulation demos' CSP, local fonts and external-anchor safety; and align the
+  citation version, release notes and site checks.
 - Give every public Institute video a page. The video list grows from 694 to 947
   records, and 929 pages play their video. Existing pages keep their addresses; one
   page of a video that was listed twice redirects to the other. Pages of private

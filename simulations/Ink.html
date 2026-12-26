@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Active Inference — Chapter 3: The High Road</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap');
         
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
@@ -2407,7 +2408,7 @@ body { overflow-y: auto; height: auto; min-height: 100vh; }
     
     <!-- Credit -->
     <div style="position: fixed; bottom: 5px; right: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.3); z-index: 9999;">
-        Temporal Grammar | Alexander Sabine | Active Inference Institute | <a href="https://temporalgrammar.ai" style="color: rgba(150,200,255,0.5);">temporalgrammar.ai</a>
+        Temporal Grammar | Alexander Sabine | Active Inference Institute | <a href="https://temporalgrammar.ai" rel="noopener noreferrer" style="color: rgba(150,200,255,0.5);">temporalgrammar.ai</a>
     </div>
 
     <script>
