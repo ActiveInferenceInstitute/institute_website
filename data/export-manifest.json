@@ -326,7 +326,7 @@
       "name": "programs.json",
       "output_path": "src/content/instituteos/programs.json",
       "record_count": 9,
-      "sha256": "5e7c9ae59ee6f6b44513b022ebd31cbefd79df0448d0f00b628e4205e9040d25",
+      "sha256": "8131b04ba03e1fb66b7ba7c156386bc6722795fa8b93e7349b9b8eabbc4c8a38",
       "target": "content"
     },
     {
@@ -352,6 +352,6 @@
     }
   ],
   "gate_version": "1.0.0",
-  "generated_at": "2026-12-25T04:21:48.269789+00:00",
-  "source_fingerprint": "63518668f459"
+  "generated_at": "2026-12-26T00:35:39.956112+00:00",
+  "source_fingerprint": "58a09fc21904"
 }

@@ -76,11 +76,11 @@
     {
       "id": "fellows",
       "name": "Fellows",
-      "description": "Since 2024, the Active Inference Institute has hosted the Fellows program designed to support and advance research in Active Inference. Research Fellows conduct self-directed, innovative research projects that align with the Institute's research and education missions. The program is unpaid, with a default 2-year term and possible renewal. Fellows gain access to the Institute's facilities, computational resources, a network of leading experts, mentorship, training workshops, and support for open science practices.",
+      "description": "Since 2024, the Active Inference Institute has hosted the Research Fellows program, which supports independent research on Active Inference. Fellows run their own research projects, in line with the Institute's Vision and Mission. The position is unpaid, with a default 2-year term and possible renewal. Fellows can name the Institute as an affiliation. By email, they can ask for computing resources, the use of the Institute's facilities, and training workshops. The Institute handles each request individually.",
       "version": "0.1",
       "status": "active",
       "category": "participation",
-      "summary": "Unpaid fellowship program supporting exceptional researchers conducting self-directed Active Inference research with Institute support and community access.",
+      "summary": "Unpaid program for researchers who run their own Active Inference projects, with support from the Institute on request.",
       "websiteSlug": "fellowship",
       "topics": [
         "active-inference",
