@@ -1715,6 +1715,17 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "person-samet-karadag",
+      "label": "Samet Karadag · ORCID",
+      "category": "People",
+      "url": "https://orcid.org/0000-0001-7468-6760",
+      "sourceBasis": "The Holographic Active Inference facilitator confirmed this public profile. The name and ORCID iD matched in a browser on 27 December 2026. Automated requests can encounter bot protection.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-27T19:16:18Z"
+    },
+    {
       "id": "person-mahault-albarracin",
       "label": "Mahault Albarracin public page",
       "category": "People",
