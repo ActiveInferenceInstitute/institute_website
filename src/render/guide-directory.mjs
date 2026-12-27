@@ -3,7 +3,10 @@ import { root } from "../data.mjs";
 import { readGuidePages } from "../lib/guide-pages.mjs";
 import { escapeHtml } from "../lib/text.mjs";
 import { publicHrefForSource, sourceFor, linkAttrs } from "./links.mjs";
-import { tr } from "../i18n/index.mjs";
+import { activeLocale, lookupTranslation, tr } from "../i18n/index.mjs";
+import { hrefForSlug } from "../url-taxonomy.mjs";
+import { domainPages } from "./domains.mjs";
+import { pageActions } from "./page-sections.mjs";
 
 const guide = sourceFor("institute-guide");
 const home = new URL(publicHrefForSource(guide));
@@ -36,7 +39,28 @@ export function guideSearchEntries() {
   }));
 }
 
-export function guideDirectory() {
+// Reverse the existing field-to-reading-list links. Only an exact match
+// in the verified registry earns a local article, never a guessed slug.
+const localFields = new Map();
+for (const page of domainPages()) {
+  const link = pageActions(page).find(action => action.sourceId?.startsWith("guide-field-"));
+  if (!link) continue;
+  const href = publicHrefForSource(sourceFor(link.sourceId));
+  if (!original.some(p => p.url === href) || localFields.has(href)) {
+    throw new Error("Missing or ambiguous field pairing for " + href);
+  }
+  localFields.set(href, page);
+}
+
+function fieldArticle(url, currentDir) {
+  const page = localFields.get(url);
+  if (!page) return "";
+  const label = lookupTranslation(page.title);
+  const lang = label === page.title ? "en" : activeLocale();
+  return `<p class="guide-article" lang="${lang}" dir="auto"><a href="${escapeHtml(hrefForSlug(page.slug, currentDir))}">${escapeHtml(label)}</a></p>`;
+}
+
+export function guideDirectory(currentDir) {
   const groups = new Map();
   for (const page of pages) {
     const group = (page.section || page.title).split(" › ")[0];
@@ -47,7 +71,7 @@ export function guideDirectory() {
     `<li id="guide-page-${number}" class="guide-entry">
       ${section ? `<small>${escapeHtml(section)}</small>` : ""}
       <a href="${escapeHtml(url)}"${linkAttrs(url)}>${escapeHtml(title)}</a>
-      <p>${escapeHtml(description)}</p>
+      <p>${escapeHtml(description)}</p>${fieldArticle(url, currentDir)}
     </li>`;
   const body = [...groups].map(([name, rows]) =>
     `<details class="guide-group"><summary>${escapeHtml(name)} <span>(${rows.length})</span></summary>

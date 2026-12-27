@@ -64,7 +64,7 @@ export function resourcesPage() {
     <h1>${escapeHtml(tr("Resources"))}</h1>
     <p>${escapeHtml(tr("Find verified public links for official pages, community, learning, media, projects, research, support, social channels, and repositories."))}</p>
   </section>
-  ${guideDirectory()}
+  ${guideDirectory(currentDir)}
   <section class="content-band" id="resource-views">
     ${sectionHeading({ eyebrow: "Resource views", title: "Use the directory by intent", text: "Start with a focused view, then use the full directory when you need precise filtering across every rendered resource." })}
     ${cardGrid([
