@@ -5,8 +5,8 @@
   "publisher": "Active Inference Institute",
   "url": "https://activeinference.institute/data/institute-facts.json",
   "license": "CC-BY-4.0",
-  "exportedAt": "2026-12-25",
-  "count": 390,
+  "exportedAt": "2026-12-27",
+  "count": 394,
   "facts": [
     {
       "key": "address/mailing/block",
@@ -862,7 +862,7 @@
       "category": "Officers & governance",
       "type": "Text",
       "value": "quarterly",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "governance/code_of_conduct_adopted",
@@ -878,7 +878,7 @@
       "category": "Officers & governance",
       "type": "Text",
       "value": "Directors are elected by a majority vote of the Members.",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "governance/members",
@@ -886,7 +886,7 @@
       "category": "Officers & governance",
       "type": "List",
       "value": "Virginia Bleu Knight; Daniel Ari Friedman; Karl John Friston",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "governance/officers_on_board_rule",
@@ -894,7 +894,7 @@
       "category": "Officers & governance",
       "type": "Text",
       "value": "From 2027, the Officers serve as ex officio, non-voting Directors.",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "infra/donations",
@@ -926,7 +926,7 @@
       "category": "Infrastructure",
       "type": "Text",
       "value": "CC BY-NC-SA 4.0",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "infra/license/materials_name",
@@ -1022,7 +1022,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://coda.io/form/AI-C-Active-Inference-Alignment-Coalition_d5TAINqUY54",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/aicacp",
@@ -1110,7 +1110,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://calendar.google.com/calendar/u/0?cid=Y184ODY0MzdkYTAzZDU1MWRkY2IxOTNjOTYyMjhlYTY3ODI4Y2NhYTA5M2RhNTE4OGNiZjBhNmJkY2QzZWM3ODNhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/calendar_embed",
@@ -1150,7 +1150,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://guide.activeinference.institute/code-of-conduct-165",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/cognitive_repo",
@@ -1166,7 +1166,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dhwI_xbGzuD/_suqSnmEh",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/course_physics_playlist",
@@ -1182,7 +1182,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dhwI_xbGzuD/_su7VtWW6",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/course_social_home",
@@ -1190,7 +1190,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dVVFg3pdihg",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/course_social_playlist",
@@ -1206,7 +1206,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dVVFg3pdihg/_su7VtWW6",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/discord",
@@ -1222,7 +1222,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://guide.activeinference.institute/domains-of-application-126",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/donate",
@@ -1230,7 +1230,7 @@
       "category": "Links & channels",
       "type": "Short link",
       "value": "donate.activeinference.institute",
-      "lastVerified": "2026-12-10"
+      "lastVerified": "2026-12-26"
     },
     {
       "key": "links/ecosystem",
@@ -1273,12 +1273,20 @@
       "lastVerified": "2026-12-24"
     },
     {
+      "key": "links/fundamentals_repo",
+      "setting": "Repository: fundamentals (Textbook Group code)",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/fundamentals",
+      "lastVerified": "2026-12-26"
+    },
+    {
       "key": "links/fundamentals_sessions",
       "setting": "Fundamentals of Active Inference: session recordings",
       "category": "Links & channels",
       "type": "URL",
       "value": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdrpoTg-9l37YIBiDrrOzTw-",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/geo_infer_repo",
@@ -1303,6 +1311,14 @@
       "type": "URL",
       "value": "https://github.com/ActiveInferenceInstitute",
       "lastVerified": "2026-12-10"
+    },
+    {
+      "key": "links/github_contributing",
+      "setting": "GitHub: contributing guide",
+      "category": "Links & channels",
+      "type": "URL",
+      "value": "https://github.com/ActiveInferenceInstitute/.github/blob/main/CONTRIBUTING.md",
+      "lastVerified": "2026-12-26"
     },
     {
       "key": "links/gnn_registry",
@@ -1365,8 +1381,8 @@
       "setting": "Repository: Active InferAnts",
       "category": "Links & channels",
       "type": "URL",
-      "value": "https://github.com/ActiveInferenceInstitute/ActiveInferAnts",
-      "lastVerified": "2026-12-24"
+      "value": "https://github.com/ActiveInferenceInstitute/Active_InferAnts",
+      "lastVerified": "2026-12-26"
     },
     {
       "key": "links/institute_history",
@@ -1374,7 +1390,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://guide.activeinference.institute/history-of-the-institute-71",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/intern",
@@ -1410,10 +1426,10 @@
     },
     {
       "key": "links/journal_utilities_repo",
-      "setting": "Repository: Journal-Utilities",
+      "setting": "Repository: Journal_Utilities",
       "category": "Links & channels",
       "type": "URL",
-      "value": "https://github.com/ActiveInferenceInstitute/Journal-Utilities",
+      "value": "https://github.com/ActiveInferenceInstitute/Journal_Utilities",
       "lastVerified": "2026-12-24"
     },
     {
@@ -1533,8 +1549,8 @@
       "setting": "Officer candidate form",
       "category": "Links & channels",
       "type": "URL",
-      "value": "https://coda.io/form/Active-Inference-Institute-Officer-Candidate-Form_d57TXacDz1U",
-      "lastVerified": "2026-12-22"
+      "value": "https://docs.superhuman.com/form/Active-Inference-Institute-Officer-Candidate-Form_d57TXacDz1U",
+      "lastVerified": "2026-12-27"
     },
     {
       "key": "links/ontology",
@@ -1550,7 +1566,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_d8dI_NCEcb3",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/ontology_repo",
@@ -1574,7 +1590,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://guide.activeinference.institute/partnership-application-44",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/partnership_terms",
@@ -1582,7 +1598,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://guide.activeinference.institute/partnership-terms-43",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/playlist_artstream",
@@ -1766,7 +1782,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://guide.activeinference.institute",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/publications_library",
@@ -1774,7 +1790,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://guide.activeinference.institute/active-inference-publications-library-171",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/reinference",
@@ -2222,7 +2238,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://workinggroupspublic.activeinference.institute/",
-      "lastVerified": "2026-12-10"
+      "lastVerified": "2026-12-26"
     },
     {
       "key": "links/wg_updates",
@@ -2254,7 +2270,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dJ8N7zZ70JB",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/workspace_blockference",
@@ -2262,7 +2278,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dIvNESFmyj6",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/workspace_journal",
@@ -2270,7 +2286,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dwYsKMwppRN",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/workspace_literature",
@@ -2278,7 +2294,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dqNOxMaId-M",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/workspace_ontology",
@@ -2286,7 +2302,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_djD38E5fJk_",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/workspace_robotics",
@@ -2294,7 +2310,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dl3nNmei2EF",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/workspace_rxinfer",
@@ -2302,7 +2318,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_ddtS-XZ4BJb",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/workspace_textbook_fundamentals",
@@ -2310,7 +2326,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dZHp_UGhVZE",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/workspace_textbook_parr",
@@ -2318,7 +2334,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_d4CkUI-iA_K",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "links/x",
@@ -2381,7 +2397,7 @@
       "setting": "People holding an Institute position",
       "category": "Metrics",
       "type": "Number",
-      "value": "168",
+      "value": "166",
       "lastVerified": "2026-12-10"
     },
     {
@@ -2526,7 +2542,7 @@
       "category": "Identity & legal",
       "type": "Number",
       "value": "2021",
-      "lastVerified": "2026-12-10"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "org/incorporation_date",
@@ -2654,7 +2670,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "Free to watch, in English.",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_abstract_max_words",
@@ -2670,7 +2686,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "Research Fellow, Active Inference Institute",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_application_window",
@@ -2678,7 +2694,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "always open and considered on a rolling basis",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_compensation",
@@ -2686,7 +2702,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "an unpaid, non-employee position",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_email_subject",
@@ -2694,7 +2710,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "[RESEARCH FELLOWS]",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_proposal_pages",
@@ -2702,7 +2718,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "1–6 pages, excluding citations",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_publications",
@@ -2710,7 +2726,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "Up to five",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_recommendation_letters",
@@ -2718,7 +2734,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "One to three",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_start_year",
@@ -2734,7 +2750,7 @@
       "category": "Events & programs",
       "type": "Number",
       "value": "2",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/fellows_terms_edition",
@@ -2742,7 +2758,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "version 1, April 2024",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/guide_latest_edition",
@@ -2766,7 +2782,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "several months to years",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/latest_roundtable",
@@ -2798,7 +2814,7 @@
       "category": "Events & programs",
       "type": "Number",
       "value": "500",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/partners_description_max_words",
@@ -2806,7 +2822,7 @@
       "category": "Events & programs",
       "type": "Number",
       "value": "250",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/partners_email_subject",
@@ -2814,7 +2830,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "[PARTNERS]",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/partners_plan_horizon",
@@ -2822,7 +2838,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "6–12 months",
-      "lastVerified": "2026-12-23"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/partners_references",
@@ -2830,7 +2846,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "1–5",
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/partners_term",
@@ -2846,7 +2862,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "version 1, April 2024",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/wg_active_member_rule",
@@ -2862,7 +2878,7 @@
       "category": "Events & programs",
       "type": "Date",
       "value": "2026-11-13",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/wg_charter_version",
@@ -2886,7 +2902,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "[WORKING GROUPS]",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/wg_formation_floor",
@@ -2905,12 +2921,20 @@
       "lastVerified": "2026-12-22"
     },
     {
+      "key": "programs/wg_ip_notice",
+      "setting": "Working groups: IP terms notice, text for pages",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Nothing here is confidential, contributors keep ownership of what they contribute, and adopted outputs are published under CC BY 4.0. By contributing here, you reaffirm your agreement to the IP Handbook.",
+      "lastVerified": "2026-12-26"
+    },
+    {
       "key": "programs/wg_participation_terms",
       "setting": "Working groups: cost and who can join",
       "category": "Events & programs",
       "type": "Text",
       "value": "Joining is free and open to people outside the Institute.",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/wg_pilot_months",
@@ -2934,7 +2958,7 @@
       "category": "Events & programs",
       "type": "Date",
       "value": "2027-02-11",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
     },
     {
       "key": "programs/wg_ratification_rule",
@@ -2942,7 +2966,15 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "a two-thirds majority of the combined active membership of all constituted groups",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-25"
+    },
+    {
+      "key": "programs/wg_recording_notice",
+      "setting": "Working groups: meeting and recording notice, text for pages",
+      "category": "Events & programs",
+      "type": "Text",
+      "value": "Our meetings are recorded and transcribed by an AI notetaker, and the records are kept for members only. Consenting to recording is a condition of participating. Nothing said here is confidential, so don’t share anything you need to keep private, and tell the Chair about any patent you know of that may cover what we’re discussing. The Chair can pause recording for sensitive matters. By taking part in a meeting, you reaffirm your agreement to the IP Handbook.",
+      "lastVerified": "2026-12-26"
     },
     {
       "key": "programs/wg_sunset_years",

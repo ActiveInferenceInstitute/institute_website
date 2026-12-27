@@ -51,3 +51,23 @@ test("the build refuses incomplete, repeated, miscounted and foreign pages", () 
     assert.throws(() => withPages(payload, readGuidePages), /guide-pages\.json/);
   }
 });
+
+test("the static directory and site search preserve every published address in every locale", () => {
+  const { pages } = readGuidePages(repository);
+  const { defaultLocale, locales } = JSON.parse(read("src/i18n/locales.json"));
+  for (const { code } of locales) {
+    const prefix = code === defaultLocale ? "" : code + "/";
+    const html = read(prefix + "resources/index.html");
+    const search = read(prefix + "assets/js/search-data.js");
+    const directory = html.split('id="guide-entries"')[1]?.split("</section>")[0];
+    assert.ok(directory, code);
+    assert.equal((directory.match(/class="guide-entry"/g) || []).length, pages.length, code);
+    const entries = JSON.parse(search.split("\n")[0].split(" = ")[1].slice(0, -1));
+    const indexed = new Set(entries.map(entry => entry.u));
+    for (const { number, url } of pages) {
+      assert.ok(directory.includes('id="guide-page-' + number + '"'), code + " " + number);
+      assert.ok(directory.includes('href="' + url + '"'), code + " " + url);
+      assert.ok(indexed.has(url), code + " " + url);
+    }
+  }
+});

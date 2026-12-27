@@ -2,6 +2,7 @@ import { siteData } from "../data.mjs";
 import { outputPathForSlug } from "../url-taxonomy.mjs";
 import { absoluteUrl } from "./urls.mjs";
 import { newsletterIssueOutputPath, newsletterRecords } from "../pages/newsletter.mjs";
+import { guideSearchEntries } from "./guide-directory.mjs";
 import { rowAnchor } from "./text.mjs";
 import { ecosystemTopics } from "../pages/ecosystem.mjs";
 import { lookupTranslation, tr } from "../i18n/index.mjs";
@@ -28,6 +29,7 @@ export function buildSearchIndex() {
       c: "Page",
     });
   }
+  entries.push(...guideSearchEntries());
   for (const record of osm.projects.records || []) {
     entries.push({ t: record.title, u: `${knowledgeUrl}#${rowAnchor("project", record.id)}`, k: `${record.summary || ""} ${(record.tags || []).join(" ")}`.slice(0, 180), c: "Repository" });
   }

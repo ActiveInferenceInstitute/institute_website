@@ -9,6 +9,7 @@ pages. It refuses a hidden or repeated page and a blank title or description.
 
     python3 scripts/sync_guide_pages.py --input capture.json
     python3 scripts/sync_guide_pages.py --check
+    python3 scripts/sync_guide_pages.py --compare capture.json
 """
 
 from __future__ import annotations
@@ -115,16 +116,33 @@ def check_payload(payload: dict[str, Any]) -> None:
         raise GuidePagesError("count does not match the number of pages")
 
 
+def check_capture(payload: dict[str, Any], capture: dict[str, Any]) -> None:
+    """Compare only the public projection. Reading an unchanged guide later is fine."""
+    current = build_payload(capture)
+    before = {row["number"]: row for row in payload["pages"]}
+    after = {row["number"]: row for row in current["pages"]}
+    missing = sorted(after.keys() - before.keys())
+    withdrawn = sorted(before.keys() - after.keys())
+    stale = sorted(n for n in before.keys() & after.keys() if before[n] != after[n])
+    if missing or withdrawn or stale:
+        raise GuidePagesError(f"missing {missing}, withdrawn {withdrawn}, out of date {stale}")
+    if list(before) != list(after):
+        raise GuidePagesError("the reading order has changed")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--input", type=Path, help="reviewed capture of the guide's visible pages")
     mode.add_argument("--check", action="store_true", help="validate the committed file")
+    mode.add_argument("--compare", type=Path, help="check against a fresh visible-page capture without writing")
     args = parser.parse_args(argv)
     try:
-        if args.check:
+        if args.check or args.compare:
             payload = json.loads(PAGES_PATH.read_text(encoding="utf-8"))
             check_payload(payload)
+            if args.compare:
+                check_capture(payload, json.loads(args.compare.read_text(encoding="utf-8")))
         else:
             payload = build_payload(json.loads(args.input.read_text(encoding="utf-8")))
             PAGES_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

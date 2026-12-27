@@ -100,6 +100,7 @@ export function buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }) {
     "",
     page("About the Institute", "about", "mission, history and structure"),
     `- [Institute facts](${absoluteUrl(FACTS_FILE)}): ${readInstituteFacts(root).count} public facts as JSON, including the legal name, EIN, mailing address, officers, and official links, each with the date it was last checked`,
+    `- [Browse the Institute guide](${absoluteUrl("resources/index.html")}#guide): search the guide by chapter, subject or tool`,
     `- [Institute guide page list](${absoluteUrl(GUIDE_PAGES_FILE)}): ${readGuidePages(root).count} pages of the public guide as JSON, with the title, description, section, and address of each`,
     `- [Sitemap](${absoluteUrl("sitemap.xml")}): every public page`,
   ];
