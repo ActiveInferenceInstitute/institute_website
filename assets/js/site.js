@@ -460,3 +460,44 @@ for (const section of catalogSections) {
   section.topic?.addEventListener("change", applyCatalogFilter);
   applyCatalogFilter();
 }
+
+// Enhance the native guide disclosures only when the directory is present.
+// With scripting off, every chapter still has a normal link and description.
+(function () {
+  const input = document.getElementById("guide-search");
+  if (!input) return;
+  const tools = document.getElementById("guide-tools");
+  const status = tools.querySelector("output");
+  const normalize = text => text.normalize("NFKD").toLowerCase().replace(/\p{Mark}/gu, "")
+    .replace(/[^\p{Letter}\p{Number}]+/gu, " ").trim();
+  const groups = Array.from(document.querySelectorAll("#guide-entries details"), group => ({
+    group,
+    badge: group.querySelector("summary span"),
+    entries: Array.from(group.querySelectorAll("li"), item => [item, normalize(item.textContent)]),
+    expanded: group.open,
+  }));
+  let filtering = false;
+  function filterGuide() {
+    const query = normalize(input.value);
+    const terms = query.split(" ").filter(Boolean);
+    let count = 0;
+    for (const view of groups) {
+      if (!filtering) view.expanded = view.group.open;
+      let size = 0;
+      for (const [item, text] of view.entries) {
+        item.hidden = !terms.every(term => text.includes(term));
+        if (!item.hidden) size++;
+      }
+      view.badge.textContent = "(" + size + ")";
+      view.group.hidden = size === 0;
+      view.group.open = query ? size > 0 : view.expanded;
+      count += size;
+    }
+    filtering = Boolean(query);
+    status.textContent = count === 0 ? status.dataset.none :
+      count === 1 ? status.dataset.one : status.dataset.many.replace("{n}", String(count));
+  }
+  tools.hidden = false;
+  input.addEventListener("input", filterGuide);
+  filterGuide();
+})();

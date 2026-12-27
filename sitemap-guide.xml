@@ -1,32 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://guide.activeinference.institute/welcome-1</loc></url>
-  <url><loc>https://guide.activeinference.institute/about-19</loc></url>
-  <url><loc>https://guide.activeinference.institute/activities-7</loc></url>
-  <url><loc>https://guide.activeinference.institute/series-and-programs-190</loc></url>
-  <url><loc>https://guide.activeinference.institute/weekly-update-157</loc></url>
-  <url><loc>https://guide.activeinference.institute/get-involved-18</loc></url>
-  <url><loc>https://guide.activeinference.institute/affordances-154</loc></url>
-  <url><loc>https://guide.activeinference.institute/code-of-conduct-165</loc></url>
-  <url><loc>https://guide.activeinference.institute/institute-programs-85</loc></url>
-  <url><loc>https://guide.activeinference.institute/ecosystem-support-94</loc></url>
-  <url><loc>https://guide.activeinference.institute/grants-91</loc></url>
-  <url><loc>https://guide.activeinference.institute/internship-87</loc></url>
-  <url><loc>https://guide.activeinference.institute/mentorship-88</loc></url>
-  <url><loc>https://guide.activeinference.institute/open-source-93</loc></url>
-  <url><loc>https://guide.activeinference.institute/partnership-24</loc></url>
-  <url><loc>https://guide.activeinference.institute/current-partners-158</loc></url>
-  <url><loc>https://guide.activeinference.institute/partnership-application-44</loc></url>
-  <url><loc>https://guide.activeinference.institute/partnership-terms-43</loc></url>
-  <url><loc>https://guide.activeinference.institute/philanthropy-90</loc></url>
-  <url><loc>https://guide.activeinference.institute/research-fellows-42</loc></url>
-  <url><loc>https://guide.activeinference.institute/research-fellow-application-46</loc></url>
-  <url><loc>https://guide.activeinference.institute/research-fellows-terms-45</loc></url>
-  <url><loc>https://guide.activeinference.institute/volunteer-86</loc></url>
-  <url><loc>https://guide.activeinference.institute/institute-ecosystem-66</loc></url>
-  <url><loc>https://guide.activeinference.institute/about-this-guide-67</loc></url>
+  <url><loc>https://guide.activeinference.institute/learn-354</loc></url>
   <url><loc>https://guide.activeinference.institute/active-inference-69</loc></url>
-  <url><loc>https://guide.activeinference.institute/active-inference-ecosystem-122</loc></url>
+  <url><loc>https://guide.activeinference.institute/courses-25</loc></url>
+  <url><loc>https://guide.activeinference.institute/physics-course-112</loc></url>
+  <url><loc>https://guide.activeinference.institute/physics-as-information-processing-chris-fields-aii-2023-238</loc></url>
+  <url><loc>https://guide.activeinference.institute/social-science-course-114</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-for-the-social-sciences-aii-2023-237</loc></url>
+  <url><loc>https://guide.activeinference.institute/fundamentals-of-active-inference-109</loc></url>
+  <url><loc>https://guide.activeinference.institute/seasonal-school-155</loc></url>
+  <url><loc>https://guide.activeinference.institute/textbook-group-4</loc></url>
+  <url><loc>https://guide.activeinference.institute/research-tools-355</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-publications-library-171</loc></url>
   <url><loc>https://guide.activeinference.institute/domains-of-application-126</loc></url>
   <url><loc>https://guide.activeinference.institute/anthropology-and-human-evolution-216</loc></url>
   <url><loc>https://guide.activeinference.institute/art-creativity-and-aesthetics-198</loc></url>
@@ -90,8 +76,6 @@
   <url><loc>https://guide.activeinference.institute/sport-and-skilled-performance-229</loc></url>
   <url><loc>https://guide.activeinference.institute/transport-and-driving-230</loc></url>
   <url><loc>https://guide.activeinference.institute/trust-empathy-and-cooperation-231</loc></url>
-  <url><loc>https://guide.activeinference.institute/ecosystem-development-structure-and-growth-124</loc></url>
-  <url><loc>https://guide.activeinference.institute/ecosystem-priorities-and-challenge-areas-123</loc></url>
   <url><loc>https://guide.activeinference.institute/implementations-of-active-inference-133</loc></url>
   <url><loc>https://guide.activeinference.institute/activeinference-jl-242</loc></url>
   <url><loc>https://guide.activeinference.institute/bnlearn-248</loc></url>
@@ -106,30 +90,30 @@
   <url><loc>https://guide.activeinference.institute/spm-statistical-parametric-mapping-136</loc></url>
   <url><loc>https://guide.activeinference.institute/stan-246</loc></url>
   <url><loc>https://guide.activeinference.institute/thrml-251</loc></url>
-  <url><loc>https://guide.activeinference.institute/active-inference-institute-70</loc></url>
-  <url><loc>https://guide.activeinference.institute/communications-95</loc></url>
-  <url><loc>https://guide.activeinference.institute/discord-98</loc></url>
-  <url><loc>https://guide.activeinference.institute/newsletter-100</loc></url>
-  <url><loc>https://guide.activeinference.institute/history-of-the-institute-71</loc></url>
-  <url><loc>https://guide.activeinference.institute/2025-timeline-153</loc></url>
-  <url><loc>https://guide.activeinference.institute/2026-timeline-166</loc></url>
-  <url><loc>https://guide.activeinference.institute/institute-structure-76</loc></url>
-  <url><loc>https://guide.activeinference.institute/board-of-directors-78</loc></url>
-  <url><loc>https://guide.activeinference.institute/members-80</loc></url>
-  <url><loc>https://guide.activeinference.institute/officers-79</loc></url>
-  <url><loc>https://guide.activeinference.institute/organizational-units-81</loc></url>
-  <url><loc>https://guide.activeinference.institute/scientific-advisory-board-77</loc></url>
-  <url><loc>https://guide.activeinference.institute/strategy-20</loc></url>
-  <url><loc>https://guide.activeinference.institute/directions-for-the-institute-75</loc></url>
-  <url><loc>https://guide.activeinference.institute/focus-areas-for-the-institute-74</loc></url>
-  <url><loc>https://guide.activeinference.institute/quality-performance-and-growth-evaluation-96</loc></url>
-  <url><loc>https://guide.activeinference.institute/technology-roadmap-172</loc></url>
-  <url><loc>https://guide.activeinference.institute/notable-technology-roadmap-examples-174</loc></url>
-  <url><loc>https://guide.activeinference.institute/technology-roadmap-working-groups-charter-173</loc></url>
-  <url><loc>https://guide.activeinference.institute/vision-mission-values-and-principles-72</loc></url>
-  <url><loc>https://guide.activeinference.institute/authors-and-editions-68</loc></url>
-  <url><loc>https://guide.activeinference.institute/citing-and-correcting-this-guide-99</loc></url>
-  <url><loc>https://guide.activeinference.institute/discussion-and-future-directions-148</loc></url>
+  <url><loc>https://guide.activeinference.institute/open-source-93</loc></url>
+  <url><loc>https://guide.activeinference.institute/research-outputs-47</loc></url>
+  <url><loc>https://guide.activeinference.institute/control-flow-50</loc></url>
+  <url><loc>https://guide.activeinference.institute/variational-evolution-51</loc></url>
+  <url><loc>https://guide.activeinference.institute/activities-7</loc></url>
+  <url><loc>https://guide.activeinference.institute/series-and-programs-190</loc></url>
+  <url><loc>https://guide.activeinference.institute/weekly-update-157</loc></url>
+  <url><loc>https://guide.activeinference.institute/get-involved-18</loc></url>
+  <url><loc>https://guide.activeinference.institute/affordances-154</loc></url>
+  <url><loc>https://guide.activeinference.institute/code-of-conduct-165</loc></url>
+  <url><loc>https://guide.activeinference.institute/institute-programs-85</loc></url>
+  <url><loc>https://guide.activeinference.institute/ecosystem-support-94</loc></url>
+  <url><loc>https://guide.activeinference.institute/grants-91</loc></url>
+  <url><loc>https://guide.activeinference.institute/internship-87</loc></url>
+  <url><loc>https://guide.activeinference.institute/mentorship-88</loc></url>
+  <url><loc>https://guide.activeinference.institute/partnership-24</loc></url>
+  <url><loc>https://guide.activeinference.institute/current-partners-158</loc></url>
+  <url><loc>https://guide.activeinference.institute/partnership-application-44</loc></url>
+  <url><loc>https://guide.activeinference.institute/partnership-terms-43</loc></url>
+  <url><loc>https://guide.activeinference.institute/philanthropy-90</loc></url>
+  <url><loc>https://guide.activeinference.institute/research-fellows-42</loc></url>
+  <url><loc>https://guide.activeinference.institute/research-fellow-application-46</loc></url>
+  <url><loc>https://guide.activeinference.institute/research-fellows-terms-45</loc></url>
+  <url><loc>https://guide.activeinference.institute/volunteer-86</loc></url>
   <url><loc>https://guide.activeinference.institute/projects-10</loc></url>
   <url><loc>https://guide.activeinference.institute/ecosystem-projects-125</loc></url>
   <url><loc>https://guide.activeinference.institute/ai-c-active-inference-alignment-coalition-169</loc></url>
@@ -149,18 +133,10 @@
   <url><loc>https://guide.activeinference.institute/applied-active-inference-symposium-54</loc></url>
   <url><loc>https://guide.activeinference.institute/call-for-presenters-62</loc></url>
   <url><loc>https://guide.activeinference.institute/sponsorship-at-the-symposium-65</loc></url>
-  <url><loc>https://guide.activeinference.institute/courses-25</loc></url>
-  <url><loc>https://guide.activeinference.institute/physics-course-112</loc></url>
-  <url><loc>https://guide.activeinference.institute/physics-as-information-processing-chris-fields-aii-2023-238</loc></url>
-  <url><loc>https://guide.activeinference.institute/social-science-course-114</loc></url>
-  <url><loc>https://guide.activeinference.institute/active-inference-for-the-social-sciences-aii-2023-237</loc></url>
   <url><loc>https://guide.activeinference.institute/educational-standards-qualifications-107</loc></url>
-  <url><loc>https://guide.activeinference.institute/fundamentals-of-active-inference-109</loc></url>
   <url><loc>https://guide.activeinference.institute/production-121</loc></url>
   <url><loc>https://guide.activeinference.institute/videos-and-podcasts-194</loc></url>
-  <url><loc>https://guide.activeinference.institute/seasonal-school-155</loc></url>
   <url><loc>https://guide.activeinference.institute/start-curriculum-builder-151</loc></url>
-  <url><loc>https://guide.activeinference.institute/textbook-group-4</loc></url>
   <url><loc>https://guide.activeinference.institute/reinference-research-84</loc></url>
   <url><loc>https://guide.activeinference.institute/active-blockference-116</loc></url>
   <url><loc>https://guide.activeinference.institute/active-blockference-workspace-235</loc></url>
@@ -173,9 +149,6 @@
   <url><loc>https://guide.activeinference.institute/literature-explorer-239</loc></url>
   <url><loc>https://guide.activeinference.institute/obsidian-repository-159</loc></url>
   <url><loc>https://guide.activeinference.institute/interactive-obsidian-knowledge-base-161</loc></url>
-  <url><loc>https://guide.activeinference.institute/research-outputs-47</loc></url>
-  <url><loc>https://guide.activeinference.institute/control-flow-50</loc></url>
-  <url><loc>https://guide.activeinference.institute/variational-evolution-51</loc></url>
   <url><loc>https://guide.activeinference.institute/robotics-embodied-240</loc></url>
   <url><loc>https://guide.activeinference.institute/rxinfer-jl-learning-group-113</loc></url>
   <url><loc>https://guide.activeinference.institute/rxinfer-2024-active-inference-institute-241</loc></url>
@@ -184,7 +157,138 @@
   <url><loc>https://guide.activeinference.institute/theoretical-neurobiology-tnb-group-156</loc></url>
   <url><loc>https://guide.activeinference.institute/project-measurement-12</loc></url>
   <url><loc>https://guide.activeinference.institute/project-preparation-11</loc></url>
-  <url><loc>https://guide.activeinference.institute/active-inference-publications-library-171</loc></url>
-  <url><loc>https://guide.activeinference.institute/for-ai-agents-and-search-233</loc></url>
+  <url><loc>https://guide.activeinference.institute/repositories-252</loc></url>
+  <url><loc>https://guide.activeinference.institute/agents-and-language-models-253</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-language-model-294</loc></url>
+  <url><loc>https://guide.activeinference.institute/bots-295</loc></url>
+  <url><loc>https://guide.activeinference.institute/garden-of-iris-296</loc></url>
+  <url><loc>https://guide.activeinference.institute/gen24-297</loc></url>
+  <url><loc>https://guide.activeinference.institute/noorg-298</loc></url>
+  <url><loc>https://guide.activeinference.institute/on-policy-distillation-299</loc></url>
+  <url><loc>https://guide.activeinference.institute/pymcp-300</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-domain-studies-254</loc></url>
+  <url><loc>https://guide.activeinference.institute/ants-gnn-study-255</loc></url>
+  <url><loc>https://guide.activeinference.institute/astronomy-gnn-study-256</loc></url>
+  <url><loc>https://guide.activeinference.institute/auctions-gnn-study-257</loc></url>
+  <url><loc>https://guide.activeinference.institute/baseball-gnn-study-258</loc></url>
+  <url><loc>https://guide.activeinference.institute/bees-gnn-study-259</loc></url>
+  <url><loc>https://guide.activeinference.institute/bird-migration-gnn-study-260</loc></url>
+  <url><loc>https://guide.activeinference.institute/case-law-gnn-study-261</loc></url>
+  <url><loc>https://guide.activeinference.institute/causal-discovery-gnn-study-262</loc></url>
+  <url><loc>https://guide.activeinference.institute/community-energy-gnn-study-263</loc></url>
+  <url><loc>https://guide.activeinference.institute/coupled-city-gnn-study-264</loc></url>
+  <url><loc>https://guide.activeinference.institute/cumulative-culture-gnn-study-265</loc></url>
+  <url><loc>https://guide.activeinference.institute/distributed-consensus-gnn-study-266</loc></url>
+  <url><loc>https://guide.activeinference.institute/fisheries-gnn-study-267</loc></url>
+  <url><loc>https://guide.activeinference.institute/healthcare-records-gnn-study-268</loc></url>
+  <url><loc>https://guide.activeinference.institute/inscriptions-gnn-study-269</loc></url>
+  <url><loc>https://guide.activeinference.institute/irrigation-gnn-study-270</loc></url>
+  <url><loc>https://guide.activeinference.institute/language-gnn-study-271</loc></url>
+  <url><loc>https://guide.activeinference.institute/manufacturing-gnn-study-272</loc></url>
+  <url><loc>https://guide.activeinference.institute/maps-gnn-study-273</loc></url>
+  <url><loc>https://guide.activeinference.institute/motor-learning-gnn-study-274</loc></url>
+  <url><loc>https://guide.activeinference.institute/music-gnn-study-275</loc></url>
+  <url><loc>https://guide.activeinference.institute/open-source-maintenance-gnn-study-276</loc></url>
+  <url><loc>https://guide.activeinference.institute/participatory-budgeting-gnn-study-277</loc></url>
+  <url><loc>https://guide.activeinference.institute/phenotypes-gnn-study-278</loc></url>
+  <url><loc>https://guide.activeinference.institute/proof-repair-gnn-study-279</loc></url>
+  <url><loc>https://guide.activeinference.institute/replication-design-gnn-study-280</loc></url>
+  <url><loc>https://guide.activeinference.institute/supply-chains-gnn-study-281</loc></url>
+  <url><loc>https://guide.activeinference.institute/team-sport-gnn-study-282</loc></url>
+  <url><loc>https://guide.activeinference.institute/transit-gnn-study-283</loc></url>
+  <url><loc>https://guide.activeinference.institute/tutoring-gnn-study-284</loc></url>
+  <url><loc>https://guide.activeinference.institute/vision-gnn-study-285</loc></url>
+  <url><loc>https://guide.activeinference.institute/warehouse-gnn-study-286</loc></url>
+  <url><loc>https://guide.activeinference.institute/weather-gnn-study-287</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-models-and-tools-288</loc></url>
+  <url><loc>https://guide.activeinference.institute/cogant-301</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-a16z-2027-302</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-benchmarks-303</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-categorical-304</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-connector-305</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-execute-306</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-life-307</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-models-308</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-orchestrate-309</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-research-310</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-router-311</loc></url>
+  <url><loc>https://guide.activeinference.institute/gnn-viz-312</loc></url>
+  <url><loc>https://guide.activeinference.institute/institute-software-and-websites-289</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-un0-313</loc></url>
+  <url><loc>https://guide.activeinference.institute/aii-config-314</loc></url>
+  <url><loc>https://guide.activeinference.institute/aii-evidence-315</loc></url>
+  <url><loc>https://guide.activeinference.institute/aii-org-316</loc></url>
+  <url><loc>https://guide.activeinference.institute/aii-publish-317</loc></url>
+  <url><loc>https://guide.activeinference.institute/aii-software-318</loc></url>
+  <url><loc>https://guide.activeinference.institute/aii-visualize-319</loc></url>
+  <url><loc>https://guide.activeinference.institute/gen25-320</loc></url>
+  <url><loc>https://guide.activeinference.institute/github-defaults-321</loc></url>
+  <url><loc>https://guide.activeinference.institute/institute-website-322</loc></url>
+  <url><loc>https://guide.activeinference.institute/symposium-program-and-tools-323</loc></url>
+  <url><loc>https://guide.activeinference.institute/working-groups-documents-324</loc></url>
+  <url><loc>https://guide.activeinference.institute/knowledge-and-literature-290</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-meta-analysis-325</loc></url>
+  <url><loc>https://guide.activeinference.institute/atlas-326</loc></url>
+  <url><loc>https://guide.activeinference.institute/fieldshifter-327</loc></url>
+  <url><loc>https://guide.activeinference.institute/isss-document-tools-328</loc></url>
+  <url><loc>https://guide.activeinference.institute/journal-utilities-329</loc></url>
+  <url><loc>https://guide.activeinference.institute/research-discovery-engine-330</loc></url>
+  <url><loc>https://guide.activeinference.institute/learning-materials-291</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-and-category-theory-331</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-implementations-notebooks-332</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-skills-333</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-skillference-334</loc></url>
+  <url><loc>https://guide.activeinference.institute/curricula-from-kindergarten-to-phd-335</loc></url>
+  <url><loc>https://guide.activeinference.institute/fundamentals-python-companion-336</loc></url>
+  <url><loc>https://guide.activeinference.institute/parr-et-al-2022-textbook-materials-337</loc></url>
+  <url><loc>https://guide.activeinference.institute/step-by-step-active-inference-338</loc></url>
+  <url><loc>https://guide.activeinference.institute/models-and-simulations-292</loc></url>
+  <url><loc>https://guide.activeinference.institute/actinf-rxinfer-339</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-cardference-340</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-chessference-341</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-computeference-342</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-fedference-343</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-fractalrabbit-344</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-battleship-345</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-power-suite-346</loc></url>
+  <url><loc>https://guide.activeinference.institute/biofirm-347</loc></url>
+  <url><loc>https://guide.activeinference.institute/cognitive-active-inference-348</loc></url>
+  <url><loc>https://guide.activeinference.institute/theory-and-formal-methods-293</loc></url>
+  <url><loc>https://guide.activeinference.institute/cerebrum-349</loc></url>
+  <url><loc>https://guide.activeinference.institute/fep-evolution-350</loc></url>
+  <url><loc>https://guide.activeinference.institute/fep-formal-351</loc></url>
+  <url><loc>https://guide.activeinference.institute/policy-entanglement-352</loc></url>
+  <url><loc>https://guide.activeinference.institute/pydmb-353</loc></url>
+  <url><loc>https://guide.activeinference.institute/institute-ecosystem-66</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-ecosystem-122</loc></url>
+  <url><loc>https://guide.activeinference.institute/ecosystem-development-structure-and-growth-124</loc></url>
+  <url><loc>https://guide.activeinference.institute/ecosystem-priorities-and-challenge-areas-123</loc></url>
+  <url><loc>https://guide.activeinference.institute/technology-roadmap-172</loc></url>
+  <url><loc>https://guide.activeinference.institute/notable-technology-roadmap-examples-174</loc></url>
+  <url><loc>https://guide.activeinference.institute/technology-roadmap-working-groups-charter-173</loc></url>
+  <url><loc>https://guide.activeinference.institute/active-inference-institute-70</loc></url>
+  <url><loc>https://guide.activeinference.institute/communications-95</loc></url>
+  <url><loc>https://guide.activeinference.institute/discord-98</loc></url>
+  <url><loc>https://guide.activeinference.institute/newsletter-100</loc></url>
+  <url><loc>https://guide.activeinference.institute/history-of-the-institute-71</loc></url>
+  <url><loc>https://guide.activeinference.institute/2025-timeline-153</loc></url>
+  <url><loc>https://guide.activeinference.institute/2026-timeline-166</loc></url>
+  <url><loc>https://guide.activeinference.institute/institute-structure-76</loc></url>
+  <url><loc>https://guide.activeinference.institute/board-of-directors-78</loc></url>
+  <url><loc>https://guide.activeinference.institute/members-80</loc></url>
+  <url><loc>https://guide.activeinference.institute/officers-79</loc></url>
+  <url><loc>https://guide.activeinference.institute/organizational-units-81</loc></url>
+  <url><loc>https://guide.activeinference.institute/scientific-advisory-board-77</loc></url>
+  <url><loc>https://guide.activeinference.institute/strategy-20</loc></url>
+  <url><loc>https://guide.activeinference.institute/directions-for-the-institute-75</loc></url>
+  <url><loc>https://guide.activeinference.institute/focus-areas-for-the-institute-74</loc></url>
+  <url><loc>https://guide.activeinference.institute/quality-performance-and-growth-evaluation-96</loc></url>
+  <url><loc>https://guide.activeinference.institute/vision-mission-values-and-principles-72</loc></url>
+  <url><loc>https://guide.activeinference.institute/about-19</loc></url>
+  <url><loc>https://guide.activeinference.institute/about-this-guide-67</loc></url>
   <url><loc>https://guide.activeinference.institute/aii-settings-179</loc></url>
+  <url><loc>https://guide.activeinference.institute/authors-and-editions-68</loc></url>
+  <url><loc>https://guide.activeinference.institute/citing-and-correcting-this-guide-99</loc></url>
+  <url><loc>https://guide.activeinference.institute/discussion-and-future-directions-148</loc></url>
+  <url><loc>https://guide.activeinference.institute/for-ai-agents-and-search-233</loc></url>
 </urlset>

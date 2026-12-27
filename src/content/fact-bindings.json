@@ -1,6 +1,7 @@
 {
   "description": "Which public fact each address and wording on this site repeats. The keys are those of data/institute-facts.json. scripts/test_institute_facts.mjs fails when the two differ, so correct the site or refresh the facts.",
   "sources": {
+    "active-inferants": "links/inferants_repo",
     "aicacp": "links/aicacp",
     "battleship-game": "links/battleship_game",
     "bluesky": "links/bluesky",
@@ -56,6 +57,7 @@
     "repo-active-inference-battleship": "links/battleship_repo",
     "repo-active-inference-ontology": "links/ontology_repo",
     "repo-activeblockference": "links/blockference_repo",
+    "repo-activeinferants": "links/inferants_repo",
     "repo-activeinferenceimplementations": "links/implementations_repo",
     "repo-activeinferencejournal": "links/journal_repo",
     "repo-aeos": "links/aeos_repo",
@@ -63,9 +65,11 @@
     "repo-biofirm": "links/biofirm_repo",
     "repo-cognitive": "links/cognitive_repo",
     "repo-fep-lean": "links/fep_formal_repo",
+    "repo-fundamentals": "links/fundamentals_repo",
     "repo-generalizednotationnotation": "links/gnn_repo",
     "repo-geo-infer": "links/geo_infer_repo",
     "repo-institute-website": "links/website_repo",
+    "repo-journal-utilities": "links/journal_utilities_repo",
     "repo-knowledge-engineering": "links/knowledge_engineering_repo",
     "repo-start": "links/start_repo",
     "repo-symposium": "events/symposium/github",

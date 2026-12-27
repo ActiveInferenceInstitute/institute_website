@@ -1611,6 +1611,16 @@ _WORKSPACE_ALLOWLIST = (
 )
 
 
+# These three existing public slugs are bookmarks. Scope the exception to
+# the complete, exact href attributes in the Resources directory. Check
+# the link labels, descriptions, all other attributes and hosts as usual.
+_PUBLIC_PROJECT_HREFS = (
+    'href="https://guide.activeinference.institute/active-inference-journal-workspace-236"',
+    'href="https://guide.activeinference.institute/active-inference-ontology-workspace-234"',
+    'href="https://guide.activeinference.institute/active-blockference-workspace-235"',
+)
+
+
 def check_no_public_coda_links(root: Path, errors: list[str]) -> None:
     public_paths = [
         *generated_html_files(root),
@@ -1630,6 +1640,9 @@ def check_no_public_coda_links(root: Path, errors: list[str]) -> None:
             errors.append(f"{path.relative_to(root)} contains a direct Coda URL")
         if path.suffix == ".html":
             scrubbed = lower
+            if path.parent.name == "resources" and path.name == "index.html":
+                for href in _PUBLIC_PROJECT_HREFS:
+                    scrubbed = scrubbed.replace(" " + href, "")
             for allowed in _WORKSPACE_ALLOWLIST:
                 scrubbed = scrubbed.replace(allowed, "")
             if "coda.io" in scrubbed or "coda " in scrubbed or "workspace" in scrubbed:
