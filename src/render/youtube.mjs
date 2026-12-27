@@ -1,3 +1,4 @@
+import { escapeHtml } from "../lib/text.mjs";
 import { siteData } from "../data.mjs";
 
 // The site's only embedded third party: YouTube's privacy-enhanced player, on the
@@ -27,4 +28,17 @@ function matchesWatchUrl(value, id) {
   const videos = url.searchParams.getAll("v");
   if (route === "/watch") return videos.length === 1 && videos[0] === id;
   return ["live", "shorts", "embed"].some(kind => route === "/" + kind + "/" + id);
+}
+
+/** Mirror only videos with a public player and title on the canonical watch page. */
+export function videoSitemapEntry(record, description) {
+  const published = publishedVideo(record);
+  const title = record?.title?.trim();
+  if (!published || !title || !description?.trim()) return "";
+  return `  <video:video>
+    <video:thumbnail_loc>${escapeHtml(published.thumbnailUrl)}</video:thumbnail_loc>
+    <video:title>${escapeHtml(title)}</video:title>
+    <video:description>${escapeHtml(description)}</video:description>
+    <video:player_loc>${escapeHtml(published.embedUrl)}</video:player_loc>
+  </video:video>\n`;
 }
