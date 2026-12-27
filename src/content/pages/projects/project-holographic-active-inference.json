@@ -23,6 +23,14 @@
       "body": "Discuss the proposed scope, review available artifacts and agree on a bounded first milestone with the project facilitator. Progress and open questions can be shared through the Institute's project forms.",
       "links": [
         {
+          "sourceId": "person-samet-karadag",
+          "label": "Samet Karadag · ORCID 0000-0001-7468-6760"
+        },
+        {
+          "label": "sametkaradag@gmail.com",
+          "href": "mailto:sametkaradag@gmail.com"
+        },
+        {
           "sourceId": "discord"
         },
         {
@@ -58,6 +66,7 @@
   "externalSourceIds": [
     "discord",
     "prepareform",
+    "person-samet-karadag",
     "research-zenodo-24732313"
   ]
 }

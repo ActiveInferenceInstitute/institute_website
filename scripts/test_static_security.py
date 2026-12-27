@@ -28,6 +28,7 @@ from check_static_security import (
     newsletter_anchor_allowed,
     newsletter_host_allowed,
     parse_html,
+    public_page_emails,
     vetted_anchor_host,
 )
 
@@ -171,6 +172,17 @@ class VideoFrameTests(unittest.TestCase):
 
 
 class PiiFindingTests(unittest.TestCase):
+    def test_project_contact_is_limited_to_its_localized_detail_pages(self):
+        detail = Path("projects/holographic-active-inference/index.html")
+        address = "sametkaradag@gmail.com"
+        for page in (detail, Path("fr") / detail):
+            self.assertEqual(find_pii(address, public_page_emails(page)), [])
+            self.assertTrue(find_pii("another@example.org", public_page_emails(page)))
+        for page in (Path("projects/index.html"), Path("projects/other/index.html"),
+                     Path("xx") / detail, Path("data/projects.json")):
+            self.assertTrue(find_pii(address, public_page_emails(page)))
+        self.assertTrue(find_pii(address))
+
     def test_allowlisted_public_address_is_not_reported(self):
         self.assertEqual(find_pii("write to blanket@activeinference.institute"), [])
 

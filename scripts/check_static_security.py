@@ -263,6 +263,21 @@ VETTED_PUBLIC_EMAILS = {
 VETTED_FILE_EMAILS = {
     "institute-facts.json": frozenset({"wg-liaison@activeinference.institute"}),
 }
+
+# Facilitator consent covers the project detail page in each language only.
+# Never extend this exception to indexes, feeds or exported data.
+_LOCALE_CONFIG = json.loads((PROJECT_ROOT / "src/i18n/locales.json").read_text(encoding="utf-8"))
+_PROJECT_CONTACT_PAGES = {
+    Path("" if locale["code"] == _LOCALE_CONFIG["defaultLocale"] else locale["code"])
+    / "projects/holographic-active-inference/index.html": frozenset({"sametkaradag@gmail.com"})
+    for locale in _LOCALE_CONFIG["locales"]
+}
+
+
+def public_page_emails(relative: Path) -> frozenset[str]:
+    return _PROJECT_CONTACT_PAGES.get(relative, frozenset())
+
+
 REQUIRED_CSP_DIRECTIVES = {
     "default-src 'self'",
     "script-src 'self'",
@@ -662,7 +677,10 @@ def check_security() -> int:
         # content="1200" and content="630" onto prose fabricates phone-shaped
         # strings (a false positive), while per-value scanning still catches
         # any address wholly contained in one attribute.
-        pii_candidates = [" ".join(parser.text_chunks)]
+        # Page-specific contact consent covers visible copy and mailto links,
+        # not metadata, machine-readable data or arbitrary attributes.
+        page_emails = public_page_emails(relative)
+        pii_candidates = []
         for tag, attrs in parser.tags:
             for name, value in attrs.items():
                 if value and (name in PII_ATTRS or name.startswith(PII_ATTRS_PREFIXES)):
@@ -678,10 +696,10 @@ def check_security() -> int:
                     f"{relative}: JSON-LD script block at byte offset {offset} does not parse as JSON: {exc}"
                 )
             pii_candidates.append(body)
-        pii_findings: set[tuple[str, str]] = set()
+        pii_findings = set(find_pii(" ".join(parser.text_chunks), page_emails))
         for candidate in pii_candidates:
             pii_findings.update(find_pii(candidate))
-        vetted_lower = {allowed.lower() for allowed in VETTED_PUBLIC_EMAILS}
+        vetted_lower = {allowed.lower() for allowed in VETTED_PUBLIC_EMAILS | page_emails}
         for anchor in parser.anchors:
             href = anchor.get("href", "")
             if href.startswith("mailto:"):
