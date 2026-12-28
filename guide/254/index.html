@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>GNN Domain Studies · Guide</title>
+  <meta name="description" content="Small, reproducible studies that ask one question in one field, each with a GNN model and a paper">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/254/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="GNN Domain Studies · Guide">
+  <meta property="og:description" content="Small, reproducible studies that ask one question in one field, each with a GNN model and a paper">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/254/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GNN Domain Studies">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="GNN Domain Studies · Guide">
+  <meta name="twitter:description" content="Small, reproducible studies that ask one question in one field, each with a GNN model and a paper">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="GNN Domain Studies">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/254/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"GNN Domain Studies","item":"https://activeinference.institute/guide/254/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../10/">Projects</a> / <a href="../252/">Repositories</a></nav>
+    <header><h1>GNN Domain Studies</h1><p>Small, reproducible studies that ask one question in one field, each with a GNN model and a paper</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/gnn-domain-studies-254" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <div class="reading-body"><p>Each study here takes one question from a field, such as fisheries, music, or public transport, and answers it in a simulation that anyone can run again. Most have a preprint, and all use models written in <a href="../110/">Generalized Notation Notation</a> (GNN).</p>
+<p><strong>How to read a result</strong> · The worlds in these studies are mostly synthetic, and each page says so. A result shows what follows from the model and its settings. It is not a measurement of real ants, markets, or patients.</p>
+<p><strong>Run one yourself</strong> · Most studies need Python 3.14 or 3.15, Git, and a terminal on Linux or macOS. Clone the repository and run <code>sh run.sh check</code> from its folder. It runs the tests of the study, and they work offline. If your computer starts an older Python by default, name the newer one: <code>PYTHON=python3.14 sh run.sh check</code>.</p>
+<p><strong>If a check fails</strong> · The Astronomy, Music, and Replication Design checks compare every stored digit. On some computers the last digits differ, and the check then fails although the results agree. We saw this on 25 December 2026 with Python 3.14 on Linux.</p>
+<p><strong>Shared parts</strong> · <a href="../310/">gnn-research</a> holds the methods and the directory of the first twenty studies. <a href="../303/">gnn-benchmarks</a> checks their scores with separate code.</p>
+<h2 id="part-6">Repositories in this group</h2>
+<details class="reading-table" id="list-6">
+    <summary>GNN Domain Studies <span>33 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-6-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="GNN Domain Studies">
+    <table><caption>GNN Domain Studies · 2026-12-27</caption><thead><tr><th scope="col">Name</th><th scope="col">Guide page</th><th scope="col">Description</th><th scope="col">License</th></tr></thead>
+    <tbody id="list-6-rows"><tr><th scope="row">gnn-domain-ants</th><td></td><td>How simulated ant colonies decide when to send more workers and when to leave a trail</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-astronomy</th><td></td><td>Choosing which short-lived events in the sky to follow up, and correcting for what was observed</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-auctions</th><td></td><td>How many bundle values a market must ask for before it finds a good allocation</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-baseball</th><td></td><td>How much a batter learns from a pitch in flight, with separate beliefs for each player</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-bees</th><td></td><td>How simulated honeybees choose a nest and adapt when the nectar moves</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-case-law</th><td></td><td>Finding the right opinion, and the rule still in force, in an archive of invented cases</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-causal-discovery</th><td></td><td>What an experiment can show when people do not follow their assigned treatment</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-community-energy</th><td></td><td>When buildings that cooperate on energy create a new peak in demand</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-consensus</th><td></td><td>What one computer can know about agreement when messages arrive late</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-coupled-city</th><td></td><td>When an electric bus fleet and the power grid should plan together</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-culture</th><td></td><td>Which ways of learning from others keep an invention alive across generations</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-fisheries</th><td></td><td>When a fishery manager should pay for a better survey</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-inscriptions</th><td></td><td>Which missing mark would settle the origin of a damaged ancient text</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-irrigation</th><td></td><td>What keeps downstream users in a shared irrigation system</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-language</th><td></td><td>When asking a question works better than guessing what someone means</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-life-healthcare-record</th><td></td><td>Turning a synthetic health record into a field index that can be turned back without loss</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-life-phenotype</th><td></td><td>Inferring a hidden trait in a person, a fruit fly, an ant, and a bee from uncertain examinations</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-maintenance</th><td></td><td>Which order of review keeps a queue of code changes moving</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-manufacturing</th><td></td><td>Where an inspection on a production line is worth the delay</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-maps</th><td></td><td>Which part of a map made by many people needs another look</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-migration</th><td></td><td>Telling a change in bird arrivals from a change in who was watching</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-motor</th><td></td><td>Telling whether a tool changed or a movement drifted</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-music</th><td></td><td>Following tempo and harmony in an ensemble when cues are late or missing</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-participatory-budgeting</th><td></td><td>Whose priorities remain uncertain after a city votes on its projects</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-proof-repair</th><td></td><td>Keeping computer-checked proofs valid when the parts they depend on change</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-replication-design</th><td></td><td>Which study is worth repeating when samples overlap and some results go unreported</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-sport</th><td></td><td>Whether what each player can see explains a team's next pass</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-supply-chains</th><td></td><td>What a demand report is worth to a shop that must order in advance</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-transit</th><td></td><td>When a vehicle should wait for a connection, and when it should keep its spacing</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-tutoring</th><td></td><td>When a tutor should teach, test, or wait</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-vision</th><td></td><td>Which glance reveals the most about a scene</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-warehouse</th><td></td><td>Which shared signal keeps warehouse robots from blocking each other</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">gnn-domain-weather</th><td></td><td>Where one more weather measurement would help a forecast most</td><td>Apache-2.0</td></tr></tbody></table></div>
+  </details></div><section class="reading-children"><h2>Explore this section</h2><ul><li><a href="../255/">Ants (GNN Study)</a><small>How simulated ant colonies decide when to send more workers and when to leave a trail</small></li><li><a href="../256/">Astronomy (GNN Study)</a><small>Choosing which short-lived events in the sky to follow up, and correcting for what was observed</small></li><li><a href="../257/">Auctions (GNN Study)</a><small>How many bundle values a market must ask for before it finds a good allocation</small></li><li><a href="../258/">Baseball (GNN Study)</a><small>How much a batter learns from a pitch in flight, with separate beliefs for each player</small></li><li><a href="../259/">Bees (GNN Study)</a><small>How simulated honeybees choose a nest and adapt when the nectar moves</small></li><li><a href="../260/">Bird Migration (GNN Study)</a><small>Telling a change in bird arrivals from a change in who was watching</small></li><li><a href="../261/">Case Law (GNN Study)</a><small>Finding the right opinion, and the rule still in force, in an archive of invented cases</small></li><li><a href="../262/">Causal Discovery (GNN Study)</a><small>What an experiment can show when people do not follow their assigned treatment</small></li><li><a href="../263/">Community Energy (GNN Study)</a><small>When buildings that cooperate on energy create a new peak in demand</small></li><li><a href="../264/">Coupled City (GNN Study)</a><small>When an electric bus fleet and the power grid should plan together</small></li><li><a href="../265/">Cumulative Culture (GNN Study)</a><small>Which ways of learning from others keep an invention alive across generations</small></li><li><a href="../266/">Distributed Consensus (GNN Study)</a><small>What one computer can know about agreement when messages arrive late</small></li><li><a href="../267/">Fisheries (GNN Study)</a><small>When a fishery manager should pay for a better survey</small></li><li><a href="../268/">Healthcare Records (GNN Study)</a><small>Turning a synthetic health record into a field index that can be turned back without loss</small></li><li><a href="../269/">Inscriptions (GNN Study)</a><small>Which missing mark would settle the origin of a damaged ancient text</small></li><li><a href="../270/">Irrigation (GNN Study)</a><small>What keeps downstream users in a shared irrigation system</small></li><li><a href="../271/">Language (GNN Study)</a><small>When asking a question works better than guessing what someone means</small></li><li><a href="../272/">Manufacturing (GNN Study)</a><small>Where an inspection on a production line is worth the delay</small></li><li><a href="../273/">Maps (GNN Study)</a><small>Which part of a map made by many people needs another look</small></li><li><a href="../274/">Motor Learning (GNN Study)</a><small>Telling whether a tool changed or a movement drifted</small></li><li><a href="../275/">Music (GNN Study)</a><small>Following tempo and harmony in an ensemble when cues are late or missing</small></li><li><a href="../276/">Open Source Maintenance (GNN Study)</a><small>Which order of review keeps a queue of code changes moving</small></li><li><a href="../277/">Participatory Budgeting (GNN Study)</a><small>Whose priorities remain uncertain after a city votes on its projects</small></li><li><a href="../278/">Phenotypes (GNN Study)</a><small>Inferring a hidden trait in a person, a fruit fly, an ant, and a bee from uncertain examinations</small></li><li><a href="../279/">Proof Repair (GNN Study)</a><small>Keeping computer-checked proofs valid when the parts they depend on change</small></li><li><a href="../280/">Replication Design (GNN Study)</a><small>Which study is worth repeating when samples overlap and some results go unreported</small></li><li><a href="../281/">Supply Chains (GNN Study)</a><small>What a demand report is worth to a shop that must order in advance</small></li><li><a href="../282/">Team Sport (GNN Study)</a><small>Whether what each player can see explains a team's next pass</small></li><li><a href="../283/">Transit (GNN Study)</a><small>When a vehicle should wait for a connection, and when it should keep its spacing</small></li><li><a href="../284/">Tutoring (GNN Study)</a><small>When a tutor should teach, test, or wait</small></li><li><a href="../285/">Vision (GNN Study)</a><small>Which glance reveals the most about a scene</small></li><li><a href="../286/">Warehouse (GNN Study)</a><small>Which shared signal keeps warehouse robots from blocking each other</small></li><li><a href="../287/">Weather (GNN Study)</a><small>Where one more weather measurement would help a forecast most</small></li></ul></section>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../300/">PyMCP</a></div><div><small>Next</small><a href="../255/">Ants (GNN Study)</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-254">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

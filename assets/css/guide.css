@@ -1,0 +1,43 @@
+/* Reading edition. Use the site palette in all themes. */
+.reading { max-width: 59rem; margin: 0 auto; padding: clamp(1rem,4vw,3rem) clamp(1rem,3vw,2rem) 5rem; overflow-wrap: anywhere; }
+.reading [hidden] { display: none !important; }
+.reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: .2em; }
+.reading a:hover { color: var(--ink); }
+.reading header { margin: 2rem 0; }
+.reading h1 { font-size: clamp(2rem,5vw,3.8rem); line-height: 1.08; margin: .65rem 0 1rem; max-width: 100%; }
+.reading header p { font-size: 1.22rem; line-height: 1.55; }
+.reading h2 { font-size: clamp(1.4rem,3vw,2rem); margin: 2.25rem 0 1rem; line-height: 1.2; }
+.reading :is(h2,section,details) { scroll-margin-top: 8rem; }
+.reading-path, .reading-source, .reading-pager, .reading-jumps { display:flex; flex-wrap:wrap; gap:.65rem 1rem; align-items:baseline; }
+.reading-path,.reading-source, .reading small,.reading output { font-size:.94rem; line-height:1.5; }
+.reading-source, .reading-pager { justify-content:space-between; border-block:1px solid var(--line); padding:1rem 0; margin:1.5rem 0; }
+.reading-source span, .reading small, .reading output, .reading summary span { color:var(--muted); }
+.reading-jumps a { padding:.45rem .75rem; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); }
+.reading-body p { max-width:72ch; margin:1rem 0; font-size:1.075rem; line-height:1.72; }
+.reading-body pre { padding:1rem; background:var(--surface); overflow:auto; white-space:pre-wrap; border-left:3px solid var(--red); }
+.reading-body code { overflow-wrap:anywhere; white-space:pre-wrap; font-size:.93em; }
+.reading-pager>div { flex:1 1 12rem; }
+.reading-pager>div+div { text-align:end; }
+.reading-pager small, .reading li small { display:block; margin:.2rem 0; }
+.reading ul { list-style:none; padding:0; margin:0; }
+.reading li { padding:.9rem 0; border-top:1px solid var(--line); break-inside:avoid; }
+.reading li>a { font-size:1.12rem; font-weight:650; }
+.reading li span:not(:empty) { display:block; padding:.5rem .75rem; border-left:2px solid var(--red); font-size:.95rem; }
+.reading-chapter ul, .reading-children ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(21rem,100%),1fr)); gap:0 2rem; }
+.reading-chapter h2 small { padding-left:.35rem; }
+.reading-table { margin:1.5rem 0; border:1px solid var(--line); border-radius:var(--radius); }
+.reading-table summary { background:var(--surface); padding:1rem; font-weight:650; cursor:pointer; }
+.reading-table summary span { margin-left:.5rem; font-size:.95rem; font-weight:400; }
+.reading-scroll { overflow:auto; max-height:70vh; }
+.reading-scroll table { border-collapse:collapse; width:100%; text-align:left; font-size:.97rem; }
+.reading-scroll :is(th,td,caption) { padding:.7rem; border-bottom:1px solid var(--line); line-height:1.45; text-align:left; vertical-align:top; }
+.reading-scroll th { min-width:8rem; font-weight:600; }
+.reading-scroll th:first-child { min-width:min(15rem,60vw); }
+.reading-scroll thead th { position:sticky; top:0; background:var(--surface-strong); }
+.reading-scroll td { min-width:8rem; }
+.reading-filter, #reading-search { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem; padding:1rem; }
+#reading-search { background:var(--surface); border-radius:var(--radius); margin:1rem 0; }
+.reading input { background:var(--paper); color:var(--ink); border:1px solid var(--muted); font:inherit; padding:.65rem; min-width:0; max-width:100%; border-radius:.45rem; flex:1 1 15rem; }
+.reading label { font-weight:600; }
+.reading :focus-visible { outline:3px solid var(--accent-text); outline-offset:2px; }
+@media print { .reading-scroll { overflow:visible; max-height:none; } .reading-filter, #reading-search { display:none; } }

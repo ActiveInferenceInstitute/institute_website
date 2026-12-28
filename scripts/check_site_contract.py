@@ -1499,6 +1499,15 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
     # here so the locale-subtree completeness check below can catch a stale
     # partial /<locale>/ tree that the <loc> set comparison cannot see (locale
     # subtrees are excluded from the sitemap by the build).
+    # The single English reading edition has its own source-derived route set.
+    # Translated resource directories link to it without asserting translations.
+    outline = root / "data/guide-pages.json"
+    reading_dirs = set()
+    if outline.exists():
+        reading_dirs = {"guide"} | {f"guide/{p['number']}" for p in load_json(outline)["pages"]}
+        for directory in sorted(reading_dirs):
+            if not (root / directory / "index.html").is_file():
+                errors.append(f"missing English guide page: {directory}")
     locale_targets: set[str] = set()
     for html_path in routed_html_files(root):
         relative = html_path.relative_to(root).as_posix()
@@ -1509,7 +1518,10 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
         # build; hreflang alternates advertise them instead.
         if locale_of_dir(page_dir):
             continue
-        locale_targets.add(page_dir)
+        if page_dir not in reading_dirs:
+            locale_targets.add(page_dir)
+        elif any(attrs.get("hreflang") for _, attrs in parse_html(html_path).links):
+            errors.append(f"{relative}: English Guide must not advertise untranslated pages")
         info = parse_html(html_path)
         if any("noindex" in attrs.get("content", "").lower() for attrs in info.metas if attrs.get("name", "").lower() == "robots"):
             continue
@@ -1612,7 +1624,7 @@ _WORKSPACE_ALLOWLIST = (
 
 
 # These three existing public slugs are bookmarks. Scope the exception to
-# the complete, exact href attributes in the Resources directory. Check
+# the exact href in the Resources directory or its own reading page. Check
 # the link labels, descriptions, all other attributes and hosts as usual.
 _PUBLIC_PROJECT_HREFS = (
     'href="https://guide.activeinference.institute/active-inference-journal-workspace-236"',
@@ -1643,6 +1655,10 @@ def check_no_public_coda_links(root: Path, errors: list[str]) -> None:
             if path.parent.name == "resources" and path.name == "index.html":
                 for href in _PUBLIC_PROJECT_HREFS:
                     scrubbed = scrubbed.replace(" " + href, "")
+            if path.parent.parent == root / "guide" and path.name == "index.html":
+                for href in _PUBLIC_PROJECT_HREFS:
+                    if href.endswith(f'-{path.parent.name}"'):
+                        scrubbed = scrubbed.replace(" " + href, "")
             for allowed in _WORKSPACE_ALLOWLIST:
                 scrubbed = scrubbed.replace(allowed, "")
             if "coda.io" in scrubbed or "coda " in scrubbed or "workspace" in scrubbed:

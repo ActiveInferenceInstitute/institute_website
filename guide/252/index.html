@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Repositories · Guide</title>
+  <meta name="description" content="Every public code, model, and data repository of the Active Inference Institute, with a page for each">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/252/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Repositories · Guide">
+  <meta property="og:description" content="Every public code, model, and data repository of the Active Inference Institute, with a page for each">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/252/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Repositories">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Repositories · Guide">
+  <meta name="twitter:description" content="Every public code, model, and data repository of the Active Inference Institute, with a page for each">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Repositories">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/252/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"Repositories","item":"https://activeinference.institute/guide/252/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../10/">Projects</a></nav>
+    <header><h1>Repositories</h1><p>Every public code, model, and data repository of the Active Inference Institute, with a page for each</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/repositories-252" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <div class="reading-body"><p>The Institute develops its software, models, courses, and data in the open on GitHub. Each public repository has a page in this guide that says what it is for, how to start, and what its license allows.</p>
+<p><strong>Choose a starting point</strong> · For worked examples, browse <a href="../254/">GNN Domain Studies</a>. To compare libraries by what they implement, use <a href="../133/">Implementations of Active Inference</a>. Check <a href="../93/">Open Source</a> before reusing code, data or teaching materials.</p>
+<p><strong>Find your way</strong></p>
+<p>• Learn Active Inference: <a href="../291/">Learning Materials</a></p>
+<p>• Run a model or play a game: <a href="../292/">Models and Simulations</a></p>
+<p>• Write and connect models: <a href="../288/">GNN Models and Tools</a></p>
+<p>• See how one method works in different fields: <a href="../254/">GNN Domain Studies</a></p>
+<p>• Work with AI assistants and language: <a href="../253/">Agents and Language Models</a></p>
+<p>• Look into proofs and theory: <a href="../293/">Theory and Formal Methods</a></p>
+<p>• Search transcripts, terms, and literature: <a href="../290/">Knowledge and Literature</a></p>
+<p>• See how the Institute publishes: <a href="../289/">Institute Software and Websites</a></p>
+<p><strong>Before you run something</strong> · Clone the repository with Git and open a terminal in its folder. Many repositories use uv, a tool that installs the right version of Python and all packages. Some accept only certain versions of uv. Version 0.13.7 fits them all.</p>
+<p><strong>Use and share</strong> · Each page shows the license that is recorded for the repository. The LICENSE file in the repository decides. <a href="../93/">Open Source</a> explains the Institute's licenses.</p>
+<p><strong>Contribute</strong> · Open an issue or a pull request on GitHub. The <a href="https://github.com/ActiveInferenceInstitute/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contributing guide</a> applies to all repositories.</p>
+<p><strong>Archived repositories</strong> · A few repositories are archived, and their pages say so. You can still read and copy them, but GitHub takes no new issues or pull requests there.</p>
+<h2 id="part-16">All public repositories</h2>
+<details class="reading-table" id="list-16">
+    <summary>All public repositories <span>102 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-16-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="All public repositories">
+    <table><caption>All public repositories · 2026-12-27</caption><thead><tr><th scope="col">Group</th><th scope="col">Name</th><th scope="col">Guide page</th><th scope="col">Description</th><th scope="col">License</th></tr></thead>
+    <tbody id="list-16-rows"><tr><th scope="row">Agents and Language Models</th><td>active_inference_language_model</td><td></td><td>A language model built from discrete probabilistic levels, with no neural network</td><td>Mixed: MIT (source code); CC-BY-SA-4.0 (manuscript, docs, figures, authored data)</td></tr>
+<tr><th scope="row">Agents and Language Models</th><td>Bots</td><td></td><td>A placeholder for bot and agent work, with pointers to the agents that exist today</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Agents and Language Models</th><td>Garden-of-Iris</td><td></td><td>Experimental tools for Iris, a language model shaped by a community's tagged thoughts</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Agents and Language Models</th><td>GEN24</td><td></td><td>Scripts that draft and translate introduction letters and calls to action for different fields</td><td>MIT</td></tr>
+<tr><th scope="row">Agents and Language Models</th><td>NoOrg</td><td></td><td>A TypeScript runtime that coordinates software agents and records the state of their tasks</td><td>MIT</td></tr>
+<tr><th scope="row">Agents and Language Models</th><td>on_policy_distillation</td><td></td><td>How training a student model on its own outputs can be read as Active Inference</td><td>MIT</td></tr>
+<tr><th scope="row">Agents and Language Models</th><td>pymcp</td><td></td><td>A server that lets AI agents build and run PyMDP models over the Model Context Protocol or REST</td><td>MIT</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-ants</td><td></td><td>How simulated ant colonies decide when to send more workers and when to leave a trail</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-astronomy</td><td></td><td>Choosing which short-lived events in the sky to follow up, and correcting for what was observed</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-auctions</td><td></td><td>How many bundle values a market must ask for before it finds a good allocation</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-baseball</td><td></td><td>How much a batter learns from a pitch in flight, with separate beliefs for each player</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-bees</td><td></td><td>How simulated honeybees choose a nest and adapt when the nectar moves</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-case-law</td><td></td><td>Finding the right opinion, and the rule still in force, in an archive of invented cases</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-causal-discovery</td><td></td><td>What an experiment can show when people do not follow their assigned treatment</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-community-energy</td><td></td><td>When buildings that cooperate on energy create a new peak in demand</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-consensus</td><td></td><td>What one computer can know about agreement when messages arrive late</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-coupled-city</td><td></td><td>When an electric bus fleet and the power grid should plan together</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-culture</td><td></td><td>Which ways of learning from others keep an invention alive across generations</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-fisheries</td><td></td><td>When a fishery manager should pay for a better survey</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-inscriptions</td><td></td><td>Which missing mark would settle the origin of a damaged ancient text</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-irrigation</td><td></td><td>What keeps downstream users in a shared irrigation system</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-language</td><td></td><td>When asking a question works better than guessing what someone means</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-life-healthcare-record</td><td></td><td>Turning a synthetic health record into a field index that can be turned back without loss</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-life-phenotype</td><td></td><td>Inferring a hidden trait in a person, a fruit fly, an ant, and a bee from uncertain examinations</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-maintenance</td><td></td><td>Which order of review keeps a queue of code changes moving</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-manufacturing</td><td></td><td>Where an inspection on a production line is worth the delay</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-maps</td><td></td><td>Which part of a map made by many people needs another look</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-migration</td><td></td><td>Telling a change in bird arrivals from a change in who was watching</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-motor</td><td></td><td>Telling whether a tool changed or a movement drifted</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-music</td><td></td><td>Following tempo and harmony in an ensemble when cues are late or missing</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-participatory-budgeting</td><td></td><td>Whose priorities remain uncertain after a city votes on its projects</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-proof-repair</td><td></td><td>Keeping computer-checked proofs valid when the parts they depend on change</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-replication-design</td><td></td><td>Which study is worth repeating when samples overlap and some results go unreported</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-sport</td><td></td><td>Whether what each player can see explains a team's next pass</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-supply-chains</td><td></td><td>What a demand report is worth to a shop that must order in advance</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-transit</td><td></td><td>When a vehicle should wait for a connection, and when it should keep its spacing</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-tutoring</td><td></td><td>When a tutor should teach, test, or wait</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-vision</td><td></td><td>Which glance reveals the most about a scene</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-warehouse</td><td></td><td>Which shared signal keeps warehouse robots from blocking each other</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Domain Studies</th><td>gnn-domain-weather</td><td></td><td>Where one more weather measurement would help a forecast most</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>COGANT</td><td></td><td>Translates a codebase into a GNN model of its states, observations, and actions</td><td>MIT</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>Generalized_Notation_Notation</td><td></td><td>A text format for Active Inference models that software can check, draw, and run</td><td>Apache-2.0 (tooling: source code, tests, scripts, example models); CC-BY-4.0 (specification, documentation, manuscript, figures); releases up to 5.3.0 were CC-BY-NC-SA-4.0 and stay under those terms</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-a16z-2027</td><td></td><td>Forty-six published technology ideas for 2027, each written as a small GNN model</td><td>Apache-2.0 (code and GNN model specifications); CC-BY-4.0 (prose and documentation); quoted a16z source texts belong to their authors and publisher</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-benchmarks</td><td></td><td>Independent checks of the scores reported by the GNN domain studies</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-categorical</td><td></td><td>Reads a GNN model as a mathematical theory, with links to machine-checked proofs</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-connector</td><td></td><td>Converts models between GNN and other formats, and reports what each conversion loses</td><td>Mixed: Apache-2.0 (the Institute's original software and the README); CC-BY-4.0 (the manuscript and original guides listed in NOTICE); bundled third-party materials carry their own terms</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-execute</td><td></td><td>Runs a GNN model with PyMDP or RxInfer and checks the answer against exact arithmetic</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-life</td><td></td><td>GNN models for healthcare records and phenotypes, with tests on public survey data</td><td>Mixed: Apache-2.0 (code); CC-BY-4.0 (manuscript, figures, aggregate evidence and documentation)</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-models</td><td></td><td>A small catalog of example GNN models, each with a stable ID and a result to check</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-orchestrate</td><td></td><td>Runs a network of GNN models, programs, and human reviewers from one coordinator</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-research</td><td></td><td>The shared methods and directory of the GNN domain studies</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-router</td><td></td><td>Connects separate GNN models, services, and people through named inputs and outputs</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">GNN Models and Tools</th><td>gnn-viz</td><td></td><td>Draws the connections, messages, and beliefs of a network of GNN models</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>.github</td><td></td><td>Shared defaults and the quality standard for every Institute repository</td><td>MIT</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>Active_Inference_Un0</td><td></td><td>An archived placeholder whose scope was never defined</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>aii-config</td><td></td><td>Follows an equation across editions of a work and checks where each version came from</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>aii-evidence</td><td></td><td>Finds the claims and figures that need another look when a result changes</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>aii-org</td><td></td><td>The source of the Institute's showcase website, with interactive simulations</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>aii-publish</td><td></td><td>Numbers and links equations and statements in a manuscript, and builds web and print editions</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>aii-software</td><td></td><td>Lists the software versions that scientific projects depend on and proposes updates to review</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>aii-visualize</td><td></td><td>Turns a small table of numbers into an accessible figure with a record of its inputs</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>gen25</td><td></td><td>Documentation and maintenance code for a project whose main sources are not published here</td><td>CC0-1.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>institute_website</td><td></td><td>The source of activeinference.institute, the Institute's main website</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>Symposium</td><td></td><td>The program, abstracts, and publishing tools of the Applied Active Inference Symposium</td><td>MIT</td></tr>
+<tr><th scope="row">Institute Software and Websites</th><td>Working_Groups</td><td></td><td>The Charter, Operating Procedures, and position paper of the Working Groups</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>act_inf_metaanalysis</td><td></td><td>A map of the Active Inference literature, built from more than a thousand papers</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>Active_Inference_Ontology</td><td></td><td>Definitions, examples, and translations of Active Inference terms</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>ActiveInferenceJournal</td><td></td><td>Transcripts, captions, and translations of Institute videos</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>AEOS</td><td></td><td>An ontology of the people, evidence, and decisions in science</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>ATLAS</td><td></td><td>Organizes knowledge around questions, with entities, patterns, and typed links</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>FieldShifter</td><td></td><td>A study of 961 machine-written research drafts that move ideas between 31 fields</td><td>MIT (code) and CC-BY-4.0 (written material and field-input manifest); cover image not licensed; skills/ keeps per-skill licenses</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>ISSS</td><td></td><td>Collects and converts documents of the International Society for the Systems Sciences</td><td>MIT</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>Journal_Utilities</td><td></td><td>The tools that download, transcribe, and publish the Institute's video library</td><td>CC0-1.0</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>Knowledge-Engineering</td><td></td><td>Literature searches, keyword scripts, and an ontology snapshot from 2022</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Knowledge and Literature</th><td>Research-Discovery-Engine</td><td></td><td>Prototypes for exploring scientific knowledge as a connected graph</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Learning Materials</th><td>Active_Skillference</td><td></td><td>Short lessons on Active Inference, ordered by what a learner needs first</td><td>MIT (authored code and content). Third-party assets and linked materials retain their own terms.</td></tr>
+<tr><th scope="row">Learning Materials</th><td>ActiveInferenceCategoryTheory</td><td></td><td>A self-paced route into Active Inference papers that use category theory</td><td>CC0-1.0 (repository materials)</td></tr>
+<tr><th scope="row">Learning Materials</th><td>ActiveInferenceImplementations</td><td></td><td>Notebooks that teach Bayesian inference step by step with RxInfer.jl</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Learning Materials</th><td>aii-active-inference-skills</td><td></td><td>Instructions that teach AI assistants to work with Active Inference models and evidence</td><td>Apache-2.0. NOTICE records two adapted upstream skills: the CogSec Evidence pack (Apache-2.0, from CogSecSkills by docxology) and the Active Inference Power skill (MIT, Copyright 2026 Daniel Ari Friedman); each keeps its own license file in the source data</td></tr>
+<tr><th scope="row">Learning Materials</th><td>courses</td><td></td><td>The same eight topics for every age, from stories and drawing to proofs</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Learning Materials</th><td>fundamentals</td><td></td><td>Python code that follows the 2026 textbook by Sanjeev Namjoshi, chapter by chapter</td><td>MIT</td></tr>
+<tr><th scope="row">Learning Materials</th><td>Parr_et_al_2022_ActInf_Textbook</td><td></td><td>A reading plan and notebooks for the 2022 textbook by Parr, Pezzulo, and Friston</td><td>CC-BY-4.0 (repository materials; the book itself has its own terms, see its PDF)</td></tr>
+<tr><th scope="row">Learning Materials</th><td>Start</td><td></td><td>Builds an Active Inference curriculum for a chosen audience, field, and language</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Learning Materials</th><td>Step_By_Step_Active_Inference</td><td></td><td>A runnable companion to the 2022 tutorial by Smith, Friston, and Whyte</td><td>GPL-2.0-or-later (software and packaging). CC-BY-4.0 (the companion’s own course materials and generated content). The source article (CC BY-NC-ND 4.0) and its authors’ scripts are outside these grants.</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>ActInf_RxInfer</td><td></td><td>A small, tested Julia project that connects Active Inference with RxInfer.jl</td><td>MIT</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>Active_Cardference</td><td></td><td>Card games played by Active Inference agents, with a version to play in the browser</td><td>MIT (code, documentation and authored models)</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>Active_Chessference</td><td></td><td>Active Inference agents for chess, from a tiny board to the full game</td><td>MIT (code and documentation); the development-only dependency python-chess is GPL-3.0-or-later</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>Active_Fedference</td><td></td><td>How separate agents can combine beliefs without sharing their data</td><td>MIT</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>active_fractal_rabbit</td><td></td><td>How much an observer can infer about a traveler between rare location reports</td><td>MIT (code); CC-BY-4.0 (documentation, manuscript, figures and other scholarly outputs)</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>Active_InferAnts</td><td></td><td>Ant colonies as Active Inference agents that communicate through pheromone trails</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>active_inference_battleship</td><td></td><td>A browser game of Battleship that shows what the agent believes at each move</td><td>MIT (software and its documentation). CC-BY-4.0 (authored manuscript, original figures and released research data). Third-party dependencies and cited works retain their own terms.</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>active_inference_power</td><td></td><td>Simulations that estimate the statistical power of studies run by an adaptive agent</td><td>MIT</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>active-computeference</td><td></td><td>Models of computers as inference, from hardware to distributed services</td><td>Mixed: MIT (first-party software, scripts, executable models and schemas); CC-BY-4.0 (first-party documentation, manuscript text and original figures); third-party material carries its own terms</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>ActiveBlockference</td><td></td><td>Multi-agent simulations that combine cadCAD with Active Inference</td><td>MIT</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>Biofirm</td><td></td><td>Compares Active Inference with simple control rules in a simulated ecosystem</td><td>MIT</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>cognitive</td><td></td><td>A Python package for Active Inference agents with a linked knowledge base</td><td>MIT (code); CC-BY-4.0 (knowledge base); CC-BY-NC-SA-4.0 (other docs)</td></tr>
+<tr><th scope="row">Models and Simulations</th><td>GEO_INFER</td><td></td><td>Modeling places with Active Inference, from one river to a whole state</td><td>AGPL-3.0-only. Applies from v0.5.0; releases up to v0.4.0 were CC-BY-NC-SA-4.0 and stay under those terms. Third-party data inside (Cascadia boundary, CC-BY-NC-SA-4.0) keeps its own license</td></tr>
+<tr><th scope="row">Theory and Formal Methods</th><td>CEREBRUM</td><td></td><td>A modeling framework that borrows the idea of grammatical case to say what role a model plays</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Theory and Formal Methods</th><td>FEP_Evolution</td><td></td><td>When Active Inference and classical evolutionary ecology give the same answer</td><td>Apache-2.0</td></tr>
+<tr><th scope="row">Theory and Formal Methods</th><td>fep_formal</td><td></td><td>Statements about the Free Energy Principle, written and checked in the Lean proof language</td><td>CC-BY-4.0</td></tr>
+<tr><th scope="row">Theory and Formal Methods</th><td>policy_entanglement</td><td></td><td>What happens when choices in separate streams of behavior depend on each other</td><td>MIT (code); CC-BY-4.0 (manuscript)</td></tr>
+<tr><th scope="row">Theory and Formal Methods</th><td>PyDMB</td><td></td><td>Finding and tracking the boundaries that form in simulated complex systems, in Python</td><td>MIT</td></tr></tbody></table></div>
+  </details></div><section class="reading-children"><h2>Explore this section</h2><ul><li><a href="../253/">Agents and Language Models</a><small>Repositories about software agents, language models, and how they can use Active Inference</small></li><li><a href="../254/">GNN Domain Studies</a><small>Small, reproducible studies that ask one question in one field, each with a GNN model and a paper</small></li><li><a href="../288/">GNN Models and Tools</a><small>Software that writes, checks, runs, connects, and draws models in Generalized Notation Notation</small></li><li><a href="../289/">Institute Software and Websites</a><small>The code behind the Institute's websites, publications, Symposium, and shared standards</small></li><li><a href="../290/">Knowledge and Literature</a><small>Transcripts, vocabularies, literature data, and tools for finding a way through them</small></li><li><a href="../291/">Learning Materials</a><small>Courses, notebooks, and companions to textbooks, from first steps to research</small></li><li><a href="../292/">Models and Simulations</a><small>Active Inference agents in games, ecosystems, computers, and groups that you can run and change</small></li><li><a href="../293/">Theory and Formal Methods</a><small>Proofs, exact models, and mathematical frameworks for the Free Energy Principle and Active Inference</small></li></ul></section>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../11/">Project ~ Preparation</a></div><div><small>Next</small><a href="../253/">Agents and Language Models</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-252">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

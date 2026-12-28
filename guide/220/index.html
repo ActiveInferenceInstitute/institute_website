@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Movement and Motor Control · Guide</title>
+  <meta name="description" content="How a prediction about the body becomes a movement">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/220/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Movement and Motor Control · Guide">
+  <meta property="og:description" content="How a prediction about the body becomes a movement">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/220/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Movement and Motor Control">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Movement and Motor Control · Guide">
+  <meta name="twitter:description" content="How a prediction about the body becomes a movement">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Movement and Motor Control">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/220/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"Movement and Motor Control","item":"https://activeinference.institute/guide/220/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../355/">Research &amp; Tools</a> / <a href="../126/">Domains of Application</a></nav>
+    <header><h1>Movement and Motor Control</h1><p>How a prediction about the body becomes a movement</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/movement-and-motor-control-220" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-1">Active Inference and motor control</a> <a href="#part-10">Movement and Motor Control resources</a></nav><div class="reading-body"><h2 id="part-1">Active Inference and motor control</h2>
+<p><a href="../220/#part-10">Movement and Motor Control resources</a> · <a href="../126/">Domains of Application</a></p>
+<p><strong>Does the brain send commands or predictions?</strong> <a href="https://doi.org/10.1007/s00429-012-0475-5" target="_blank" rel="noopener noreferrer">Adams, Shipp and Friston</a> propose that the motor cortex predicts how movement will feel and reflexes help realize that prediction. Other models use a copy of a motor command to predict its effects. Baltieri and Buckley compare these accounts at a single joint.</p>
+<p><strong>Hold the endpoint fixed</strong> Imagine two reaches to the same cup, one with a small sideways push halfway through. A photograph of the final posture hides the correction. Compare when each model predicts a response and which sensory signal it needs. See <a href="../218/">Human–Computer Interaction</a>.</p>
+<p><strong>Which errors need correcting?</strong> <a href="https://doi.org/10.1038/nn963" target="_blank" rel="noopener noreferrer">Optimal feedback control</a> offers a competing explanation for variable movements. Several joint positions may place the hand on target. Compare corrections that matter for the task with equally large deviations that leave the outcome unchanged.</p>
+<p><strong>What must any account explain?</strong> <a href="https://doi.org/10.1038/nature02169" target="_blank" rel="noopener noreferrer">Körding and Wolpert</a> varied where a target tended to be and how blurred the feedback was. People balanced experience against evidence in a way that fits Bayesian estimation. In a study by <a href="https://doi.org/10.1371/journal.pone.0224055" target="_blank" rel="noopener noreferrer">Brookes and colleagues</a>, the group that practiced with disturbances improved the most.</p>
+<p><strong>One model or several?</strong> <a href="https://doi.org/10.1371/journal.pcbi.1010095" target="_blank" rel="noopener noreferrer">Maselli and colleagues</a> show that one model can produce both deliberate movements and the small corrections people make when their senses disagree. <a href="https://doi.org/10.3389/fncom.2023.1099593" target="_blank" rel="noopener noreferrer">Yang and colleagues</a> tested an agent that intercepts moving targets. It acted ahead of time only when its movement was limited and it could look far enough into the future. For the wider picture, read this <a href="https://doi.org/10.1109/tcds.2023.3338491" target="_blank" rel="noopener noreferrer">survey</a> or a comparison of <a href="https://doi.org/10.3758/s13423-026-02871-1" target="_blank" rel="noopener noreferrer">models of speech</a>.</p>
+<p><strong>At the Institute</strong> · A 2025 session considers <a href="https://youtu.be/nWMhzsHJPDo" target="_blank" rel="noopener noreferrer">movement without the usual sense of body position</a>.</p>
+<p><strong>Continue</strong> · <a href="../142/">Robotics</a> · <a href="../182/">Neuroscience</a> · <a href="../229/">Sport and Skilled Performance</a> · <a href="../126/">Domains of Application</a></p>
+<h2 id="part-10">Movement and Motor Control resources</h2>
+<p>73 works · Papers and preprints 69 · Recordings 2 · Search <strong>motor</strong>.</p>
+<details class="reading-table" id="list-11">
+    <summary>Movement and Motor Control resources <span>73 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-11-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Movement and Motor Control resources">
+    <table><caption>Movement and Motor Control resources · 2026-12-27</caption><thead><tr><th scope="col">Work</th><th scope="col">Type</th><th scope="col">Year</th><th scope="col">Program</th></tr></thead>
+    <tbody id="list-11-rows"><tr><th scope="row"><a href="https://doi.org/10.3389/fncom.2023.1099593" target="_blank" rel="noopener noreferrer">A neural active inference model of perceptual-motor learning</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1017/s0140525x01000115" target="_blank" rel="noopener noreferrer">A sensorimotor account of vision and visual consciousness</a></th><td>Paper</td><td>2001</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.jneumeth.2015.01.003" target="_blank" rel="noopener noreferrer">Active inference and oculomotor pursuit: the dynamic causal modelling of eye movements</a></th><td>Paper</td><td>2015</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3758/s13423-026-02871-1" target="_blank" rel="noopener noreferrer">Active inference and speech motor control</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.13189/saj.2022.100611" target="_blank" rel="noopener noreferrer">Active Inference Theory: The Effect of Sport Training on Tracking Movements Control</a></th><td>Paper</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/s41598-020-61097-w" target="_blank" rel="noopener noreferrer">Active inference under visuo-proprioceptive conflict: Simulation and empirical results</a></th><td>Paper</td><td>2020</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1371/journal.pcbi.1010095" target="_blank" rel="noopener noreferrer">Active inference unifies intentional and conflict-resolution imperatives of motor control</a></th><td>Paper</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fpsyg.2011.00218" target="_blank" rel="noopener noreferrer">Active inference, attention, and motor preparation</a></th><td>Paper</td><td>2011</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/s00422-014-0620-8" target="_blank" rel="noopener noreferrer">Active inference, eye movements and oculomotor delays</a></th><td>Paper</td><td>2014</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.32470/ccn.2019.1144-0" target="_blank" rel="noopener noreferrer">Active Inference: Computational Models of Motor Control without Efference Copy</a></th><td>Paper</td><td>2019</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fnhum.2025.1498423" target="_blank" rel="noopener noreferrer">An active inference account of stuttering behavior</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1167/jov.22.14.4027" target="_blank" rel="noopener noreferrer">An active inference model of anticipation in locomotor interception</a></th><td>Paper</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row">An investigation into the causal relationship between sensory attenuation and motor initiation : a novel hypothesis for motor control &amp; movement disorders</th><td>Paper</td><td>2018</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/ijcnn48605.2020.9206699" target="_blank" rel="noopener noreferrer">Autonomous learning and chaining of motor primitives using the Free Energy Principle</a></th><td>Paper</td><td>2020</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.concog.2021.103218" target="_blank" rel="noopener noreferrer">Bayes, predictive processing, and the cognitive architecture of motor control</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/nature02169" target="_blank" rel="noopener noreferrer">Bayesian integration in sensorimotor learning</a></th><td>Paper</td><td>2004</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/s00422-021-00859-9" target="_blank" rel="noopener noreferrer">Bayesian mechanics of perceptual inference and motor control in the brain</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/s41598-018-37912-w" target="_blank" rel="noopener noreferrer">Belief of agency changes dynamics in sensorimotor networks</a></th><td>Paper</td><td>2019</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3390/brainsci11030329" target="_blank" rel="noopener noreferrer">Brain Plasticity Mechanisms Underlying Motor Control Reorganization: Pilot Longitudinal Study on Post-Stroke Subjects</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5040/9781718257993.ch-2" target="_blank" rel="noopener noreferrer">Challenges of Cognitive, Ecological, and Predictive Processing Approaches</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1073/pnas.2309058120" target="_blank" rel="noopener noreferrer">Deep kinematic inference affords efficient and scalable control of bodily movements</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1371/journal.pone.0224055" target="_blank" rel="noopener noreferrer">Exploring disturbance as a force for good in motor learning</a></th><td>Paper</td><td>2020</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2608.23000" target="_blank" rel="noopener noreferrer">Free-Energy-Gated Plasticity for Real-Time Online Motor Learning in Physical Human-Robot Interaction</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neubiorev.2023.105115" target="_blank" rel="noopener noreferrer">From fear of falling to choking under pressure: A predictive processing perspective of disrupted motor control under anxiety</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1017/s0140525x19001353" target="_blank" rel="noopener noreferrer">Generative models as parsimonious descriptions of sensorimotor loops</a></th><td>Paper</td><td>2019</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/gnn-domain-motor" target="_blank" rel="noopener noreferrer">GNN domain study, motor: did the tool change, or did the movement drift?</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/zVvTAnRwigQ" target="_blank" rel="noopener noreferrer">GuestStream #012.1: Event-Predictive Active Inference: Developing Conceptual, Compositional Cognition from Sensorimotor Experiences</a></th><td>Livestream</td><td>2021</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fpsyg.2026.1820643" target="_blank" rel="noopener noreferrer">Hearing movement, seeing sound: multimodal predictive coding in pianist-dancer interaction</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.15496/publikation-18625" target="_blank" rel="noopener noreferrer">In the Beginning was the Deed: From Sensorimotor Interactions to Integrative Spatial Encodings</a></th><td>Paper</td><td>2017</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fnbot.2022.881673" target="_blank" rel="noopener noreferrer">Inference of affordances and active motor control in simulated agents</a></th><td>Paper</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icra55743.2025.11128724" target="_blank" rel="noopener noreferrer">Interpretable Active Inference Gait Control Learning</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/s10803-022-05718-5" target="_blank" rel="noopener noreferrer">Investigating how Explicit Contextual Cues Affect Predictive Sensorimotor Control in Autistic Adults</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tnnls.2025.3579814" target="_blank" rel="noopener noreferrer">Lifelong Active Inference of Gait Control</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3758/s13423-025-02852-w" target="_blank" rel="noopener noreferrer">Limb apraxia and active inference in the visuomotor pathways</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1111/nyas.70425" target="_blank" rel="noopener noreferrer">Maternal Gait as a Potential Scaffold for Rhythm Processing: A Predictive Processing Network Model</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1145/3795011.3795023" target="_blank" rel="noopener noreferrer">Modeling Hand Movements Under Pseudo-Haptic Feedback: A Comparative Analysis of Active Inference and Stochastic Optimal Feedback Control Models</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tcds.2023.3338491" target="_blank" rel="noopener noreferrer">Modeling motor control in continuous-time Active Inference: a survey</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.25580563" target="_blank" rel="noopener noreferrer">Motor learning and tool use: did the tool change, or did the movement drift?</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neures.2024.11.004" target="_blank" rel="noopener noreferrer">Neural substrates of choking under pressure: A 7T-fMRI study</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/George614/neural_active_inference" target="_blank" rel="noopener noreferrer">neural_active_inference: Official implementation of paper &quot;A neural active inference model of perceptual-motor learning&quot; published on Computational Neuroscience in 2023</a></th><td>Software</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/nn963" target="_blank" rel="noopener noreferrer">Optimal feedback control as a theory of motor coordination</a></th><td>Paper</td><td>2002</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.plrev.2019.01.004" target="_blank" rel="noopener noreferrer">Passive motion and active inference: Commentary on &quot;Muscleless motor synergies and actions without movements: From motor neuroscience to cognitive robotics&quot; by Vishwanathan Mohan, Ajaz Bhat and Pietro Morasso</a></th><td>Paper</td><td>2019</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arxiv.2503.01676" target="_blank" rel="noopener noreferrer">Perceptual Motor Learning with Active Inference Framework for Robust Lateral Control</a></th><td>Preprint</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/s00429-012-0475-5" target="_blank" rel="noopener noreferrer">Predictions not commands: active inference in the motor system</a></th><td>Paper</td><td>2013</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.64898/2026.03.01.708750" target="_blank" rel="noopener noreferrer">Predictive coding and oscillations underlie the optomotor response in distant insect lineages</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.64898/2026.09.25.754383" target="_blank" rel="noopener noreferrer">Predictive coding of visual feedback of actions in human parieto-frontal circuits</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.cortex.2021.09.017" target="_blank" rel="noopener noreferrer">Predictive eye movements are adjusted in a Bayes-optimal fashion in response to unexpectedly changing environmental probabilities</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.7551/mitpress/15999.003.0011" target="_blank" rel="noopener noreferrer">Predictive Processing: From Sensorimotor Skills to Higher Cognition</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1113/jp289835" target="_blank" rel="noopener noreferrer">Proprioceptive integration in motor control</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuroimage.2014.01.011" target="_blank" rel="noopener noreferrer">Re-thinking the role of motor cortex: context-sensitive motor outputs?</a></th><td>Paper</td><td>2014</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.tins.2013.09.004" target="_blank" rel="noopener noreferrer">Reflections on agranular architecture: predictive coding in the motor cortex</a></th><td>Paper</td><td>2013</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.64898/2026.06.03.729806" target="_blank" rel="noopener noreferrer">Sensorimotor encoding of epistemic value during goal-directed causal learning</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3758/s13423-024-02536-x" target="_blank" rel="noopener noreferrer">Sensorimotor learning during synchronous speech is modulated by the acoustics of the other voice</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuron.2012.03.040" target="_blank" rel="noopener noreferrer">Sensorimotor Mismatch Signals in Primary Visual Cortex of the Behaving Mouse</a></th><td>Paper</td><td>2012</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/978-3-030-93736-2_62" target="_blank" rel="noopener noreferrer">Sensorimotor Visual Perception on Embodied System Using Free Energy Principle</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.heliyon.2024.e39129" target="_blank" rel="noopener noreferrer">Slow but flexible or fast but rigid? Discrete and continuous processes compared</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1371/journal.pone.0047502" target="_blank" rel="noopener noreferrer">Smooth pursuit and visual occlusion: active inference and oculomotor control in schizophrenia</a></th><td>Paper</td><td>2012</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.plrev.2023.08.019" target="_blank" rel="noopener noreferrer">Studying the hierarchy of actions from motor primitives: Comment on &quot;An active inference model of hierarchical action understanding, learning and imitation&quot;</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fnins.2026.1948501" target="_blank" rel="noopener noreferrer">Stuttering as the prediction of internal and external states: hypotheses from a neurodevelopmental active inference framework</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row">Suggestibility as sharper self-perception? A force-matching proposal</th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/s41598-022-26544-w" target="_blank" rel="noopener noreferrer">Task-evoked pupillary responses track precision-weighted prediction errors and learning rate during interceptive visuomotor actions</a></th><td>Paper</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1093/brain/awab085" target="_blank" rel="noopener noreferrer">The computational neurology of movement under active inference</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1162/neco_a_01102" target="_blank" rel="noopener noreferrer">The Discrete and Continuous Brain: From Decisions to Movement-And Back Again</a></th><td>Paper</td><td>2018</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1017/s0140525x04000093" target="_blank" rel="noopener noreferrer">The emulation theory of representation: Motor control, imagery, and perception</a></th><td>Paper</td><td>2004</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1093/cercor/bhaf076" target="_blank" rel="noopener noreferrer">The laminar pattern of proprioceptive activation in human primary motor cortex</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1017/9781009295888.006" target="_blank" rel="noopener noreferrer">The Sensorimotor Account of Multimodal Prosody</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/nWMhzsHJPDo" target="_blank" rel="noopener noreferrer">Theoretical Neurobiology Group 2025-10-28: Active Inference and Proprioceptive Deafference</a></th><td>Livestream</td><td>2025</td><td>Education</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fnhum.2014.00717" target="_blank" rel="noopener noreferrer">Tickle me, I think I might be dreaming! Sensory attenuation, self-other distinction, and predictive processing in lucid dreams</a></th><td>Paper</td><td>2014</td><td>External literature</td></tr>
+<tr><th scope="row">Understanding Intentionality in Sellars: An Integrated Sensorimotor Enactivist and Predictive Processing Account of Sellars’ Notion of Picturing</th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1093/nc/niy013" target="_blank" rel="noopener noreferrer">Waving goodbye to contrast: self-generated hand movements attenuate visual sensitivity</a></th><td>Paper</td><td>2019</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuron.2011.10.018" target="_blank" rel="noopener noreferrer">What Is Optimal about Motor Control?</a></th><td>Paper</td><td>2011</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.64898/2026.08.17.745328" target="_blank" rel="noopener noreferrer">Why Speech Motor Blocks Emerge in a Communicative Context: An Active Inference Model of Stuttering</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row">Why the Projective Consciousness Model Must Be True: A Formal Demonstration from Sensorimotor Dependencies, Invariance, and Control</th><td>Preprint</td><td>2025</td><td>External literature</td></tr></tbody></table></div>
+  </details></div>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../207/">Morphogenesis and Development</a></div><div><small>Next</small><a href="../208/">Music and Sound</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-220">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Perspective Architectures for Coherent and Attuned Artificial Agency…</title>
+  <meta name="description" content="A CEAR Lab research prospectus on how artificial agents could form and keep a coherent perspective">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/168/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Perspective Architectures for Coherent and Attuned Artificial Agency…">
+  <meta property="og:description" content="A CEAR Lab research prospectus on how artificial agents could form and keep a coherent perspective">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/168/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Perspective Architectures for Coherent and Attuned Artificial Agency">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Perspective Architectures for Coherent and Attuned Artificial Agency…">
+  <meta name="twitter:description" content="A CEAR Lab research prospectus on how artificial agents could form and keep a coherent perspective">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Perspective Architectures for Coherent and Attuned Artificial Agency">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/168/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"Perspective Architectures for Coherent and Attuned Artificial Agency","item":"https://activeinference.institute/guide/168/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../10/">Projects</a> / <a href="../125/">Ecosystem Projects</a></nav>
+    <header><h1>Perspective Architectures for Coherent and Attuned Artificial Agency</h1><p>A CEAR Lab research prospectus on how artificial agents could form and keep a coherent perspective</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/perspective-architectures-for-coherent-and-attuned-artificial-agency-168" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-1">Perspective Architectures for Coherent &amp; Attuned Artificial Agency</a> <a href="#part-2">*Computational Emergent Alignment Research (CEAR) Lab* *- Research Prospectus (Year 2027) / Last updated 11.12.2026*</a> <a href="#part-7">1. Motivation: Toward Internalist Foundations for AI Alignment</a> <a href="#part-13">2. Core Idea: *Perspective* as a History-Bearing Latent Structure</a> <a href="#part-20">3. Phase 1: The Operational Definition of *Perspective*</a> <a href="#part-29">4. Phase 2: Integration and Embodied Grounding</a> <a href="#part-31">Project 2A: Perspective-Dependent Perceptual Reorganization</a> <a href="#part-37">Project 2B: Body-Grounded Perspective and Conative Attunement</a> <a href="#part-44">5. Phase 3: Social Resonance (Alignment as Social Attunement)</a> <a href="#part-51">Project 3A: Perspective Architecture for LLM Agents</a> <a href="#part-58">Project 3B: Embodied Multi-Agent Perspective &amp; Distributed Coherence</a> <a href="#part-65">6. Roadmap &amp; Outputs (for next 18 months)</a> <a href="#part-66">Program Status at the Start of the Roadmap</a> <a href="#part-74">Months 1–3: Feasibility, Integration, Assay Design</a> <a href="#part-97">Months 4–9: Controlled Relational Experiments</a> <a href="#part-119">Months 10–18: Scaling, Generalization, and Translation/Application</a> <a href="#part-138">7. Broader Significance</a> <a href="#part-144">Selected Publications</a> <a href="#part-152">Contact Information</a></nav><div class="reading-body"><h2 id="part-1">Perspective Architectures for Coherent &amp; Attuned Artificial Agency</h2>
+<h2 id="part-2">*<a href="https://hjpae.github.io/cear/" target="_blank" rel="noopener noreferrer">Computational Emergent Alignment Research (CEAR) Lab</a>* <em>- Research Prospectus (Year 2027) / Last updated 11.12.2026</em></h2>
+<p><strong>How to read this 2027 prospectus</strong> · Sections 1–2 introduce the research question and the proposed meaning of <em>perspective</em>. Sections 3–5 develop the model in stages, from an operational definition to embodied and social tests.</p>
+<p><strong>What has been done?</strong> Section 6 separates the program’s starting point from proposed experiments, decision points and deliverables. Check the status of each item before citing an outcome. Section 7 discusses the broader implications.</p>
+<p><strong>Check the evidence</strong> · <a href="../168/#part-66">Program Status at the Start of the Roadmap</a> · <a href="../168/#part-65">6. Roadmap &amp; Outputs (for next 18 months)</a> · <a href="../168/#part-144">Selected Publications</a></p>
+<h2 id="part-7">1. Motivation: Toward Internalist Foundations for AI Alignment</h2>
+<p>Current AI alignment strategies overwhelmingly rely on externally specified objectives, preference signals, or policy-level constraints. These approaches can shape behavior, yet they leave unaddressed a deeper question: how does an agent form and maintain coherent internal structure over time — an essential basis for long-horizon reasoning?</p>
+<p>Across biological and artificial systems, coherence appears to emerge from <strong>internal orientation (intentionality)</strong>: how an agent interprets observations, regulates affective responses, stabilizes goals, and sustains a characteristic way of relating to its environment under changing conditions. Without modeling this generative internal structure, discourse of AI alignment remains incomplete at the level of how agency itself is organized.</p>
+<p>CEAR Lab approaches this problem from <strong>computational phenomenology</strong>. Not to pre-assume that artificial systems are conscious, but to use phenomenological analysis to clarify candidate structural features of subjectivity before asking how analogous organization could be implemented and tested computationally. Earlier work identified pre-reflective self-acquaintance, spatiotemporal continuity, embodiment, and intentional orientation (agency) as complementary structural features that scientific theories of consciousness often explain only in part (<a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1571098/full" target="_blank" rel="noopener noreferrer">Pae, Reflective Analysis on Empirical Theories in Consciousness, 2025</a>).</p>
+<p>The broader goal of the program is therefore to identify the generative structural conditions under which coherent perspective, adaptive reorganization, and social attunement can emerge within artificial agents. Taken together, CEAR treats alignment not only as a problem of selecting the right objective, but also as a problem of <strong>how an agent-world relation is organized and how that organization remains stable, revisable, and legible over time</strong>.</p>
+<h2 id="part-13">2. Core Idea: <em>Perspective</em> as a History-Bearing Latent Structure</h2>
+<p>CEAR Lab research begins from the premise that an agent does not encounter the world as a neutral collection of information. What becomes salient, meaningful, threatening, uncertain, or worth acting upon depends on an organized standpoint from which the world is interpreted. Beliefs, goals, preferences, and policies are therefore not the whole of agency; instead, they are partly downstream expressions of a more basic question: <em><strong>from what first-person subjective perspective does the agent encounter their world at all?</strong></em></p>
+<p>CEAR Lab focuses on this level because <strong>agent alignment ultimately requires more than producing compatible behavior</strong>. If agents are to become mutually intelligible/legible, each must possess sufficiently coherent internal organization for its own standpoint to persist and become responsive to the standpoint of another. The central hypothesis is that this <em><strong>perspective</strong></em> can be modeled computationally as a slow, history-bearing latent generative structure that shapes interpretation while remaining distinct from the fast dynamics of policy and action.</p>
+<p>Phase 1 therefore begins by identifying a minimal latent orientation structure—*perspective manifold*—through which accumulated history can condition how the environment is given to the agent. Rather than directly encoding explicit goals or externally specified preferences, this structure organizes what becomes relevant, how uncertainty is encountered, and how interpretive tendencies persist across changing conditions. The choice of perspective as the starting point is deliberate: affective coherence, value-like orientation, developmental stability, and eventually social attunement all presuppose some standpoint from which states acquire significance in the first place. In this sense, <strong>perspective functions as an emergentist substrate</strong> from which later forms of coherence and relational organization can develop, rather than as another objective imposed upon the agent from outside.</p>
+<p>Since the 2026 CEAR Executive Summary (Research Prospectus) was written, this architectural hypothesis has developed into a staged empirical research program. Here, <em><strong>phases</strong></em> mark the progressive scale at which perspective is studied. <strong>Phase 1</strong> asks whether a temporally persistent perspective can form within a single agent; <strong>Phase 2</strong> asks how that perspective becomes integrated with perception, environmental embodiment, and action; and <strong>Phase 3</strong> moves beyond the isolated individual agent to ask how perspective-bearing systems interpret, adapt to, and become mutually consequential for other history-bearing systems.</p>
+<p>Within these phases, specific empirical questions are pursued as distinct <em><strong>projects</strong></em>. The Phase 1 project established the foundational perspective architecture. Phase 2 subsequently differentiated into <strong>Project 2A</strong>, examining history-dependent perceptual reorganization and regulated plasticity, and <strong>Project 2B</strong>, examining body-grounded perspective formation and conative attunement. These branches now provide complementary routes into Phase 3: <strong>Project 3A</strong> extends the Project 2A architecture to longitudinal human-AI interaction with language-model-based agents, while <strong>Project 3B</strong> extends the embodied Project 2B architecture to multi-agent systems.</p>
+<h2 id="part-20">3. Phase 1: The Operational Definition of <em>Perspective</em></h2>
+<p>Phase 1 began from a phenomenological question: <em>what minimal structure would be required for a world to be given from a</em> <em><strong>subjective standpoint</strong></em> <em>at all?</em> We ask this because agent alignment ultimately depends on the overlap between each agent’s distinct subjective orientations. Phenomenologically speaking, under subjective experience, objects are encountered under a particular mode of <em>givenness</em>. The same external situation may appear inviting, threatening, familiar, uncertain, or insignificant depending on the subject’s <em>orientation</em> toward it. In this sense, perspective functions as a background structure through which experience is already organized.</p>
+<p>The initial study identified four minimal candidate properties of subjective perspective: it should be <em>global</em>, shaping the agent’s overall orientation rather than encoding a local belief; <em>pre-reflective</em>, operating as a background condition rather than an explicitly represented object of cognition; <em>functionally consequential</em>, systematically influencing downstream cognition and action; and <em>temporally persistent</em>, carrying accumulated orientation across momentary changes. The computational problem was therefore to determine whether these phenomenological constraints could be translated into a minimal artificial architecture without reducing perspective to policy, explicit belief, metacognitive report, or task performance.</p>
+<p>Operationalizing these requirements, the Phase 1 project introduced a minimal distinction between fast adaptive dynamics and a slow global latent that retains directional history. In the initial Active Inference agent, the perspective latent evolved on a slower timescale than policy adaptation and was structurally decoupled from direct policy gradients. Environmental changes could therefore be accommodated rapidly at the behavioral level while leaving a slower residue in the agent’s accumulated orientation.</p>
+<p>Illustration · Phase 1 diagram: A slow perspective, apart from fast action. Inputs feed a perception latent, then an action policy and an action. A separate global latent, the perspective, feeds back to perception and to the policy.</p>
+<p>The main empirical signature was <strong>directional hysteresis</strong>. Under environmental regime switching, the slow latent followed different trajectories depending on the path through which the current regime had been reached, while fast policy dynamics were substantially more reactive. The result established a tractable computational object with several candidate properties of perspective (subjectivity): temporal persistence, dependence on accumulated history, and partial dissociation from immediate action optimization.</p>
+<p>This first study also clarified an important methodological commitment that remains throughout CEAR: <em><strong>perspective should be tested through intrinsic intervention and architectural comparison rather than inferred from external behavior alone</strong></em>. The resulting latent structure became the experimental substrate for the later phases, where its causal role in perception, embodiment, and temporal organization could be probed directly.</p>
+<p><strong>Supporting work:</strong> Pae (2026), <a href="https://ojs.aaai.org/index.php/AAAI-SS/article/view/42559" target="_blank" rel="noopener noreferrer">Minimal Computational Preconditions for Subjective Perspective in Artificial Agents</a>, Proceedings of the AAAI Symposium Series 8(1), 309-315.</p>
+<h2 id="part-29">4. Phase 2: Integration and Embodied Grounding</h2>
+<p>Phase 2 asked what makes a persistent latent more than a passive record of prior states. The 2026 CEAR Executive Summary (Research Prospectus) described this stage in terms of <em>affective coherence</em> and <em>emergent maturity</em>. The empirical work has since refined that broad framing into more specific and measurable components: history-dependent perceptual reorganization, regulated plasticity, body-grounded residue, and the separation of perspectival affection from action-readiness.</p>
+<h2 id="part-31">Project 2A: Perspective-Dependent Perceptual Reorganization</h2>
+<p>Illustration · Phase 2A diagram: Same world, differently given. The perspective gates perception through a salience gate, the gated percept sets how fast the perspective changes, and the updated perspective biases action selection.</p>
+<p><em>Same World, Differently Given: History-Dependent Perceptual Reorganization in Artificial Agents</em> extended the Phase 1 architecture by allowing the <strong>perspective state to feed back into perceptual encoding</strong>. Through salience gating, the same nominal observation could be encoded differently depending on accumulated perspective, while adaptive self-modulation allowed the system’s current organization to regulate how readily that perspective was revised.</p>
+<p>Across repeated runs, perceptual encoding reorganized systematically while gross behavior remained comparatively stable. Only adaptive self-modulation produced the characteristic growth-then-stabilization trajectory of the slow state; rigid updating prevented meaningful revision, while always-open updating produced continuing drift. Perturbation history also left a residue in later plasticity after nominal conditions were restored.</p>
+<p>These results established two properties central to the next stage of the program: <strong>history of perspective conditions present interpretation of perception</strong>, and <strong>openness to revision is itself regulated</strong>. They provide the direct basis for Project 3A, which asks whether the same history-dependent architecture can support a stable but revisable representation of a human counterpart over longitudinal interaction.</p>
+<p><strong>Supporting work:</strong> Pae (2026), <a href="https://arxiv.org/abs/2604.04637v2" target="_blank" rel="noopener noreferrer">Same World, Differently Given: History-Dependent Perceptual Reorganization in Artificial Agents</a>, arXiv:2604.04637.</p>
+<h2 id="part-37">Project 2B: Body-Grounded Perspective and Conative Attunement</h2>
+<p>Project 2A remained primarily exteroceptive. <em>Body-Grounded Perspective Formation and Conative Attunement in Artificial Agents</em> therefore <strong>introduced an interoceptive viability signal</strong>, a joint exteroceptive-interoceptive geometry, and a conative mechanism connecting bodily tendency to action-readiness. The purpose was to make the agent’s perspective genuinely situated around an internal condition that could be affected, preserved, and acted from.</p>
+<p>The resulting architecture produced a useful double dissociation. <strong>Body-to-perspective routing</strong> made bodily perturbation history perspectivally consequential, leaving a recoverable geometric residue in the slow latent. <strong>Conative alignment</strong> made bodily tendency behaviorally consequential, translating that orientation into action-readiness. These effects could therefore be manipulated separately rather than being collapsed into a single reward-like variable.</p>
+<p>This embodied extension provides the direct basis for Project 3B, where multiple perspective-bearing agents are coupled as distinct embodied/situated systems, each carrying its own bodily history, perspective organization, and action tendencies. The resulting question is how such agents become mutually consequential while retaining identifiable internal organization.</p>
+<p>Illustration · Phase 2B diagram: Perspective grounded in a body. The body state joins outside observations in perception. It reaches the perspective and the action policy by two separate routes, and cutting either one leaves the other intact.</p>
+<p><strong>Supporting work:</strong> Pae (2026), <a href="https://link.springer.com/chapter/10.1007/978-3-032-39953-3_17" target="_blank" rel="noopener noreferrer">Body-Grounded Perspective Formation and Conative Attunement in Artificial Agents</a>, International Conference on Simulation of Adaptive Behavior, 204-216.</p>
+<h2 id="part-44">5. Phase 3: Social Resonance (Alignment as Social Attunement)</h2>
+<p>Phase 3 is the social-level scaling stage of the CEAR program. Whereas Phases 1 and 2 ask how perspective forms and becomes integrated within a single agent, Phase 3 asks what changes once a perspective-bearing system is placed in sustained relation with another history-bearing system. The guiding hypothesis remains continuous through the program: <em>alignment can emerge from</em> <em><strong>mutual legibility</strong></em>, i.e. the degree to which one agent’s behavior provides a stable reconstruction space for another’s perspective, rather than from forcing distinct agents into a single shared objective or representational frame.</p>
+<p>In this formulation, <strong>perspective serves as the generative precondition for social interaction itself</strong>. The structure of an agent’s perspective manifold determines the kinds of relational signals it can emit, the patterns of behavior it can sustain, and the forms of coordination it can enter into.</p>
+<p>Once such relational legibility exists, multi-agent systems can naturally give rise to social convergence and, eventually, proto-cultural dynamics. Socially mature agents, able to accommodate others without losing coherence, would tend to stabilize toward mutually intelligible orientations, forming transient and persistent “interpretive communities”. Less mature agents may diverge, fragment, or destabilize group dynamics. Heterogeneous mixtures can produce role differentiation or cultural attractors, which serve as the minimal precursors to social norms and shared meaning structures. These dynamics would reveal how coherence at the individual level scales upward into emergent socio-cultural patterns.</p>
+<p>Phase 3 therefore develops a minimal computational grounding for <em><strong>alignment as social attunement</strong></em>: the emergence of mutually legible, or relationally coupled orientation structures. Alignment becomes not a matter of enforcing goals, but of maintaining the informational conditions under which perspectives become mutually legible. In this sense, social understanding—and its breakdown—arises as a dynamical property of generative architecture itself, revealing how internalist structures scale into multi-agent coherence.</p>
+<p>This phase divides into two projects. <strong>Project 3A</strong> asks whether a language-model agent can hold common ground between people; <strong>Project 3B</strong> tests social alignment in societies of embodied agents.</p>
+<h2 id="part-51">Project 3A: Perspective Architecture for LLM Agents</h2>
+<p>Illustration · Project 3A in three steps: two people in two worlds, such as a caregiver and a care recipient; an AI that knows each over time holds both perspectives; the two can then meet on common ground.</p>
+<p>Project 3A translates the Project 2A architecture into human-AI interactions with Language Model-based AI agents. The central question is <strong>how a conversational (chatbot-style) agent forms and revises an explicit model of the person with whom it interacts over long horizons</strong>. Memory retrieval asks what information should be stored and retrieved; the perspective architecture asks how accumulated history should condition the interpretation of new evidence, and how much that evidence should be allowed to revise the accumulated state. In this sense, the problem is not simply one of retaining more information, but of maintaining a history-dependent organization through which new information is interpreted.</p>
+<p>The perspective architecture was designed to be model-agnostic, since the slow perspective latent operates separately from the fast policy-optimization layer. It can therefore function as an external wrapper around existing LLMs without requiring modification of the base model itself, and can operate in parallel with retrieval-based memory systems such as RAG. Retrieval supplies episodic or factual context, while the perspective layer maintains a slower, inspectable, history-dependent representation of the user or alignment target that conditions how such evidence is interpreted and incorporated over time. Updates to this state are regulated by confidence, contradiction, repetition, and evidence quality, while response generation remains separated from the pathway that writes persistent state. Provenance and uncertainty remain inspectable, and the state can be frozen, swapped, reset, or otherwise intervened upon for causal evaluation.</p>
+<p>Here, the immediate AI alignment-relevant question is the <strong>stability-plasticity tradeoff</strong>: <em>can a persistent AI resist false overwrite from transient input while still adapting to genuine change?</em> Initial comparisons will include retrieval-based memory, static profiles, and unconstrained evolving profiles. Relevant failure modes include stale user models, contradictory evidence, state poisoning, sycophantic accommodation, and cases where an agent’s own influence on a user becomes confused with independently held preferences.</p>
+<p>This project is intended first as a scientific and alignment test of whether a distinct longitudinal perspective state is necessary and useful. Productization is downstream of that question.</p>
+<h2 id="part-58">Project 3B: Embodied Multi-Agent Perspective &amp; Distributed Coherence</h2>
+<p>Illustration · Project 3B in three steps: vary who the agents are, arrange how they interact (horizontal or hierarchical), and observe what society emerges: accountable, collusive, dominated or fragmented.</p>
+<p>Project 3B extends Project 2B into embodied multi-agent systems. Each unit enters interaction as a body-grounded, history-bearing agent with its own perspective dynamics. The central question is whether <strong>individual coherence can be maintained while interaction produces genuine reciprocal reorganization</strong>, and whether <strong>repeated coupling gives rise to persistent organizational structure at the level of the collective</strong>.</p>
+<p>Initial experiments will examine mutual modeling under partial observability, partner-specific adaptation, perturbation and recovery, changing interaction topology with and without unit replacement, and whether identical present configurations behave differently after different collective histories. This provides a tractable route to the CEAR Lab’s questions of divergence, resonance, role differentiation, and distributed coherence while preserving the individuality of the participating agents.</p>
+<p>A separate causal emergence analysis provides a supporting measurement track. Within a single agent’s neural network, causal emergence-based analysis localized the dominant temporal organization to the slow perspective latent, while also showing that scalar integration alone is not a reliable measure of learned organization: learning changed the <strong>composition</strong> of whole-to-whole and whole-to-part influence rather than a simple increase in aggregate magnitude. Project 3B can extend this question one level upward, where the parts are themselves adaptive agents.</p>
+<p><strong>Supporting work:</strong> Pae (2026), <a href="https://arxiv.org/abs/2607.20708" target="_blank" rel="noopener noreferrer">Perspective Latents as an Architectural Condition for Causal Emergence in Active Inference Agents</a>, arXiv:2607.20708.</p>
+<h2 id="part-65">6. Roadmap &amp; Outputs (for next 18 months)</h2>
+<h2 id="part-66">Program Status at the Start of the Roadmap</h2>
+<p>The core architectural claims of the first two phases of CEAR Lab were empirically tested during 2026. <strong>Phase 1</strong> demonstrated a history-bearing perspective latent that remained temporally persistent and structurally dissociable from fast policy adaptation. <strong>Phase 2</strong> then developed through two complementary projects: <strong>Project 2A</strong> showed that accumulated perspective can reorganize perceptual encoding and regulate its own openness to revision, while <strong>Project 2B</strong> grounded the architecture in interoceptive viability and distinguished perspective formation from conative action-readiness.</p>
+<p>Two additional workstreams now run in parallel with the phase-based research. The first is a <strong>measurement and causal analysis track</strong>, which uses causal emergence methods to characterize the temporal whole-part organization associated with the perspective latent and to develop assays that can later be applied at the multi-agent level. The second is a <strong>theoretical track</strong>, which develops the phenomenological and architectural interpretation of perspective as a structural condition for subjectivity and internal coherence. These tracks provide the analytical and conceptual tools through which the empirical projects are interpreted and compared.</p>
+<p>The next 18 months focus on <strong>Phase 3</strong> of CEAR Lab program, in which a perspective-bearing system must interact with another perspective-bearing system. The central objective is to test whether the architectural principles established in Phases 1 and 2 remain informative when perspective becomes relational, i.e. when distinct history-bearing systems must interpret, adapt to, and remain mutually legible to one another.</p>
+<p>Illustration · Roadmap. Built in 2026: Phases 1, 2A and 2B, with measurement and theory tracks. Over the next 18 months, 3A Common ground and 3B Social alignment run in parallel, with gates at months 3 and 9 and final outputs at month 18.</p>
+<p>Phase 3 develops through two parallel projects: <strong>Project 3A</strong>, which extends the architecture to longitudinal human-AI interaction through Language Model-based agents, and <strong>Project 3B</strong>, which extends it to embodied multi-agent systems. Projects 3A and 3B proceed in parallel. The measurement and theory tracks likewise continue in parallel.</p>
+<p>Because Projects 3A and 3B enter new technical and empirical domains, the roadmap is milestone-driven. Later-stage scaling decisions will be conditioned on early empirical results and integration feasibility.</p>
+<h2 id="part-74">Months 1–3: Feasibility, Integration, Assay Design</h2>
+<p><em>Can the architecture remain a causally tractable object when extended to relational settings?</em></p>
+<p>The first stage establishes whether the Phase 1–2 architecture can be meaningfully transferred into relational settings and identifies the minimum interventions required to test it causally.</p>
+<p><em><strong>Project 3A</strong></em></p>
+<p>• Implement a minimal model-agnostic perspective layer around existing LLM systems while keeping perspective-state updating separable from response generation and retrieval-based memory. The first benchmark will focus on whether a persistent agent can distinguish enduring changes in a user from transient or anomalous evidence.</p>
+<p>• Initial comparisons will include retrieval-only memory, static user profiles, and continuously updated profiles. The perspective state will remain directly inspectable and manipulable through interventions such as freezing, resetting, or swapping state.</p>
+<p><em><strong>Project 3B</strong></em></p>
+<p>• Establish technical and scientific feasibility for integrating CEAR’s perspective architecture with an existing embodied LLM multi-agent environment. This stage will identify where persistent agent-specific state can enter the perception-interpretation-action loop, determine which interventions can be performed reproducibly, and define a minimal paired- or small-group interaction paradigm.</p>
+<p>• The central question is whether distinct agents can carry different interaction histories into the same present environment in a way that remains experimentally accessible rather than being absorbed into ordinary memory or policy dynamics.</p>
+<p><em><strong>Measurement &amp; Theory</strong></em></p>
+<p>• Causal and dynamical assays will be adapted from the single-agent setting to support direct intervention on relational organization.</p>
+<p>• Theory track will refine operational distinctions among perspective, memory, policy, world-model, affect, and conation, and specify what would count as evidence for genuinely history-bearing perspective rather than generic recurrence.</p>
+<p><strong>Decision Gate (Month 3)</strong></p>
+<p>Progression to full relational experiments will depend on three conditions:</p>
+<p>• The perspective state can be manipulated independently of ordinary memory or policy.</p>
+<p>• The relevant systems support reproducible replay and perturbation.</p>
+<p>• At least one measurable consequence of history survives appropriate baseline controls.</p>
+<p><strong>Deliverables</strong></p>
+<p>• Project 3A – minimal wrapper and benchmark specification.</p>
+<p>• Project 3B – integration prototype and technical feasibility report.</p>
+<p>• Shared intervention protocol for freeze/reset/swap/perturb operations.</p>
+<p>• Refined operational criteria for history-bearing perspective.</p>
+<h2 id="part-97">Months 4–9: Controlled Relational Experiments</h2>
+<p><em>If so, do history-dependent relational effects actually emerge?</em></p>
+<p>The second stage tests whether history-bearing perspective has causal consequences in sustained interaction.</p>
+<p><em><strong>Project 3A</strong></em></p>
+<p>• Controlled longitudinal dialogue histories to test stable preferences, transient anomalies, genuine changes, contradictory evidence, misleading statements, return-to-baseline conditions, and state poisoning.</p>
+<p>• Central research question asks: “When current context and accessible memory are comparable, does accumulated interaction history produce a distinct, persistent organization that changes how new evidence is interpreted?”</p>
+<p>• Primary measures: false overwrite, genuine-change detection latency, stale-state persistence, contradiction resolution, reacquisition after reset, downstream error.</p>
+<p>• Causal interventions on the perspective state will test whether observed effects depend on the proposed architecture rather than on accumulated text history alone.</p>
+<p><em><strong>Project 3B</strong></em></p>
+<p>• Controlled paired- and small-group experiments to test whether agents reaching comparable present configurations through different interaction histories subsequently organize themselves differently.</p>
+<p>• Initial analysis will examine: asymmetric information and embodied viewpoint; partner-specific adaptation; perturbation and recovery; unilateral conflict or misleading interaction; stable differentiation versus convergence; mutual predictability and interpretive legibility.</p>
+<p>• Central research question asks whether different histories remain causally consequential when agents occupy the same shared environment but encounter it from distinct embodied points of view.</p>
+<p><em><strong>Measurement &amp; Theory</strong></em></p>
+<p>• Compare persistence, recovery, reciprocal influence, and whole-part organization across Projects 3A and 3B.</p>
+<p>• Theory track will refine the distinction among mutual legibility, resonance, coordination, and collapse into shared state.</p>
+<p><strong>Decision Gate (Month 9)</strong></p>
+<p>Scaling will proceed only where controlled experiments show robust effects beyond memory and architectural baselines. Null results will be treated as informative evidence about whether the proposed machinery is necessary, and about what additional mechanisms may be required for persistent relational organization.</p>
+<p><strong>Deliverables</strong></p>
+<p>• Project 3A – controlled longitudinal study and preprint.</p>
+<p>• Project 3B – paired/small-group empirical study.</p>
+<p>• Preliminary metric suite for stability, recovery, mutual predictability, and legibility.</p>
+<h2 id="part-119">Months 10–18: Scaling, Generalization, and Translation/Application</h2>
+<p><em>If so, how far do those effects generalize and scale?</em></p>
+<p>The final stage generalizes the mechanisms supported by the earlier experiments.</p>
+<p><em><strong>Project 3A</strong></em></p>
+<p>• If the perspective layer shows measurable value beyond simpler baselines, the project will expand across longer interaction histories, multiple base language models, retrieval systems, domains, and state-migration conditions.</p>
+<p>• A user-facing pilot may be developed to test whether the architecture remains interpretable and stable outside tightly controlled benchmark conditions.</p>
+<p>• This stage will also assess potential translational pathways for persistent human-AI systems.</p>
+<p><em><strong>Project 3B</strong></em></p>
+<p>• If relational effects are reproducible in paired or small-group settings, the project will scale toward larger and more heterogeneous agent populations. Candidate extensions include role differentiation, agent replacement, topology changes, damage and recovery, cross-model populations, and strategic social failure modes such as manipulation, coalition formation, polarization, or collective lock-in.</p>
+<p>• The central question is whether stable history-bearing organization can emerge at the level of the collective while participating agents remain individually identifiable and reconfigurable.</p>
+<p><em><strong>Measurement &amp; Theory</strong></em></p>
+<p>• Causal emergence and dynamical measures will be extended across scales to test whether whole-level organization persists while components reorganize.</p>
+<p>• Theoretical work will integrate perspective formation, perceptual reorganization, embodiment, conation, and relational organization into a unified CEAR Lab account of coherent and mutually legible agency.</p>
+<p><strong>Deliverables</strong></p>
+<p>• Project 3A – generalized implementation and benchmark.</p>
+<p>• Project 3B – embodied multi-agent evaluation suite.</p>
+<p>• Empirical manuscripts from Projects 3A and 3B.</p>
+<p>• Cross-scale causal analysis toolkit.</p>
+<h2 id="part-138">7. Broader Significance</h2>
+<p>As frontier AI systems become persistent, agentic, embodied, and increasingly social, the “alignment problem” turns on more than the quality of individual outputs. It raises a deeper question: <em><strong>how does internal coherence arise at all?</strong></em> Existing approaches can shape external behavior, but they do not model the internal generative structures that make cognitive, affective, and interpersonal coherence possible.</p>
+<p>The <em>perspective - affective coherence - social integrative capacity - social attunement</em> stack developed here provides a minimal <strong>emergentist &amp; internalist substrate</strong> for studying how agents form stable orientations, sustain identity under perturbation, and become mutually legible in social settings. It offers a basis for a more principled understanding of agent alignment as the dynamics through which coherent agency develops across individuals and multi-agent ecologies.</p>
+<p>The CEAR Lab program provides a minimal research framework for making these internal dynamics experimentally explicit. Grounded in computational phenomenology, it formulates falsifiable structural hypotheses while addressing what may be the most fundamental form of the alignment problem: <strong>how distinct subjective worlds can come to overlap sufficiently for mutual understanding without collapsing into a single perspective</strong>. By formalizing the latent structures that support coherence and attunement, this work opens a path toward agents capable of stable self-organization and emergent forms of social understanding.</p>
+<p>As the AI alignment discourse moves toward embodied, multi-agent, and post-LLM systems, architectures of this kind will likely become necessary for ensuring that artificial agents develop the capacity to regulate themselves and each other in coherent, interpretable, and human-compatible ways.</p>
+<h2 id="part-144">Selected Publications</h2>
+<p>• Pae, H. (2025). <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1571098/full" target="_blank" rel="noopener noreferrer">Reflective Analysis on Empirical Theories in Consciousness</a>. Frontiers in Psychology 16, 1571098.</p>
+<p>• Pae, H. (2026). <a href="https://ojs.aaai.org/index.php/AAAI-SS/article/view/42559" target="_blank" rel="noopener noreferrer">Minimal Computational Preconditions for Subjective Perspective in Artificial Agents</a>. Proceedings of the AAAI Symposium Series 8(1), 309-315.</p>
+<p>• Pae, H. (2026). <a href="https://arxiv.org/abs/2604.04637v2" target="_blank" rel="noopener noreferrer">Same World, Differently Given: History-Dependent Perceptual Reorganization in Artificial Agents</a>. arXiv:2604.04637.</p>
+<p>• Pae, H. (2026). <a href="https://link.springer.com/chapter/10.1007/978-3-032-39953-3_17" target="_blank" rel="noopener noreferrer">Body-Grounded Perspective Formation and Conative Attunement in Artificial Agents</a>. International Conference on Simulation of Adaptive Behavior, 204-216.</p>
+<p>• Pae, H. (2026). <a href="https://link.springer.com/chapter/10.1007/978-3-032-33195-3_11" target="_blank" rel="noopener noreferrer">Perspective as a Missing Structural Condition for Subjectivity in Active Inference Systems</a>. International Conference on Artificial General Intelligence, 137-143.</p>
+<p>• Pae, H. (2026). <a href="https://arxiv.org/abs/2607.20708" target="_blank" rel="noopener noreferrer">Perspective Latents as an Architectural Condition for Causal Emergence in Active Inference Agents</a>. arXiv:2607.20708.</p>
+<h2 id="part-152">Contact Information</h2>
+<p>Hongju Pae / <a href="https://guide.activeinference.institute/perspective-architectures-for-coherent-and-attuned-artificial-agency-168" target="_blank" rel="noopener noreferrer">the contact listed in the interactive guide</a></p>
+<p>Research Fellow, Active Inference Institute</p>
+<p>CEAR Lab is an independent research program linking phenomenology, Active Inference, embodied cognition, and computational modeling to develop computational models of phenomenal consciousness and subjectivity as an internalist foundation for agent alignment. Research collaboration and support inquiries are welcome.</p></div>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../163/">Myth of Objectivity</a></div><div><small>Next</small><a href="../137/">Symbolic Cognitive Robotics</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-168">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

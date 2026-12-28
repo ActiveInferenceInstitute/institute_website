@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Domains of Application · Guide</title>
+  <meta name="description" content="A guide to the literature, evidence and open questions in Active Inference">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/126/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Domains of Application · Guide">
+  <meta property="og:description" content="A guide to the literature, evidence and open questions in Active Inference">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/126/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Domains of Application">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Domains of Application · Guide">
+  <meta name="twitter:description" content="A guide to the literature, evidence and open questions in Active Inference">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Domains of Application">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/126/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"Domains of Application","item":"https://activeinference.institute/guide/126/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../355/">Research &amp; Tools</a></nav>
+    <header><h1>Domains of Application</h1><p>A guide to the literature, evidence and open questions in Active Inference</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/domains-of-application-126" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-1">Active Inference across fields</a> <a href="#part-17">Domain index</a> <a href="#part-23">How the reading lists work</a> <a href="#part-26">Contribute to a domain</a></nav><div class="reading-body"><h2 id="part-1">Active Inference across fields</h2>
+<p>Choose a question below or jump to the <a href="../126/#part-17">Domain index</a>. Each review connects a research claim to its evidence. Follow a study to see what the authors measured, or open an Institute discussion to hear how others interpret it.</p>
+<p><strong>When is it worth looking again?</strong> A driver edges forward past a parked van. A transmitter tries a different beam. A scientist adjusts a detector. In each case the next action changes what can be learned. Compare the cost of a clearer view in <a href="../230/">Transport and Driving</a>, <a href="../212/">Communications and Edge Computing</a> and <a href="../197/">Quantum</a>.</p>
+<p><strong>Try one comparison</strong> · Where will someone look next? Start with <a href="https://doi.org/10.3389/fncom.2016.00056" target="_blank" rel="noopener noreferrer">a simulated observer</a>, compare <a href="https://doi.org/10.1016/j.visres.2008.09.007" target="_blank" rel="noopener noreferrer">eye movements during television viewing</a>, then add <a href="https://doi.org/10.3389/fnhum.2014.00955" target="_blank" rel="noopener noreferrer">the cost of searching</a>. Which study predicts a choice, which records it and which asks when to stop?</p>
+<p><strong>How do people learn and choose?</strong> · <a href="../184/">Behavior and Decision-making</a> · <a href="../219/">Learning, Memory and Curiosity</a> · <a href="../139/">Education</a> · <a href="../211/">Child Development</a> · <a href="../193/">Children's Books</a> · <a href="../217/">Games and Play</a> · <a href="../138/">Economics</a> · <a href="../187/">Business and Entrepreneurship</a></p>
+<p><strong>How do groups coordinate?</strong> · <a href="../144/">Social</a> · <a href="../231/">Trust, Empathy and Cooperation</a> · <a href="../186/">Organizations and Management</a> · <a href="../196/">Governance</a> · <a href="../224/">Politics and Conflict</a> · <a href="../143/">Legal</a> · <a href="../216/">Anthropology and Human Evolution</a></p>
+<p><strong>How does a living system regulate itself?</strong> · <a href="../127/">Biology</a> · <a href="../210/">Cells, Plants and Minimal Minds</a> · <a href="../182/">Neuroscience</a> · <a href="../204/">Interoception and Physiology</a> · <a href="../214/">Emotion and Mood</a> · <a href="../185/">Cybernetics and Systems</a></p>
+<p><strong>How do living systems change and recover?</strong> · <a href="../202/">Ecology and Environment</a> · <a href="../207/">Morphogenesis and Development</a> · <a href="../206/">Medicine and Healthcare</a> · <a href="../223/">Neurology and Aging</a> · <a href="../228/">Sleep and Dreaming</a></p>
+<p><strong>How do minds differ, and what helps in distress?</strong> · <a href="../222/">Neurodiversity</a> · <a href="../129/">Mental Health</a> · <a href="../183/">Psychiatry and Clinical Science</a> · <a href="../225/">Psychotherapy</a> · <a href="../232/">Pain</a></p>
+<p><strong>How do we perceive and move?</strong> · <a href="../209/">Attention and Perception</a> · <a href="../220/">Movement and Motor Control</a> · <a href="../229/">Sport and Skilled Performance</a> · <a href="../218/">Human–Computer Interaction</a></p>
+<p><strong>How do agents navigate a changing environment?</strong> · <a href="../142/">Robotics</a> · <a href="../230/">Transport and Driving</a> · <a href="../145/">Logistics</a> · <a href="../192/">Geospatial</a> · <a href="../130/">Bioregional Modeling</a></p>
+<p><strong>How do connected machines share work?</strong> · <a href="../212/">Communications and Edge Computing</a> · <a href="../215/">Energy, Buildings and Industry</a> · <a href="../226/">Security and Information Integrity</a></p>
+<p><strong>How does experience take shape?</strong> · <a href="../201/">Consciousness and Phenomenology</a> · <a href="../227/">Self and Agency</a> · <a href="../213/">Contemplative Practice and Religion</a> · <a href="../205/">Language and Communication</a> · <a href="../221/">Narrative and Literature</a> · <a href="../208/">Music and Sound</a> · <a href="../198/">Art, Creativity and Aesthetics</a></p>
+<p><strong>Whose goals guide a decision?</strong> · <a href="../200/">Collective Intelligence and Multi-Agent Systems</a> · <a href="../199/">Artificial Intelligence and AI Alignment</a> · <a href="../203/">Ethics and Normativity</a></p>
+<p><strong>What does the theory assume?</strong> · <a href="../189/">Concepts and Methods</a> · <a href="../140/">Philosophy</a> · <a href="../141/">Physics</a> · <a href="../197/">Quantum</a> · <a href="../131/">Category Theory</a></p>
+<p><strong>How can we test a model?</strong> · <a href="../132/">Computational</a> · <a href="../188/">Software and Tooling</a> · <a href="../133/">Implementations of Active Inference</a> · <a href="../146/">Scientific Method</a> · <a href="../147/">Decentralized Science (DeSci)</a></p>
+<h2 id="part-17">Domain index</h2>
+<p><strong>Find a review</strong> · 62 fields and cross-disciplinary reviews. Search by topic in the first table or choose a review from the full directory in the second. Each topic-driven list counts a work once, even when more than one topic matches. Papers include preprints. Recordings include livestreams, videos and podcasts.  <br><strong>Curated reviews</strong> · Explore <a href="../130/">Bioregional Modeling</a> for landscape change, <a href="../147/">Decentralized Science (DeSci)</a> for independent evidence and <a href="../129/">Mental Health</a> for links between mood and action. These reading lists are selected by hand. Use the broader field linked in each review for the full collection.</p>
+<p><strong>How to read the counts</strong> · A zero means no works matched the topic filter. A curated review can still contain handpicked papers. Follow the review link to read them. For a model or dataset, continue to <a href="../355/">Research &amp; Tools</a>.</p>
+<p><strong>Search across fields</strong> · <a href="../171/">Active Inference Publications Library</a> · <a href="../194/">Videos and Podcasts</a> · <a href="../190/">Series and Programs</a> · <a href="../103/">Active Inference Ontology</a></p>
+<details class="reading-table" id="list-20">
+    <summary>Domain index (live from Topics) <span>68 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-20-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Domain index (live from Topics)">
+    <table><caption>Domain index (live from Topics) · 2026-12-27</caption><thead><tr><th scope="col">Topic</th><th scope="col">Kind</th><th scope="col">Description</th><th scope="col">Domain page</th><th scope="col">Public resources</th></tr></thead>
+    <tbody id="list-20-rows"><tr><th scope="row">Human evolution, tools and cultural practice</th><td>Discipline</td><td>How people came to make tools, share attention and pass practices on, from the archaeological record to living cultures.</td><td>Anthropology and Human Evolution</td><td>19</td></tr>
+<tr><th scope="row">Aesthetic experience and creative practice</th><td>Application domain</td><td>How perception, learning and creative choices shape responses to visual art, literature and design.</td><td>Art, Creativity and Aesthetics</td><td>58</td></tr>
+<tr><th scope="row">Artificial agents, alignment and evaluation</th><td>Application domain</td><td>How artificial agents learn models and goals, coordinate and respond to feedback. Compare proposals for alignment with evidence from evaluations.</td><td>Artificial Intelligence and AI Alignment</td><td>108</td></tr>
+<tr><th scope="row">Attention, looking and perceptual inference</th><td>Discipline</td><td>How observers decide where to look, how much to trust what they see, and why perception can go wrong.</td><td>Attention and Perception</td><td>118</td></tr>
+<tr><th scope="row">Behavior and decision-making</th><td>Application domain</td><td>How agents choose among actions, seek information and form habits. Compare the costs of exploration with what an observation could change.</td><td>Behavior and Decision-making</td><td>599</td></tr>
+<tr><th scope="row">Ecology and evolution</th><td>Application domain</td><td>How organisms sense and change their surroundings across scales, from development to ecosystems. Includes evolution, collective behavior and niche construction.</td><td>Biology</td><td>262</td></tr>
+<tr><th scope="row">Business and entrepreneurship</th><td>Application domain</td><td>How founders test demand, respond to uncertainty and change what customers can do. Includes startup strategy and quality management.</td><td>Business and Entrepreneurship</td><td>16</td></tr>
+<tr><th scope="row">Category theory and mathematics</th><td>Discipline</td><td>How mathematical structures compose in models of inference and action. Includes diagrams, maps between models and the MathStream and MathArtStream series.</td><td>Category Theory</td><td>51</td></tr>
+<tr><th scope="row">Basal cognition in cells, plants and simple systems</th><td>Discipline</td><td>Whether systems without a brain, such as cells, plants, slime moulds and chemical networks, can be said to learn, predict or act.</td><td>Cells, Plants and Minimal Minds</td><td>32</td></tr>
+<tr><th scope="row">Infant learning, attachment and early life</th><td>Discipline</td><td>How babies and children learn about bodies, objects and people, and how early relationships shape what they expect.</td><td>Child Development</td><td>26</td></tr>
+<tr><th scope="row">Children's book</th><td>Application domain</td><td>Stories and activities for children and families to explore prediction, surprise and learning. See Education and pedagogy for teaching methods.</td><td>Children's Books</td><td>7</td></tr>
+<tr><th scope="row">Group decisions and distributed inference</th><td>Application domain</td><td>How individual observations combine into group behavior, from animal collectives to human teams and artificial agents.</td><td>Collective Intelligence and Multi-Agent Systems</td><td>133</td></tr>
+<tr><th scope="row">Wireless networks and distributed computing</th><td>Application domain</td><td>How networks of radios, sensors and small computers share work, adapt to changing demand and recover from faults.</td><td>Communications and Edge Computing</td><td>69</td></tr>
+<tr><th scope="row">Machine learning and AI</th><td>Application domain</td><td>How computational agents learn, plan and make predictions. Compare model assumptions, simulations, machine learning and AI systems here, and find packages under Software and tooling.</td><td>Computational</td><td>651</td></tr>
+<tr><th scope="row">Active inference</th><td>Concept</td><td>How agents use a model to interpret observations, learn and choose what to do. Actions can change outcomes and reveal information.</td><td>Concepts and Methods</td><td>2117</td></tr>
+<tr><th scope="row">Free energy principle</th><td>Concept</td><td>A proposed account of how systems persist under changing conditions. Check the system boundary and assumptions behind each application.</td><td>Concepts and Methods</td><td>1109</td></tr>
+<tr><th scope="row">Predictive processing</th><td>Concept</td><td>Accounts of perception in terms of predictions and their errors. Compare the proposed update with how an agent chooses an action.</td><td>Concepts and Methods</td><td>889</td></tr>
+<tr><th scope="row">Variational inference</th><td>Method</td><td>A way to approximate a posterior distribution by optimizing an objective over a chosen family of simpler distributions.</td><td>Concepts and Methods</td><td>380</td></tr>
+<tr><th scope="row">Generative models</th><td>Concept</td><td>A specification of how hidden states and actions give rise to observations. It lets us ask which causes could explain what we see.</td><td>Concepts and Methods</td><td>293</td></tr>
+<tr><th scope="row">Hierarchical and deep models</th><td>Method</td><td>Models that link different levels of description or timescales, such as sounds within words and words within sentences.</td><td>Concepts and Methods</td><td>221</td></tr>
+<tr><th scope="row">Expected free energy</th><td>Concept</td><td>A quantity used to compare possible courses of action under a model. It reflects both preferred outcomes and what the agent expects to learn.</td><td>Concepts and Methods</td><td>202</td></tr>
+<tr><th scope="row">Markov blankets</th><td>Concept</td><td>Variables that make two sets of variables conditionally independent in a specified model. A physical boundary alone does not establish that relation.</td><td>Concepts and Methods</td><td>117</td></tr>
+<tr><th scope="row">Tutorials and primers</th><td>Method</td><td>Worked introductions, practical guides and exercises for learning a method or running a first model.</td><td>Concepts and Methods</td><td>84</td></tr>
+<tr><th scope="row">Bayesian mechanics</th><td>Concept</td><td>A mathematical approach relating a system’s dynamics to inference under specified assumptions about its states and surroundings.</td><td>Concepts and Methods</td><td>27</td></tr>
+<tr><th scope="row">Conscious perception and first-person experience</th><td>Discipline</td><td>How models relate perceptual awareness, attention, report and the experience of having a point of view.</td><td>Consciousness and Phenomenology</td><td>258</td></tr>
+<tr><th scope="row">Meditation, ritual and religious experience</th><td>Application domain</td><td>How meditation, ritual and religious practice change attention, the sense of self and what people hold certain.</td><td>Contemplative Practice and Religion</td><td>51</td></tr>
+<tr><th scope="row">Cybernetics and systems theory</th><td>Discipline</td><td>How feedback, delay and control shape behavior in living and engineered systems. Compare regulation around a target with actions that gather information.</td><td>Cybernetics and Systems</td><td>166</td></tr>
+<tr><th scope="row">Niche construction and ecological feedback</th><td>Discipline</td><td>How organisms change the surroundings they learn from, and how those changes affect other organisms over time.</td><td>Ecology and Environment</td><td>33</td></tr>
+<tr><th scope="row">Economics and finance</th><td>Application domain</td><td>How people and markets value information, allocate resources and respond to uncertainty. Includes finance, insurance and the distribution of costs and benefits.</td><td>Economics</td><td>48</td></tr>
+<tr><th scope="row">Education and pedagogy</th><td>Application domain</td><td>How learners test expectations and transfer knowledge to a new problem. Also covers courses, textbooks and study groups for learning Active Inference.</td><td>Education</td><td>395</td></tr>
+<tr><th scope="row">Emotion, mood and valence</th><td>Discipline</td><td>How feelings arise from bodily signals and expectations, and how mood changes what people learn and attempt.</td><td>Emotion and Mood</td><td>129</td></tr>
+<tr><th scope="row">Energy systems, buildings and production</th><td>Application domain</td><td>How power, heating, machines and factories can be run when demand, wear and faults are uncertain.</td><td>Energy, Buildings and Industry</td><td>33</td></tr>
+<tr><th scope="row">Moral judgment, norms and agency</th><td>Discipline</td><td>How agents learn expectations about what people do and what they ought to do. Distinguish descriptive models from ethical justification.</td><td>Ethics and Normativity</td><td>44</td></tr>
+<tr><th scope="row">Games, play and strategic interaction</th><td>Application domain</td><td>Why people enjoy uncertain games, and what games reveal about learning, strategy and other minds.</td><td>Games and Play</td><td>17</td></tr>
+<tr><th scope="row">Geospatial and spatial navigation</th><td>Application domain</td><td>How location, scale and movement change what an agent can observe. Includes spatial navigation, mapping, regional models and geospatial software.</td><td>Geospatial</td><td>60</td></tr>
+<tr><th scope="row">Governance</th><td>Application domain</td><td>How communities set, contest and revise rules under uncertainty. Covers collective decisions, power, public participation, stewardship of shared resources and oversight of technology.</td><td>Governance</td><td>66</td></tr>
+<tr><th scope="row">Interfaces, virtual reality and digital media</th><td>Application domain</td><td>How people and interactive systems infer what the other will do, from pointing and clicking to virtual reality and social media.</td><td>Human–Computer Interaction</td><td>42</td></tr>
+<tr><th scope="row">Bodily signals and anticipatory regulation</th><td>Discipline</td><td>How sensing the body interacts with regulation, including cardiac timing, breathing, energy balance and allostasis.</td><td>Interoception and Physiology</td><td>165</td></tr>
+<tr><th scope="row">Speech, syntax and shared meaning</th><td>Discipline</td><td>How listeners infer meaning, speakers adapt to one another and communities develop shared symbols.</td><td>Language and Communication</td><td>140</td></tr>
+<tr><th scope="row">Memory, curiosity and learning new structure</th><td>Discipline</td><td>How people and models learn new categories, remember events and seek out what they do not yet know.</td><td>Learning, Memory and Curiosity</td><td>88</td></tr>
+<tr><th scope="row">Law and governance</th><td>Application domain</td><td>How legal rules, evidence and institutional duties enter a model of action. Explore case law, regulation and legal reasoning here, and collective rule-making under Governance.</td><td>Legal</td><td>15</td></tr>
+<tr><th scope="row">Logistics and operations</th><td>Application domain</td><td>How dispatchers, planners and suppliers act on uncertain reports of demand, stock and delay. Includes routing, scheduling and inventory control.</td><td>Logistics</td><td>51</td></tr>
+<tr><th scope="row">Clinical expectations and care</th><td>Application domain</td><td>How expectations, communication and context enter healthcare research, including studies of pain, placebo effects and clinical encounters.</td><td>Medicine and Healthcare</td><td>81</td></tr>
+<tr><th scope="row">Pattern formation and regeneration</th><td>Discipline</td><td>How cells coordinate the formation, maintenance and repair of anatomical patterns across scales.</td><td>Morphogenesis and Development</td><td>23</td></tr>
+<tr><th scope="row">Movement, motor learning and sensorimotor prediction</th><td>Discipline</td><td>How predictions about the body turn into movement, and how people adjust when the body, tools or surroundings change.</td><td>Movement and Motor Control</td><td>73</td></tr>
+<tr><th scope="row">Rhythm, listening and performance</th><td>Application domain</td><td>How expectations about timing and pitch shape listening, movement, engagement and ensemble performance.</td><td>Music and Sound</td><td>32</td></tr>
+<tr><th scope="row">Stories, reading and imagined worlds</th><td>Application domain</td><td>How stories help people make sense of events, prepare for uncertainty and coordinate with others.</td><td>Narrative and Literature</td><td>22</td></tr>
+<tr><th scope="row">Autism, ADHD and other neurodevelopmental differences</th><td>Application domain</td><td>How prediction and sensory processing may differ across autism, ADHD, dyslexia and Tourette syndrome.</td><td>Neurodiversity</td><td>35</td></tr>
+<tr><th scope="row">Neurological conditions, recovery and aging</th><td>Application domain</td><td>How stroke, epilepsy, dementia and aging change the brain’s predictions, and how function can return.</td><td>Neurology and Aging</td><td>37</td></tr>
+<tr><th scope="row">Neuroscience</th><td>Discipline</td><td>How brain activity relates to perception, learning and action. Compare neural models with behavioral, imaging and physiological evidence.</td><td>Neuroscience</td><td>994</td></tr>
+<tr><th scope="row">Organizations and management</th><td>Application domain</td><td>How teams distribute information, coordinate work and respond to mistakes. Includes strategy, organizational design and knowledge management, with Governance covering authority to change rules.</td><td>Organizations and Management</td><td>74</td></tr>
+<tr><th scope="row">Pain, placebo and persistent symptoms</th><td>Application domain</td><td>How expectations shape pain, why it can persist without injury, and what placebo effects reveal.</td><td>Pain</td><td>34</td></tr>
+<tr><th scope="row">Philosophy of mind and science</th><td>Discipline</td><td>What it means to attribute beliefs, agency or a model to a system. Includes representation, enactivism, consciousness and the limits of scientific explanations.</td><td>Philosophy</td><td>671</td></tr>
+<tr><th scope="row">Physics and information theory</th><td>Discipline</td><td>How probability, entropy and dynamics enter physical accounts of inference. Includes information geometry, statistical mechanics and nonequilibrium systems.</td><td>Physics</td><td>272</td></tr>
+<tr><th scope="row">Political belief, polarization and conflict</th><td>Application domain</td><td>How groups come to distrust each other, hold on to disputed beliefs and move between conflict and cooperation.</td><td>Politics and Conflict</td><td>19</td></tr>
+<tr><th scope="row">Psychiatry and clinical science</th><td>Application domain</td><td>How researchers use computational models to study mental health and clinical observations. Compare predictions, alternative explanations and evidence across people and settings.</td><td>Psychiatry and Clinical Science</td><td>373</td></tr>
+<tr><th scope="row">Talking therapies and psychoanalysis</th><td>Application domain</td><td>What happens when a therapeutic relationship helps someone revise what they expect of themselves and others.</td><td>Psychotherapy</td><td>71</td></tr>
+<tr><th scope="row">Quantum information and inference</th><td>Discipline</td><td>How measurement, reference frames and the choice of observations enter quantum accounts of active inference and the free energy principle. Includes quantum experiments and quantum-like models of cognition when the distinction matters.</td><td>Quantum</td><td>55</td></tr>
+<tr><th scope="row">Robotics and control</th><td>Application domain</td><td>How embodied agents use sensing and movement to learn about their surroundings and control action. Includes navigation, manipulation and symbolic robotics.</td><td>Robotics</td><td>479</td></tr>
+<tr><th scope="row">Open science and research practice</th><td>Method</td><td>How researchers choose experiments, test competing models and share evidence. Includes reproducibility, open science, decentralized science, citation and data sharing.</td><td>Scientific Method</td><td>120</td></tr>
+<tr><th scope="row">Cyber defence and cognitive security</th><td>Application domain</td><td>How defenders detect attacks on computers, networks and shared knowledge when signals can be faked.</td><td>Security and Information Integrity</td><td>16</td></tr>
+<tr><th scope="row">Selfhood, body ownership and the sense of agency</th><td>Discipline</td><td>How a sense of being a self, owning a body and causing one’s actions could arise, and how it can change.</td><td>Self and Agency</td><td>103</td></tr>
+<tr><th scope="row">Sleep, dreaming and model simplification</th><td>Discipline</td><td>What sleep and dreams might do for learning, from replaying the day to simplifying what was learned.</td><td>Sleep and Dreaming</td><td>27</td></tr>
+<tr><th scope="row">Social and cultural systems</th><td>Application domain</td><td>How people learn from one another through communication, shared expectations and culture. For collective rules see Governance, and for team workflows see Organizations and management.</td><td>Social</td><td>373</td></tr>
+<tr><th scope="row">Software and tooling</th><td>Tool</td><td>Libraries, simulators and workflows for building, running and comparing models. Use Computational for questions about the models and algorithms themselves.</td><td>Software and Tooling</td><td>362</td></tr>
+<tr><th scope="row">Sport, expertise and flow</th><td>Application domain</td><td>How athletes and other experts anticipate fast events, act without overthinking and perform under pressure.</td><td>Sport and Skilled Performance</td><td>25</td></tr>
+<tr><th scope="row">Driving, traffic and automated vehicles</th><td>Application domain</td><td>How drivers, pedestrians and automated vehicles anticipate one another and handle what they cannot see.</td><td>Transport and Driving</td><td>56</td></tr>
+<tr><th scope="row">Trust, theory of mind and joint action</th><td>Application domain</td><td>How people and agents read one another, build trust and act together without a leader.</td><td>Trust, Empathy and Cooperation</td><td>58</td></tr></tbody></table></div>
+  </details>
+<details class="reading-table" id="list-21">
+    <summary>Domain pages <span>62 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-21-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Domain pages">
+    <table><caption>Domain pages · 2026-12-27</caption><thead><tr><th scope="col">Domain</th><th scope="col">Resources</th><th scope="col">Papers</th><th scope="col">Recordings</th><th scope="col">Covers</th><th scope="col">Type</th></tr></thead>
+    <tbody id="list-21-rows"><tr><th scope="row"></th><td>19</td><td>10</td><td>9</td><td>Human evolution, tools and cultural practice</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>58</td><td>47</td><td>8</td><td>Aesthetic experience and creative practice</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>108</td><td>80</td><td>23</td><td>Artificial agents, alignment and evaluation</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>118</td><td>104</td><td>10</td><td>Attention, looking and perceptual inference</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>599</td><td>466</td><td>91</td><td>Behavior and decision-making</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>262</td><td>178</td><td>67</td><td>Ecology and evolution</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>0</td><td>0</td><td>0</td><td>Communities and landscape change</td><td>Curated review</td></tr>
+<tr><th scope="row"></th><td>16</td><td>11</td><td>5</td><td>Business and entrepreneurship</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>51</td><td>26</td><td>18</td><td>Category theory and mathematics</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>32</td><td>23</td><td>8</td><td>Basal cognition in cells, plants and simple systems</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>26</td><td>25</td><td>1</td><td>Infant learning, attachment and early life</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>7</td><td>4</td><td>2</td><td>Children's book</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>133</td><td>92</td><td>25</td><td>Group decisions and distributed inference</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>69</td><td>66</td><td>3</td><td>Wireless networks and distributed computing</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>651</td><td>474</td><td>107</td><td>Machine learning and AI</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>3584</td><td>2725</td><td>508</td><td>Active inference, Free energy principle, Variational inference, Expected free energy, Generative models, Markov blankets, Predictive processing, Bayesian mechanics, Hierarchical and deep models, Tutorials and primers</td><td>Concept, Method</td></tr>
+<tr><th scope="row"></th><td>258</td><td>211</td><td>42</td><td>Conscious perception and first-person experience</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>51</td><td>44</td><td>3</td><td>Meditation, ritual and religious experience</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>166</td><td>106</td><td>49</td><td>Cybernetics and systems theory</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>0</td><td>0</td><td>0</td><td>Independent evaluation of research</td><td>Curated review</td></tr>
+<tr><th scope="row"></th><td>33</td><td>22</td><td>8</td><td>Niche construction and ecological feedback</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>48</td><td>40</td><td>5</td><td>Economics and finance</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>395</td><td>18</td><td>356</td><td>Education and pedagogy</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>129</td><td>110</td><td>15</td><td>Emotion, mood and valence</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>33</td><td>25</td><td>4</td><td>Energy systems, buildings and production</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>44</td><td>35</td><td>8</td><td>Moral judgment, norms and agency</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>17</td><td>12</td><td>0</td><td>Games, play and strategic interaction</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>60</td><td>45</td><td>11</td><td>Geospatial and spatial navigation</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>66</td><td>26</td><td>29</td><td>Governance</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>42</td><td>37</td><td>3</td><td>Interfaces, virtual reality and digital media</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>165</td><td>153</td><td>11</td><td>Bodily signals and anticipatory regulation</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>140</td><td>111</td><td>23</td><td>Speech, syntax and shared meaning</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>88</td><td>79</td><td>2</td><td>Memory, curiosity and learning new structure</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>15</td><td>9</td><td>4</td><td>Law and governance</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>51</td><td>39</td><td>6</td><td>Logistics and operations</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>81</td><td>71</td><td>7</td><td>Clinical expectations and care</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>0</td><td>0</td><td>0</td><td>Mood, bodily signals and action</td><td>Curated review</td></tr>
+<tr><th scope="row"></th><td>23</td><td>15</td><td>7</td><td>Pattern formation and regeneration</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>73</td><td>69</td><td>2</td><td>Movement, motor learning and sensorimotor prediction</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>32</td><td>24</td><td>6</td><td>Rhythm, listening and performance</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>22</td><td>14</td><td>7</td><td>Stories, reading and imagined worlds</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>35</td><td>32</td><td>2</td><td>Autism, ADHD and other neurodevelopmental differences</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>37</td><td>33</td><td>4</td><td>Neurological conditions, recovery and aging</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>994</td><td>829</td><td>135</td><td>Neuroscience</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>74</td><td>31</td><td>37</td><td>Organizations and management</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>34</td><td>33</td><td>1</td><td>Pain, placebo and persistent symptoms</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>671</td><td>508</td><td>138</td><td>Philosophy of mind and science</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>272</td><td>186</td><td>74</td><td>Physics and information theory</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>19</td><td>14</td><td>5</td><td>Political belief, polarization and conflict</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>373</td><td>323</td><td>42</td><td>Psychiatry and clinical science</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>71</td><td>62</td><td>7</td><td>Talking therapies and psychoanalysis</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>55</td><td>32</td><td>21</td><td>Quantum information and inference</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>479</td><td>425</td><td>28</td><td>Robotics and control</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>120</td><td>61</td><td>32</td><td>Open science and research practice</td><td>Method</td></tr>
+<tr><th scope="row"></th><td>16</td><td>15</td><td>0</td><td>Cyber defence and cognitive security</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>103</td><td>86</td><td>14</td><td>Selfhood, body ownership and the sense of agency</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>27</td><td>22</td><td>4</td><td>Sleep, dreaming and model simplification</td><td>Discipline</td></tr>
+<tr><th scope="row"></th><td>373</td><td>239</td><td>125</td><td>Social and cultural systems</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>362</td><td>43</td><td>55</td><td>Software and tooling</td><td>Tool</td></tr>
+<tr><th scope="row"></th><td>25</td><td>21</td><td>2</td><td>Sport, expertise and flow</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>56</td><td>47</td><td>3</td><td>Driving, traffic and automated vehicles</td><td>Application domain</td></tr>
+<tr><th scope="row"></th><td>58</td><td>50</td><td>6</td><td>Trust, theory of mind and joint action</td><td>Application domain</td></tr></tbody></table></div>
+  </details>
+<h2 id="part-23">How the reading lists work</h2>
+<p>The Institute’s catalog supplies 4566 public works. Most lists update daily by subject. Three reviews pair a handpicked selection with a link to the wider field. See <a href="../130/">Bioregional Modeling</a>, <a href="../147/">Decentralized Science (DeSci)</a> and <a href="../129/">Mental Health</a>.</p>
+<p><strong>Reading the evidence</strong> · Models show what can happen under stated assumptions. Experiments report observations under specific conditions. Check whether a study tests Active Inference directly. A preprint, article and recorded discussion may all describe the same study.</p>
+<h2 id="part-26">Contribute to a domain</h2>
+<p><strong>Discuss a question</strong> · The <a href="https://workinggroupspublic.activeinference.institute/" target="_blank" rel="noopener noreferrer">Working Groups directory</a> lists opportunities for participation. You can read the research and suggest sources independently of a group.</p>
+<p><strong>Share work</strong> · Use <a href="../11/">Project ~ Preparation</a> to propose a project or <a href="../12/">Project ~ Measurement</a> to report a result. For a resource suggestion, include its public URL and the topic where it belongs.</p>
+<p><strong>Suggest a source or correction</strong> · Email <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>. Explore <a href="/prepare/">PREPARE</a>, <a href="/projects/">current activities</a> or Get Involved.</p></div><section class="reading-children"><h2>Explore this section</h2><ul><li><a href="../216/">Anthropology and Human Evolution</a><small>How skills appear, vanish and return as people learn from one another</small></li><li><a href="../198/">Art, Creativity and Aesthetics</a><small>Why a second look can change the pleasure of seeing</small></li><li><a href="../199/">Artificial Intelligence and AI Alignment</a><small>How to test what an artificial agent learned to value</small></li><li><a href="../209/">Attention and Perception</a><small>Where to look next, and how far to trust what you see</small></li><li><a href="../184/">Behavior and Decision-making</a><small>Exploration, planning and the value of knowing what comes next</small></li><li><a href="../127/">Biology</a><small>How cells maintain patterns and organisms shape their environments</small></li><li><a href="../130/">Bioregional Modeling</a><small>How communities change the landscapes they learn from</small></li><li><a href="../187/">Business and Entrepreneurship</a><small>Learning about a market while helping to create it</small></li><li><a href="../131/">Category Theory</a><small>What diagrams reveal about combining probabilistic models</small></li><li><a href="../210/">Cells, Plants and Minimal Minds</a><small>What learning could mean in a system without a brain</small></li><li><a href="../211/">Child Development</a><small>What babies learn from surprise, and from the people who care for them</small></li><li><a href="../193/">Children's Books</a><small>What researchers have learned from stories and shared reading</small></li><li><a href="../200/">Collective Intelligence and Multi-Agent Systems</a><small>When a group learns more than its members</small></li><li><a href="../212/">Communications and Edge Computing</a><small>How many small machines share work without a central controller</small></li><li><a href="../132/">Computational</a><small>Comparing how agents learn, plan and act under uncertainty</small></li><li><a href="../189/">Concepts and Methods</a><small>Six routes through the foundations, mathematics and practice of Active Inference</small></li><li><a href="../201/">Consciousness and Phenomenology</a><small>Separating experience, attention and the act of reporting</small></li><li><a href="../213/">Contemplative Practice and Religion</a><small>What changes when a practice loosens, or strengthens, a belief</small></li><li><a href="../185/">Cybernetics and Systems</a><small>Feedback, anticipation and the control of changing systems</small></li><li><a href="../147/">Decentralized Science (DeSci)</a><small>How research communities share, evaluate and revise claims</small></li><li><a href="../202/">Ecology and Environment</a><small>How organisms reshape the evidence available to them</small></li><li><a href="../138/">Economics</a><small>The value of information in individual choice, markets and the commons</small></li><li><a href="../139/">Education</a><small>How surprise, regularity and exploration shape learning</small></li><li><a href="../214/">Emotion and Mood</a><small>How feelings report on whether things are going better or worse than expected</small></li><li><a href="../215/">Energy, Buildings and Industry</a><small>Running heat, power and machines when demand and wear are uncertain</small></li><li><a href="../203/">Ethics and Normativity</a><small>Why following a rule and justifying it are different questions</small></li><li><a href="../217/">Games and Play</a><small>Why an uncertain game is more fun than a sure win</small></li><li><a href="../192/">Geospatial</a><small>From neural representations of space to models of navigation</small></li><li><a href="../196/">Governance</a><small>How people form rules, sustain cooperation and shape what others can learn</small></li><li><a href="../218/">Human–Computer Interaction</a><small>How people and interactive systems guess what the other will do</small></li><li><a href="../204/">Interoception and Physiology</a><small>How bodily rhythms change what we perceive</small></li><li><a href="../205/">Language and Communication</a><small>How speakers and listeners converge on meaning</small></li><li><a href="../219/">Learning, Memory and Curiosity</a><small>When to refine an idea, and when to replace it</small></li><li><a href="../143/">Legal</a><small>How expectations shape judgment, rule following and the use of legal evidence</small></li><li><a href="../145/">Logistics</a><small>Route choice, traffic signals and decisions under uncertain demand</small></li><li><a href="../206/">Medicine and Healthcare</a><small>What context changes in a clinical encounter</small></li><li><a href="../129/">Mental Health</a><small>How bodily signals, expectations and mood interact</small></li><li><a href="../207/">Morphogenesis and Development</a><small>How local interactions restore the shape of a tissue</small></li><li><a href="../220/">Movement and Motor Control</a><small>How a prediction about the body becomes a movement</small></li><li><a href="../208/">Music and Sound</a><small>How a listener finds the beat and musicians stay together</small></li><li><a href="../221/">Narrative and Literature</a><small>What a story prepares us for, and when it misleads</small></li><li><a href="../222/">Neurodiversity</a><small>Testing whether brains differ in what they expect, or in how they adjust</small></li><li><a href="../223/">Neurology and Aging</a><small>What injury and recovery reveal about a predictive brain</small></li><li><a href="../182/">Neuroscience</a><small>Testing models of neural computation against behavior and brain activity</small></li><li><a href="../186/">Organizations and Management</a><small>How teams coordinate work when knowledge is distributed</small></li><li><a href="../232/">Pain</a><small>Why pain can persist, and what expectations can and cannot explain</small></li><li><a href="../140/">Philosophy</a><small>What it means to explain perception and action in terms of inference</small></li><li><a href="../141/">Physics</a><small>Statistical boundaries, thermodynamics and the meanings of free energy</small></li><li><a href="../224/">Politics and Conflict</a><small>Why disputed beliefs persist, and what experiments say about polarization</small></li><li><a href="../183/">Psychiatry and Clinical Science</a><small>How researchers test accounts of perception and belief in clinical populations</small></li><li><a href="../225/">Psychotherapy</a><small>How a relationship could help someone revise what they expect</small></li><li><a href="../197/">Quantum</a><small>How observers choose measurements and what experiments can test</small></li><li><a href="../142/">Robotics</a><small>How embodied agents combine uncertain signals to guide movement</small></li><li><a href="../146/">Scientific Method</a><small>Testing computational models and combining evidence across researchers</small></li><li><a href="../226/">Security and Information Integrity</a><small>How to investigate a threat when the evidence may be faked</small></li><li><a href="../227/">Self and Agency</a><small>How a body comes to feel like yours, and an action like your doing</small></li><li><a href="../228/">Sleep and Dreaming</a><small>What a brain could learn while it receives almost no new evidence</small></li><li><a href="../144/">Social</a><small>The links between shared expectations, social influence and coordination</small></li><li><a href="../188/">Software and Tooling</a><small>How software choices shape a model and its reproducibility</small></li><li><a href="../229/">Sport and Skilled Performance</a><small>How experts act before the evidence is complete</small></li><li><a href="../230/">Transport and Driving</a><small>How road users handle what they cannot see and whom they cannot ask</small></li><li><a href="../231/">Trust, Empathy and Cooperation</a><small>What it takes to read another mind and act together</small></li></ul></section>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../171/">Active Inference Publications Library</a></div><div><small>Next</small><a href="../216/">Anthropology and Human Evolution</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-126">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

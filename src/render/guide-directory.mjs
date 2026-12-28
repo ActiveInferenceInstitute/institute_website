@@ -4,6 +4,7 @@ import { readGuidePages } from "../lib/guide-pages.mjs";
 import { escapeHtml } from "../lib/text.mjs";
 import { publicHrefForSource, sourceFor, linkAttrs } from "./links.mjs";
 import { activeLocale, lookupTranslation, tr } from "../i18n/index.mjs";
+import { relPrefix } from "./urls.mjs";
 import { hrefForSlug } from "../url-taxonomy.mjs";
 import { domainPages } from "./domains.mjs";
 import { pageActions } from "./page-sections.mjs";
@@ -71,7 +72,8 @@ export function guideDirectory(currentDir) {
     `<li id="guide-page-${number}" class="guide-entry">
       ${section ? `<small>${escapeHtml(section)}</small>` : ""}
       <a href="${escapeHtml(url)}"${linkAttrs(url)}>${escapeHtml(title)}</a>
-      <p>${escapeHtml(description)}</p>${fieldArticle(url, currentDir)}
+      <p>${escapeHtml(description)}</p>
+      <a class="guide-article" href="${relPrefix(currentDir)}guide/${number}/" aria-label="Read ${escapeHtml(title)} on this site">Read on this site</a>${fieldArticle(url, currentDir)}
     </li>`;
   const body = [...groups].map(([name, rows]) =>
     `<details class="guide-group"><summary>${escapeHtml(name)} <span>(${rows.length})</span></summary>
@@ -79,6 +81,7 @@ export function guideDirectory(currentDir) {
     </details>`).join("\n");
   return `<section class="content-band muted" id="guide" aria-labelledby="guide-heading">
     <h2 id="guide-heading" lang="en" dir="ltr">${escapeHtml(guide.label)}</h2>
+    <p lang="en" dir="ltr"><a href="${relPrefix(currentDir)}guide/">Search full articles and reading lists</a></p>
     <div id="guide-tools" hidden>
       <label for="guide-search">${escapeHtml(tr("Search"))}</label>
       <input type="search" id="guide-search" aria-controls="guide-entries" autocomplete="off">

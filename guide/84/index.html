@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>ReInference (Research) · Guide</title>
+  <meta name="description" content="Active Inference research projects at the Institute, with public pages and ways to contribute">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/84/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="ReInference (Research) · Guide">
+  <meta property="og:description" content="Active Inference research projects at the Institute, with public pages and ways to contribute">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/84/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ReInference (Research)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="ReInference (Research) · Guide">
+  <meta name="twitter:description" content="Active Inference research projects at the Institute, with public pages and ways to contribute">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="ReInference (Research)">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/84/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"ReInference (Research)","item":"https://activeinference.institute/guide/84/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../10/">Projects</a> / <a href="../101/">Institute Projects</a></nav>
+    <header><h1>ReInference (Research)</h1><p>Active Inference research projects at the Institute, with public pages and ways to contribute</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-12">Project pages</a> <a href="#part-27">Active projects</a></nav><div class="reading-body"><p>The Research unit at the Institute is named “ReInference” to highlight the perspective on scientific research and inquiry more broadly in terms of <a href="../69/">Active Inference</a> (Pietarinen &amp; Beni 2021, Balzan et al. 2023).</p>
+<p><strong>Start with a question</strong> · Read a field review in <a href="../355/">Research &amp; Tools</a>, identify an unresolved prediction and look for a team below. Use <a href="../47/">Research Outputs</a> to see what participants have published.</p>
+<p><strong>Go to</strong> · <a href="../84/#part-27">Active projects</a>: what each one does, whether it is open to participation, and whom to contact</p>
+<p>ReInference brings together researchers from different disciplines to develop and carry out projects that serve the Institute’s Mission and address challenges in the wider Active Inference community.</p>
+<p>The ReInference unit is committed to hosting and sharing all relevant data, findings, publications, tools, and derivative artifacts under <a href="../93/">Open Source</a> or similarly accessible licensing agreements wherever practicable and appropriate.</p>
+<p><strong>Find a result</strong> · Browse <a href="../47/">Research Outputs</a> for selected publications and their supporting materials. For a wider literature search, open the <a href="../171/">Active Inference Publications Library</a>.</p>
+<p><strong>Find code or data</strong> · <a href="../252/">Repositories</a> has a page for every public repository, including the <a href="../254/">GNN Domain Studies</a> and work on <a href="../293/">Theory and Formal Methods</a>.</p>
+<p><strong>Join or propose work</strong> · Check <strong>Open to participation</strong> and <strong>Examples of past work</strong> in the project table below. Use <a href="../11/">Project ~ Preparation</a> to describe a new project or <a href="../12/">Project ~ Measurement</a> to share results.</p>
+<p><strong>If participation is blank</strong> · Check the project’s public page for a contribution guide. Ask whether the team is accepting help before you start. A useful first message names a result you want to reproduce, the tools you can use and a question for the team.</p>
+<p><strong>Find a project page</strong> · Open <strong>Public page</strong> for the project overview, code or publications. Check the description and participation options before contacting the team. For educational projects, see <a href="../83/">EduActive (Education)</a>.</p>
+<p><strong>If a link fails</strong> · Email <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a> with the project title and the link you tried.</p>
+<h2 id="part-12">Project pages</h2>
+<p>• <a href="../116/">Active Blockference</a> · multi-agent simulations that combine cadCAD with Active Inference</p>
+<p>• <a href="../117/">Active InferAnts</a> · ants modeled as agents that communicate through pheromone trails</p>
+<p>• <a href="../162/">AICACP</a> · the AI Capabilities &amp; Alignment Consensus Project</p>
+<p>• <a href="../108/">FarmWorks</a> · a proposal for decentralized AI agents on farms</p>
+<p>• <a href="../110/">Generalized Notation Notation</a> · a text format for models that software can check, draw, and run</p>
+<p>• <a href="../167/">GEO-INFER</a> · Python software for modeling places</p>
+<p>• <a href="../111/">Knowledge Engineering</a> · an analysis of the literature, with data and code</p>
+<p>• <a href="../47/">Research Outputs</a> · papers, preprints, talks, and code by year</p>
+<p>• <a href="../240/">Robotics &amp; Embodied</a> · the shared project materials of the robotics projects</p>
+<p>• <a href="../113/">RxInfer.jl Learning Group</a> · learning Bayesian inference in Julia together</p>
+<p>• <a href="../118/">Systems Approach</a> · systems thinking for systems that adapt</p>
+<p>• <a href="../120/">Tech Tree</a> · which ideas and technologies depend on one another</p>
+<p>• <a href="../156/">Theoretical Neurobiology (TNB) Group</a> · weekly online talks</p>
+<p>Community-led research, such as <a href="../137/">Symbolic Cognitive Robotics</a> and <a href="../61/">Wave Hypothesis</a>, has its pages under <a href="../125/">Ecosystem Projects</a>.</p>
+<h2 id="part-27">Active projects</h2>
+<p>The cards show the active research projects in two groups, <strong>Institute</strong> and <strong>Ecosystem</strong>. Open a card for the full description, the facilitators, and examples of past work. Past work stays on the project pages.</p>
+<details class="reading-table" id="list-28">
+    <summary>Active Projects ~ ReInference <span>28 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-28-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Active Projects ~ ReInference">
+    <table><caption>Active Projects ~ ReInference · 2026-12-27</caption><thead><tr><th scope="col">Type of project</th><th scope="col">Project title</th><th scope="col">One sentence description</th><th scope="col">Public page</th><th scope="col">Open to participation</th><th scope="col">Synchronous meetings</th></tr></thead>
+    <tbody id="list-28-rows"><tr><th scope="row">Institute</th><td>Knowledge Engineering</td><td>Curates, organizes and condenses Active Inference information across the Institute and ecosystem, from summaries of courses and livestreams to better-structured contact records.</td><td><a href="../111/">Knowledge Engineering</a></td><td>Yes. Anyone curious or knowledgeable about knowledge engineering &amp; automations- people can attend the weekly meetings or reach out to me to schedule a better time for synchronous work</td><td>Contact project facilitator</td></tr>
+<tr><th scope="row">Institute</th><td>RxInfer.jl learning and development group</td><td>A group for learning and applying RxInfer.jl, building skills, collaborations and worked examples of generative modeling.</td><td><a href="../113/">RxInfer.jl Learning Group</a></td><td>Yes. Everyone interested in working with Active Inference, Julia, and RxInfer.jl is welcome.</td><td>Thursdays at 13:00 UTC in . Check the  for changes.</td></tr>
+<tr><th scope="row">Institute</th><td>Applied Active Inference Symposium</td><td>The Institute's annual online symposium on applied Active Inference, held every year since 2021.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Yes, see  for updated participation information for participants, presenters, and .</td><td> for updated information</td></tr>
+<tr><th scope="row">Institute</th><td>AICACP</td><td>A multi-year initiative to reshape the conversation on AI capabilities, alignment and regulation.</td><td><a href="../162/">AICACP</a></td><td>Yes, contact project facilitator.</td><td>Contact project facilitator</td></tr>
+<tr><th scope="row">Institute</th><td>Theoretical Neurobiology Group</td><td>Supports the Theoretical Neurobiology Group, Karl Friston's research lab meeting.</td><td><a href="../156/">Theoretical Neurobiology (TNB) Group</a></td><td></td><td></td></tr>
+<tr><th scope="row">Institute</th><td>GEO-INFER</td><td>GEO-INFER is open source Python software that brings Active Inference to maps, so that a model of a place can hold beliefs, take in observations, and choose what to do next.</td><td><a href="../167/">GEO-INFER</a></td><td>Yes. New participants are welcome. Join the Institute Discord and see the channel 🌏・geo-infer, or email <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>.</td><td>For new meetings, join the Institute Discord and see the channel 🌏・geo-infer, or email <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>.</td></tr>
+<tr><th scope="row">Institute</th><td>Generalized Notation Notation</td><td>A text-based language that standardizes how generative models are represented, communicated, checked, rendered and deployed.</td><td><a href="../110/">Generalized Notation Notation</a></td><td></td><td></td></tr>
+<tr><th scope="row">Ecosystem</th><td>Active Inference Account of Belief Updating in PTSD</td><td>A theoretical paper, in the style of chapter 6 of Parr, Pezzulo and Friston, giving an Active Inference account of belief updating in PTSD.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Yes for those with interest in social science, and those that research ActInf and psychopathology.</td><td>Contact project facilitator</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Symbolic cognitive robotics</td><td>The project asks &quot;How does an autonomous robot learn to survive in a world it knows initially nothing about?&quot; and proposes an answer that combines concepts of society of mind, subjective experience, semiosis, active inference and unsupervised, symbolic machine learning.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Yes, including Prolog and Elixir programmers and anyone with an interest in symbolic machine learning or applied epistemology.</td><td>Occasional discussions and presentations in .</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Humanity’s Story of an Uncertain Self</td><td>Models humanity's narrative and cultural niche with Active Inference, aiming for equations, simulations and a framework that explain how shared stories shape the self.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Yes, especially with interests in: statistical programing (R/Python/etc.), psychology, sociology humanities (English, Religion, Classical, etc.), Mathematics, Economics</td><td>Contact project facilitator</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Improving RxInfer.jl’s Model Visualization Capabilities </td><td>Adds model visualization tools to RxInfer.jl and its component libraries, for users and developers, guided by feedback from its core developers at TU/e BIASlab.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Anyone with an interest in learning about RxInfer.jl’s internal codebase.<br>We are setting out to contribute to RxInfer.jl and its wider codebase, so those who wish to assist with the active development of code should naturally posses some familiarity with software development. RxInfer.jl is written in Julia lang, so if would also be preferable to have some experience with Julia lang, though it would hardly be a requirement.<br>There is plenty of room for those with more general expertise with graph-based search algorithms, syntax parsing and user-interface design.<br>See the Institute  for details on how to reach out and/or participate in this project.</td><td>At present, Chris and Fraser meet for approximately one hour, on a bi-weekly basis on Wednesdays at UTC+2 - starting on the first Wednesday of the month. <br>We anticipate that with the addition of other collaborators that these meetings will be scheduled so as to arbitrate the preferences of the team as a whole.  </td></tr>
+<tr><th scope="row">Ecosystem</th><td>CogNarr Ecosystem: Facilitating Group Cognition at Scale</td><td>Moves CogNarr, an ecosystem of software and tools designed as part of a group's cognitive architecture, from incubation to a proof of concept and then a minimum viable product.</td><td><a href="../63/">CogNarr (Cognitive Narrative) Ecosystem: Facilitating Group Cognition at Scale</a></td><td>Everyone is welcome and encouraged to participate. Activities could include project development, planning, finance, outreach, and strategy, as well as research and code development/software engineering. </td><td>Scheduled meetings will be set, perhaps bi-weekly</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Model-Centric cognition</td><td>Develops and tests the idea that brains need an analogue model of space as short-term memory, a departure from the brain-as-computer view, building on the wave hypothesis.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Yes as contributors or critics (constructive!); the insect brain is very relevant; building FEP models is relevant.</td><td>Contact project facilitator</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Artificial Sentience</td><td>Explores artificial sentience and what Active Inference can say about it.</td><td><a href="https://artificial-sentience.blogspot.com/2025/05/artificial-sentience.html" target="_blank" rel="noopener noreferrer">artificial-sentience.blogspot.com</a></td><td>Contact the facilitator</td><td>Contact the facilitator</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Energy Modeling Human Brain Metabolism</td><td>Builds surrogate models of human brain metabolism with Active Inference to help medicine understand and treat psychological and metabolic pathologies.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Looking to bring people with a background in (neuro)biology, mathematics, electrical engineering together on this multidisciplinary topic.</td><td>First Sunday of the month starting March 1st, discussing advances in the field and direction of active research conducted by the team.</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Geometric Inquiry Theory: Q-State Dynamics and the Structural Basis of Inquiry</td><td>The Geometric Inquiry Theory project builds on its published argument about the six interrogatives and brings GIT, Relational Observation Clustering (ROC), and Expected Free Energy (EFE) together to study how questions arise, how evidence stays tied to the same occurrence, and how an investigator decides what to examine next.</td><td><a href="https://quantuminquiry.org/" target="_blank" rel="noopener noreferrer">quantuminquiry.org</a></td><td>Open to collaboration with researchers working on: generative model structure (especially interrogative or epistemic dimensions), multi-agent reinforcement learning, constraint-based ethics, and formal epistemology. Particular interest in connecting with people who work on the structure of inquiry rather than its content. Contact via the project facilitator or through  .</td><td>Contact facilitator</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Anima</td><td>Tests whether a full Active Inference pipeline can give an artificial agent genuine behavioral continuity and initiative of its own.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Yes, contact facilitator</td><td>Contact facilitator</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Regime-Dependent Active Inference: A Generalized Generative-Model Framework with an Initial Application to Addiction</td><td>Extends Active Inference with regime-dependent generative models, first applied to the cycle of addiction, relapse and recovery.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td></td><td></td></tr>
+<tr><th scope="row">Ecosystem</th><td>Cognitive Somatic Regulator</td><td>A cognitive somatic regulator that uses Active Inference as an ethical threshold gate.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td></td><td></td></tr>
+<tr><th scope="row">Ecosystem</th><td>Coherence Density metric: measuring internal coordination in complex adaptive systems </td><td>Develops Coherence Density into a testable framework for measuring internal coordination in complex adaptive systems.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td></td><td></td></tr>
+<tr><th scope="row">Ecosystem</th><td>cpomdp — Continuous Active Inference for Python</td><td>A tested, documented Python library that makes continuous active inference accessible, with reproducible linear-Gaussian results and state-dependent sensing.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td></td><td></td></tr>
+<tr><th scope="row">Ecosystem</th><td>Active inference through completion of the softmax formula and extension using Bannach Contractions, Fixed-Point arithmetic, and sparse-max. </td><td>Examines the softmax formula in Active Inference, aiming to complete it and extend it with Banach contractions, fixed-point arithmetic and sparsemax.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td></td><td></td></tr>
+<tr><th scope="row">Ecosystem</th><td>SelfDet Runtime: A Comparative Pilot of Decision Architectures under Conflicting Goals, Constraints, and Delegated Authority</td><td>A simulation pilot comparing LLM-only, rules-only and integrated decision architectures for agents facing conflicting goals, constraints and delegated authority.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td></td><td></td></tr>
+<tr><th scope="row">Ecosystem</th><td>Thermodynamic State-Space Model (TSSM): Neuroenergetics of Doxastic States and Active Inference</td><td>Models belief, disbelief and epistemic neutrality as metabolically constrained control policies, integrating Active Inference with neuroenergetics.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Open-source; contact via GitHub.</td><td></td></tr>
+<tr><th scope="row">Ecosystem</th><td>ROC-GIT-EFE: Development of a Hybrid AI Agent for Autonomous Inquiry</td><td>A study of whether a hybrid AI agent can notice what it does not know, ask a question and judge when the evidence is sufficient.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Open to researchers in Active Inference, mathematics, machine learning, formal verification and agent development, for review, experiments, software and independent replication.</td><td>Periodic research meetings, arranged by the project. Contact the facilitator.</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Holographic Active Inference: Thermodynamic Bounds &amp; Finite-Bath AQEC Verification</td><td>An open framework linking Active Inference with quantum thermodynamics and approximate quantum error correction.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Open to collaborators in quantum foundations, quantum thermodynamics, quantum error correction and Active Inference, and to anyone who can run the scripts independently.</td><td>Mostly asynchronous, with occasional calls. Contact the facilitator.</td></tr>
+<tr><th scope="row">Ecosystem</th><td>Question42: An Open Research Observatory for Human Inquiry</td><td>A public collection of questions, proposed solutions and responses for research on how people inquire.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Open to researchers and the public. Take part on the project website, or contact the facilitator about joint studies.</td><td>Discussions and workshops as they are arranged. Contact the facilitator.</td></tr>
+<tr><th scope="row">Ecosystem</th><td>One Operator, One Live Zone: A Preregistered Test of AlphaDynamics Against a Conventional Flow Model</td><td>A proposed preregistered comparison of the AlphaDynamics Operator with a conventional flow model in one water or power zone.</td><td><a href="https://guide.activeinference.institute/reinference-research-84" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td>Open to collaborators on the test design and to a cooperating water or power zone operator. Contact the facilitator.</td><td>None scheduled. Contact the facilitator.</td></tr></tbody></table></div>
+  </details></div><section class="reading-children"><h2>Explore this section</h2><ul><li><a href="../116/">Active Blockference</a><small>Open source multi-agent simulations that combine cadCAD with Active Inference</small></li><li><a href="../117/">Active InferAnts</a><small>Modeling ants and their environment as Active Inference agents that communicate through pheromone trails</small></li><li><a href="../162/">AICACP</a><small>AI Capabilities &amp; Alignment Consensus Project: journal collections and workshops on world models and agency</small></li><li><a href="../108/">FarmWorks</a><small>Decentralized AI agents for farm-scale decisions: a published proposal and its follow-up work</small></li><li><a href="../110/">Generalized Notation Notation</a><small>GNN: a text format for Active Inference models that software can check, draw, and run</small></li><li><a href="../167/">GEO-INFER</a><small>Open source Python software for modeling places with Active Inference, from one river to a whole state</small></li><li><a href="../111/">Knowledge Engineering</a><small>A systematic analysis of the Active Inference and Free Energy Principle literature, with data and code</small></li><li><a href="../240/">Robotics &amp; Embodied</a><small>The live project materials for robotics and embodied Active Inference projects</small></li><li><a href="../113/">RxInfer.jl Learning Group</a><small>What the group learning Bayesian inference in Julia with RxInfer does, when it meets, and what it planned</small></li><li><a href="../118/">Systems Approach</a><small>How third-generation systems thinking and Active Inference help design systems that adapt</small></li><li><a href="../120/">Tech Tree</a><small>Mapping which ideas and technologies depend on one another in Active Inference</small></li><li><a href="../156/">Theoretical Neurobiology (TNB) Group</a><small>Weekly online talks on active inference and the free energy principle, founded by Karl Friston</small></li></ul></section>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../151/">START Curriculum Builder</a></div><div><small>Next</small><a href="../116/">Active Blockference</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-84">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

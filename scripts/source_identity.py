@@ -31,7 +31,7 @@ def website_source_fingerprint(root: Path) -> str:
     # Keep the build's input order and avoid pulling in generated data files.
     if (root / "data").is_symlink():
         raise ValueError("Website source identity cannot follow symlinks")
-    for entry in ("data/export-manifest.json", "data/projects.json", "data/guide-pages.json", "data/institute-facts.json"):
+    for entry in ("data/export-manifest.json", "data/projects.json", "data/guide-pages.json", "data/guide-articles.json", "data/institute-facts.json"):
         path = root / entry
         if path.exists() or path.is_symlink():
             visit(entry)

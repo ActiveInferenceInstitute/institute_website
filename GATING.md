@@ -38,6 +38,8 @@ before selecting any of its terms for a new public projection.
   description, section, and address of every visible page of the public guide. It reads
   a reviewed capture and refuses hidden pages, repeated numbers, and blank text.
 
+- `scripts/sync_guide_articles.py` writes the [reading edition](data/README.md#refresh-the-public-reading-edition) from the same reviewed outline and public views. It retains the article text, public references and selected table columns. Captures, access links, formula source, credentials, contact fields, member-only documents and temporary media addresses stay outside the projection. The build checks page order, edition, destinations and table width.
+
 Each public file has one producer. Unknown slices and overlapping ownership
 fail validation. Edit canonical sources or generators, then regenerate;
 `src/content/instituteos/*.json` is generated data.

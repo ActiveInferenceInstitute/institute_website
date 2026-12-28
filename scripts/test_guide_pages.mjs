@@ -3,6 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
+import { readingPages, readingIndex, reference } from "../src/pages/guide.mjs";
 import { fileURLToPath } from "node:url";
 
 import { GUIDE_PAGES_FILE, GUIDE_SITEMAP_FILE, buildGuideSitemap, readGuidePages } from "../src/lib/guide-pages.mjs";
@@ -70,4 +72,93 @@ test("the static directory and site search preserve every published address in e
       assert.ok(indexed.has(url), code + " " + url);
     }
   }
+});
+
+test("reading edition has complete static articles, one canonical, and the original bookmarks", () => {
+  const { pages } = readGuidePages(repository);
+  const { articles, rows } = JSON.parse(read("data/guide-articles.json"));
+  const site = JSON.parse(read("src/content/site.json"));
+  const sitemap = read("sitemap.xml");
+  const hub = read("guide/index.html");
+  const rendered = readingPages();
+  const titles = new Set(), descriptions = new Set();
+  assert.equal(rendered.length, pages.length + 1);
+  assert.equal(rendered[0].render().trim(), hub.trim());
+  const indexed = JSON.parse(readingIndex().slice("window.guideSearchData = ".length).slice(0, -2));
+  assert.equal(readingIndex(), read("guide/search-data.js"));
+  assert.deepEqual(indexed.entries.map(row => row[0]), pages.map(p => p.number));
+  const facts = JSON.parse(read("data/institute-facts.json")).count;
+  for (const [i,{number, url}] of pages.entries()) {
+    const {file, render} = rendered[i + 1];
+    assert.equal(file, `guide/${number}/index.html`);
+    const html = read(file);
+    assert.equal(render().replace(/[ \t]+$/gm, ""), html, file);
+    const target = new URL(`guide/${number}/`,site.baseUrl).href;
+    assert.ok(hub.includes(`href="${number}/"`));
+    assert.ok(html.includes(`href="${url}"`),file);
+    assert.ok(html.includes(`rel="canonical" href="${target}"`),file);
+    assert.equal((html.match(/rel="canonical"/g)||[]).length, 1);
+    assert.equal((html.match(/<h1[ >]/g)||[]).length, 1);
+    assert.ok(sitemap.includes(`<loc>${target}</loc>`),file);
+    assert.doesNotMatch(html, /<link [^>]*hreflang=|content="noindex|<iframe|<form[ >]|<embed|<formula|\/blobs\/docs\/|docs\.superhuman\.com|coda\.io/i);
+    const body = html.split('class="reading-body">')[1];
+    assert.ok(body && body.includes("<p>"), file);
+    titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
+    descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)[1]);
+    const tables = articles[i].blocks.filter(b => b.kind === "table" || b.kind === "facts");
+    const sizes = [...html.matchAll(/<tbody [^>]+>([\s\S]*?)<\/tbody>/g)].map(m => (m[1].match(/<tr>/g)||[]).length);
+    assert.deepEqual(sizes,tables.map(t => t.kind === "facts" ? facts : t.rows.length),file);
+    for (const table of tables) for (const id of table.rows || []) assert.equal(rows[id].length,table.columns.length);
+  }
+  assert.equal(titles.size, pages.length);
+  assert.equal(descriptions.size, pages.length);
+  assert.match(read("guide/19/index.html"), /Scientific Advisory Board advises, and Officers manage operations/);
+  for (const {code} of JSON.parse(read("src/i18n/locales.json")).locales) {
+    const html = read((code === "en" ? "" : code + "/") + "resources/index.html");
+    for (const p of pages) assert.ok(html.includes(`/guide/${p.number}/"`),code + " " + p.number);
+  }
+});
+
+test("scientific terminology survives projection into the article and search index", () => {
+  for (const file of ["guide/189/index.html", "guide/search-data.js"]) {
+    const content = read(file);
+    assert.match(content, /global neuronal workspace/i);
+    assert.doesNotMatch(content, /(?:global|neuronal) project materials/i);
+  }
+});
+
+test("a URL, page or anchor outside the reading contract stops the build", () => {
+  for (const url of ["https://doi.org.example.com/10.1/bad","javascript:alert(1)",
+    "https://example.org@github.com/private","https://github.com/a?token=x","http://doi.org/10.1/bad"])
+    assert.throws(() => reference({url}));
+  assert.throws(() => reference({page: -1}));
+  assert.throws(() => reference({page: 19, heading: -1}));
+  assert.throws(() => reference({source: "absent-source"}));
+});
+
+test("the optional search can find text inside a page or table, and restores every page", () => {
+  const model = {};
+  runInNewContext(read("guide/search-data.js"), {window:model});
+  const {entries,rows} = model.guideSearchData;
+  const items = new Map(entries.map(([n]) => [`[data-reading="${n}"]`,{querySelector:() => ({})}]));
+  let change;
+  const input = {addEventListener:(_,fn) => {change = fn;}};
+  const output = {};
+  const tools = {querySelector:s => s === "input" ? input : output};
+  const document = {getElementById:() => tools, querySelectorAll:() => [],
+    querySelector:s => items.get(s) || {}};
+  runInNewContext(read("assets/js/guide.js"), {window:model, document, URL,
+    location:{href:"https://example.org/guide/"}, requestAnimationFrame:fn => fn(), cancelAnimationFrame:()=>{}});
+  for (const [n,query] of [[19,"facilitators support projects"],[171,rows[entries.find(e => e[0] === 171)[2][0]]]]) {
+    input.value = query.toUpperCase();
+    change();
+    assert.equal(items.get(`[data-reading="${n}"]`).hidden,false);
+    assert.ok([...items.values()].some(e => e.hidden));
+  }
+  input.value = "unmatchedquery987654";
+  change();
+  assert.match(output.textContent,/No matching/);
+  input.value = "";
+  change();
+  assert.ok([...items.values()].every(e => !e.hidden));
 });

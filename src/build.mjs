@@ -26,6 +26,7 @@ import { simulationsPage } from "./pages/simulations.mjs";
 import { buildRedirects } from "./redirects.mjs";
 import { websiteSourceFingerprint } from "./build-identity.mjs";
 import { GUIDE_SITEMAP_FILE, buildGuideSitemap } from "./lib/guide-pages.mjs";
+import { readingIndex, readingPages } from "./pages/guide.mjs";
 import { calendarPage } from "./pages/calendar.mjs";
 import { sitemapPage } from "./pages/sitemap.mjs";
 import { newsletterIssuePages, newsletterPage, newsletterIssueOutputPath } from "./pages/newsletter.mjs";
@@ -104,6 +105,12 @@ function build() {
     if (!EXTRACT_CHECK) writeFile(localeSearchAsset, searchIndex);
   }
   setActiveLocale(DEFAULT_LOCALE);
+  const readings = readingPages();
+  for (const { file, render } of readings) {
+    if (realFiles.has(file)) throw new Error("Guide route collision at " + file);
+    emit(file, render);
+  }
+  if (!EXTRACT_CHECK) writeFile("guide/search-data.js", readingIndex());
   const aliases = buildRedirects(realFiles);
   // 404 stays a flat root file (GitHub Pages requires /404.html). The host serves
   // it at the missing address, at any depth, so its references start at the root.
@@ -127,6 +134,7 @@ function build() {
   // Sitemap + version urls: one clean directory URL per routed page (404 excluded).
   // absoluteUrl collapses <dir>/index.html to /<dir>/ (and root to /).
   const urls = [
+    ...readings.map(r => r.file),
     ...slugRenderers.map(([slug]) => outputPathForSlug(slug)),
     // An archived issue whose canonical is its original post is not submitted here.
     ...newsletterIssuePages().filter((issue) => !issue.originalUrl).map((issue) => newsletterIssueOutputPath(issue.route)),
@@ -158,6 +166,7 @@ function build() {
   // page is a conflicting signal (see src/render/layout.mjs head comments).
   const HREFLANG_EXCLUDED_SLUG_PATHS = new Set(["sitemap/index.html", "search/index.html"]);
   const localeAlternatesFor = (defaultPath) => {
+    if (defaultPath.startsWith("guide/")) return "";
     if ((defaultPath.startsWith("newsletter/") && defaultPath !== "newsletter/index.html") || (defaultPath.startsWith("video/") && defaultPath !== "video/index.html")) return "";
     const eligible = LOCALES.filter(
       (locale) =>

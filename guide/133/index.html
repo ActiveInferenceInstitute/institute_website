@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Implementations of Active Inference · Guide</title>
+  <meta name="description" content="Compare software for Active Inference, pick a tool for your question and check its results">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/133/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Implementations of Active Inference · Guide">
+  <meta property="og:description" content="Compare software for Active Inference, pick a tool for your question and check its results">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/133/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Implementations of Active Inference">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Implementations of Active Inference · Guide">
+  <meta name="twitter:description" content="Compare software for Active Inference, pick a tool for your question and check its results">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Implementations of Active Inference">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/133/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"Implementations of Active Inference","item":"https://activeinference.institute/guide/133/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../355/">Research &amp; Tools</a></nav>
+    <header><h1>Implementations of Active Inference</h1><p>Compare software for Active Inference, pick a tool for your question and check its results</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-2">Start with your question</a> <a href="#part-15">Compare the implementations</a> <a href="#part-19">One model, several tools</a> <a href="#part-29">Check two implementations against each other</a> <a href="#part-39">Watch and work through examples</a> <a href="#part-45">Suggest a tool or a correction</a> <a href="#part-48">Selected resources on implementations</a></nav><div class="reading-body"><p>An implementation turns an Active Inference model into a program. The program works out what is probably happening from what it observes, and some programs also choose what to do next. This page helps you pick a tool and check its results. Every tool has its own page.</p>
+<h2 id="part-2">Start with your question</h2>
+<p><strong>Looking for runnable code?</strong> <a href="../252/">Repositories</a> groups projects by purpose. <a href="../254/">GNN Domain Studies</a> pairs models with papers. Use <a href="../355/">Research &amp; Tools</a> to trace an implementation back to its research question.</p>
+<p>• <strong>An agent that chooses actions in a small discrete world</strong> · <a href="../135/">PyMDP</a> in Python or <a href="../242/">ActiveInference.jl</a> in Julia</p>
+<p>• <strong>Estimates that change as data arrive</strong> · <a href="../134/">RxInfer.jl</a></p>
+<p>• <strong>Positions, speeds and other continuous quantities</strong> · <a href="../134/">RxInfer.jl</a>, <a href="../243/">JAX</a> or <a href="../250/">cpomdp</a></p>
+<p>• <strong>Parameters estimated from recorded behavior</strong> · <a href="../242/">ActiveInference.jl</a> or <a href="../246/">Stan</a></p>
+<p>• <strong>A second opinion from random sampling</strong> · <a href="../244/">NumPyro</a>, <a href="../246/">Stan</a> or <a href="../251/">THRML</a></p>
+<p>• <strong>A model that sits beside a neural network</strong> · <a href="../245/">PyTorch</a>, or <a href="../249/">ngc-learn</a> for spiking and predictive coding circuits</p>
+<p>• <strong>The structure of a model, before any numbers</strong> · <a href="../247/">DisCoPy</a> for diagrams or <a href="../248/">bnlearn</a> for Bayesian networks</p>
+<p>• <strong>Brain imaging data</strong> · <a href="../136/">SPM (Statistical Parametric Mapping)</a></p>
+<p>• <strong>A robot that builds its own concepts</strong> · <a href="../137/">Symbolic Cognitive Robotics</a></p>
+<p>• <strong>An agent on a real map</strong> · <a href="../167/">GEO-INFER</a>, which uses <a href="../135/">PyMDP</a> for its main example</p>
+<p>If you have not written your model down yet, start with <a href="../110/">Generalized Notation Notation</a> (GNN). It describes a model once in a text file and can write a program for most of these tools.</p>
+<h2 id="part-15">Compare the implementations</h2>
+<p>Filter by language or by the kind of state your model has. <strong>In GNN</strong> says whether GNN can write a program for the tool. <em>Experimental</em> means that you have to ask for it by name.</p>
+<p><strong>GNN examples</strong> counts the GNN example models that the tool accepts. <strong>Works</strong> counts the papers, repositories, courses and talks in the Institute's catalog that use or explain it, and each tool's page lists them.</p>
+<details class="reading-table" id="list-17">
+    <summary>Implementations compared <span>14 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-17-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Implementations compared">
+    <table><caption>Implementations compared · 2026-12-27</caption><thead><tr><th scope="col">Implementation</th><th scope="col">Good for</th><th scope="col">Language</th><th scope="col">States</th><th scope="col">In GNN</th><th scope="col">GNN examples</th><th scope="col">Works</th><th scope="col">Docs</th><th scope="col">Code</th><th scope="col">Paper</th><th scope="col">License</th></tr></thead>
+    <tbody id="list-17-rows"><tr><th scope="row"><a href="../135/">PyMDP</a></th><td>Agents that infer a hidden state and score plans</td><td>Python</td><td>Discrete</td><td>Yes</td><td>26</td><td>43</td><td><a href="https://pymdp-rtd.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">pymdp-rtd.readthedocs.io</a></td><td><a href="https://github.com/infer-actively/pymdp" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.21105/joss.04098" target="_blank" rel="noopener noreferrer">10.21105/joss.04098</a></td><td>MIT</td></tr>
+<tr><th scope="row"><a href="../134/">RxInfer.jl</a></th><td>Estimates that update as data arrive, by passing messages on a graph</td><td>Julia</td><td>Both</td><td>Yes</td><td>30</td><td>41</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/ReactiveBayes/RxInfer.jl" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.21105/joss.05161" target="_blank" rel="noopener noreferrer">10.21105/joss.05161</a></td><td>MIT</td></tr>
+<tr><th scope="row"><a href="../242/">ActiveInference.jl</a></th><td>Discrete agents in Julia, and fitting them to behavior</td><td>Julia</td><td>Discrete</td><td>Yes</td><td>24</td><td>4</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/ComputationalPsychiatry/ActiveInference.jl" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.3390/e27010062" target="_blank" rel="noopener noreferrer">10.3390/e27010062</a></td><td>MIT</td></tr>
+<tr><th scope="row"><a href="../243/">JAX</a></th><td>Fast array programs where you can read every step</td><td>Python</td><td>Both</td><td>Yes</td><td>35</td><td>23</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/jax-ml/jax" target="_blank" rel="noopener noreferrer">github.com</a></td><td></td><td>Apache-2.0</td></tr>
+<tr><th scope="row"><a href="../244/">NumPyro</a></th><td>Sampling from a model written as a Python function</td><td>Python</td><td>Both</td><td>Yes</td><td>29</td><td>5</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/pyro-ppl/numpyro" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.48550/arXiv.1912.11554" target="_blank" rel="noopener noreferrer">10.48550/arXiv.1912.11554</a></td><td>Apache-2.0</td></tr>
+<tr><th scope="row"><a href="../245/">PyTorch</a></th><td>Models next to neural networks</td><td>Python</td><td>Both</td><td>Yes</td><td>29</td><td>53</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.48550/arXiv.1912.01703" target="_blank" rel="noopener noreferrer">10.48550/arXiv.1912.01703</a></td><td>BSD-3-Clause</td></tr>
+<tr><th scope="row"><a href="../246/">Stan</a></th><td>Estimating parameters, with convergence checks</td><td>Stan</td><td>Both</td><td>Yes</td><td>30</td><td>3</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/stan-dev/cmdstan" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.18637/jss.v076.i01" target="_blank" rel="noopener noreferrer">10.18637/jss.v076.i01</a></td><td>BSD-3-Clause</td></tr>
+<tr><th scope="row"><a href="../247/">DisCoPy</a></th><td>Diagrams of how a model is put together</td><td>Python</td><td>Discrete</td><td>Yes</td><td>25</td><td>6</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/discopy/discopy" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.4204/EPTCS.333.13" target="_blank" rel="noopener noreferrer">10.4204/EPTCS.333.13</a></td><td>BSD-3-Clause</td></tr>
+<tr><th scope="row"><a href="../248/">bnlearn</a></th><td>Bayesian networks: structure, parameters and queries</td><td>Python</td><td>Discrete</td><td>Yes</td><td>19</td><td>1</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/erdogant/bnlearn" target="_blank" rel="noopener noreferrer">github.com</a></td><td></td><td>MIT</td></tr>
+<tr><th scope="row"><a href="../249/">ngc-learn</a></th><td>Predictive coding and spiking neural circuits</td><td>Python</td><td>Continuous</td><td>Yes</td><td>5</td><td>6</td><td><a href="https://ngc-learn.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">ngc-learn.readthedocs.io</a></td><td><a href="https://github.com/NACLab/ngc-learn" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.1038/s41467-022-29632-7" target="_blank" rel="noopener noreferrer">10.1038/s41467-022-29632-7</a></td><td>BSD-3-Clause</td></tr>
+<tr><th scope="row"><a href="../250/">cpomdp</a></th><td>Agents that act in continuous spaces</td><td>Python</td><td>Continuous</td><td>Experimental</td><td>5</td><td>2</td><td><a href="https://cpomdp.inferogenesis.com/" target="_blank" rel="noopener noreferrer">cpomdp.inferogenesis.com</a></td><td><a href="https://github.com/inferogenesis/cpomdp" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://arxiv.org/abs/2607.20306" target="_blank" rel="noopener noreferrer">arxiv.org</a></td><td>MIT</td></tr>
+<tr><th scope="row"><a href="../251/">THRML</a></th><td>Block Gibbs sampling on graphical models</td><td>Python</td><td>Discrete</td><td>Experimental</td><td>6</td><td>2</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/extropic-ai/thrml" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.48550/arXiv.2510.23972" target="_blank" rel="noopener noreferrer">10.48550/arXiv.2510.23972</a></td><td>Apache-2.0</td></tr>
+<tr><th scope="row"><a href="../136/">SPM</a></th><td>Brain imaging analysis, with early Active Inference tools</td><td>MATLAB</td><td>Both</td><td>No</td><td></td><td>32</td><td><a href="https://guide.activeinference.institute/implementations-of-active-inference-133" target="_blank" rel="noopener noreferrer">Source in the interactive guide</a></td><td><a href="https://github.com/spm/spm" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://doi.org/10.1002/hbm.460020402" target="_blank" rel="noopener noreferrer">10.1002/hbm.460020402</a></td><td>GPL-2.0</td></tr>
+<tr><th scope="row"><a href="../137/">Symbolic Cognitive Robotics</a></th><td>A robot that writes logic programs about what it senses</td><td>Prolog</td><td>Symbolic</td><td>No</td><td></td><td></td><td></td><td><a href="https://github.com/jfcloutier/karma_system" target="_blank" rel="noopener noreferrer">github.com</a></td><td><a href="https://zenodo.org/records/23476509" target="_blank" rel="noopener noreferrer">zenodo.org</a></td><td>MIT</td></tr></tbody></table></div>
+  </details>
+<h2 id="part-19">One model, several tools</h2>
+<p>On 24 December 2026 we gave two of the <a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/INDEX.md" target="_blank" rel="noopener noreferrer">GNN example models</a> to every tool that GNN supports, using GNN 2026.12.16.</p>
+<p>• <strong>A small discrete agent</strong> · GNN wrote programs for ten tools. cpomdp and ngc-learn refused it because their GNN programs take only continuous states.</p>
+<p>• <strong>A damped oscillator with a drifting sensor</strong> · GNN wrote programs for seven tools. PyMDP, ActiveInference.jl, DisCoPy, bnlearn and THRML refused it because their GNN programs take only discrete states.</p>
+<p>• <strong>Running them</strong> · Every program ran, in Python, Stan and Julia.</p>
+<p>• <strong>Agreement on the discrete agent</strong> · We recalculated the beliefs from each program's own observations and actions. PyMDP, JAX, NumPyro, PyTorch and bnlearn matched to within 0.0000001. RxInfer.jl and THRML answer for the whole sequence. RxInfer.jl matched that answer up to rounding, and THRML, which draws samples, came within 0.023.</p>
+<p>• <strong>A shifted belief</strong> · The ActiveInference.jl script saves what the agent expects after its action, one step ahead of the others. Read that way, it matched too.</p>
+<p>• <strong>Agreement on the oscillator</strong> · JAX, NumPyro, ngc-learn and cpomdp drew the same data and gave the same estimates. PyTorch and RxInfer.jl drew different data. PyTorch's uncertainties are the same as those of JAX.</p>
+<p>• <strong>A gap in one tool, since fixed</strong> · On the oscillator, the whole-sequence estimates from RxInfer.jl 6.1.0, the version that GNN installs, were up to 0.09 away from the exact answer. The model has two sensors for three hidden states. Its step-by-step estimates were exact. With RxInfer 6.4.0, all its estimates matched.</p>
+<p>Each tool's page gives its own result and the command to repeat it.</p>
+<h2 id="part-29">Check two implementations against each other</h2>
+<p>1. Write down the order of the states, observations and actions, and use the same prior and sensor model in both.</p>
+<p>2. Give both programs the same observations and the same actions. The same random seed is not enough, because each library draws its own numbers.</p>
+<p>3. Compare the belief after one observation. Then compare it after one step in time.</p>
+<p>4. Ask whether each belief uses only the data so far (filtering) or the whole sequence (smoothing). Check too whether it is about this step or the next one. All of these can be right and still differ.</p>
+<p>5. Only then compare actions. Match the preferences, the planning horizon and the precision, and read the formula for the score.</p>
+<p><strong>What step 4 looks like</strong> · Both lines below come from the two-state agent and the same 20 readings. They differ along the way and agree at the last step, when both have seen everything. For this agent, the GNN programs for PyMDP, JAX, NumPyro, PyTorch and bnlearn give the black answer. RxInfer.jl, by default, and THRML give the red one.</p>
+<p>Illustration · Two lines show the belief that the hidden state is right over 20 steps. The filtering line lags behind the smoothing line after each change, and they meet at the last step. Dots from the THRML program follow the smoothing line.</p>
+<p><strong>Scores need the most care</strong> · The discrete programs in GNN use different rules. PyMDP reports a score where higher is better. PyTorch and NumPyro add risk and ambiguity, so lower is better. The JAX program has a rule of its own. The <a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/implementations/jax.md" target="_blank" rel="noopener noreferrer">GNN notes on JAX</a> work through a case where two rules choose opposite actions from the same model.</p>
+<p>For the background, read <a href="https://doi.org/10.1016/j.jmp.2021.102632" target="_blank" rel="noopener noreferrer">the step-by-step tutorial on Active Inference</a> with <a href="https://youtu.be/H5AolqFl2Nw" target="_blank" rel="noopener noreferrer">ModelStream #001.1</a>, and <a href="https://doi.org/10.1162/neco_a_01713" target="_blank" rel="noopener noreferrer">the message equations for synthetic agents</a>.</p>
+<h2 id="part-39">Watch and work through examples</h2>
+<p>• <strong>pymdp</strong> · <a href="https://youtu.be/skf3sOM-7WI" target="_blank" rel="noopener noreferrer">ModelStream #007.1</a> introduces the library, and <a href="https://www.youtube.com/live/dBAx-VDVcPQ" target="_blank" rel="noopener noreferrer">the 2026 session</a> covers version 1.0.0.</p>
+<p>• <strong>RxInfer.jl</strong> · Start with <a href="https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations" target="_blank" rel="noopener noreferrer">the notebooks</a> or <a href="https://github.com/ActiveInferenceInstitute/ActInf_RxInfer" target="_blank" rel="noopener noreferrer">ActInf_RxInfer</a>. Then watch <a href="https://youtu.be/geITY8aJJEA" target="_blank" rel="noopener noreferrer">the 2024 update</a> and <a href="https://www.youtube.com/watch?v=TZNXs5jP9hE" target="_blank" rel="noopener noreferrer">building a drone</a>, or join the <a href="../113/">RxInfer.jl Learning Group</a>.</p>
+<p>• <strong>ActiveInference.jl</strong> · Its authors <a href="https://youtu.be/MRTULbP1ZKs" target="_blank" rel="noopener noreferrer">introduce the package</a> at the 2024 Symposium.</p>
+<p>• <strong>DisCoPy</strong> · <a href="https://www.youtube.com/live/_8xNPQEqnKE" target="_blank" rel="noopener noreferrer">MathStream #013.1</a> covers string diagrams for Active Inference.</p>
+<p>• <strong>Agents and games to run</strong> · <a href="../292/">Models and Simulations</a> describes the Institute's repositories that build on these tools.</p>
+<h2 id="part-45">Suggest a tool or a correction</h2>
+<p>Is a tool missing, or is something here out of date? Tell us on <a href="../98/">Discord</a>. The implementation catalog, curated through <a href="../116/">Active Blockference</a>, lists more projects.</p>
+<p><strong>Related pages</strong> · <a href="../110/">Generalized Notation Notation</a> · <a href="../103/">Active Inference Ontology</a> · <a href="../93/">Open Source</a> · <a href="../132/">Computational</a> · <a href="../188/">Software and Tooling</a> · <a href="../189/">Concepts and Methods</a></p>
+<h2 id="part-48">Selected resources on implementations</h2>
+<details class="reading-table" id="list-48">
+    <summary>Implementation papers and methods <span>43 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-48-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Implementation papers and methods">
+    <table><caption>Implementation papers and methods · 2026-12-27</caption><thead><tr><th scope="col">Type</th><th scope="col">Work</th><th scope="col">Year</th></tr></thead>
+    <tbody id="list-48-rows"><tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/ActInf_RxInfer" target="_blank" rel="noopener noreferrer">ActInf_RxInfer: active inference with RxInfer.jl</a></td><td>2024</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ComputationalPsychiatry/ActiveInference.jl" target="_blank" rel="noopener noreferrer">ActiveInference.jl: A Julia Package for Active Inference</a></td><td>2023</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/erdogant/bnlearn" target="_blank" rel="noopener noreferrer">bnlearn: Bayesian networks in Python</a></td><td>2020</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/stan-dev/cmdstan" target="_blank" rel="noopener noreferrer">CmdStan: the command line interface to Stan</a></td><td>2014</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/inferogenesis/cpomdp" target="_blank" rel="noopener noreferrer">cpomdp: Continuous active inference for Python — the continuous-state sibling of pymdp</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/discopy/discopy" target="_blank" rel="noopener noreferrer">DisCoPy: the Python toolkit for computing with string diagrams</a></td><td>2019</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/jax-ml/jax" target="_blank" rel="noopener noreferrer">JAX: transformable numerical computing in Python</a></td><td>2018</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/NACLab/ngc-learn" target="_blank" rel="noopener noreferrer">ngc-learn: NGC-Learn: Computational Neuroscience and NeuroAI in Python</a></td><td>2022</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/NACLab/ngc-museum" target="_blank" rel="noopener noreferrer">ngc-museum: neuroscience models and agents built with ngc-learn</a></td><td>2024</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/pyro-ppl/numpyro" target="_blank" rel="noopener noreferrer">NumPyro: probabilistic programming in Python on JAX</a></td><td>2019</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/infer-actively/pymdp" target="_blank" rel="noopener noreferrer">pymdp: A Python implementation of active inference for Markov Decision Processes</a></td><td>2019</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener noreferrer">PyTorch: tensors and neural networks in Python</a></td><td>2016</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ReactiveBayes/RxInfer.jl" target="_blank" rel="noopener noreferrer">RxInfer.jl: Julia package for automated Bayesian inference on a factor graph with reactive message passing</a></td><td>2022</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/spm/spm" target="_blank" rel="noopener noreferrer">SPM (Statistical Parametric Mapping): development version, includes the DEM toolbox with active inference routines</a></td><td>2021</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/extropic-ai/thrml" target="_blank" rel="noopener noreferrer">THRML: block Gibbs sampling for graphical models in JAX</a></td><td>2025</td></tr>
+<tr><th scope="row">Course or tutorial</th><td><a href="https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations" target="_blank" rel="noopener noreferrer">Probabilistic and active inference notebooks with RxInfer.jl</a></td><td>2022</td></tr>
+<tr><th scope="row">Course or tutorial</th><td><a href="https://github.com/ReactiveBayes/RxInferExamples.jl" target="_blank" rel="noopener noreferrer">RxInferExamples.jl: worked examples for RxInfer.jl</a></td><td>2024</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/geITY8aJJEA" target="_blank" rel="noopener noreferrer">Applied Active Inference Symposium 2024 talk 08: Dmitry Bagaev: “RxInfer.jl updates and development“</a></td><td>2024</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/MRTULbP1ZKs" target="_blank" rel="noopener noreferrer">Applied Active Inference Symposium 2024 talk 17: Introducing ActiveInference.jl, a julia package for simulating active inference models and fitting them to data</a></td><td>2024</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://www.youtube.com/watch?v=p1GMPGBJGfw" target="_blank" rel="noopener noreferrer">MathStream #006.1: Active Inference in String Diagrams</a></td><td>2023</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://www.youtube.com/live/_8xNPQEqnKE" target="_blank" rel="noopener noreferrer">MathStream #013.1: DisCoPy: Monoidal Categories for Active Inference</a></td><td>2025</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/H5AolqFl2Nw" target="_blank" rel="noopener noreferrer">ModelStream #001.1: A step-by-step tutorial on active inference and its application to empirical data</a></td><td>2021</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/skf3sOM-7WI" target="_blank" rel="noopener noreferrer">ModelStream #007.1: pymdp</a></td><td>2022</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://www.youtube.com/live/dBAx-VDVcPQ" target="_blank" rel="noopener noreferrer">ModelStream #007.3: pymdp 1.0.0</a></td><td>2026</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://www.youtube.com/watch?v=TZNXs5jP9hE" target="_blank" rel="noopener noreferrer">ModelStream #010.1: Building a Drone with RxInfer.jl</a></td><td>2024</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/Q6AmKmcov6w" target="_blank" rel="noopener noreferrer">Theoretical Neurobiology Group 2025-06-23: The future of ActiveInference.jl: designing for modularity, flexibility, ease-of-use, and breadth of application when making tools for active inference modelling.</a></td><td>2025</td></tr>
+<tr><th scope="row">Protocol or standard</th><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation" target="_blank" rel="noopener noreferrer">Generalized Notation Notation (GNN): specifying, checking and running state space models</a></td><td>2023</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.1016/j.jmp.2021.102632" target="_blank" rel="noopener noreferrer">A step-by-step tutorial on active inference and its application to empirical data</a></td><td>2022</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.4204/EPTCS.333.13" target="_blank" rel="noopener noreferrer">DisCoPy: Monoidal Categories in Python</a></td><td>2021</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.3390/e27010062" target="_blank" rel="noopener noreferrer">Introducing ActiveInference.jl: A Julia Library for Simulation and Parameter Estimation with Active Inference Models</a></td><td>2025</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.3390/e23121565" target="_blank" rel="noopener noreferrer">On Epistemics in Expected Free Energy for Linear Gaussian State Space Models</a></td><td>2021</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.21105/joss.04098" target="_blank" rel="noopener noreferrer">pymdp: A Python library for active inference in discrete state spaces</a></td><td>2022</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.48550/arXiv.1912.01703" target="_blank" rel="noopener noreferrer">PyTorch: An Imperative Style, High-Performance Deep Learning Library</a></td><td>2019</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.1162/neco_a_01713" target="_blank" rel="noopener noreferrer">Realizing Synthetic Active Inference Agents, Part II: Variational Message Updates</a></td><td>2024</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.21105/joss.05161" target="_blank" rel="noopener noreferrer">RxInfer: A Julia package for reactive real-time Bayesian inference</a></td><td>2023</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.18637/jss.v076.i01" target="_blank" rel="noopener noreferrer">Stan: A Probabilistic Programming Language</a></td><td>2017</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.1002/hbm.460020402" target="_blank" rel="noopener noreferrer">Statistical parametric maps in functional imaging: A general linear approach</a></td><td>1994</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.1038/s41467-022-29632-7" target="_blank" rel="noopener noreferrer">The neural coding framework for learning generative models</a></td><td>2022</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.48550/arxiv.2308.00861" target="_blank" rel="noopener noreferrer">Active Inference in String Diagrams: A Categorical Account of Predictive Processing and Free Energy</a></td><td>2023</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.48550/arXiv.2510.23972" target="_blank" rel="noopener noreferrer">An efficient probabilistic hardware architecture for diffusion-like models</a></td><td>2025</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.48550/arXiv.1912.11554" target="_blank" rel="noopener noreferrer">Composable Effects for Flexible and Accelerated Probabilistic Programming in NumPyro</a></td><td>2019</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.48550/arXiv.2607.20306" target="_blank" rel="noopener noreferrer">State-Dependent Observation Noise Reintroduces Epistemic Value in Linear-Gaussian Active Inference</a></td><td>2026</td></tr>
+<tr><th scope="row">Slides</th><td><a href="https://zenodo.org/records/23476509" target="_blank" rel="noopener noreferrer">The phenomeno-logical robot</a></td><td>2025</td></tr></tbody></table></div>
+  </details></div><section class="reading-children"><h2>Explore this section</h2><ul><li><a href="../242/">ActiveInference.jl</a><small>A Julia library for discrete Active Inference agents that can also be fitted to data</small></li><li><a href="../248/">bnlearn</a><small>Exact inference in Bayesian networks, used to follow beliefs about a small discrete model</small></li><li><a href="../250/">cpomdp</a><small>Active Inference agents for continuous states, with an exact filter and scored plans</small></li><li><a href="../247/">DisCoPy</a><small>String diagrams that show how the parts of a generative model connect</small></li><li><a href="../243/">JAX</a><small>Array programs for discrete and continuous models, with the widest coverage of GNN examples</small></li><li><a href="../249/">ngc-learn</a><small>A Python library for predictive coding and spiking neural circuits, and its place in GNN</small></li><li><a href="../244/">NumPyro</a><small>Probabilistic programs in Python that compare a filter with Markov chain Monte Carlo sampling</small></li><li><a href="../135/">PyMDP</a><small>Modeling perception and action in discrete state spaces with Python</small></li><li><a href="../245/">PyTorch</a><small>Tensor programs for discrete agents and Gaussian filters, ready to sit beside neural networks</small></li><li><a href="../134/">RxInfer.jl</a><small>Reactive Bayesian inference and message passing in Julia</small></li><li><a href="../136/">SPM (Statistical Parametric Mapping)</a><small>From statistical maps to comparisons of generative models</small></li><li><a href="../246/">Stan</a><small>Bayesian estimation of a model's parameters from a recorded sequence of actions and observations</small></li><li><a href="../251/">THRML</a><small>Gibbs sampling on graphical models, used to look back over a whole sequence of observations</small></li></ul></section>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../231/">Trust, Empathy and Cooperation</a></div><div><small>Next</small><a href="../242/">ActiveInference.jl</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-133">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>
