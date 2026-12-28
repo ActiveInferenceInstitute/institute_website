@@ -22,7 +22,7 @@ export function websiteSourceFingerprint(root) {
   // The renderer also reads these public export inputs outside src/content.
   const dataDir = fs.lstatSync(path.join(root, "data"), { throwIfNoEntry: false });
   if (dataDir?.isSymbolicLink()) throw new TypeError("Website source identity cannot follow symlinks");
-  for (const entry of ["data/export-manifest.json", "data/projects.json", "data/guide-pages.json", "data/institute-facts.json"]) {
+  for (const entry of ["data/export-manifest.json", "data/projects.json", "data/guide-pages.json", "data/guide-articles.json", "data/institute-facts.json"]) {
     if (fs.lstatSync(path.join(root, entry), { throwIfNoEntry: false })) visit(entry);
   }
   return hash.digest("hex");

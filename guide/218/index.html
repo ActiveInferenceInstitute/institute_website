@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Human–Computer Interaction · Guide</title>
+  <meta name="description" content="How people and interactive systems guess what the other will do">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/218/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Human–Computer Interaction · Guide">
+  <meta property="og:description" content="How people and interactive systems guess what the other will do">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/218/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Human–Computer Interaction">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Human–Computer Interaction · Guide">
+  <meta name="twitter:description" content="How people and interactive systems guess what the other will do">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Human–Computer Interaction">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/218/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"Human–Computer Interaction","item":"https://activeinference.institute/guide/218/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../355/">Research &amp; Tools</a> / <a href="../126/">Domains of Application</a></nav>
+    <header><h1>Human–Computer Interaction</h1><p>How people and interactive systems guess what the other will do</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/human-computer-interaction-218" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-1">Active Inference and interface design</a> <a href="#part-10">Human–Computer Interaction resources</a></nav><div class="reading-body"><h2 id="part-1">Active Inference and interface design</h2>
+<p><a href="../218/#part-10">Human–Computer Interaction resources</a> · <a href="../126/">Domains of Application</a></p>
+<p><strong>Can a model predict a click?</strong> <a href="https://doi.org/10.1007/978-3-032-16955-6_13" target="_blank" rel="noopener noreferrer">Klar and colleagues</a> simulated pointing with delayed feedback. One model matched human accuracy across easier and harder targets without retuning. That makes it a candidate for comparing layouts before user testing.</p>
+<p><strong>Try the same target with a delay</strong> Keep the pointer distance and target size fixed. Add a short delay to the visible cursor. A model might still hit the target while taking an extra corrective movement. Compare the whole path and the final click. See <a href="../220/">Movement and Motor Control</a>.</p>
+<p><strong>When the input is noisy</strong> · <a href="https://doi.org/10.1007/978-3-031-77138-5_1" target="_blank" rel="noopener noreferrer">A study of choosing one item from a set</a> turns interface design into an inference problem. Compare the cost of waiting for another signal with the cost of selecting the wrong item. Does the preferred design change when a click is easy to undo?</p>
+<p><strong>When does a machine feel like part of you?</strong> <a href="https://doi.org/10.3389/fnsys.2021.669810" target="_blank" rel="noopener noreferrer">Schoeller and colleagues</a> propose that trust grows as person and robot learn to anticipate each other, until the machine extends the person’s control. <a href="https://doi.org/10.1038/s44260-024-00026-8" target="_blank" rel="noopener noreferrer">Ohata and Tani</a> studied who seems to be in control when the two act together. A robot that adapted to its partner was interpreted as having a weaker sense of its own agency.</p>
+<p><strong>What virtual worlds let us measure</strong> · In virtual racquetball, <a href="https://doi.org/10.1038/s41598-021-99864-y" target="_blank" rel="noopener noreferrer">Arthur and colleagues</a> changed how the ball bounced and tracked gaze and movement. Outside the laboratory, <a href="https://doi.org/10.1007/978-3-030-93736-2_54" target="_blank" rel="noopener noreferrer">White and Miller</a> apply Active Inference to social media and mental health.</p>
+<p><strong>At the Institute</strong> · Hear <a href="https://www.youtube.com/live/kCmC4i-drEY" target="_blank" rel="noopener noreferrer">GuestStream #096.1 on designing AI systems for trust</a> and a session on <a href="https://youtu.be/7n_ixTSAk5I" target="_blank" rel="noopener noreferrer">virtual reality beyond everyday experience</a>.</p>
+<p><strong>Continue</strong> · <a href="../199/">Artificial Intelligence and AI Alignment</a> · <a href="../142/">Robotics</a> · <a href="../231/">Trust, Empathy and Cooperation</a> · <a href="../126/">Domains of Application</a></p>
+<h2 id="part-10">Human–Computer Interaction resources</h2>
+<p>42 works · Papers and preprints 37 · Recordings 3 · Search <strong>virtual reality</strong>.</p>
+<details class="reading-table" id="list-11">
+    <summary>Human–Computer Interaction resources <span>42 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-11-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Human–Computer Interaction resources">
+    <table><caption>Human–Computer Interaction resources · 2026-12-27</caption><thead><tr><th scope="col">Work</th><th scope="col">Type</th><th scope="col">Year</th><th scope="col">Program</th></tr></thead>
+    <tbody id="list-11-rows"><tr><th scope="row"><a href="https://doi.org/10.48448/wp03-vb57" target="_blank" rel="noopener noreferrer">A Bayesian Model of Confirmatory Exploration in Text-based Web Media</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1101/2021.02.02.429272" target="_blank" rel="noopener noreferrer">Active Inference as a Framework for Brain-Computer Interfaces</a></th><td>Preprint</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1088/1741-2552/ab5d5c" target="_blank" rel="noopener noreferrer">Active inference as a unifying, generic and adaptive framework for a P300-based BCI</a></th><td>Paper</td><td>2020</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.1805.09109" target="_blank" rel="noopener noreferrer">Active Inference for Adaptive BCI: application to the P300 Speller</a></th><td>Preprint</td><td>2018</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3390/s26020604" target="_blank" rel="noopener noreferrer">Active Inference Modeling of Socially Shared Cognition in Virtual Reality</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/HMCL-UNIST/ActiveMotionPlanning" target="_blank" rel="noopener noreferrer">ActiveMotionPlanning: active inference-based planning for safe human-robot interaction</a></th><td>Software</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1093/nc/niad019" target="_blank" rel="noopener noreferrer">Adversarial inference: predictive minds in the attention economy</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.31234/osf.io/quncf_v1" target="_blank" rel="noopener noreferrer">AION1 and AION2: A Computational Framework for Recursive-Reflective Alignment in Human-AI Interaction</a></th><td>Preprint</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/978-3-032-16955-6_13" target="_blank" rel="noopener noreferrer">An Active Inference Model of Mouse Point-and-Click Behaviour</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/s41598-021-99864-y" target="_blank" rel="noopener noreferrer">An examination of active inference in autistic adults using immersive virtual reality</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3217/978-3-99161-014-4-083" target="_blank" rel="noopener noreferrer">Bayesian Model of Individual Learning to Control a Motor Imagery BCI</a></th><td>Preprint</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fncir.2026.1934104" target="_blank" rel="noopener noreferrer">Beyond heartbeats: re-thinking interoception in autism through virtual reality and computational modelling</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2607.25131" target="_blank" rel="noopener noreferrer">Beyond the Post Hoc User Study: Modeling Visual Decision-Making with Active Inference</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/s44260-024-00026-8" target="_blank" rel="noopener noreferrer">Characterizing the sense of agency in human–robot interaction based on the free energy principle</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.18228636" target="_blank" rel="noopener noreferrer">CogniDrive: Source code for HRI 2026 paper &quot;Towards Intelligible Human-Robot Interaction: An Active Inference Approach to Occluded Pedestrian Scenarios&quot;</a></th><td>Software</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icra40945.2020.9196896" target="_blank" rel="noopener noreferrer">Cognitive and motor compliance in intentional human-robot interaction</a></th><td>Paper</td><td>2020</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1093/nc/niae008" target="_blank" rel="noopener noreferrer">Digital Being: social media and the predictive mind</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1080/09515089.2025.2563072" target="_blank" rel="noopener noreferrer">Enacting recovery: Virtual reality, active inference, and cognitive behavioural therapy for depression</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row">End users’ Interactions with ChatGPT: Its impact on trust and emotion</th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row">Endowing the Machine with Active Inference: A Generic Framework to Implement Adaptive BCI</th><td>Paper</td><td>2017</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/978-3-030-93736-2_54" target="_blank" rel="noopener noreferrer">Filtered States: Active Inference, Social Media and Mental Health</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.chbr.2026.101230" target="_blank" rel="noopener noreferrer">Forming and losing trust with AI agents: A computational account of human–AI interaction in the trust game</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1017/pds.2023.195" target="_blank" rel="noopener noreferrer">Free-Energy Model of Sense of Agency for Human-Machine Interface Design Based on Comparator Model</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2608.23000" target="_blank" rel="noopener noreferrer">Free-Energy-Gated Plasticity for Real-Time Online Motor Learning in Physical Human-Robot Interaction</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.31234/osf.io/tf4rq_v1" target="_blank" rel="noopener noreferrer">Frictionless UX: When the Brain and Interface Work as One</a></th><td>Preprint</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.31219/osf.io/73jqz_v2" target="_blank" rel="noopener noreferrer">Geometry: The Interface of Consciousness and Reality in the Quantum-Conscious Nexus</a></th><td>Preprint</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/YS2X_oW6NrM" target="_blank" rel="noopener noreferrer">GuestStream #003.1: Active Inference, VR, and Psychedelics</a></th><td>Livestream</td><td>2021</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/kCmC4i-drEY" target="_blank" rel="noopener noreferrer">GuestStream #096.1: Cognitive Experience Design (CXD): Designing AI Systems for Trust</a></th><td>Livestream</td><td>2025</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1177/00187208261430069" target="_blank" rel="noopener noreferrer">Inferring Hidden Attentional States in Driving: A Bayesian Approach to Modeling Distraction and Secondary Task Engagement</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2502.05935" target="_blank" rel="noopener noreferrer">Interactive Inference: A Neuromorphic Theory of Human-Computer Interaction</a></th><td>Preprint</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/s10803-022-05718-5" target="_blank" rel="noopener noreferrer">Investigating how Explicit Contextual Cues Affect Predictive Sensorimotor Control in Autistic Adults</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row">Modeling Disrupted Conversation Dynamics: A Real-Time VR and Active Inference Approach</th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1145/3795011.3795023" target="_blank" rel="noopener noreferrer">Modeling Hand Movements Under Pseudo-Haptic Feedback: A Comparative Analysis of Active Inference and Stochastic Optimal Feedback Control Models</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.cortex.2021.09.017" target="_blank" rel="noopener noreferrer">Predictive eye movements are adjusted in a Bayes-optimal fashion in response to unexpectedly changing environmental probabilities</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1177/21522715261497426" target="_blank" rel="noopener noreferrer">PRISM Project—Predictive-Processing Reshaping via Immersive Simulated Multisensory Experiences</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.20944/preprints202209.0259.v1" target="_blank" rel="noopener noreferrer">Social Media Platforms: Trading with Prediction Error Minimization for Your Attention</a></th><td>Preprint</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/vrw70859.2026.00124" target="_blank" rel="noopener noreferrer">The Interface as a Markov Blanket: Reframing VR Interaction via the Free Energy Principle</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/7n_ixTSAk5I" target="_blank" rel="noopener noreferrer">Theoretical Neurobiology Group 2025-07-29: Numadelic Virtual Reality: An aesthetic paradigm for design beyond day-to-day phenomenology</a></th><td>Livestream</td><td>2025</td><td>Education</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/978-3-031-77138-5_1" target="_blank" rel="noopener noreferrer">Towards Interaction Design with Active Inference: A Case Study on Noisy Ordinal Selection</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2104.11153" target="_blank" rel="noopener noreferrer">Trust as Extended Control: Active Inference and User Feedback During Human-Robot Collaboration</a></th><td>Preprint</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fnsys.2021.669810" target="_blank" rel="noopener noreferrer">Trust as Extended Control: Human-Machine Interactions as Active Inference</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row">Tying activity theory to brain function: theoretical foundations for reality-based brain-computer interaction</th><td>Paper</td><td>2011</td><td>External literature</td></tr></tbody></table></div>
+  </details></div>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../196/">Governance</a></div><div><small>Next</small><a href="../204/">Interoception and Physiology</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-218">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

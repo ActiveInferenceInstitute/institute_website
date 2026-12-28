@@ -8,7 +8,7 @@ All learning materials are free. This website's own content is licensed CC BY 4.
 
 - [Start here](https://activeinferenceinstitute.substack.com/p/start-here): where newcomers begin: programs, learning paths and how to take part
 - [Active Inference](https://activeinference.institute/active-inference/): what Active Inference is, with domain overviews
-- [Active Inference Institute Guide](https://guide.activeinference.institute/): the full public guide: activities, projects, field reviews, and the publications library (its pages need JavaScript, so use the page list below to find one)
+- [Active Inference Institute Guide](https://guide.activeinference.institute/): interactive edition with live tables and forms
 - [Learning and Research](https://activeinference.institute/learning/): learning pathways, courses and the textbook group
 - [Get Involved](https://activeinference.institute/get-involved/): volunteering, working groups and programs
 
@@ -51,7 +51,8 @@ All learning materials are free. This website's own content is licensed CC BY 4.
 ## Optional
 
 - [About the Institute](https://activeinference.institute/about/): mission, history and structure
-- [Institute facts](https://activeinference.institute/data/institute-facts.json): 394 public facts as JSON, including the legal name, EIN, mailing address, officers, and official links, each with the date it was last checked
+- [Institute facts](https://activeinference.institute/data/institute-facts.json): 394 public facts as JSON, including official links and dates of verification
+- [Read the Institute Guide](https://activeinference.institute/guide/): English articles and public reading lists in HTML. Each guide number N has a stable address at /guide/N/.
 - [Browse the Institute guide](https://activeinference.institute/resources/#guide): search the guide by chapter, subject or tool
 - [Institute guide page list](https://activeinference.institute/data/guide-pages.json): 291 pages of the public guide as JSON, with the title, description, section, and address of each
 - [Sitemap](https://activeinference.institute/sitemap.xml): every public page

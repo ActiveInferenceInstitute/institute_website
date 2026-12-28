@@ -98,7 +98,9 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   // to search engines. tr() falls back to the English source when a locale is
   // missing a catalog entry, and the brand name is left untranslated (it is a
   // proper noun, not a UI string, so it is never keyed in the catalogs).
-  const localizedTitle = tr(title);
+  // The reading edition is a single English publication, outside the UI catalog.
+  const reading = bodyClass === "guide-reading";
+  const localizedTitle = reading ? title : tr(title);
   // Titles that already lead with the brand (home) take no "| <site>" suffix.
   // searchTitle and searchDescription are already localized. They replace the
   // visible title and lede in the <head> only.
@@ -113,7 +115,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
     return `${(lastSpace > limit * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
   };
   const brandSuffix = ` | ${siteData.site.name}`;
-  const pageTitle = headTitle.includes(siteData.site.name)
+  const pageTitle = reading ? truncateTitle(headTitle, TITLE_LIMIT) : headTitle.includes(siteData.site.name)
     ? truncateTitle(headTitle, TITLE_LIMIT)
     : `${truncateTitle(headTitle, TITLE_LIMIT - brandSuffix.length)}${brandSuffix}`;
   // Social-card alt text (og:image:alt / twitter:image:alt): the bare page
@@ -134,6 +136,11 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   // Only pages that embed at least one .graph-mount load the graph renderer and
   // its stylesheet (both 'self' origin, satisfying script-src/style-src 'self').
   const hasGraph = normalizedBody.includes("graph-mount");
+  const readingStyle = reading ? `\n  <link rel="stylesheet" href="${prefix}assets/css/guide.css">` : "";
+  const readingScript = reading
+    ? (currentDir === "guide" ? '\n  <script src="search-data.js" defer></script>' : "") +
+      `\n  <script src="${prefix}assets/js/guide.js" defer></script>`
+    : "";
   const graphStyle = hasGraph ? `\n  <link rel="stylesheet" href="${prefix}assets/css/graphs.css">` : "";
   const graphScript = hasGraph ? `\n  <script src="${prefix}assets/js/graphs.js" defer></script>` : "";
   // Only the dedicated /search/ page (which embeds a #search-page-mount region)
@@ -202,7 +209,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}">
   <meta name="generator" content="institute_website v${SITE_VERSION}">
   <link rel="stylesheet" href="${prefix}assets/css/instituteos-ds.css">
-  <link rel="stylesheet" href="${prefix}assets/css/styles.css">${graphStyle}${structuredData(localizedTitle, currentDir, chosenCanonical, slug, pageDescription, /noindex/.test(robots || ""), lang, video)}
+  <link rel="stylesheet" href="${prefix}assets/css/styles.css">${graphStyle}${readingStyle}${structuredData(localizedTitle, currentDir, chosenCanonical, slug, pageDescription, /noindex/.test(robots || ""), lang, video)}
 </head>
 <body class="${bodyClass}" data-backtotop-label="${escapeHtml(tr("Back to top"))}">
   <a class="skip-link" href="#main">${escapeHtml(tr("Skip to content"))}</a>
@@ -224,7 +231,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
       <div id="site-search-results" class="site-search-results" role="listbox" aria-label="${escapeHtml(tr("Search results"))}" hidden></div>
       <p id="site-search-status" class="sr-only" aria-live="polite"></p>
     </div>
-    ${languageSwitcher(slug, currentDir, lang)}
+    ${languageSwitcher(reading ? "resources" : slug, currentDir, lang)}
     <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="${escapeHtml(tr("Listen to this page"))}" title="${escapeHtml(tr("Listen to this page"))}" data-tts-label-idle="${escapeHtml(tr("Listen to this page"))}" data-tts-label-active="${escapeHtml(tr("Stop reading this page"))}" data-tts-title-idle="${escapeHtml(tr("Listen to this page"))}" data-tts-title-active="${escapeHtml(tr("Stop reading"))}"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
     <div class="accent-control">
       <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="${escapeHtml(tr("Choose highlight color"))}" title="${escapeHtml(tr("Choose highlight color"))}"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
@@ -269,7 +276,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   <script src="${prefix}assets/js/accent.js" defer></script>
   <script src="${prefix}assets/js/tts.js" defer></script>
   <script src="${prefix}assets/js/site.js" defer></script>
-  <script src="${prefix}assets/js/search.js" data-search-data="${escapeHtml(searchDataSrc)}" defer></script>${searchPageScript}${graphScript}${videoTableScript}${newsletterScript}${redirectScript}
+  <script src="${prefix}assets/js/search.js" data-search-data="${escapeHtml(searchDataSrc)}" defer></script>${searchPageScript}${graphScript}${videoTableScript}${newsletterScript}${readingScript}${redirectScript}
 </body>
 </html>`;
 }

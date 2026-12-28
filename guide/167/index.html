@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>GEO-INFER · Guide</title>
+  <meta name="description" content="Open source Python software for modeling places with Active Inference, from one river to a whole state">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/167/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="GEO-INFER · Guide">
+  <meta property="og:description" content="Open source Python software for modeling places with Active Inference, from one river to a whole state">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/167/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GEO-INFER">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="GEO-INFER · Guide">
+  <meta name="twitter:description" content="Open source Python software for modeling places with Active Inference, from one river to a whole state">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="GEO-INFER">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/167/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"GEO-INFER","item":"https://activeinference.institute/guide/167/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../10/">Projects</a> / <a href="../101/">Institute Projects</a> / <a href="../84/">ReInference (Research)</a></nav>
+    <header><h1>GEO-INFER</h1><p>Open source Python software for modeling places with Active Inference, from one river to a whole state</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/geo-infer-167" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-4">What it does</a> <a href="#part-10">A worked example: a fish finds its way home</a> <a href="#part-19">Try it</a> <a href="#part-28">More examples</a> <a href="#part-34">What is inside</a> <a href="#part-38">Before you rely on a result</a> <a href="#part-43">Works with other projects</a> <a href="#part-50">Watch</a> <a href="#part-56">Cite and reuse</a> <a href="#part-60">Take part</a> <a href="#part-67">Papers, code, and talks</a></nav><div class="reading-body"><p>GEO-INFER is open source Python software that brings Active Inference to maps. It turns places and dates into models that hold beliefs, take in observations, and choose what to do next. One model follows a fish up a river. Another asks which parts of California to watch more closely.</p>
+<p><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/releases" target="_blank" rel="noopener noreferrer">Releases</a> · <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/README.md" target="_blank" rel="noopener noreferrer">Documentation</a> · <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/examples/README.md" target="_blank" rel="noopener noreferrer">Worked examples</a> · <a href="https://www.youtube.com/playlist?list=PLW-K7Xm_BZk0" target="_blank" rel="noopener noreferrer">Recordings</a></p>
+<p><strong>New to this?</strong> · <a href="../69/">Active Inference</a> explains the theory with a small example. <a href="../192/">Geospatial</a> and <a href="../130/">Bioregional Modeling</a> review the research on space and regions.</p>
+<h2 id="part-4">What it does</h2>
+<p>A map shows what is known about a place. GEO-INFER also tracks how sure a model is about it, and changes that as new observations arrive.</p>
+<p>• <strong>Divide a map into cells</strong> · Each location falls in a hexagon with its own ID, taken from the open H3 grid. Observations from different sources can then be lined up by cell and by time.</p>
+<p>• <strong>Keep a belief about each cell</strong> · The model gives every possible state a probability. An observation raises some of them and lowers others.</p>
+<p>• <strong>Choose what to do next</strong> · An agent scores its options by the outcomes it prefers and by what it expects to learn.</p>
+<p>• <strong>Repeat the result</strong> · The worked examples save their inputs, beliefs, and scores, so that others can run them again and compare.</p>
+<h2 id="part-10">A worked example: a fish finds its way home</h2>
+<p>Homeward is the best place to start. A simulated adult salmon swims from the Pacific Ocean up the Smith River in Del Norte County, California, to the creek where it was born. It cannot see where it is. At each step it gets two unreliable cues, the kind of water and the strength of a familiar smell, and then picks one of four moves.</p>
+<p>The river is real. Its 26 cells follow flow lines mapped by the U.S. Geological Survey. Everything about the fish is an assumption that the model states openly. None of it was fitted to tracking data.</p>
+<p>Illustration · Three maps of the same 26 cells on the Smith River. Darker red means a stronger belief. At step 16 the belief is spread over several cells and the fish is one cell past the darkest. At step 26 it is home, at 15%. At step 47 only the home cell is dark.</p>
+<p>The fish is home at step 26, but it gives that cell a probability of only 15%. It becomes sure later, as more cues arrive. Where an agent is and where it thinks it is are two different things, and the model keeps them apart.</p>
+<p>• <strong>What gets it home?</strong> · In <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/examples/homeward/10-seed-study.md" target="_blank" rel="noopener noreferrer">a stored study</a> with eight random seeds, every fish came home within 48 steps. Without its habit of swimming upstream, or without a useful smell, none did.</p>
+<p>• <strong>Does planning further ahead help?</strong> · It depends on that habit. <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/GEO-INFER-ACT/docs/planning_depth_study.md" target="_blank" rel="noopener noreferrer">A second study</a> used rivers of up to 20,041 cells. With a strong habit, planning two or three moves ahead brought home almost every fish that a one-step planner lost. With a weak habit, planning three or more moves ahead trapped nearly every fish near the river mouth.</p>
+<p>• <strong>What does it not show?</strong> · Nothing here predicts what real salmon do. It shows how a model with these assumptions behaves.</p>
+<p>The <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/examples/homeward/README.md" target="_blank" rel="noopener noreferrer">Homeward pages</a> explain the river, the model, and each step of the calculation.</p>
+<h2 id="part-19">Try it</h2>
+<p>You need Git and uv, on macOS or Linux. On Windows, use WSL. The project accepts only uv 0.13.7, and the <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/examples/homeward/02-quickstart.md" target="_blank" rel="noopener noreferrer">quick start</a> shows how to install that version for this folder alone. These commands get the 24 December 2026 release and find the cell for a point in Crescent City, California.</p>
+<pre><code>git clone https://github.com/ActiveInferenceInstitute/GEO_INFER.git
+cd GEO_INFER
+git checkout v0.5.1
+uv sync --locked --package geo-infer-space
+uv run --frozen --package geo-infer-space python - &lt;&lt;'PY'
+from geo_infer_space import cell_to_latlng, latlng_to_cell
+cell = latlng_to_cell(41.7558, -124.2026, resolution=9)
+print(cell, cell_to_latlng(cell))
+PY</code></pre>
+<p>The last command prints the cell <code>89281ca1d23ffff</code> and its center, which is about 116 meters from the point. Latitude comes first. Many map files put longitude first, so check the order of yours.</p>
+<p>Now run Homeward from the same folder.</p>
+<pre><code>uv sync --locked --package geo-infer-act --extra examples --extra gnn
+uv run --no-sync python GEO-INFER-ACT/examples/cascadia/local_check.py --output cascadia_outputs</code></pre>
+<p>Seven lines should start with PASS. Then open <code>cascadia_outputs/dashboard.html</code> in a browser. It works offline and lets you move through the journey step by step. The folder grows to about 1.5 GB.</p>
+<p><strong>Prefer to hand it over?</strong> · Give <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/GEO-INFER-ACT/examples/cascadia/AGENT_PROMPT.md" target="_blank" rel="noopener noreferrer">this prompt</a> to a coding assistant. It installs Homeward, runs it, and checks the result.</p>
+<p><strong>What we checked</strong> · On 25 December 2026 we ran the commands on this page, the flood example, and the first analysis below, on Linux with version 0.5.1. All of them worked, and Homeward passed its seven checks. We did not run the California study or install every module together.</p>
+<h2 id="part-28">More examples</h2>
+<p>• <strong>When is a shared flood warning too coarse?</strong> · Four invented river gauges with 40 cases compare one warning for a whole zone with a warning for each gauge. If a missed flood is four times as bad as a false alarm, the shared warning costs 22 units instead of 13. <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/guides/flood-warning-zones.md" target="_blank" rel="noopener noreferrer">Work through it</a></p>
+<p>• <strong>Where should California look next?</strong> · Records of fires, earthquakes, and drought from 2016 to 2023 set the starting beliefs, and simulated sensors report on 2024. The study compares ways to share a limited budget. It tests monitoring, and it does not forecast hazards. <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/GEO-INFER-INTRA/docs/examples/california_statewide_monitoring.md" target="_blank" rel="noopener noreferrer">Read the methods</a></p>
+<p>• <strong>A first analysis</strong> · Find a cell, update a belief, and read the free energy, in about 50 lines of Python. <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/GEO-INFER-INTRA/docs/getting_started/first_analysis.md" target="_blank" rel="noopener noreferrer">Open the tutorial</a></p>
+<p><strong>From a participant: Rotterdam in 3D</strong> · Bert Berkers mapped groups of similar places onto a 3D model of Rotterdam made of small blocks. The groups come from embeddings, which are lists of numbers that summarize several kinds of data about each place. He reported this work to the project in August 2026, and it appeared in the August 2026 newsletter.</p>
+<p>Illustration · A 3D model of Rotterdam built from small blocks, seen at an angle from above. A wide river bends through the city. Buildings are colored in patches, mainly orange, blue, green, and gray, and neighboring streets often share a color. Made by Bert Berkers.</p>
+<h2 id="part-34">What is inside</h2>
+<p>The code is split into 45 modules, and you can install one without the others. A package is named after its module, as in <code>geo-infer-act</code>. The groups below are ours, and the names come from the repository.</p>
+<details class="reading-table" id="list-35">
+    <summary>GEO-INFER modules <span>45 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-35-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="GEO-INFER modules">
+    <table><caption>GEO-INFER modules · 2026-12-27</caption><thead><tr><th scope="col">Group</th><th scope="col">Module</th><th scope="col">What it covers</th><th scope="col">Code</th></tr></thead>
+    <tbody id="list-35-rows"><tr><th scope="row">Models of space, time, and belief</th><td>ACT</td><td>Beliefs, free energy, and planning for agents on a map. Holds the Homeward example.</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-ACT" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Models of space, time, and belief</th><td>BAYES</td><td>Bayesian models, Gaussian processes, and sampling, with checks of the results</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-BAYES" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Models of space, time, and belief</th><td>MATH</td><td>Spatial statistics, interpolation, geometry, and information theory</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-MATH" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Models of space, time, and belief</th><td>PLACE</td><td>Studies of real places, including Cascadia, California, and Del Norte County</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-PLACE" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Models of space, time, and belief</th><td>SIM</td><td>Simulations with many agents, grids of cells, and stocks and flows</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-SIM" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Models of space, time, and belief</th><td>SPACE</td><td>The H3 grid, coordinates, geometry, and spatial analysis. Start here.</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-SPACE" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Models of space, time, and belief</th><td>SPM</td><td>Statistical maps that test where a pattern stands out from noise</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-SPM" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Models of space, time, and belief</th><td>TIME</td><td>Time series, forecasting, and detection of events</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-TIME" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Land, water, and climate</th><td>AG</td><td>Crop yield, soil health, water use, and field boundaries</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-AG" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Land, water, and climate</th><td>BIO</td><td>Genetic sequences, microbes, and soil, together with climate data</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-BIO" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Land, water, and climate</th><td>CLIMATE</td><td>Climate indices, trends, extremes, and projections</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-CLIMATE" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Land, water, and climate</th><td>FOREST</td><td>Fire risk, forest health, carbon, and deforestation</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-FOREST" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Land, water, and climate</th><td>MARINE</td><td>Coasts, currents, sea level, habitats, and coral reefs</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-MARINE" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Land, water, and climate</th><td>WATER</td><td>Watersheds, floods, drought, and water quality. Holds the flood warning example.</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-WATER" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Hazards and infrastructure</th><td>EMERGENCY</td><td>Evacuation, use of resources, and search and rescue</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-EMERGENCY" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Hazards and infrastructure</th><td>ENERGY</td><td>Solar and wind sites, demand, grids, and carbon footprint</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-ENERGY" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Hazards and infrastructure</th><td>INSURANCE</td><td>Underwriting, prices, policies, and claims</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-INSURANCE" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Hazards and infrastructure</th><td>LOG</td><td>Delivery routes, fleets, and supply chains</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-LOG" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Hazards and infrastructure</th><td>RISK</td><td>Hazards, exposure, vulnerability, and models of catastrophes</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-RISK" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Hazards and infrastructure</th><td>TRANSPORT</td><td>Networks, routes, traffic, transit, and access</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-TRANSPORT" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>CIV</td><td>Public participation, comments, and who gains or loses from a policy</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-CIV" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>COG</td><td>How people perceive, remember, and reason about space</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-COG" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>ECON</td><td>Markets, policy, and ecological economics, including ecosystem services</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-ECON" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>EDU</td><td>Curricula, exercises, and progress of learners</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-EDU" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>HEALTH</td><td>Tracking disease, access to care, and environmental health</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-HEALTH" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>METAGOV</td><td>Governance across several levels, conflict resolution, and accountability</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-METAGOV" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>NORMS</td><td>Regulations, zoning, and compliance</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-NORMS" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>ORG</td><td>Teams, voting, and networks of collaborators</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-ORG" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">People and governance</th><td>PEP</td><td>Records of staff, hiring, skills, and contacts</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-PEP" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Agents and machine learning</th><td>AGENT</td><td>Software agents, from simple rules to Active Inference and reinforcement learning</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-AGENT" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Agents and machine learning</th><td>AI</td><td>Machine learning for maps: training, image classification, and explanation of results</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-AI" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Agents and machine learning</th><td>ANT</td><td>Swarm methods, such as ant colonies that share trails</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-ANT" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Data and applications</th><td>API</td><td>A web interface, map formats, and tools that let AI assistants find and call functions</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-API" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Data and applications</th><td>APP</td><td>Forms and other interface parts for working with agents</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-APP" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Data and applications</th><td>ART</td><td>Map styles, color palettes, and art made from places</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-ART" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Data and applications</th><td>COMMS</td><td>Messages, alerts, and live data between services</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-COMMS" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Data and applications</th><td>DATA</td><td>Loading, checking, storing, and caching data</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-DATA" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Data and applications</th><td>IOT</td><td>Networks of sensors, their calibration, and combined readings</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-IOT" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Tools and tests</th><td>EXAMPLES</td><td>Workflows that combine several modules</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-EXAMPLES" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Tools and tests</th><td>GIT</td><td>Copying and analyzing code repositories</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-GIT" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Tools and tests</th><td>INTRA</td><td>The documentation hub, with a preview of each module</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-INTRA" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Tools and tests</th><td>OPS</td><td>Running, monitoring, and deploying the software</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-OPS" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Tools and tests</th><td>REQ</td><td>Requirements, what depends on what, and links from each one to its tests</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-REQ" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Tools and tests</th><td>SEC</td><td>Encryption, access control, hiding of exact locations, and audit logs</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-SEC" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Tools and tests</th><td>TEST</td><td>The checks that the project runs on its own code and documents</td><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/main/GEO-INFER-TEST" target="_blank" rel="noopener noreferrer">Open</a></td></tr></tbody></table></div>
+  </details>
+<p>Every module is marked <em>alpha</em>, so its commands can still change. ACT, MATH, PLACE, and SPACE hold the most code. Several others are small.</p>
+<h2 id="part-38">Before you rely on a result</h2>
+<p>• <strong>Passing tests are not evidence about the world.</strong> They show that the code does what it says. Compare a model with local records before you use it for a decision.</p>
+<p>• <strong>Two sources can share a cell and still disagree in meaning.</strong> Check the area, the date, and the way each value was measured.</p>
+<p>• <strong>Places have people.</strong> Ask who made the observations and who is affected. Leave out the location of anything that should stay private, such as a home or a sensitive habitat.</p>
+<p>The project lists <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/manuscript/06_limitations_and_next_steps.md" target="_blank" rel="noopener noreferrer">its own limits</a> in more detail.</p>
+<h2 id="part-43">Works with other projects</h2>
+<p>• <a href="../110/">Generalized Notation Notation</a> (GNN) · Homeward's model is written as a GNN file. GNN can also export other models in the <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/guides/gnn-interoperability.md" target="_blank" rel="noopener noreferrer">format that GEO-INFER reads</a>.</p>
+<p>• <a href="../135/">PyMDP</a> · It scores and picks the moves of the fish.</p>
+<p>• <a href="https://github.com/ActiveInferenceInstitute/fep_formal" target="_blank" rel="noopener noreferrer">FEP_Formal</a> · A library of proofs that a computer can check. <a href="https://github.com/ActiveInferenceInstitute/fep_formal/blob/main/specs/cascadia-geo-act-proof/README.md" target="_blank" rel="noopener noreferrer">One proof</a> is about Homeward: no plan with fewer than 13 moves can bring the fish home. It covers the numbers in the model, not salmon.</p>
+<p>• <a href="https://github.com/ActiveInferenceInstitute/Biofirm" target="_blank" rel="noopener noreferrer">Biofirm</a> · Agents that look after a simulated ecosystem, described on <a href="../130/">Bioregional Modeling</a>.</p>
+<p>• <a href="../108/">FarmWorks</a> · A proposal for decisions at the scale of one farm.</p>
+<p>• <strong>NEST</strong> (Nested Energy System Transitions) · A research project on making energy models work together at different scales, with the Open Earth Foundation and other partners. GEO-INFER is one of the methods it uses. The August 2026 newsletter introduces it.</p>
+<h2 id="part-50">Watch</h2>
+<p><a href="https://youtu.be/ULPPTRUvmg4" target="_blank" rel="noopener noreferrer">Homeward in Cascadia</a> (15 minutes)  <br>One salmon model told three ways: as a program, as a GNN file, and as a proof that a computer can check</p>
+<p>Interactive material is available in the original guide.</p>
+<p><a href="https://youtu.be/5mywSKGWDWQ" target="_blank" rel="noopener noreferrer">Active Inference Across California</a> (20 minutes)  <br>How to share a limited monitoring budget between fire, earthquakes, and drought</p>
+<p>Interactive material is available in the original guide.</p>
+<p>Homeward is narrated with an authorized synthetic copy of Daniel Friedman's voice. New recordings appear in the <a href="https://www.youtube.com/playlist?list=PLW-K7Xm_BZk0" target="_blank" rel="noopener noreferrer">GEO-INFER playlist</a>.</p>
+<h2 id="part-56">Cite and reuse</h2>
+<p><strong>Cite the version you ran.</strong> The newest release is version 0.5.1, from 24 December 2026. It is archived as <a href="https://doi.org/10.5281/zenodo.25615551" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25615551</a>. The project DOI, <a href="https://doi.org/10.5281/zenodo.23661635" target="_blank" rel="noopener noreferrer">10.5281/zenodo.23661635</a>, always opens the newest archive.</p>
+<p><strong>License</strong> · Since version 0.5.0, GEO-INFER is under <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0-only</a>, the GNU Affero General Public License. You may use, change, and sell it. If you pass it on, or let people use your changed version over a network, you must offer them the source code under the same license. Versions up to 0.4.0 stay under CC BY-NC-SA 4.0.</p>
+<p><strong>Map data</strong> · Some data inside keeps its own terms. The boundary of the Cascadia bioregion is under CC BY-NC-SA 4.0, for example. The <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE file</a> lists each case. See <a href="../93/">Open Source</a> for the Institute's other work.</p>
+<h2 id="part-60">Take part</h2>
+<p><strong>New participants are welcome.</strong> For new meetings, join the Institute's <a href="../98/">Discord</a> and open the channel <strong>🌏・geo-infer</strong>, or write to <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>. Public meetings with a set time are also on the <a href="../157/">Weekly Update</a>.</p>
+<p>• <strong>Try Homeward and tell us where you got stuck</strong> · Use the <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/discussions" target="_blank" rel="noopener noreferrer">project discussions</a> or the Institute's <a href="../98/">Discord</a>.</p>
+<p>• <strong>Change the fish or the river</strong> · <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/docs/examples/homeward/11-extending-and-experiments.md" target="_blank" rel="noopener noreferrer">This guide</a> shows how to test another cue or movement rule.</p>
+<p>• <strong>Report a problem</strong> · Open an <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/issues" target="_blank" rel="noopener noreferrer">issue</a> with the version, the command, and the message you saw.</p>
+<p>• <strong>Contribute code or text</strong> · Read the <a href="https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contributing guide</a>.</p>
+<p>• <strong>Bring a place or a question</strong> · Describe the region, the observations, and who could use the answer on <a href="../11/">Project ~ Preparation</a>.</p>
+<h2 id="part-67">Papers, code, and talks</h2>
+<p>These works use or explain GEO-INFER. The list comes from the Institute's resource catalog and refreshes daily. For maps and navigation in general, see <a href="../192/">Geospatial</a>.</p>
+<details class="reading-table" id="list-68" open>
+    <summary>Works on GEO-INFER <span>5 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-68-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Works on GEO-INFER">
+    <table><caption>Works on GEO-INFER · 2026-12-27</caption><thead><tr><th scope="col">Type</th><th scope="col">Work</th><th scope="col">Year</th></tr></thead>
+    <tbody id="list-68-rows"><tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/fep_formal" target="_blank" rel="noopener noreferrer">fep_formal: formally verified theorems for the FEP and active inference</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER" target="_blank" rel="noopener noreferrer">GEO-INFER: geospatial Active Inference in Python</a></td><td>2025</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/ULPPTRUvmg4" target="_blank" rel="noopener noreferrer">GEO-INFER 2026-10-13: Homeward: Typed Geospatial Active Inference in Cascadia | GEO-INFER, GNN &amp; Lean 4</a></td><td>2026</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/5mywSKGWDWQ" target="_blank" rel="noopener noreferrer">GEO-INFER 2026-10-20: Active Inference Across California: Graphical Models &amp; Geospatial Decisions</a></td><td>2026</td></tr>
+<tr><th scope="row">Protocol or standard</th><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation" target="_blank" rel="noopener noreferrer">Generalized Notation Notation (GNN): specifying, checking and running state space models</a></td><td>2023</td></tr></tbody></table></div>
+  </details>
+<p><strong>Read next</strong> · Two preprints from the Institute. <a href="https://doi.org/10.5281/zenodo.24796567" target="_blank" rel="noopener noreferrer">Rendering H3 Cells on Mercator and Dymaxion Maps</a> shows how the same hexagons change shape from map to map. <a href="https://doi.org/10.5281/zenodo.20286171" target="_blank" rel="noopener noreferrer">Crescent City in Living Waves</a> is a history of the main town of the county where Homeward is set.</p></div>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../110/">Generalized Notation Notation</a></div><div><small>Next</small><a href="../111/">Knowledge Engineering</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-167">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

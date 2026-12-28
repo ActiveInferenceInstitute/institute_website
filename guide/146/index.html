@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Scientific Method · Guide</title>
+  <meta name="description" content="Testing computational models and combining evidence across researchers">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/146/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Scientific Method · Guide">
+  <meta property="og:description" content="Testing computational models and combining evidence across researchers">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/146/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Scientific Method">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Scientific Method · Guide">
+  <meta name="twitter:description" content="Testing computational models and combining evidence across researchers">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Scientific Method">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/146/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"Scientific Method","item":"https://activeinference.institute/guide/146/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../355/">Research &amp; Tools</a> / <a href="../126/">Domains of Application</a></nav>
+    <header><h1>Scientific Method</h1><p>Testing computational models and combining evidence across researchers</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/scientific-method-146" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-1">Active Inference and testing a model</a> <a href="#part-9">Resources on Scientific Method</a></nav><div class="reading-body"><h2 id="part-1">Active Inference and testing a model</h2>
+<p><a href="../146/#part-9">Resources on Scientific Method</a> · <a href="../126/">Domains of Application</a></p>
+<p><strong>What would count against a model?</strong> <a href="https://doi.org/10.1037/a0026450" target="_blank" rel="noopener noreferrer">Bowers and Davis</a> ask what a theory explains if its assumptions can change after the result is known. <a href="https://doi.org/10.1073/pnas.1708274114" target="_blank" rel="noopener noreferrer">Preregistration</a> records a prediction in advance. <a href="https://doi.org/10.1038/nn.2303" target="_blank" rel="noopener noreferrer">Independent evaluation data</a> let researchers test it on fresh observations.</p>
+<p><strong>Write the losing result first</strong> Before fitting two models, pick a measure and a set of untouched observations. Write down which score would make you abandon your preferred model. If both models tie, which new observation would separate them? See <a href="../132/">Computational</a>.</p>
+<p><strong>When was the test agreed?</strong> <a href="https://doi.org/10.7717/peerj.6232" target="_blank" rel="noopener noreferrer">An analysis of Registered Reports</a> describes peer review before data collection. Compare the accepted plan with the final analysis. Which observations could still have contradicted the prediction, and which questions arose only after researchers saw the data?</p>
+<p><strong>Can the analysis recover what generated the data?</strong> Use <a href="https://doi.org/10.7554/eLife.49547" target="_blank" rel="noopener noreferrer">Wilson and Collins</a> and <a href="https://doi.org/10.1016/j.jmp.2021.102632" target="_blank" rel="noopener noreferrer">the modeling tutorial</a> with <a href="https://youtu.be/H5AolqFl2Nw" target="_blank" rel="noopener noreferrer">ModelStream #001.1</a>. Parameter recovery tests estimation. Model recovery tests whether the analysis distinguishes rival explanations.</p>
+<p><strong>Does the finding travel?</strong> <a href="https://doi.org/10.1126/science.aac4716" target="_blank" rel="noopener noreferrer">Replications of 100 psychology studies</a> yielded effects about half the original size on average. Compare <a href="https://doi.org/10.1287/mnsc.2018.3249" target="_blank" rel="noopener noreferrer">an initial entrepreneurship trial</a> with <a href="https://doi.org/10.1002/smj.3580" target="_blank" rel="noopener noreferrer">its four-trial extension</a>. The Institute’s <a href="https://github.com/ActiveInferenceInstitute/gnn-domain-replication-design" target="_blank" rel="noopener noreferrer">replication design study</a> examines overlap between samples.</p>
+<p><strong>Collective inquiry</strong> · Pair <a href="https://doi.org/10.1098/rsos.241678" target="_blank" rel="noopener noreferrer">collective predictive coding</a> with <a href="https://doi.org/10.5281/zenodo.8164667" target="_blank" rel="noopener noreferrer">a proposal for organizing research</a>. Explore <a href="../147/">Decentralized Science (DeSci)</a>, <a href="../104/">Active Entity Ontology for Science (AEOS)</a> and <a href="https://www.youtube.com/live/YvnvWzHTQu8" target="_blank" rel="noopener noreferrer">the Institute’s reproducibility session</a>.</p>
+<h2 id="part-9">Resources on Scientific Method</h2>
+<p><strong>Catalog</strong> · 120 works · Papers and preprints 61 · Recordings 32 · Search <strong>computational meta-analysis</strong> or <strong>Active Inference Journal</strong>.</p>
+<details class="reading-table" id="list-10">
+    <summary>Scientific Method resources <span>120 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-10-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Scientific Method resources">
+    <table><caption>Scientific Method resources · 2026-12-27</caption><thead><tr><th scope="col">Work</th><th scope="col">Type</th><th scope="col">Year</th><th scope="col">Program</th></tr></thead>
+    <tbody id="list-10-rows"><tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24987655" target="_blank" rel="noopener noreferrer">A Domain Language for Specifying Controlled Methods</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.19897664" target="_blank" rel="noopener noreferrer">A Living Meta-Analysis Architecture for Active Inference: Assertion Extraction, Nanopublications, and Hypothesis Scoring</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/s41562-016-0021" target="_blank" rel="noopener noreferrer">A manifesto for reproducible science</a></th><td>Paper</td><td>2017</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24636916" target="_blank" rel="noopener noreferrer">A Reproducible Multi-Phase Literature-Review Pipeline for Exoplanet Atmospheres</a></th><td>Software</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1287/mnsc.2018.3249" target="_blank" rel="noopener noreferrer">A Scientific Approach to Entrepreneurial Decision Making: Evidence from a Randomized Control Trial</a></th><td>Paper</td><td>2020</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1002/smj.3580" target="_blank" rel="noopener noreferrer">A scientific approach to entrepreneurial decision-making: Large-scale replication and extension</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.jmp.2021.102632" target="_blank" rel="noopener noreferrer">A step-by-step tutorial on active inference and its application to empirical data</a></th><td>Paper</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24987671" target="_blank" rel="noopener noreferrer">A template/ approach to Reproducible Generative Research</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/kVH6fvz784g" target="_blank" rel="noopener noreferrer">Active Blockference 2023-06-05: AI x Crypto ~ Active Entity Ontology for Science &amp; Active Blockference ~ Active Inference Institute</a></th><td>Livestream</td><td>2023</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/active-computeference" target="_blank" rel="noopener noreferrer">Active Computeference: curated software and the linked research manuscript</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/6E4CpJvzddg" target="_blank" rel="noopener noreferrer">Active InferAnt Stream #001.1: FieldSHIFT-2: Fully Synthetic Dissertations for All-by-All Shifted Domains</a></th><td>Livestream</td><td>2024</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/gWJ-rG8UuFg" target="_blank" rel="noopener noreferrer">Active InferAnt Stream #005.1: FORMINDEX: FORMIS INtegrated Database EXploration</a></th><td>Livestream</td><td>2024</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/QyOslBrs2qA" target="_blank" rel="noopener noreferrer">Active InferAnt Stream #006.1: Towards (Open Source, Active Inference) Bioregional Biofirm Modeling</a></th><td>Livestream</td><td>2024</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/3tYOBVIOLyU" target="_blank" rel="noopener noreferrer">Active InferAnt Stream #014.1: Generalized Notation Notation: From Plaintext to Triple Play</a></th><td>Livestream</td><td>2025</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/GNAoP8T9WW4" target="_blank" rel="noopener noreferrer">Active InferAnt Stream #016.1: Actionable Template-driven Research: Operational Meta-Scientific Arts &amp; Crafts</a></th><td>Livestream</td><td>2025</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/YvnvWzHTQu8" target="_blank" rel="noopener noreferrer">Active InferAnt Stream #018.1: A template/ approach to Reproducible Generative Research: Architecture and Ergonomics from Configuration through Publication</a></th><td>Livestream</td><td>2026</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/cxJuA012HvM" target="_blank" rel="noopener noreferrer">Active Inference Journal 2023-05-22: 5/22/2023 Update ~ &quot;Physics as Information Processing&quot; at Active Inference Journal</a></th><td>Livestream</td><td>2023</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/IpstHOA0o3I" target="_blank" rel="noopener noreferrer">Active Inference Journal 2023-07-10: ChatGPT Code Interpreter: Visualizations &amp; Dissertations ~ Active Inference Journal ~ July 10, 2023</a></th><td>Livestream</td><td>2023</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/rs6EjQM6EdI" target="_blank" rel="noopener noreferrer">Active Inference Journal 2023-07-31: PerplexityAI ~ Learning and applying Active Inference &amp; Reading the 2022 Textbook ~ July 31, 2023</a></th><td>Livestream</td><td>2023</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/wNCZmPM0V44" target="_blank" rel="noopener noreferrer">Active Inference Journal 2023-11-17: Introduction to recording &amp; livestreaming with OBS</a></th><td>Livestream</td><td>2023</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/yRhEbr4bpB0" target="_blank" rel="noopener noreferrer">Active Inference Journal 2023-11-19: Using ResearchGPT for learning Active Inference and doing Ant research</a></th><td>Livestream</td><td>2023</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/U6Edc13EQ_k" target="_blank" rel="noopener noreferrer">Active Inference Journal 2024-07-15: Google Video Vids Generative AI ~ Active Inference &amp; Free Energy Principle EXPLAINED</a></th><td>Livestream</td><td>2024</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/8-wpEkwG8ck" target="_blank" rel="noopener noreferrer">Active Inference Journal 2026-02-18: Local Interface (Download, Listen, View, Chat) for Institute Videos (Journal Utilities v0.1.0)</a></th><td>Livestream</td><td>2026</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal" target="_blank" rel="noopener noreferrer">Active Inference Journal: transcripts, captions and translations of Institute videos</a></th><td>Dataset</td><td>2022</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/Z-giW2yeZ7A" target="_blank" rel="noopener noreferrer">Active Inference Ontology 2023-06-08: Active Inference Ontology ~ Update and call for participation (June 8, 2023)</a></th><td>Livestream</td><td>2023</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology" target="_blank" rel="noopener noreferrer">Active Inference Ontology: controlled vocabulary of active inference and FEP terms</a></th><td>Ontology or glossary</td><td>2021</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.21695161" target="_blank" rel="noopener noreferrer">Active Inference Power Suite: Conditional Statistical Power under Controlled Generative Settings</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/Active_Inference_Un0" target="_blank" rel="noopener noreferrer">Active_Inference_Un0: placeholder repository, scope to be defined</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arxiv.2503.18102" target="_blank" rel="noopener noreferrer">AgentRxiv: Towards Collaborative Autonomous Research</a></th><td>Preprint</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/snamjoshi/aif-fep-db" target="_blank" rel="noopener noreferrer">aif-fep-db: A database of publications related to active inference and the free energy principle</a></th><td>Dataset</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/aii-config" target="_blank" rel="noopener noreferrer">aii-config: versioned scientific publication profiles and repository audits</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/aii-evidence" target="_blank" rel="noopener noreferrer">aii-evidence: offline dependency and review index for versioned scientific claims</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/aii-publish" target="_blank" rel="noopener noreferrer">aii-publish: number and cross-reference mathematical statements in Pandoc manuscripts</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/aii-software" target="_blank" rel="noopener noreferrer">aii-software: offline dependency inventories and reviewable patch proposals across scientific repositories</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/aii-visualize" target="_blank" rel="noopener noreferrer">aii-visualize: reproducible scientific figures with accessible tables and source checks</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.11463326" target="_blank" rel="noopener noreferrer">Aligning Active Inference Ontology to SUMO</a></th><td>Preprint</td><td>2024</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://zenodo.org/records/7484994" target="_blank" rel="noopener noreferrer">An Active Inference Ontology for Decentralized Science: from Situated Sensemaking to the Epistemic Commons</a></th><td>Paper</td><td>2022</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/B64lXpQAOus" target="_blank" rel="noopener noreferrer">Announcements 2024-04-30: Announcing two new programs: Research Fellows &amp; Partnerships</a></th><td>Livestream</td><td>2024</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/mcMYdZxmVo0" target="_blank" rel="noopener noreferrer">Announcements 2024-11-12: Institute updates (Nov 12, 2024): Symposium tomorrow &amp; Institute/Ecosystem paper snapshot today!</a></th><td>Livestream</td><td>2024</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/TsQQX3ZdEmA" target="_blank" rel="noopener noreferrer">Applied Active Inference Symposium 2024 talk 12: Anna Pereira: “Research Fellow Update“</a></th><td>Livestream</td><td>2024</td><td>Symposium</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/FlZa_odQymU" target="_blank" rel="noopener noreferrer">Applied Active Inference Symposium 2024 talk 13: Bradly Alicea: “An Overview of Open Source and Open Science“</a></th><td>Livestream</td><td>2024</td><td>Symposium</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/Symposium" target="_blank" rel="noopener noreferrer">Applied Active Inference Symposium program and publishing tools</a></th><td>Software</td><td>2024</td><td>Symposium</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.10362561" target="_blank" rel="noopener noreferrer">ATLAS: A Question Oriented Approach to the Use of Pattern Languages in Knowledge Management</a></th><td>Preprint</td><td>2023</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/s41586-023-06795-x" target="_blank" rel="noopener noreferrer">Author Correction: Like-minded sources on Facebook are prevalent but not polarizing</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1037/a0026450" target="_blank" rel="noopener noreferrer">Bayesian just-so stories in psychology and neuroscience</a></th><td>Paper</td><td>2012</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuroimage.2009.03.025" target="_blank" rel="noopener noreferrer">Bayesian model selection for group studies</a></th><td>Paper</td><td>2009</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuroimage.2013.08.065" target="_blank" rel="noopener noreferrer">Bayesian model selection for group studies - revisited</a></th><td>Paper</td><td>2014</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24124416" target="_blank" rel="noopener noreferrer">Black Line: Strong Work in Public</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2210.01688" target="_blank" rel="noopener noreferrer">Blockchain-Based Decentralized Knowledge Marketplace Using Active Inference</a></th><td>Preprint</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/nn.2303" target="_blank" rel="noopener noreferrer">Circular analysis in systems neuroscience: the dangers of double dipping</a></th><td>Paper</td><td>2009</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1098/rsos.241678" target="_blank" rel="noopener noreferrer">Collective predictive coding as model of science: formalizing scientific activities towards generative science</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuroimage.2011.07.039" target="_blank" rel="noopener noreferrer">Comparing dynamic causal models using AIC, BIC and free energy</a></th><td>Paper</td><td>2012</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis" target="_blank" rel="noopener noreferrer">Computational meta-analysis of the active inference literature</a></th><td>Dataset</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.23066904" target="_blank" rel="noopener noreferrer">Coordinating the Field: The Case for Ecosystem-Level Technology Roadmapping and Community Working Groups in Active Inference</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuroimage.2017.06.061" target="_blank" rel="noopener noreferrer">Cross-validation failure: Small sample sizes lead to large error bars</a></th><td>Paper</td><td>2018</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.21298884" target="_blank" rel="noopener noreferrer">Data Descriptor Template: Schema, Provenance, and Release Readiness</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.31219/osf.io/dnw5k" target="_blank" rel="noopener noreferrer">Distributed Science - The Scientific Process as Multi-Scale Active Inference</a></th><td>Preprint</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuroimage.2016.02.055" target="_blank" rel="noopener noreferrer">Dynamic causal modelling of eye movements during pursuit: Confirming precision-encoding in V1 using MEG</a></th><td>Paper</td><td>2016</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.20932047" target="_blank" rel="noopener noreferrer">Editorial Quality at Scale: A Reproducible Prose-Review Pipeline</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.10160657" target="_blank" rel="noopener noreferrer">Enhanced NSF Postdoctoral Reporting via Synthetic Intelligence Language Processing</a></th><td>Preprint</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1126/science.aac4716" target="_blank" rel="noopener noreferrer">Estimating the reproducibility of psychological science</a></th><td>Paper</td><td>2015</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.25581505" target="_blank" rel="noopener noreferrer">Experimental identification under incomplete compliance and confounding</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.21086293" target="_blank" rel="noopener noreferrer">Exploratory Data Analysis: A Reproducible Notebook Template</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1177/0956797611417632" target="_blank" rel="noopener noreferrer">False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant</a></th><td>Paper</td><td>2011</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24878255" target="_blank" rel="noopener noreferrer">FieldShifter: Directed research transfer across 31 fields</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/FieldShifter" target="_blank" rel="noopener noreferrer">FieldShifter: directed research transfer across 31 fields, study source and evidence browser</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24803915" target="_blank" rel="noopener noreferrer">FOLIO for Exact Citation and Traceable Review</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/qwjwbiJ1LLw" target="_blank" rel="noopener noreferrer">Fundamentals 2026-05-10: Fundamentals of Active Inference - Open Source code available</a></th><td>Livestream</td><td>2026</td><td>Textbook Group</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/tmqPfDfQ5-s" target="_blank" rel="noopener noreferrer">Fundamentals 2026-06-01: Fundamentals of Active Inference - Open Source code available up through Chapter 10</a></th><td>Livestream</td><td>2026</td><td>Textbook Group</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.8164667" target="_blank" rel="noopener noreferrer">Generative Research Teams: Active Inference Compositions For Research and Meta-Science</a></th><td>Preprint</td><td>2023</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/gnn-benchmarks" target="_blank" rel="noopener noreferrer">GNN benchmarks: independent checks for generative models under changing observation laws</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/gnn-domain-causal-discovery" target="_blank" rel="noopener noreferrer">GNN domain study, causal discovery: experimental identification under incomplete compliance and confounding</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/gnn-domain-replication-design" target="_blank" rel="noopener noreferrer">GNN domain study, replication design: replication design under cohort overlap and selective disclosure</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/gnn-research" target="_blank" rel="noopener noreferrer">GNN research: what a reproducible experiment can establish about independent evidence</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/0pMxBM3ahwQ" target="_blank" rel="noopener noreferrer">GuestStream #032.1: A Neuro-Symbolic Approach to Language Understanding: Using an Ontology to Create A Language Model</a></th><td>Livestream</td><td>2023</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/watch?v=jI3wnTbpkNo" target="_blank" rel="noopener noreferrer">GuestStream #072.1: Open Source AI:  The truth is the first casualty in war</a></th><td>Livestream</td><td>2024</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/NZnlrI-6mS8" target="_blank" rel="noopener noreferrer">GuestStream #099.1: From Contextuality to Social Constraints — An Active Inference ontology for participatory realism and social change</a></th><td>Livestream</td><td>2025</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/gSL8PWN4soc" target="_blank" rel="noopener noreferrer">GuestStream #102.1: Scientific Explanation, Causality, and Agency A Free Energy Account</a></th><td>Livestream</td><td>2025</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/veGQUGE0hLI" target="_blank" rel="noopener noreferrer">GuestStream #104.1: Collective Predictive Coding and Active Inference: A New Perspective on Emergent Communication</a></th><td>Livestream</td><td>2025</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1037/0096-1523.1.3.288" target="_blank" rel="noopener noreferrer">Hindsight ≠ foresight: The effect of outcome knowledge on judgment under uncertainty</a></th><td>Paper</td><td>1975</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1177/1745691616658637" target="_blank" rel="noopener noreferrer">Increasing Transparency Through a Multiverse Analysis</a></th><td>Paper</td><td>2016</td><td>External literature</td></tr>
+<tr><th scope="row">International Workshop on Active Inference (IWAI): conference site and past editions</th><td>Web page</td><td>2027</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/Journal_Utilities" target="_blank" rel="noopener noreferrer">Journal Utilities: tools for producing Active Inference Journal content</a></th><td>Software</td><td>2022</td><td>Journal</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/Knowledge-Engineering" target="_blank" rel="noopener noreferrer">Knowledge Engineering: archive of active inference literature searches and research inputs</a></th><td>Dataset</td><td>2022</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.patter.2023.100804" target="_blank" rel="noopener noreferrer">Leakage and the reproducibility crisis in machine-learning-based science</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.17954157" target="_blank" rel="noopener noreferrer">literature: research literature toolkit</a></th><td>Software</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/4hTT6fUTMM8" target="_blank" rel="noopener noreferrer">Livestream 2021 Review: End of 2021 Review</a></th><td>Livestream</td><td>2021</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1177/0956797611430953" target="_blank" rel="noopener noreferrer">Measuring the prevalence of questionable research practices with incentives for truth telling</a></th><td>Paper</td><td>2012</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/H5AolqFl2Nw" target="_blank" rel="noopener noreferrer">ModelStream #001.1: A step-by-step tutorial on active inference and its application to empirical data</a></th><td>Livestream</td><td>2021</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/bDJbEofbvyk" target="_blank" rel="noopener noreferrer">ModelStream #001.2: A step-by-step tutorial on active inference and its application to empirical data</a></th><td>Livestream</td><td>2021</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/vacR2gYgOxk" target="_blank" rel="noopener noreferrer">ModelStream #001.3: A step-by-step tutorial on active inference and its application to empirical data</a></th><td>Livestream</td><td>2021</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/QRGaGmT-VFM" target="_blank" rel="noopener noreferrer">ModelStream #001.4: A step-by-step tutorial on active inference and its application to empirical data</a></th><td>Livestream</td><td>2021</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.5573287" target="_blank" rel="noopener noreferrer">Narrative Information Management</a></th><td>Preprint</td><td>2021</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/s41598-026-77038-y" target="_blank" rel="noopener noreferrer">Ontology-constrained multi-LLM scoring of hypothesis support in the predictive processing literature</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/q3kUt1xR_fo" target="_blank" rel="noopener noreferrer">OrgStream #009.1: The Value of Open Source Software</a></th><td>Livestream</td><td>2025</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.8377988" target="_blank" rel="noopener noreferrer">Postdoc review (2020-2023) ~ September 25, 2023</a></th><td>Slides</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1038/nrn3475" target="_blank" rel="noopener noreferrer">Power failure: why small sample size undermines the reliability of neuroscience</a></th><td>Paper</td><td>2013</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.21298891" target="_blank" rel="noopener noreferrer">Redacted Report Template: Disclosure Control and Release Audit</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.20938523" target="_blank" rel="noopener noreferrer">Refinement of Gold: A Metallurgical Analogy for Scientific Manuscript Composition</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.21298893" target="_blank" rel="noopener noreferrer">Registered Report Template: Preregistration, Deviations, and Claim Boundaries</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.7717/peerj.6232" target="_blank" rel="noopener noreferrer">Registered reports: an early example and analysis</a></th><td>Paper</td><td>2019</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.25581625" target="_blank" rel="noopener noreferrer">Replication design under cohort overlap and selective disclosure</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.bpsc.2022.12.006" target="_blank" rel="noopener noreferrer">Reproducibility in Neuroimaging Analysis: Challenges and Solutions</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.21298895" target="_blank" rel="noopener noreferrer">Reproducible Literature Synthesis with infrastructure/search and infrastructure/reference</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/Research-Discovery-Engine" target="_blank" rel="noopener noreferrer">Research Discovery Engine: prototypes for exploring scientific knowledge</a></th><td>Software</td><td>2025</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1002/hbm.460020402" target="_blank" rel="noopener noreferrer">Statistical parametric maps in functional imaging: A general linear approach</a></th><td>Paper</td><td>1994</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/active_inference_power" target="_blank" rel="noopener noreferrer">Statistical power simulations for adaptive studies with an active inference agent</a></th><td>Software</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.neuroimage.2019.02.057" target="_blank" rel="noopener noreferrer">Ten simple rules for predictive modeling of individual differences in neuroimaging</a></th><td>Paper</td><td>2019</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.7554/eLife.49547" target="_blank" rel="noopener noreferrer">Ten simple rules for the computational modeling of behavioral data</a></th><td>Paper</td><td>2019</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.17982447" target="_blank" rel="noopener noreferrer">The Active Inference Institute &amp; Active Inference Ecosystem (v3, 2025)</a></th><td>Web page</td><td>2025</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.7449368" target="_blank" rel="noopener noreferrer">The Free Energy Principle &amp; Active Inference: a Systematic Literature Analysis</a></th><td>Preprint</td><td>2022</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.tics.2017.03.011" target="_blank" rel="noopener noreferrer">The Importance of Falsification in Computational Cognitive Modeling</a></th><td>Paper</td><td>2017</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1073/pnas.1708274114" target="_blank" rel="noopener noreferrer">The preregistration revolution</a></th><td>Paper</td><td>2018</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.19699233" target="_blank" rel="noopener noreferrer">Towards Lean 4 Formalization of the Free Energy Principle: AI-Driven Theorem Sketching and Verification for Active Inference and Bayesian Mechanics</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.7093837" target="_blank" rel="noopener noreferrer">TrustFinder: Recommendations for a Community-Based System for Finding Trusted Sources and Evaluating Claims</a></th><td>Preprint</td><td>2022</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1111/cogs.12867" target="_blank" rel="noopener noreferrer">Unification by Fiat: Arrested Development of Predictive Processing</a></th><td>Paper</td><td>2020</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.25579761" target="_blank" rel="noopener noreferrer">What a reproducible experiment can establish about independent evidence</a></th><td>Preprint</td><td>2026</td><td>Institute (general)</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.3389/fnhum.2017.00390" target="_blank" rel="noopener noreferrer">When Null Hypothesis Significance Testing Is Unsuitable for Research: A Reassessment</a></th><td>Paper</td><td>2017</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.5281/zenodo.24124429" target="_blank" rel="noopener noreferrer">White Line: A Typed Ledger for the Edge of the Claim</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://github.com/ActiveInferenceInstitute/Working_Groups" target="_blank" rel="noopener noreferrer">Working Groups: Charter, Operating Procedures and the position paper Coordinating the Field</a></th><td>Protocol or standard</td><td>2026</td><td>Institute (general)</td></tr></tbody></table></div>
+  </details>
+<p><strong>Related topics</strong> · <a href="../147/">Decentralized Science (DeSci)</a> · <a href="../47/">Research Outputs</a> · <a href="../126/">Domains of Application</a></p></div>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../142/">Robotics</a></div><div><small>Next</small><a href="../226/">Security and Information Integrity</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-146">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

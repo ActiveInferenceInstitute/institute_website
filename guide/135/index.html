@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>PyMDP · Guide</title>
+  <meta name="description" content="Modeling perception and action in discrete state spaces with Python">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/135/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="PyMDP · Guide">
+  <meta property="og:description" content="Modeling perception and action in discrete state spaces with Python">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/135/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PyMDP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="PyMDP · Guide">
+  <meta name="twitter:description" content="Modeling perception and action in discrete state spaces with Python">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="PyMDP">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/135/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"PyMDP","item":"https://activeinference.institute/guide/135/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../355/">Research &amp; Tools</a> / <a href="../133/">Implementations of Active Inference</a></nav>
+    <header><h1>PyMDP</h1><p>Modeling perception and action in discrete state spaces with Python</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/pymdp-135" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-2">Active Inference &amp; pymdp</a> <a href="#part-7">Documentation and recordings</a> <a href="#part-17">Papers, code and talks</a> <a href="#part-20">PyMDP with GNN</a> <a href="#part-27">Run it from GNN</a> <a href="#part-31">What we checked</a> <a href="#part-33">Example models</a></nav><div class="reading-body"><p>pymdp is a Python library for Active Inference agents in discrete worlds. An agent forms a belief about a hidden state, scores possible plans and picks an action.</p>
+<h2 id="part-2">Active Inference &amp; pymdp</h2>
+<p><strong>From belief updates to a population of agents</strong> · <a href="https://doi.org/10.21105/joss.04098" target="_blank" rel="noopener noreferrer">Heins and colleagues (2022)</a> present a Python implementation of discrete Active Inference. Its distinction between inferring a hidden state and evaluating policies is central to reading applications. A posterior describes what an agent believes now. Evaluating a policy requires predicting what it might observe later.</p>
+<p><a href="https://doi.org/10.3390/e24040476" target="_blank" rel="noopener noreferrer">Albarracin and colleagues</a> used pymdp to simulate a social network. Each agent can choose whose posts to read, so the policy changes the evidence available for the next update. The emergence of echo chambers depends on those choices and on the social model the authors supplied. It is not a general property of the software.</p>
+<p><strong>An agent on a real river</strong> · In the Homeward example of <a href="../167/">GEO-INFER</a>, pymdp scores and picks the moves of a simulated salmon. The salmon cannot see where it is and reads two unreliable cues. That page has the commands to run it.</p>
+<p><strong>Reproducing an application</strong> · Read the paper alongside <a href="https://youtu.be/skf3sOM-7WI" target="_blank" rel="noopener noreferrer">ModelStream 007.1</a> and the <a href="https://www.youtube.com/live/dBAx-VDVcPQ" target="_blank" rel="noopener noreferrer">version 1.0.0 discussion</a>. Record the release, the ordering of states and observations, and the rule for sampling actions before comparing a replication with the published trajectories.</p>
+<h2 id="part-7">Documentation and recordings</h2>
+<p><strong>pymdp</strong> is an open-source Python package for building and simulating Active Inference agents. Use the <a href="https://github.com/infer-actively/pymdp" target="_blank" rel="noopener noreferrer">source repository</a> for the code and <a href="../133/">Implementations of Active Inference</a> to compare tools.</p>
+<p><strong>Run an example in Python</strong> · Open the <a href="https://pymdp-rtd.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">pymdp installation guide and tutorials</a>. Match the documentation to the package version you use. The recordings below may show an earlier interface.</p>
+<p><a href="https://www.youtube.com/watch?v=skf3sOM-7WI" target="_blank" rel="noopener noreferrer">www.youtube.com</a></p>
+<p><strong>Active Inference ModelStream 007.1 ~ Conor Heins &amp; Daphne Demekas ~ pymdp</strong></p>
+<p><a href="https://www.youtube.com/watch?v=skf3sOM-7WI" target="_blank" rel="noopener noreferrer">www.youtube.com</a></p>
+<p><a href="https://www.youtube.com/watch?v=uX8iSoDR83g" target="_blank" rel="noopener noreferrer">www.youtube.com</a></p>
+<p><strong>Active Inference</strong> <a href="https://www.youtube.com/watch?v=uX8iSoDR83g" target="_blank" rel="noopener noreferrer">ModelStream 007.2</a><strong> </strong>~ pymdp</p>
+<p><a href="https://www.youtube.com/watch?v=uX8iSoDR83g" target="_blank" rel="noopener noreferrer">www.youtube.com</a></p>
+<h2 id="part-17">Papers, code and talks</h2>
+<p>These works in the Institute's resource catalog use or explain pymdp (43 today). Software is listed when its code uses the library. The list refreshes daily.</p>
+<details class="reading-table" id="list-17">
+    <summary>pymdp papers, code and talks <span>43 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-17-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="pymdp papers, code and talks">
+    <table><caption>pymdp papers, code and talks · 2026-12-27</caption><thead><tr><th scope="col">Type</th><th scope="col">Work</th><th scope="col">Year</th></tr></thead>
+    <tbody id="list-17-rows"><tr><th scope="row">Software</th><td><a href="https://doi.org/10.5281/zenodo.23484108" target="_blank" rel="noopener noreferrer">Active Assembly Theory and Practice</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/Active_Cardference" target="_blank" rel="noopener noreferrer">Active Cardference: active inference at the card table (preprint v1)</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/active_fractal_rabbit" target="_blank" rel="noopener noreferrer">Active Fractal Rabbit: closed-loop active inference research scaffold</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/active_inference_language_model" target="_blank" rel="noopener noreferrer">AILM: a discrete active inference language stack in pymdp</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/m9h/alf" target="_blank" rel="noopener noreferrer">alf: ALF, a JAX-native active inference framework for discrete POMDPs</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/gnn-a16z-2027" target="_blank" rel="noopener noreferrer">gnn-a16z-2027: 46 technology ideas for 2027 as Generalized Notation Notation models</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/gnn-execute" target="_blank" rel="noopener noreferrer">gnn-execute: run a categorical observation update or controlled filter on a source-bound GNN model with PyMDP or RxInfer</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/gnn-orchestrate" target="_blank" rel="noopener noreferrer">gnn-orchestrate: run a network of GNN models, local programs, HTTP workers, LLMs and human reviewers from one coordinator</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/noumenal-labs/hybrid-aif" target="_blank" rel="noopener noreferrer">hybrid-aif: General-purpose hybrid (discrete / continuous / mixture / amortized) active inference + machine learning</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/on_policy_distillation" target="_blank" rel="noopener noreferrer">On-policy distillation formalized as active inference</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/policy_entanglement" target="_blank" rel="noopener noreferrer">Policy entanglement: mean-field deformation for multi-stream policy ensembles</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/pymdp" target="_blank" rel="noopener noreferrer">pymdp with a GNN bridge: the Institute's fork, which publishes pymdp models as GNN files</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/active_inference_power" target="_blank" rel="noopener noreferrer">Statistical power simulations for adaptive studies with an active inference agent</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/Themesis1/Themesis-BuildingActiveInf" target="_blank" rel="noopener noreferrer">Themesis-BuildingActiveInf: Python code for building a simple active inference system</a></td><td>2026</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/LearnableLoopAI/Designer-Artifact-User" target="_blank" rel="noopener noreferrer">Designer-Artifact-User (dau-active-inference): multi-agent active inference with PyMDP</a></td><td>2025</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER" target="_blank" rel="noopener noreferrer">GEO-INFER: geospatial Active Inference in Python</a></td><td>2025</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/toonvdm/grounding-schemas" target="_blank" rel="noopener noreferrer">grounding-schemas: code for the experiments in &quot;Schema-based active inference&quot;</a></td><td>2025</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/shawnprest/Meditative-Deconstruction-Letting-Go" target="_blank" rel="noopener noreferrer">Meditative-Deconstruction-Letting-Go: code for a computational phenomenology of meditative deconstruction and &quot;letting go&quot;</a></td><td>2025</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/pymcp" target="_blank" rel="noopener noreferrer">pymcp: the pymdp library over the Model Context Protocol</a></td><td>2025</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/Active_InferAnts" target="_blank" rel="noopener noreferrer">Active InferAnts: multi-agent active inference with ant-colony simulation</a></td><td>2024</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/Biofirm" target="_blank" rel="noopener noreferrer">Biofirm: ecological control and bioregion research package</a></td><td>2024</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/jessevoostrum/active-inference" target="_blank" rel="noopener noreferrer">active-inference: code for a mathematical description of active inference in discrete time</a></td><td>2023</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/DigitalTwinMind/ActiveInferenceLacan" target="_blank" rel="noopener noreferrer">ActiveInferenceLacan: active inference model of Lacanian psychoanalysis</a></td><td>2023</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/PoppyCollis/AIF_Tools" target="_blank" rel="noopener noreferrer">AIF_Tools: code for a minimal model of tool discovery and tool innovation using active inference</a></td><td>2023</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/aswinpaul/aimmppcl_2023" target="_blank" rel="noopener noreferrer">aimmppcl_2023: An Active Inference Mixed Model Integrating Predictive Planning and Counterfactual Learning</a></td><td>2023</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/BerenMillidge/Active_Inference_Successor_Representations" target="_blank" rel="noopener noreferrer">Active_Inference_Successor_Representations: repository for Successor Representations IWAI paper</a></td><td>2022</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/ActiveInferenceInstitute/ActiveBlockference" target="_blank" rel="noopener noreferrer">ActiveBlockference: discrete active inference experiments in cadCAD</a></td><td>2022</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/aswinpaul/dpefe_2023" target="_blank" rel="noopener noreferrer">DPEFE: dynamic programming in expected free energy, paper code</a></td><td>2022</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/jkbren/infer-actively" target="_blank" rel="noopener noreferrer">infer-actively: Python implementation of active inference for Markov decision processes, based on SPM</a></td><td>2019</td></tr>
+<tr><th scope="row">Software</th><td><a href="https://github.com/infer-actively/pymdp" target="_blank" rel="noopener noreferrer">pymdp: A Python implementation of active inference for Markov Decision Processes</a></td><td>2019</td></tr>
+<tr><th scope="row">Course or tutorial</th><td><a href="https://github.com/apashea/IC2S2-Active-Inference-Tutorial" target="_blank" rel="noopener noreferrer">Active Agents: active inference tutorial at IC2S2 2024</a></td><td>2024</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://www.youtube.com/live/dBAx-VDVcPQ" target="_blank" rel="noopener noreferrer">ModelStream #007.3: pymdp 1.0.0</a></td><td>2026</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://www.youtube.com/live/_OYKnrktAOU" target="_blank" rel="noopener noreferrer">Active InferAnt Stream #003.1: “Systems Within Systems” – William Blake, FOIA, Cognitive Sovereignty, and PyMDP social learning</a></td><td>2024</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://www.youtube.com/live/kGRczFpO8zQ" target="_blank" rel="noopener noreferrer">Active InferAnt Stream #007.1: GNN for AgentMaker for PyMDP for Active Inference Biofirms for Bioregionalism... for Ants?!?!?</a></td><td>2024</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/uX8iSoDR83g" target="_blank" rel="noopener noreferrer">ModelStream #007.2: pymdp</a></td><td>2023</td></tr>
+<tr><th scope="row">Livestream</th><td><a href="https://youtu.be/skf3sOM-7WI" target="_blank" rel="noopener noreferrer">ModelStream #007.1: pymdp</a></td><td>2022</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.3390/e24040476" target="_blank" rel="noopener noreferrer">Epistemic Communities under Active Inference</a></td><td>2022</td></tr>
+<tr><th scope="row">Paper</th><td><a href="https://doi.org/10.21105/joss.04098" target="_blank" rel="noopener noreferrer">pymdp: A Python library for active inference in discrete state spaces</a></td><td>2022</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.5281/zenodo.24837982" target="_blank" rel="noopener noreferrer">Active Inference at the Card Table</a></td><td>2026</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.5281/zenodo.22409419" target="_blank" rel="noopener noreferrer">Active Inference Language Model: A Fully Explicit Discrete Language System and a Gate-Audit Method</a></td><td>2026</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.5281/zenodo.20749817" target="_blank" rel="noopener noreferrer">On-Policy Distillation as Active Inference in Finite Variational Models</a></td><td>2026</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.5281/zenodo.20419637" target="_blank" rel="noopener noreferrer">Policy Entanglement in Active Inference: A Coupling-Parameter Deformation Framework for Multi-Stream Policy Posterior Distributions, Machine-Checked and Simulated with a Typed Float Boundary</a></td><td>2026</td></tr>
+<tr><th scope="row">Preprint</th><td><a href="https://doi.org/10.48550/arXiv.2508.13177" target="_blank" rel="noopener noreferrer">A Hardware-oriented Approach for Efficient Active Inference Computation and Deployment</a></td><td>2025</td></tr></tbody></table></div>
+  </details>
+<h2 id="part-20">PyMDP with GNN</h2>
+<p><a href="../110/">Generalized Notation Notation</a> (GNN) describes a model in a text file and can write a PyMDP program from it.</p>
+<p>• <strong>What runs</strong> · The program calls the pymdp agent, version 1.0.5 or later. The agent forms its beliefs, scores each plan and draws an action.</p>
+<p>• <strong>What only this tool does in GNN</strong> · Models whose dynamics change over time, either in phases or by switching between two sets of rules.</p>
+<p>• <strong>What it refuses</strong> · Continuous models, models that plan several steps ahead, and the example models with several levels.</p>
+<p>• <strong>The other direction</strong> · The Institute's <a href="https://github.com/ActiveInferenceInstitute/pymdp" target="_blank" rel="noopener noreferrer">copy of pymdp</a> can save a pymdp agent as a GNN file and check it. <a href="https://github.com/ActiveInferenceInstitute/pymdp/blob/master/docs-mkdocs/guides/gnn-interoperability.md" target="_blank" rel="noopener noreferrer">Its guide</a> shows the steps.</p>
+<p><strong>Read the score before you compare it</strong> · The results save pymdp's own score under the name <code>expected_free_energy</code>. It is the negative of expected free energy, so higher is better. It adds expected payoff and information gain. Most other tools report a score where lower is better.</p>
+<h2 id="part-27">Run it from GNN</h2>
+<p>Install GNN first, as shown on <a href="../110/">Generalized Notation Notation</a>. Then run this from the same folder.</p>
+<pre><code>uv run --frozen --no-sync python src/gnn/main.py --only-steps &quot;3,11,12&quot; \
+  --frameworks pymdp --target-dir input/gnn_files/pomdp_gridworld \
+  --output-dir output/pymdp_check</code></pre>
+<p>pymdp comes with GNN, so there is nothing more to install.</p>
+<h2 id="part-31">What we checked</h2>
+<p>On 24 December 2026, with GNN 2026.12.16 and pymdp 1.0.5, the program for the two-state agent ran. Its beliefs matched a separate calculation to within 0.0000001. <a href="../133/">Implementations of Active Inference</a> explains the test and how to compare tools. The <a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/docs/gnn/implementations/pymdp.md" target="_blank" rel="noopener noreferrer">GNN guide to this tool</a> lists the shapes and fields.</p>
+<h2 id="part-33">Example models</h2>
+<p>GNN wrote a program for this tool from each model below. Open a file to see the whole model.</p>
+<details class="reading-table" id="list-33">
+    <summary>GNN examples for PyMDP <span>26 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-33-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="GNN examples for PyMDP">
+    <table><caption>GNN examples for PyMDP · 2026-12-27</caption><thead><tr><th scope="col">Model</th><th scope="col">What it shows</th><th scope="col">States</th><th scope="col">File</th></tr></thead>
+    <tbody id="list-33-rows"><tr><th scope="row">Static perception</th><td>A single reading and what it says about two hidden states</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/basics/static_perception.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Dynamic perception</th><td>Beliefs about two states that change over time</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/basics/dynamic_perception.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Two-state agent</th><td>The smallest full agent: two states, two readings, two actions</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/two_state_bistable.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Classic discrete agent</th><td>Three locations, three readings and three moves</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/actinf_pomdp_agent.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Fully observed grid</th><td>Four corners of a grid that the agent sees directly</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/simple_mdp.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Hidden Markov model</th><td>Four hidden states tracked through a noisy channel, with no actions</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/hmm_baseline.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Weather chain</th><td>Sunny, cloudy and rainy days with no agent acting</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/markov_chain.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Three-armed bandit</th><td>Which of three arms pays best at the moment</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/multi_armed_bandit.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Bayesian network</th><td>State, action and observation written as a causal graph</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/bnlearn_causal_model.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Time-varying dynamics</th><td>Transitions that change from one phase to the next</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/time_varying_dynamics.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Regime switching</th><td>Two sets of dynamics and a schedule that switches between them</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/discrete/regime_switched_dynamics.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">3 by 3 grid world</th><td>Nine cells, noisy position readings and five moves, for comparing tools</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/pomdp_gridworld/pomdp_gridworld_3x3.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Two independent factors</th><td>Location and goal, with separate beliefs about each</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/structured/factorized_posterior.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Inspection with three sensors</th><td>Batch quality and line condition, read through three sensors</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/structured/factored_multimodality.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Learning the sensor</th><td>An agent that learns how its readings relate to hidden states</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/learning/dirichlet_likelihood_learning.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Precision</th><td>How confidence in the senses and in plans changes behavior</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/precision/precision_weighted.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Curiosity</th><td>Information gain weighed against preferred outcomes</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/precision/curiosity_driven_agent.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Categorical smoothing</th><td>A whole sequence of readings reconsidered at once</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/thrml/categorical_smoothing.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Two cooperating agents</th><td>Two agents that observe each other on a joint task</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/multiagent/multi_agent_coordination.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Three-agent test case</th><td>A compact three-agent model used for software checks</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/multiagent/multi_agent_coordination_acceptance.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Stigmergic swarm</th><td>Three agents that coordinate through traces left in a shared grid</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/multiagent/stigmergic_swarm.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Scaling study, 4 states</th><td>Four states over 100 steps, for timing</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/pymdp_scaling_study/pymdp_scaling_N4_T100.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Scaling study, 8 states</th><td>Eight states over 100 steps, for timing</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/pymdp_scaling_study/pymdp_scaling_N8_T100.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Scaling study, 16 states</th><td>16 states over 100 steps, for timing</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/pymdp_scaling_study/pymdp_scaling_N16_T100.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Scaling study, 32 states</th><td>32 states over 100 steps, for timing</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/pymdp_scaling_study/pymdp_scaling_N32_T100.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr>
+<tr><th scope="row">Scaling study, 64 states</th><td>64 states over 100 steps, for timing</td><td>Discrete</td><td><a href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/main/input/gnn_files/pymdp_scaling_study/pymdp_scaling_N64_T100.md" target="_blank" rel="noopener noreferrer">Open</a></td></tr></tbody></table></div>
+  </details></div>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../244/">NumPyro</a></div><div><small>Next</small><a href="../245/">PyTorch</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-135">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>

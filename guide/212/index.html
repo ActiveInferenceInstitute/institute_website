@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Communications and Edge Computing · Guide</title>
+  <meta name="description" content="How many small machines share work without a central controller">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/guide/212/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="Communications and Edge Computing · Guide">
+  <meta property="og:description" content="How many small machines share work without a central controller">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://activeinference.institute/guide/212/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Communications and Edge Computing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="Communications and Edge Computing · Guide">
+  <meta name="twitter:description" content="How many small machines share work without a central controller">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="Communications and Edge Computing">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/guide/212/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://activeinference.institute/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://activeinference.institute/guide/"},{"@type":"ListItem","position":3,"name":"Communications and Edge Computing","item":"https://activeinference.institute/guide/212/"}]},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="guide-reading" data-backtotop-label="Back to top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute home">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+    <nav class="nav" id="site-nav" aria-label="Primary"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>Institute</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">About</a><a href="../../structure/">Structure &amp; Governance</a><a href="../../structure/board-of-directors/">Board of Directors</a><a href="../../structure/officers/">Officers</a><a href="../../structure/scientific-advisory-board/">Scientific Advisory Board</a><a href="../../ecosystem/">Ecosystem</a><a href="../../communications/">Communications</a><a href="../../newsletter/">Newsletter</a><a href="../../instituteos/">InstituteOS Interface</a><a href="../../directory/">Global Directory</a><a href="../../resources/#official-shortlinks">Official Shortlinks</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>Learn</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">Start here</a><a href="../../active-inference/">Active Inference</a><a href="../../learning/">Learning and Research</a><a href="../../activities/">Activities</a><a href="../../working-groups/">Working Groups</a><a href="../../calendar/">Calendar</a><a href="../../simulations/">Simulations</a><a href="../../resources/#learning">Learning Resources</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>Participate</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">Programs</a><a href="../../volunteer/">Volunteer</a><a href="../../programs/internship/">Internship</a><a href="../../programs/fellowship/">Fellowship</a><a href="../../get-involved/">Get Involved</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>Projects</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../../projects/">All Projects</a><a href="../../projects/#catalog-institute">Institute Projects</a><a href="../../projects/#catalog-ecosystem">Ecosystem Projects</a><a href="../../directory/#repositories">Repositories</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>Resources</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">Search</a><a href="../../resources/">Resource Directory</a><a href="../../directory/">Global Index</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">Public Export Gate</a><a href="../../directory/#official-pages">Official Pages</a><a href="../../resources/#research">Research References</a><a href="../../#audience-pathways">Audience Pathways</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="Site search" data-msg-no-matches="No matches found." data-msg-see-all="See all results for “{q}”" data-msg-one-result="1 result found." data-msg-n-results="{n} results found.">
+      <input type="search" id="site-search-input" placeholder="Search the Institute…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="Search the site" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="Choose language" title="Choose language"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">EN</span></summary>
+      <nav class="lang-menu" aria-label="Language"><a hreflang="en" lang="en" href="../../resources/" aria-current="page">English</a><a hreflang="es" lang="es" href="../../es/resources/">Español</a><a hreflang="fr" lang="fr" href="../../fr/resources/">Français</a><a hreflang="de" lang="de" href="../../de/resources/">Deutsch</a><a hreflang="pt" lang="pt" href="../../pt/resources/">Português</a><a hreflang="it" lang="it" href="../../it/resources/">Italiano</a><a hreflang="ru" lang="ru" href="../../ru/resources/">Русский</a><a hreflang="zh" lang="zh" href="../../zh/resources/">中文</a><a hreflang="ja" lang="ja" href="../../ja/resources/">日本語</a><a hreflang="ko" lang="ko" href="../../ko/resources/">한국어</a><a hreflang="hi" lang="hi" href="../../hi/resources/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../ar/resources/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="Listen to this page" title="Listen to this page" data-tts-label-idle="Listen to this page" data-tts-label-active="Stop reading this page" data-tts-title-idle="Listen to this page" data-tts-title-active="Stop reading"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Choose highlight color" title="Choose highlight color"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="Highlight color" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="Red highlight (default)" title="Red"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="Amber highlight" title="Amber"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="Green highlight" title="Green"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="Teal highlight" title="Teal"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="Blue highlight" title="Blue"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="Violet highlight" title="Violet"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="Magenta highlight" title="Magenta"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false" title="Toggle light/dark theme" data-theme-label-dark="Switch to dark theme" data-theme-label-light="Switch to light theme"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <article class="reading">
+    <nav aria-label="Guide path" class="reading-path"><a href="../">Guide</a> / <a href="../355/">Research &amp; Tools</a> / <a href="../126/">Domains of Application</a></nav>
+    <header><h1>Communications and Edge Computing</h1><p>How many small machines share work without a central controller</p>
+    <div class="reading-source"><a href="https://guide.activeinference.institute/communications-and-edge-computing-212" target="_blank" rel="noopener noreferrer">Open the interactive guide</a><span>Reading edition · <time datetime="2026-12-27">2026-12-27</time></span></div></header>
+    <nav class="reading-jumps" aria-label="On this page"><a href="#part-1">Active Inference and local control</a> <a href="#part-10">Communications and Edge Computing resources</a></nav><div class="reading-body"><h2 id="part-1">Active Inference and local control</h2>
+<p><a href="../212/#part-10">Communications and Edge Computing resources</a> · <a href="../126/">Domains of Application</a></p>
+<p><strong>Who decides at the network edge?</strong> <a href="https://doi.org/10.1007/s12530-025-09753-2" target="_blank" rel="noopener noreferrer">Sedlak and colleagues</a> gave a device a model of its own settings. In about thirty rounds, it found settings that met its targets and could explain its choices.</p>
+<p><strong>A radio link puts a price on looking</strong> · <a href="https://doi.org/10.1109/wimob61911.2024.10770416" target="_blank" rel="noopener noreferrer">A beam selection study</a> asks which direction a transmitter should try next. Probing more directions can improve a prediction while using time that could carry data. Compare the time spent searching with the quality of the resulting connection.</p>
+<p><strong>Give the transmitter a deadline</strong> Suppose a link has ten time slots. Probing three directions leaves seven slots for data. Compare that choice with probing just one. How much better must the chosen beam be to justify the extra search? See <a href="../215/">Energy, Buildings and Industry</a>.</p>
+<p><strong>What happens when one device fails?</strong> In a related study, <a href="https://doi.org/10.1016/j.future.2024.05.056" target="_blank" rel="noopener noreferrer">each device learned for itself</a> and the group could recover from a failure. A preprint by <a href="https://doi.org/10.48550/arxiv.2505.24618" target="_blank" rel="noopener noreferrer">Casamayor Pujol and colleagues</a> compares the approach with a method that learns by trial and error. The Active Inference agents met their targets from early on, while the alternative needed long training to do as well.</p>
+<p><strong>A wider cost</strong> · <a href="https://doi.org/10.1109/mic.2025.3590621" target="_blank" rel="noopener noreferrer">Herrera and colleagues</a> add carbon emissions to the problem and propose a design that learns where and when to run tasks. For wireless networks, start with this <a href="https://doi.org/10.1109/globecom54140.2023.10437731" target="_blank" rel="noopener noreferrer">framework for sharing resources in 6G</a>.</p>
+<p><strong>At the Institute</strong> · Hear <a href="https://www.youtube.com/live/_YRRB5basok" target="_blank" rel="noopener noreferrer">GuestStream #108.1 on semantic communication</a> and <a href="https://www.youtube.com/live/LmgPFAlNHNQ" target="_blank" rel="noopener noreferrer">GuestStream #125.1 on 6G networks</a>.</p>
+<p><strong>Continue</strong> · <a href="../132/">Computational</a> · <a href="../215/">Energy, Buildings and Industry</a> · <a href="../200/">Collective Intelligence and Multi-Agent Systems</a> · <a href="../126/">Domains of Application</a></p>
+<h2 id="part-10">Communications and Edge Computing resources</h2>
+<p>69 works · Papers and preprints 66 · Recordings 3 · Search <strong>continuum</strong> or <strong>beamforming</strong>.</p>
+<details class="reading-table" id="list-11">
+    <summary>Communications and Edge Computing resources <span>69 entries</span></summary>
+    <div class="reading-filter" hidden><label>Filter this table <input type="search" aria-controls="list-11-rows" autocomplete="off"></label><output aria-live="polite"></output></div>
+    <div class="reading-scroll" tabindex="0" role="region" aria-label="Communications and Edge Computing resources">
+    <table><caption>Communications and Edge Computing resources · 2026-12-27</caption><thead><tr><th scope="col">Work</th><th scope="col">Type</th><th scope="col">Year</th><th scope="col">Program</th></tr></thead>
+    <tbody id="list-11-rows"><tr><th scope="row"><a href="https://doi.org/10.3390/s23156873" target="_blank" rel="noopener noreferrer">A Goal-Directed Trajectory Planning Using Active Inference in UAV-Assisted Wireless Networks</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/globecom52923.2024.10901756" target="_blank" rel="noopener noreferrer">A Novel Meta-Hierarchical Active Inference Reinforcement Learning Approach for QoS-Driven Resource Allocation in Dynamic Clouds</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tcomm.2025.3547722" target="_blank" rel="noopener noreferrer">A Novel PODMAI Framework Enhanced by User Demand Prediction for Resource Allocation in Spectrum Sharing UAV Networks</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/lcomm.2022.3190971" target="_blank" rel="noopener noreferrer">A Novel Resource Allocation for Anti-Jamming in Cognitive-UAVs: An Active Inference Approach</a></th><td>Paper</td><td>2022</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/globecom54140.2023.10437731" target="_blank" rel="noopener noreferrer">A Partially Observable Deep Multi-Agent Active Inference Framework for Resource Allocation in 6G and Beyond Wireless Communications Networks</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/edge53862.2021.00021" target="_blank" rel="noopener noreferrer">A roadmap on learning and reasoning for distributed computing continuum ecosystems</a></th><td>Paper</td><td>2021</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.59992/ijci.2026.v5n5p1" target="_blank" rel="noopener noreferrer">A Scientific Analysis of a Hierarchical Active Inference Model for Coordinated Multi-Point Beamforming</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tccn.2025.3637049" target="_blank" rel="noopener noreferrer">A Semantic-Aware Resource Allocation for Emerging AAV-NOMA Networks Empowered by Bayesian Active Inference</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row">Active Inference and Dynamic Gaussian Bayesian Networks for Battery Optimization in Wireless Sensor Networks</th><td>Paper</td><td>2016</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1145/3770501.3770527" target="_blank" rel="noopener noreferrer">Active Inference for Digital Twins: Predicting and Optimizing IoT Processing Service Performance</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2609.02642" target="_blank" rel="noopener noreferrer">Active Inference for Joint Port Selection and Pilot Allocation in Fluid Antenna Systems Under Partial CSI</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/wf-iot58464.2023.10539543" target="_blank" rel="noopener noreferrer">Active Inference for Sum Rate Maximization in UAV-Assisted Cognitive NOMA Networks</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/mic.2025.3590621" target="_blank" rel="noopener noreferrer">Active Inference for Sustainable Computing Continuum Systems</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.15439/2025f4345" target="_blank" rel="noopener noreferrer">Active Inference in the Distributed Computing Continuum</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/percomworkshops59983.2024.10502828" target="_blank" rel="noopener noreferrer">Active Inference on the Edge: A Design Study</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/978-981-92-1766-3_15" target="_blank" rel="noopener noreferrer">Active Inference-Based Adaptive Routing for Heterogeneous Edge AI Services</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.comcom.2026.108778" target="_blank" rel="noopener noreferrer">Active inference-driven MEC-centric offloading for LLM inference in IIoT networks</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/jsas.2026.3729164" target="_blank" rel="noopener noreferrer">Active Inference-Enhanced DRL for UAV and Integrated Sensing, Communication, and Computing Enabled Metaverse Systems</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icc52391.2025.11160913" target="_blank" rel="noopener noreferrer">Active Inference-Enhanced Reinforcement Learning for Adaptive Service Migration in Edge Computing-Enabled Networks</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1007/s12530-025-09753-2" target="_blank" rel="noopener noreferrer">Adaptive stream processing on edge devices through active inference</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row">An Optimization Framework for Cloud-Edge Collaborative Resource Scheduling Based on LLM Semantic Guidance and Active Inference</th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2605.10718" target="_blank" rel="noopener noreferrer">An Uncertainty-Aware Resilience Micro-Agent for Causal Observability in the Computing Continuum</a></th><td>Preprint</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row">Artificial General Intelligence (AGI)-Native Wireless Systems: Digital Twins and World Models for Beyond 6G Networks</th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.34726/hss.2025.132002" target="_blank" rel="noopener noreferrer">Autonomous Orchestration of Computing Continuum Systems through Active Inference</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/ccnc65079.2026.11366598" target="_blank" rel="noopener noreferrer">Bayesian Active Inference for Intelligent UAV Anti-Jamming and Adaptive Trajectory Planning</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icnc59896.2024.10555936" target="_blank" rel="noopener noreferrer">Beamforming with Free Energy Principle under Hierarchical Codebook</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/edge67623.2025.00020" target="_blank" rel="noopener noreferrer">Benchmarking Dynamic SLO Compliance in Distributed Computing Continuum Systems</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icdcs63083.2025.00026" target="_blank" rel="noopener noreferrer">Congestion Control for Blockchain-enabled SDN in Web 4.0: A Reinforcement Learning Approach through Active Inference</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tvt.2026.3663258" target="_blank" rel="noopener noreferrer">Dependable Task Offloading for CAVs in Web3: An Intelligence-Based Active Inference Approach</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row">Distributed Agentic Micro-Agent for Resilience in the Computing Continuum</th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icnc59896.2024.10556169" target="_blank" rel="noopener noreferrer">Distributed Beamforming by Multi-Agent Active Inference</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arxiv.2505.24618" target="_blank" rel="noopener noreferrer">Distributed Intelligence in the Computing Continuum with Active Inference</a></th><td>Preprint</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/wcnc65185.2026.11555360" target="_blank" rel="noopener noreferrer">Dynamic Task Offloading with Active Inference and LLM Integration for Low-Altitude Networks</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1016/j.future.2024.05.056" target="_blank" rel="noopener noreferrer">Equilibrium in the Computing Continuum through Active Inference</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/mic.2025.3597479" target="_blank" rel="noopener noreferrer">Equilibrium-Driven Antifragility in Computing Continuum Systems</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icnc68183.2026.11416900" target="_blank" rel="noopener noreferrer">Evaluation of Location-aided Coordinated Beamforming by Active Inference in Realistic City Scenario</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tccn.2024.3510577" target="_blank" rel="noopener noreferrer">Exploring Active Inference for Efficient Resource Allocation in AAV-Enabled Cognitive NOMA Uplink</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/mis.2026.3704903" target="_blank" rel="noopener noreferrer">From Artificial General Intelligence-Native 6G Networks to Active Inference: Are Psychoactives the New Frontier of Artificial General Intelligence?</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1364/ofc.2025.m1i.5" target="_blank" rel="noopener noreferrer">From Artificial Intelligence to Active Inference: “Natural Intelligence” – the Future of AI-Native 6G</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1364/jocn.566810" target="_blank" rel="noopener noreferrer">From artificial intelligence to active inference: the key to true AI and the 6G world brain (Invited)</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icton67126.2025.11125073" target="_blank" rel="noopener noreferrer">From Passive Optical Networks to Active Inference: The Key to True AI</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/_YRRB5basok" target="_blank" rel="noopener noreferrer">GuestStream #108.1: Next-Generation Artificial Intelligence for Emergent Semantic Communications</a></th><td>Livestream</td><td>2025</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://www.youtube.com/live/LmgPFAlNHNQ" target="_blank" rel="noopener noreferrer">GuestStream #125.1: From Charles Darwin’s “Root Brain” to Nikola Tesla’s “6G World Brain” and XAI-native 6G Networks</a></th><td>Livestream</td><td>2025</td><td>Livestream</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tcomm.2026.3757886" target="_blank" rel="noopener noreferrer">Integrated Sensing, Communication, and Computing Empowered Vehicular Metaverse: An Active Inference Deep Reinforcement Learning Approach</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tmc.2024.3506161" target="_blank" rel="noopener noreferrer">Intelligence-Based Reinforcement Learning for Dynamic Resource Optimization in Edge Computing-Enabled Vehicular Networks</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/fnwf58287.2023.10520397" target="_blank" rel="noopener noreferrer">Intelligent Resource Allocation for UAV-Based Cognitive NOMA Networks: An Active Inference Approach</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/jiot.2026.3716973" target="_blank" rel="noopener noreferrer">Intent-Driven Task Coordination in Low-Altitude IoT Networks: Autonomous Cognitive Agents via LLMs and Distributed Active Inference</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1145/3663338.3663681" target="_blank" rel="noopener noreferrer">Invited Paper: DeepSLOs for the Computing Continuum</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/jiot.2026.3695862" target="_blank" rel="noopener noreferrer">Joint Service Caching and Computation Offloading in Mobile Edge Networks: A Hierarchical DRL Approach With Active Inference</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/jiot.2025.3588832" target="_blank" rel="noopener noreferrer">Large Language Model Offloading using Active Inference in 6G Symbiotic IoT</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tmc.2024.3415661" target="_blank" rel="noopener noreferrer">Large Language Models (LLMs) Inference Offloading and Resource Allocation in Cloud-Edge Computing: An Active Inference Approach</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/vtc2023-fall60731.2023.10333824" target="_blank" rel="noopener noreferrer">Large Language Models (LLMs) Inference Offloading and Resource Allocation in Cloud-Edge Networks: An Active Inference Approach</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row">Online adaptive optimization algorithm for redundancy adjudication in mimic cloud services based on active inference</th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icassp.2013.6638866" target="_blank" rel="noopener noreferrer">Parameter estimation and waveform design for cognitive radar by minimal free-energy principle</a></th><td>Paper</td><td>2013</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/jiot.2026.3725916" target="_blank" rel="noopener noreferrer">Popularity-Aware Cooperative Content Caching in MEC via Deep Active Inference and Adversarial Semi-Bandit Learning</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/wimob61911.2024.10770416" target="_blank" rel="noopener noreferrer">Predictive Beamforming With Active Inference in Hierarchical Codebooks</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/access.2025.3586313" target="_blank" rel="noopener noreferrer">Predictive Beamforming With Active Inference Under Continuous Time-Varying Channels</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/vtc2025-spring65109.2025.11174529" target="_blank" rel="noopener noreferrer">QoE-Aware Resource Allocation in Mobile Edge Computing Enabled Vehicular Metaverse</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/tccn.2025.3554003" target="_blank" rel="noopener noreferrer">QoE-Guaranteed Optimization in MEC-Enabled Metaverse: An Active Inference Deep Reinforcement Learning Approach</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/globecom52923.2024.10901843" target="_blank" rel="noopener noreferrer">Resource Allocation for Video Diffusion Task Offloading in Cloud-Edge Networks: A Deep Active Inference Approach</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/icassp48485.2024.10446575" target="_blank" rel="noopener noreferrer">Self-Supervised Path Planning in UAV-Aided Wireless Networks Based on Active Inference</a></th><td>Paper</td><td>2024</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/mic.2026.3662064" target="_blank" rel="noopener noreferrer">Service Orchestration in the Computing Continuum: Structural Challenges and Vision</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/globecom54140.2023.10436901" target="_blank" rel="noopener noreferrer">Task Offloading and Resource Allocation for SLAM Back-End Optimization: A Rewardless Active Inference Approach</a></th><td>Paper</td><td>2023</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://youtu.be/5TUmcW5dmeo" target="_blank" rel="noopener noreferrer">Theoretical Neurobiology Group 2025-11-18: Active Inference: From Charles Darwin’s “Root Brain” to Nikola Tesla’s “6G World Brain”</a></th><td>Livestream</td><td>2025</td><td>Education</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.48550/arXiv.2501.06262" target="_blank" rel="noopener noreferrer">Towards smart and adaptive agents for active sensing on edge devices</a></th><td>Preprint</td><td>2025</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/jiot.2026.3725030" target="_blank" rel="noopener noreferrer">Trustworthy and Efficient 6G IoT Agents: A Neuro-Symbolic Active Inference Framework for Semantic-Enhanced ISAC Networks</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/ictc71249.2026.11796803" target="_blank" rel="noopener noreferrer">UAV-Assisted Vehicle Edge Offloading Based on Lyapunov-Active Inference</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.1109/lwc.2026.3680215" target="_blank" rel="noopener noreferrer">World Model for Autonomous Information Freshness in Sparse-Reward Mobile Edge Networks</a></th><td>Paper</td><td>2026</td><td>External literature</td></tr>
+<tr><th scope="row"><a href="https://doi.org/10.13682/j.issn.2095-6533.2025.01.002" target="_blank" rel="noopener noreferrer">一种边缘低空系统中基于主动推理的深度强化学习算法</a></th><td>Paper</td><td>2025</td><td>External literature</td></tr></tbody></table></div>
+  </details></div>
+    <nav class="reading-pager" aria-label="Adjacent guide pages"><div><small>Previous</small><a href="../200/">Collective Intelligence and Multi-Agent Systems</a></div><div><small>Next</small><a href="../132/">Computational</a></div></nav>
+    <p class="reading-end"><a href="../">Search the Guide</a> · <a href="../../resources/#guide-page-212">Resource directory</a></p>
+  </article>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>A participatory open science institute supporting education, research, training, and applications related to Active Inference.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../about/">About</a>
+      <a href="../../projects/">Projects</a>
+      <a href="../../programs/">Programs</a>
+      <a href="../../directory/">Directory</a>
+      <a href="../../resources/">Resources</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">Get involved</a>
+      <a href="../../search/">Search</a>
+      <a href="../../sitemap/">Sitemap</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="Verified public links">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
+  </footer>
+  <script src="../../assets/js/theme.js" defer></script>
+  <script src="../../assets/js/accent.js" defer></script>
+  <script src="../../assets/js/tts.js" defer></script>
+  <script src="../../assets/js/site.js" defer></script>
+  <script src="../../assets/js/search.js" data-search-data="../../assets/js/search-data.js" defer></script>
+  <script src="../../assets/js/guide.js" defer></script>
+</body>
+</html>
