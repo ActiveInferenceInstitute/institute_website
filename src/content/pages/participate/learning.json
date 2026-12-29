@@ -2,16 +2,20 @@
   "slug": "learning",
   "title": "Learning and Research",
   "subtitle": "Textbook groups, videos, podcasts, courses, research resources, implementations, and technical foundations.",
-  "audience": "Learners and researchers looking for structured entry points.",
+  "audience": "Learn by doing",
   "lede": "Learning resources point newcomers and experienced participants toward living references, livestreams, Active Inference Insights, textbook groups, readings, code implementations, and domain-specific courses.",
   "primaryActions": [
     {
-      "label": "Start learning",
-      "sourceId": "start-docs"
+      "label": "Try a short exercise",
+      "href": "#how-to-start"
     },
     {
-      "label": "Open knowledge base",
-      "sourceId": "shortlink-obsidian"
+      "label": "Textbook Group",
+      "href": "/projects/textbook-group/"
+    },
+    {
+      "label": "Subscribe to the newsletter",
+      "sourceId": "official-newsletter"
     }
   ],
   "resourceGroups": [
@@ -23,34 +27,25 @@
   "sections": [
     {
       "heading": "How to Start",
-      "body": "Begin with the ecosystem reference, the Start repository, public livestreams, podcasts, and learning groups. The website gives a stable public map, while Discord and recurring events provide synchronous participation.",
+      "body": "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.",
       "links": [
         {
-          "sourceId": "institute-guide"
+          "label": "What is Active Inference?",
+          "href": "/active-inference/"
         },
         {
-          "sourceId": "ecosystem"
+          "label": "Watch introduction",
+          "href": "/video/modelstream-025-1/"
         },
         {
-          "sourceId": "start-repo"
-        },
-        {
-          "sourceId": "learning-active-inference-skills"
-        },
-        {
-          "sourceId": "youtube"
-        },
-        {
-          "sourceId": "video"
-        },
-        {
-          "sourceId": "discord"
+          "label": "Start learning",
+          "sourceId": "start-docs"
         }
       ]
     },
     {
       "heading": "Core Readings",
-      "body": "Learning pathways include the 2022 textbook by Thomas Parr, Giovanni Pezzulo, and Karl J. Friston; the 2026 textbook Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers by Sanjeev V.\n\nNamjoshi, read by the Textbook Group's first 2026 cohort; Maxwell Ramstead's 2023 precis; Jared Tumiel's Spinning Up in Active Inference; Beren Millidge's paper repository; and work on Active Inference ontology and teams.",
+      "body": "Learning pathways include the 2022 textbook by Thomas Parr, Giovanni Pezzulo, and Karl J. Friston; the 2026 textbook Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers by Sanjeev V. Namjoshi, read by the Textbook Group's first 2026 cohort; Maxwell Ramstead's 2023 precis; Jared Tumiel's Spinning Up in Active Inference; Beren Millidge's paper repository; and work on Active Inference ontology and teams.",
       "links": [
         {
           "sourceId": "start-repo"
@@ -77,6 +72,18 @@
       "body": "Learning surfaces include Fundamentals of Active Inference, Textbook Group, Social Science course, Physics course, RxInfer.jl learning group, Seasonal School, and theoretical neurobiology conversations.",
       "links": [
         {
+          "label": "Textbook Group",
+          "href": "/projects/textbook-group/"
+        },
+        {
+          "label": "Calendar",
+          "href": "/calendar/"
+        },
+        {
+          "label": "Newsletter",
+          "href": "/newsletter/"
+        },
+        {
           "sourceId": "weekly"
         },
         {
@@ -90,6 +97,10 @@
       "links": [
         {
           "sourceId": "github-org"
+        },
+        {
+          "label": "Open knowledge base",
+          "sourceId": "shortlink-obsidian"
         }
       ]
     }
@@ -100,7 +111,12 @@
       "text": "A collaborative path through Active Inference foundations: 9 cohorts on the 2022 textbook and a first cohort on Namjoshi's Fundamentals of Active Inference, completed in December 2026.",
       "links": [
         {
-          "sourceId": "start-repo"
+          "label": "Textbook Group",
+          "href": "/projects/textbook-group/"
+        },
+        {
+          "label": "Recordings",
+          "href": "/video/fundamentals-2026-04-24/"
         },
         {
           "sourceId": "mitpress-fundamentals-2026"
@@ -187,6 +203,7 @@
     "learning-tumiel-spinning-up",
     "learning-beren-papers",
     "ecosystem",
-    "discord"
+    "discord",
+    "official-newsletter"
   ]
 }

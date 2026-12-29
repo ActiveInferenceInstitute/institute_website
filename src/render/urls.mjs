@@ -62,6 +62,11 @@ export function resolveInternalHref(href = "", currentDir = "") {
     const [pathPart, anchorPart = ""] = href.split("#");
     const dir = pathPart.replace(/^\/+/, "").replace(/\/+$/, "");
     const anchor = anchorPart ? `#${anchorPart}` : "";
+    // Video detail pages are generated under the local video index and
+    // have no entry of their own in the static page taxonomy.
+    if (/^video\/[a-zA-Z0-9_-]+$/.test(dir)) {
+      return hrefForSlug("video", currentDir) + dir.slice("video/".length) + "/" + anchor;
+    }
     const byDir = SLUG_FOR_DIR.get(dir);
     if (byDir) {
       return hrefForSlug(byDir, currentDir, anchor);
