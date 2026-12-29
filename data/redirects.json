@@ -120,6 +120,11 @@
     "file": "knowledge-engineering/index.html"
   },
   {
+    "from": "projects/cognarn",
+    "to": "projects/cognarr/",
+    "file": "projects/cognarn/index.html"
+  },
+  {
     "from": "rxinfer",
     "to": "projects/rxinfer/",
     "file": "rxinfer/index.html"
@@ -403,6 +408,11 @@
     "from": "es/knowledge-engineering",
     "to": "es/projects/knowledge-engineering/",
     "file": "es/knowledge-engineering/index.html"
+  },
+  {
+    "from": "es/projects/cognarn",
+    "to": "es/projects/cognarr/",
+    "file": "es/projects/cognarn/index.html"
   },
   {
     "from": "es/rxinfer",
@@ -750,6 +760,11 @@
     "file": "fr/knowledge-engineering/index.html"
   },
   {
+    "from": "fr/projects/cognarn",
+    "to": "fr/projects/cognarr/",
+    "file": "fr/projects/cognarn/index.html"
+  },
+  {
     "from": "fr/rxinfer",
     "to": "fr/projects/rxinfer/",
     "file": "fr/rxinfer/index.html"
@@ -1093,6 +1108,11 @@
     "from": "de/knowledge-engineering",
     "to": "de/projects/knowledge-engineering/",
     "file": "de/knowledge-engineering/index.html"
+  },
+  {
+    "from": "de/projects/cognarn",
+    "to": "de/projects/cognarr/",
+    "file": "de/projects/cognarn/index.html"
   },
   {
     "from": "de/rxinfer",
@@ -1440,6 +1460,11 @@
     "file": "pt/knowledge-engineering/index.html"
   },
   {
+    "from": "pt/projects/cognarn",
+    "to": "pt/projects/cognarr/",
+    "file": "pt/projects/cognarn/index.html"
+  },
+  {
     "from": "pt/rxinfer",
     "to": "pt/projects/rxinfer/",
     "file": "pt/rxinfer/index.html"
@@ -1783,6 +1808,11 @@
     "from": "it/knowledge-engineering",
     "to": "it/projects/knowledge-engineering/",
     "file": "it/knowledge-engineering/index.html"
+  },
+  {
+    "from": "it/projects/cognarn",
+    "to": "it/projects/cognarr/",
+    "file": "it/projects/cognarn/index.html"
   },
   {
     "from": "it/rxinfer",
@@ -2130,6 +2160,11 @@
     "file": "ru/knowledge-engineering/index.html"
   },
   {
+    "from": "ru/projects/cognarn",
+    "to": "ru/projects/cognarr/",
+    "file": "ru/projects/cognarn/index.html"
+  },
+  {
     "from": "ru/rxinfer",
     "to": "ru/projects/rxinfer/",
     "file": "ru/rxinfer/index.html"
@@ -2473,6 +2508,11 @@
     "from": "zh/knowledge-engineering",
     "to": "zh/projects/knowledge-engineering/",
     "file": "zh/knowledge-engineering/index.html"
+  },
+  {
+    "from": "zh/projects/cognarn",
+    "to": "zh/projects/cognarr/",
+    "file": "zh/projects/cognarn/index.html"
   },
   {
     "from": "zh/rxinfer",
@@ -2820,6 +2860,11 @@
     "file": "ja/knowledge-engineering/index.html"
   },
   {
+    "from": "ja/projects/cognarn",
+    "to": "ja/projects/cognarr/",
+    "file": "ja/projects/cognarn/index.html"
+  },
+  {
     "from": "ja/rxinfer",
     "to": "ja/projects/rxinfer/",
     "file": "ja/rxinfer/index.html"
@@ -3163,6 +3208,11 @@
     "from": "ko/knowledge-engineering",
     "to": "ko/projects/knowledge-engineering/",
     "file": "ko/knowledge-engineering/index.html"
+  },
+  {
+    "from": "ko/projects/cognarn",
+    "to": "ko/projects/cognarr/",
+    "file": "ko/projects/cognarn/index.html"
   },
   {
     "from": "ko/rxinfer",
@@ -3510,6 +3560,11 @@
     "file": "hi/knowledge-engineering/index.html"
   },
   {
+    "from": "hi/projects/cognarn",
+    "to": "hi/projects/cognarr/",
+    "file": "hi/projects/cognarn/index.html"
+  },
+  {
     "from": "hi/rxinfer",
     "to": "hi/projects/rxinfer/",
     "file": "hi/rxinfer/index.html"
@@ -3853,6 +3908,11 @@
     "from": "ar/knowledge-engineering",
     "to": "ar/projects/knowledge-engineering/",
     "file": "ar/knowledge-engineering/index.html"
+  },
+  {
+    "from": "ar/projects/cognarn",
+    "to": "ar/projects/cognarr/",
+    "file": "ar/projects/cognarn/index.html"
   },
   {
     "from": "ar/rxinfer",

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>认知叙事生态系统 | Active Inference Institute</title>
+  <meta name="description" content="CogNarr 被设想为一个由软件和工具组成的生态系统，用于以群体可以共享并可借助计算进行推理的形式来表示叙事的意义。开源的 CogNarr 核心软件的第一个版本将于 2027 年在 cognarr.org 公开发布。该软件把自然语言叙事文本解析为结构化、动态、可查询、可检视的语义图，称为故事图。">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/img/icon-180.png">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Active Inference Institute — Updates" href="../../../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="Active Inference Institute — Updates" href="../../../feed.json">
+  <link rel="canonical" href="https://activeinference.institute/zh/projects/cognarr/">
+  <link rel="alternate" hreflang="en" href="https://activeinference.institute/projects/cognarr/">
+  <link rel="alternate" hreflang="es" href="https://activeinference.institute/es/projects/cognarr/">
+  <link rel="alternate" hreflang="fr" href="https://activeinference.institute/fr/projects/cognarr/">
+  <link rel="alternate" hreflang="de" href="https://activeinference.institute/de/projects/cognarr/">
+  <link rel="alternate" hreflang="pt" href="https://activeinference.institute/pt/projects/cognarr/">
+  <link rel="alternate" hreflang="it" href="https://activeinference.institute/it/projects/cognarr/">
+  <link rel="alternate" hreflang="ru" href="https://activeinference.institute/ru/projects/cognarr/">
+  <link rel="alternate" hreflang="zh" href="https://activeinference.institute/zh/projects/cognarr/">
+  <link rel="alternate" hreflang="ja" href="https://activeinference.institute/ja/projects/cognarr/">
+  <link rel="alternate" hreflang="ko" href="https://activeinference.institute/ko/projects/cognarr/">
+  <link rel="alternate" hreflang="hi" href="https://activeinference.institute/hi/projects/cognarr/">
+  <link rel="alternate" hreflang="ar" href="https://activeinference.institute/ar/projects/cognarr/">
+  <link rel="alternate" hreflang="x-default" href="https://activeinference.institute/projects/cognarr/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Active Inference Institute">
+  <meta property="og:title" content="认知叙事生态系统 | Active Inference Institute">
+  <meta property="og:description" content="CogNarr 被设想为一个由软件和工具组成的生态系统，用于以群体可以共享并可借助计算进行推理的形式来表示叙事的意义。开源的 CogNarr 核心软件的第一个版本将于 2027 年在 cognarr.org 公开发布。该软件把自然语言叙事文本解析为结构化、动态、可查询、可检视的语义图，称为故事图。">
+  <meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"> <meta property="og:locale:alternate" content="es_ES"> <meta property="og:locale:alternate" content="fr_FR"> <meta property="og:locale:alternate" content="de_DE"> <meta property="og:locale:alternate" content="pt_PT"> <meta property="og:locale:alternate" content="it_IT"> <meta property="og:locale:alternate" content="ru_RU"> <meta property="og:locale:alternate" content="ja_JP"> <meta property="og:locale:alternate" content="ko_KR"> <meta property="og:locale:alternate" content="hi_IN"> <meta property="og:locale:alternate" content="ar_SA">
+  <meta property="og:url" content="https://activeinference.institute/zh/projects/cognarr/">
+  <meta property="og:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="认知叙事生态系统">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@InferenceActive">
+  <meta name="twitter:creator" content="@InferenceActive">
+  <meta name="twitter:title" content="认知叙事生态系统 | Active Inference Institute">
+  <meta name="twitter:description" content="CogNarr 被设想为一个由软件和工具组成的生态系统，用于以群体可以共享并可借助计算进行推理的形式来表示叙事的意义。开源的 CogNarr 核心软件的第一个版本将于 2027 年在 cognarr.org 公开发布。该软件把自然语言叙事文本解析为结构化、动态、可查询、可检视的语义图，称为故事图。">
+  <meta name="twitter:image" content="https://activeinference.institute/assets/img/social-card.png">
+  <meta name="twitter:image:alt" content="认知叙事生态系统">
+  <meta name="generator" content="institute_website v4.0.5">
+  <link rel="stylesheet" href="../../../assets/css/instituteos-ds.css">
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/zh/projects/cognarr/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"家","item":"https://activeinference.institute/zh/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://activeinference.institute/zh/projects/"},{"@type":"ListItem","position":3,"name":"认知叙事生态系统","item":"https://activeinference.institute/zh/projects/cognarr/"}]},{"@type":"CreativeWork","@id":"https://activeinference.institute/zh/projects/cognarr/#project","name":"认知叙事生态系统","url":"https://activeinference.institute/zh/projects/cognarr/","description":"CogNarr 被设想为一个由软件和工具组成的生态系统，用于以群体可以共享并可借助计算进行推理的形式来表示叙事的意义。开源的 CogNarr 核心软件的第一个版本将于 2027 年在 cognarr.org 公开发布。该软件把自然语言叙事文本解析为结构化、动态、可查询、可检视的语义图，称为故事图。"},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+</head>
+<body class="" data-backtotop-label="回到顶部">
+  <a class="skip-link" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Active Inference Institute首页">
+      <span class="brand-mark" aria-hidden="true">π</span>
+      <span>
+        <strong>Active Inference Institute</strong>
+        <em>Act. Infer. Serve.</em>
+      </span>
+    </a>
+    <!-- Mobile nav disclosure. CSP-safe: no inline handlers — site.js wires the
+         click listener and stamps data-nav-js on the header; without JS the
+         button stays hidden and the nav renders expanded (styles.css). -->
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">菜单</span></button>
+    <nav class="nav" id="site-nav" aria-label="主要"><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-0-institute" data-nav-toggle>
+          <span>研究所</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-0-institute"><a href="../../about/">关于</a><a href="../../structure/">结构与治理</a><a href="../../structure/board-of-directors/">董事会</a><a href="../../structure/officers/">官员</a><a href="../../structure/scientific-advisory-board/">科学顾问委员会</a><a href="../../ecosystem/">生态系统</a><a href="../../communications/">通信</a><a href="../../newsletter/">新闻简报</a><a href="../../instituteos/">InstituteOS 界面</a><a href="../../directory/">全球目录</a><a href="../../resources/#official-shortlinks">官方简链接</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-1-learn" data-nav-toggle>
+          <span>学习</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-1-learn"><a href="https://activeinferenceinstitute.substack.com/p/start-here" target="_blank" rel="noopener noreferrer">从这里开始</a><a href="../../active-inference/">主动推断</a><a href="../../learning/">学习与研究</a><a href="../../activities/">活动</a><a href="../../working-groups/">工作组</a><a href="../../calendar/">日历</a><a href="../../simulations/">模拟</a><a href="../../resources/#learning">学习资源</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-2-participate" data-nav-toggle>
+          <span>参与</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-2-participate"><a href="../../programs/">程序</a><a href="../../volunteer/">志愿者</a><a href="../../programs/internship/">实习</a><a href="../../programs/fellowship/">研究生计划</a><a href="../../get-involved/">参与进来</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-3-projects" data-nav-toggle>
+          <span>项目</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-3-projects"><a href="../">所有项目</a><a href="../#catalog-institute">研究所项目</a><a href="../#catalog-ecosystem">生态系统项目</a><a href="../../directory/#repositories">仓库</a></div>
+      </div><div class="nav-group">
+        <button class="nav-menu-button" type="button" aria-expanded="false" aria-controls="nav-menu-4-resources" data-nav-toggle>
+          <span>资源</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="nav-menu" id="nav-menu-4-resources"><a href="../../search/">搜索</a><a href="../../resources/">资源目录</a><a href="../../directory/">全球索引</a><a href="../../knowledge/">Open Source Map</a><a href="../../instituteos/#public-export-gate">公共出口门</a><a href="../../directory/#official-pages">官方页面</a><a href="../../resources/#research">研究参考</a><a href="../../#audience-pathways">观众路径</a></div>
+      </div></nav>
+    <div class="site-search" role="search" aria-label="站点搜索" data-msg-no-matches="没有找到匹配项。" data-msg-see-all="查看“{q}”的所有结果" data-msg-one-result="找到 1 条结果。" data-msg-n-results="已找到 {n} 条结果。">
+      <input type="search" id="site-search-input" placeholder="搜索「Active Inference Institute" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-label="搜索网站" aria-controls="site-search-results" aria-expanded="false">
+      <div id="site-search-results" class="site-search-results" role="listbox" aria-label="搜索结果" hidden></div>
+      <p id="site-search-status" class="sr-only" aria-live="polite"></p>
+    </div>
+    <details class="lang-switcher">
+      <summary aria-label="选择语言" title="选择语言"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current">ZH</span></summary>
+      <nav class="lang-menu" aria-label="语言"><a hreflang="en" lang="en" href="../../../projects/cognarr/">English</a><a hreflang="es" lang="es" href="../../../es/projects/cognarr/">Español</a><a hreflang="fr" lang="fr" href="../../../fr/projects/cognarr/">Français</a><a hreflang="de" lang="de" href="../../../de/projects/cognarr/">Deutsch</a><a hreflang="pt" lang="pt" href="../../../pt/projects/cognarr/">Português</a><a hreflang="it" lang="it" href="../../../it/projects/cognarr/">Italiano</a><a hreflang="ru" lang="ru" href="../../../ru/projects/cognarr/">Русский</a><a hreflang="zh" lang="zh" href="./" aria-current="page">中文</a><a hreflang="ja" lang="ja" href="../../../ja/projects/cognarr/">日本語</a><a hreflang="ko" lang="ko" href="../../../ko/projects/cognarr/">한국어</a><a hreflang="hi" lang="hi" href="../../../hi/projects/cognarr/">हिन्दी</a><a hreflang="ar" lang="ar" href="../../../ar/projects/cognarr/">العربية</a></nav>
+    </details>
+    <button type="button" id="tts-toggle" class="tts-toggle" hidden aria-pressed="false" aria-label="听这个页面" title="听这个页面" data-tts-label-idle="听这个页面" data-tts-label-active="停止阅读此页面" data-tts-title-idle="听这个页面" data-tts-title-active="停止阅读"><span class="tts-toggle-icon" aria-hidden="true">🔊</span></button>
+    <div class="accent-control">
+      <button type="button" id="accent-toggle" class="accent-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="选择高亮颜色" title="选择高亮颜色"><span class="accent-toggle-dot" aria-hidden="true"></span></button>
+      <div id="accent-menu" class="accent-menu" role="group" aria-label="高亮颜色" hidden>
+        <button type="button" class="accent-swatch" data-accent="red" aria-pressed="true" aria-label="红色高亮（默认）" title="红色"></button>
+        <button type="button" class="accent-swatch" data-accent="amber" aria-pressed="false" aria-label="琥珀色高亮" title="琥珀色"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-pressed="false" aria-label="绿色高亮" title="绿色"></button>
+        <button type="button" class="accent-swatch" data-accent="teal" aria-pressed="false" aria-label="青绿色高亮" title="青绿色"></button>
+        <button type="button" class="accent-swatch" data-accent="blue" aria-pressed="false" aria-label="蓝高亮" title="蓝"></button>
+        <button type="button" class="accent-swatch" data-accent="violet" aria-pressed="false" aria-label="紫罗兰色高亮" title="紫罗兰色"></button>
+        <button type="button" class="accent-swatch" data-accent="magenta" aria-pressed="false" aria-label="品红色高亮" title="品红色"></button>
+      </div>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="切换主题" aria-pressed="false" title="切换深浅主题" data-theme-label-dark="切换到暗黑主题" data-theme-label-light="切换到亮主题"><span class="theme-toggle-icon" aria-hidden="true">◐</span></button>
+  </header>
+  <main id="main">
+    <p class="mt-notice" role="note"><span aria-hidden="true">🌐</span> 此页面由机器翻译成中文。 <a href="../../../projects/cognarr/" hreflang="en" lang="en">查看英文原文。</a></p><section class="page-hero compact">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="../../">家</a>
+    <span aria-hidden="true">/</span>
+    <a href="../">项目</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">认知叙事生态系统</span>
+  </nav>
+    <p class="eyebrow">对集体智能、群体认知和叙事基础设施感兴趣的研究人员、从业者和开发者。</p>
+    <h1>认知叙事生态系统</h1>
+    <p>CogNarr 项目旨在促进大规模群体认知：它把人们围绕共同主题的叙事表示为结构化、动态、可查询、可检视的语义图，使人和计算机都能理解。</p>
+    <p class="project-lead">领导: John Boik</p>
+    <div class="hero-actions"><a class="button primary" href="../../ecosystem/">生态系统</a></div>
+  </section>
+
+
+  <section class="content-band">
+    <p class="lede">CogNarr 被设想为一个由软件和工具组成的生态系统，用于以群体可以共享并可借助计算进行推理的形式来表示叙事的意义。开源的 CogNarr 核心软件的第一个版本将于 2027 年在 cognarr.org 公开发布。该软件把自然语言叙事文本解析为结构化、动态、可查询、可检视的语义图，称为故事图。故事图传达一段叙事的意义，包括其中涉及的人和物、事件发生的时间，以及把它们联系起来的关系、理由和主张。从本质上说，它表示个人关于某一主题的信念模型，而这一模型是通过叙事表达出来的。共享透明、不断演进、语义准确的故事图，并在其上进行推理，可以促进群体认知，尤其是大规模群体认知。这一方法借鉴主动推理，把其感知与行动模型从个体扩展到大规模群体情境。这项工作仍处于早期阶段。首个版本既是概念验证演示，也是可用于研究的工具，为更宏大的愿景奠定所依赖的基础。</p>
+    <div class="article-stack">
+      <article class="article-block" id="overview">
+            <h2>概述</h2>
+            <p>项目由研究院的 Research Fellow John Boik 领导，并延续他此前关于社会尺度认知架构的工作理念，包括 Economic Direct Democracy。</p>
+            <div class="link-chips"><a href="../../ecosystem/"><span>Ecosystem shortlink</span><em>研究</em></a><a href="https://cognarr.org/" target="_blank" rel="noopener noreferrer"><span>CogNarr 项目网站</span><em>项目</em></a><a href="https://arxiv.org/abs/2407.18945" target="_blank" rel="noopener noreferrer"><span>Facilitating Group Cognition at Scale (arXiv)</span><em>研究</em></a><a href="https://osf.io/preprints/osf/muc29" target="_blank" rel="noopener noreferrer"><span>Story Graph Meaning Representation (OSF)</span><em>研究</em></a></div>
+          </article><article class="article-block" id="funding">
+            <h2>资助</h2>
+            <p>CogNarr 目前未获资助。对 <a href="../../about/">Active Inference Institute</a> 的捐赠，用于 CogNarr 项目有助于支持其发展；该项目设想为开源的，欢迎开发伙伴和社会投资者参与。</p>
+          </article><article class="article-block" id="meetings-and-activity">
+            <h2>会议与活动</h2>
+            <p>认知叙事项目定期举行会议，可以在研究所活动日历上查看。该项目在Discord上有一个活跃的社区。</p>
+            <div class="link-chips"><a href="../"><span>Activities shortlink</span><em>活动</em></a><a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer"><span>Discord 邀请</span><em>社区</em></a></div>
+          </article><article class="article-block" id="participate">
+            <h2>参与</h2>
+            <p>欢迎对群体认知和叙事基础设施感兴趣的开发者、研究人员和从业者。</p>
+            <div class="link-chips"><a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer"><span>Discord 邀请</span><em>社区</em></a></div>
+          </article>
+    </div>
+  </section>
+  <section class="content-band next-action-band" id="next-actions">
+    <div class="next-action-panel">
+      <div>
+        <p class="eyebrow">最佳下一步行动</p>
+        <h2>下一步去哪里</h2>
+      </div>
+      <div class="link-chips"><a href="../../ecosystem/"><span>生态系统</span><em>研究</em></a><a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer"><span>Discord 邀请</span><em>社区</em></a><a href="../../resources/#projects"><span>过滤资源</span></a><a href="../../directory/"><span>全球目录</span></a><a href="../../reinference/"><span>ReInference 单位</span></a><a href="../"><span>项目</span></a></div>
+    </div>
+  </section>
+
+
+
+
+  <section class="content-band muted" id="related-projects">
+    <div class="section-heading">
+    <p class="eyebrow">相关项目</p>
+    <h2>共享主题的项目</h2>
+  </div>
+    <div class="resource-grid compact-grid"><a class="resource-card internal-card related-project-card" href="../gnn/">
+        <span>Research</span>
+        <strong>Generalized Notation Notation</strong>
+        <p>A text-based notation system for communicating generative models and Active Inference systems that provides a shared language for describing models in a human-r</p>
+        <em>Shared topics: Active Inference, Knowledge Representation, Reinference</em>
+      </a><a class="resource-card internal-card related-project-card" href="../model-centric-cognition/">
+        <span>Research</span>
+        <strong>Model-Centric Cognition</strong>
+        <p>Develops and tests the idea that brains need an analogue model of space as short-term memory, a departure from the brain-as-computer view, building on the wave </p>
+        <em>Shared topics: Active Inference, Knowledge Representation, Reinference</em>
+      </a><a class="resource-card internal-card related-project-card" href="../symbolic-robotics/">
+        <span>Research</span>
+        <strong>Symbolic Cognitive Robotics</strong>
+        <p>The project asks &quot;How does an autonomous robot learn to survive in a world it knows initially nothing about?&quot; and proposes an answer that combines concepts of s</p>
+        <em>Shared topics: Active Inference, Cognitive Architecture, Reinference</em>
+      </a><a class="resource-card internal-card related-project-card" href="../active-blockference/">
+        <span>Research</span>
+        <strong>Active Blockference</strong>
+        <p>Active Inference examples and tools for decentralized and blockchain-adjacent systems</p>
+        <em>Shared topics: Active Inference, Reinference</em>
+      </a><a class="resource-card internal-card related-project-card" href="../active-inferants/">
+        <span>Research</span>
+        <strong>Active InferAnts</strong>
+        <p>Multiagent modeling of collective behavior using Active Inference, with connections to ant colony research.</p>
+        <em>Shared topics: Active Inference, Reinference</em>
+      </a><a class="resource-card internal-card related-project-card" href="../belief-updating-ptsd/">
+        <span>Research</span>
+        <strong>Active Inference Account of Belief Updating in PTSD</strong>
+        <p>Develops a formal Active Inference account of belief updating in PTSD using predictive processing and free energy frameworks.</p>
+        <em>Shared topics: Active Inference, Reinference</em>
+      </a></div>
+  </section>
+
+
+  <section class="content-band" id="resources">
+    <div class="section-heading">
+    <p class="eyebrow">相关资源</p>
+    <h2>此页的公共链接</h2>
+  </div>
+    <div class="resource-grid"><article class="resource-card" data-type="community" data-category="community" data-audience="newcomer" data-tags="community discord" data-search="discord 邀请 社区 社区 新手 primary public community channel for conversation, coordination, and newcomer orientation. community discord ">
+        <span class="resource-kicker">社区</span>
+        <h3><a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord 邀请</a></h3>
+        <p class="resource-audience">受众： 新手</p>
+        <p>Primary public community channel for conversation, coordination, and newcomer orientation.</p>
+
+        <div class="tag-row"><span>community</span><span>discord</span></div>
+        <div class="mini-links" aria-label="相关页面"><a href="../../get-involved/">参与进来</a><a href="../../activities/">活动</a></div>
+      </article><article class="resource-card" data-type="research" data-category="research" data-audience="researcher" data-tags="research ecosystem" data-search="ecosystem shortlink 研究 研究 研究人员 public ecosystem shortlink for institute context, projects, activities, and conceptual maps. research ecosystem ">
+        <span class="resource-kicker">研究</span>
+        <h3><a href="/zh/ecosystem/">Ecosystem shortlink</a></h3>
+        <p class="resource-audience">受众： 研究人员</p>
+        <p>Public ecosystem shortlink for Institute context, projects, activities, and conceptual maps.</p>
+
+        <div class="tag-row"><span>research</span><span>ecosystem</span></div>
+        <div class="mini-links" aria-label="相关页面"><a href="../../about/">关于我们研究所</a><a href="../../ecosystem/">生态系统</a></div>
+      </article></div>
+  </section>
+  <section class="content-band muted" id="official-pages">
+    <div class="section-heading">
+    <p class="eyebrow">官方页面</p>
+    <h2>官方机构表面</h2>
+  </div>
+    <div class="resource-grid compact-grid"><article class="resource-card" data-type="official" data-category="community" data-audience="contributor" data-tags="activities community" data-search="activities shortlink 官方页面 社区 贡献者 public activities shortlink, currently routed to the institute's projects directory of repositories, research, and applied work. activities community ">
+        <span class="resource-kicker">官方页面 / 社区</span>
+        <h3><a href="/zh/projects/">Activities shortlink</a></h3>
+        <p class="resource-audience">受众： 贡献者</p>
+        <p>Public activities shortlink, currently routed to the Institute's Projects directory of repositories, research, and applied work.</p>
+
+        <div class="tag-row"><span>activities</span><span>community</span></div>
+        <div class="mini-links" aria-label="相关页面"><a href="../../activities/">活动</a><a href="../../get-involved/">参与进来</a></div>
+      </article></div>
+  </section>
+
+  <section class="content-band muted" id="related-pages">
+    <div class="section-heading">
+    <p class="eyebrow">相关页面</p>
+    <h2>继续浏览网站</h2>
+  </div>
+    <div class="resource-grid compact-grid"><a class="resource-card internal-card" href="../../reinference/">
+        <strong>ReInference 单位</strong>
+        <p>Active Inference Institute 的研究型组织单位。</p>
+      </a><a class="resource-card internal-card" href="../">
+        <strong>项目</strong>
+        <p>研究所和生态系统项目将 Active Inference 转化为公共成果、工具、研究、教育和应用实践。</p>
+      </a><a class="resource-card internal-card" href="../../active-inference/">
+        <strong>主动推断</strong>
+        <p>一个理解感知、行动、学习、认知和适应性系统的框架。</p>
+      </a></div>
+  </section>
+  <nav class="pager page-pager" aria-label="与 CogNarr Ecosystem 相邻的页面">
+    <a href="../clinical-waveform/">上一项：Clinical Waveform Data Based Agent</a>
+    <a href="../brain-metabolism/">下一项：Energy Modeling Human Brain Metabolism</a>
+  </nav>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>Active Inference Institute</strong>
+      <p>一个支持与Active Inference相关的教育、研究、培训和应用的参与式开放科学机构。</p>
+    </div>
+    <nav class="footer-links" aria-label="底部">
+      <a href="../../about/">关于</a>
+      <a href="../">项目</a>
+      <a href="../../programs/">程序</a>
+      <a href="../../directory/">目录</a>
+      <a href="../../resources/">资源</a>
+      <a href="../../knowledge/">Open Source Map</a>
+      <a href="../../get-involved/">参与进来</a>
+      <a href="../../search/">搜索</a>
+      <a href="../../sitemap/">站点地图</a>
+      <a href="mailto:blanket@activeinference.institute">blanket@activeinference.institute</a>
+    </nav>
+    <div class="social-links" aria-label="验证过的公共链接">
+      <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
+    </div>
+    <p class="build-stamp">v4.0.5 · build 4f2a37cf567e</p>
+  </footer>
+  <script src="../../../assets/js/theme.js" defer></script>
+  <script src="../../../assets/js/accent.js" defer></script>
+  <script src="../../../assets/js/tts.js" defer></script>
+  <script src="../../../assets/js/site.js" defer></script>
+  <script src="../../../assets/js/search.js" data-search-data="../../../zh/assets/js/search-data.js" defer></script>
+</body>
+</html>

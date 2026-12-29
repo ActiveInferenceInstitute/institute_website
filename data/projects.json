@@ -707,7 +707,7 @@
     {
       "id": "cognarn",
       "title": "CogNarr Ecosystem",
-      "description": "CogNarr (Cognitive Narrative) is an Ecosystem project developing infrastructure for facilitating group cognition at scale. It builds tools and frameworks that enable communities to coordinate shared understanding through structured narrative and cognitive scaffolding, with an initial focus on minimal viable incubation.",
+      "description": "CogNarr is envisioned as an ecosystem of software and tools for representing narrative meaning in a form that groups can share and reason over, aided by computation. A first version of the core, open-source CogNarr software will be released publicly in 2027 at cognarr.org. That software parses natural-language narrative text into structured, dynamic, queryable, and inspectable semantic graphs called story graphs. A story graph conveys the meaning of a narrative, including the people and objects involved, the timing of events, and the relations, reasons, and claims that connect them. In essence, it is a representation of an individual's belief model on a topic, as conveyed through narrative. Sharing and reasoning over transparent, evolving, semantically accurate story graphs can facilitate group cognition, and large-group cognition in particular. The approach draws on active inference, carrying its models of perception and action beyond the individual into large-group settings. The work is still early. The first release serves both as a proof-of-concept demonstration and as a tool ready for research use, laying the foundation the larger vision will depend on.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -730,8 +730,8 @@
         "sense-making",
         "story-graphs"
       ],
-      "summary": "Facilitating group cognition at scale through cognitive narrative infrastructure.",
-      "website_slug": "project-cognarn",
+      "summary": "The CogNarr project aims to facilitate large-group cognition by representing people's narratives about a shared topic as structured, dynamic, queryable, and inspectable semantic graphs that both humans and computers can understand.",
+      "website_slug": "project-cognarr",
       "links": {
         "arxiv": "https://arxiv.org/abs/2407.18945",
         "osf": "https://osf.io/preprints/osf/muc29",
@@ -741,8 +741,9 @@
         "mdpi-2": "https://www.mdpi.com/2071-1050/12/19/8047",
         "mdpi-3": "https://www.mdpi.com/2071-1050/13/2/726",
         "ijccr": "https://www.ijccr.net/article/view/9186",
-        "website": "project-cognarn.html",
-        "ecosystem": "https://ecosystem.activeinference.institute/"
+        "website": "project-cognarr.html",
+        "ecosystem": "https://ecosystem.activeinference.institute/",
+        "project": "https://cognarr.org/"
       },
       "tasks": [],
       "affiliation": "ecosystem",
