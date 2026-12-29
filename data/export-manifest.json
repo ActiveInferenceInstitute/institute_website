@@ -172,7 +172,7 @@
       "name": "domain_projects.json",
       "output_path": "src/content/instituteos/domain_projects.json",
       "record_count": 22,
-      "sha256": "45b0b8f9cf5f3ebd29f1e7a87e0f1c01a60f30ef25f24969e811586908a9cc8b",
+      "sha256": "a7964e58914e89d0d660c257f05497a108f3d59a9c36cbf8396a9f5fc913c0b6",
       "target": "content"
     },
     {
@@ -352,6 +352,6 @@
     }
   ],
   "gate_version": "1.0.0",
-  "generated_at": "2026-12-26T00:35:39.956112+00:00",
-  "source_fingerprint": "58a09fc21904"
+  "generated_at": "2026-12-29T15:00:24.012925+00:00",
+  "source_fingerprint": "bec82e07a297"
 }
