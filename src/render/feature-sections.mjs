@@ -434,9 +434,13 @@ const ECOSYSTEM_ORG_SOURCE_IDS = {
   bluesky: "bluesky",
   "beren-millidge-fep-papers": "learning-beren-papers",
 };
+// An earlier registry export can still flag a former partner. Preserve its
+// historical references without restoring its card on the current directory.
+const WITHDRAWN_ECOSYSTEM_LISTINGS = new Set(["first-principles-first"]);
+
 function ecosystemOrganizationsSection(currentDir = "") {
   const orgs = (siteData.instituteos.entities.organizations || [])
-    .filter((org) => org && org.ecosystem)
+    .filter((org) => org && org.ecosystem && !WITHDRAWN_ECOSYSTEM_LISTINGS.has(org.id))
     .sort((a, b) => String(a.name).localeCompare(String(b.name)));
   if (!orgs.length) {
     return "";
