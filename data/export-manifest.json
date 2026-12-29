@@ -137,7 +137,7 @@
       "name": "active-inference-and-social.json",
       "output_path": "src/content/pages/domains/active-inference-and-social.json",
       "record_count": 1,
-      "sha256": "a529aec0a4ee6dcc828e0445b11a19c34ef6255d527fd016f06c9eecdfec61be",
+      "sha256": "8fa3af5b57fb33f3211bc742a32fbbb59cec0a3384fc7ac0f86170d0d914b497",
       "target": "pages_domains"
     },
     {
@@ -333,7 +333,7 @@
       "name": "projects.json",
       "output_path": "data/projects.json",
       "record_count": 76,
-      "sha256": "decbf6b9853906131ded6148ade96200a78dddddbbdaf4e4fe1b6e9adda8605b",
+      "sha256": "225aa1acc55ca381abdb937c6bee853377ac798470d368370500fd9918485ae9",
       "target": "data"
     },
     {
@@ -352,6 +352,6 @@
     }
   ],
   "gate_version": "1.0.0",
-  "generated_at": "2026-12-29T15:00:24.012925+00:00",
-  "source_fingerprint": "bec82e07a297"
+  "generated_at": "2026-12-29T22:45:36.661053+00:00",
+  "source_fingerprint": "4f2a37cf567e"
 }

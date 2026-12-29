@@ -10,6 +10,9 @@ This project follows [Semantic Versioning](https://semver.org/).
   plain privacy notice. The page can count sign-ups for the Institute's Google ad grant.
   This is off: no tag, cookie or Google request is on the site. If it is switched on, only
   visitors who come from an ad are asked, and nothing loads unless they choose Allow.
+- Correct the address of the CogNarr page. It is now `/projects/cognarr/`, and the misspelled
+  `/projects/cognarn/` redirects there in every language. The project list also shows the
+  facilitator's new descriptions, and the project data links cognarr.org.
 - Describe the CogNarr project in its facilitator's own words, and link the project's site,
   cognarr.org. Both descriptions are new for 2027, and all 12 languages have them. The old
   sentence about a *minimal viable incubation platform* is gone.
