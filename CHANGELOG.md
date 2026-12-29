@@ -10,6 +10,9 @@ This project follows [Semantic Versioning](https://semver.org/).
   plain privacy notice. The page can count sign-ups for the Institute's Google ad grant.
   This is off: no tag, cookie or Google request is on the site. If it is switched on, only
   visitors who come from an ad are asked, and nothing loads unless they choose Allow.
+- Describe the CogNarr project in its facilitator's own words, and link the project's site,
+  cognarr.org. Both descriptions are new for 2027, and all 12 languages have them. The old
+  sentence about a *minimal viable incubation platform* is gone.
 - Say on the Fellowship page how a Research Fellow asks for computing resources, facilities, and
   training workshops: by email, with each request handled individually. The Programs page no
   longer promises these to every Fellow. The new section is in English in every language until a
