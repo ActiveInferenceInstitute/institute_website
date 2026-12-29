@@ -99,10 +99,6 @@
           "href": "/projects/physics-course/"
         },
         {
-          "id": "production",
-          "title": "Production"
-        },
-        {
           "id": "rxinfer",
           "title": "RxInfer.jl Learning and Development Group",
           "href": "/projects/rxinfer/"
@@ -172,10 +168,6 @@
           "id": "einstein-model",
           "title": "The Einstein Model of a Solid as a Model of the Mental Apparatus",
           "href": "/projects/einstein-model/"
-        },
-        {
-          "id": "research",
-          "title": "Research"
         },
         {
           "id": "theoretical-neurobiology",
