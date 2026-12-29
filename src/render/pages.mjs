@@ -158,9 +158,9 @@ export function homePage() {
   const body = `
   <section class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">${escapeHtml(tr("Comprehensive public resource hub"))}</p>
+      <p class="eyebrow">${escapeHtml(tr("501(c)(3) nonprofit"))}</p>
       <h1>${escapeHtml(siteData.site.name)}</h1>
-      <p class="hero-copy">${escapeHtml(tr(siteData.site.description))}</p>
+      <p class="hero-copy">${escapeHtml(tr("We are a volunteer-led nonprofit making active inference easier to learn, test and use. Start with a free lesson, explore open research or join a public event."))}</p>
       ${actionButtons([
         { label: tr("Start learning"), href: "learning.html" },
         { label: tr("Explore projects"), href: "projects.html" },

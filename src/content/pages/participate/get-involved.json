@@ -6,8 +6,12 @@
   "lede": "All backgrounds, time zones, and familiarity levels are welcome. Start with public channels, attend activities, and choose a contribution pathway that fits your context.",
   "primaryActions": [
     {
-      "label": "Get started",
-      "sourceId": "official-activeinference-org"
+      "label": "Start learning",
+      "href": "/learning/"
+    },
+    {
+      "label": "Newsletter",
+      "href": "/newsletter/"
     },
     {
       "label": "Join Discord",
@@ -47,8 +51,16 @@
     },
     {
       "heading": "Attend Activities",
-      "body": "Weekly and project-specific activities include textbook groups, learning sessions, model streams, and project meetings. Drop in when your schedule allows.",
+      "body": "Check the calendar for open events. For a textbook group, check the cohort details first. You can also follow the recordings at your own pace.",
       "links": [
+        {
+          "label": "Calendar",
+          "href": "/calendar/"
+        },
+        {
+          "label": "Textbook Group",
+          "href": "/projects/textbook-group/"
+        },
         {
           "sourceId": "weekly"
         },

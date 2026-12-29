@@ -6,8 +6,12 @@
   "lede": "Fundamentals of Active Inference is an Ecosystem project supporting the development and dissemination of the Fundamentals of Active Inference textbook — a comprehensive introduction to Active Inference principles, algorithms, and applications for engineers. The Institute hosted the first Textbook Group cohort on this book from April to December 2026.",
   "primaryActions": [
     {
+      "label": "Watch introduction",
+      "href": "/video/fundamentals-2026-04-24/"
+    },
+    {
       "label": "Textbook Group",
-      "sourceId": "official-textbook-group-shortlink"
+      "href": "/projects/textbook-group/"
     },
     {
       "label": "Repository",
@@ -32,16 +36,15 @@
     },
     {
       "heading": "Participate",
-      "body": "Watch the recordings of the first Textbook Group cohort, register for the next one, or contribute to supplementary materials.",
+      "body": "Watch the first cohort’s recordings, explore the code or request updates about future groups.",
       "links": [
         {
+          "label": "Recordings",
           "sourceId": "youtube-fundamentals-cohort-1-playlist"
         },
         {
-          "sourceId": "textbookregister"
-        },
-        {
-          "sourceId": "official-textbook-group-shortlink"
+          "label": "Request group updates",
+          "href": "/projects/textbook-group/#participate"
         },
         {
           "sourceId": "discord"
@@ -59,10 +62,10 @@
   "externalSourceIds": [
     "repo-fundamentals",
     "official-textbook-group-shortlink",
-    "textbookregister",
     "youtube-fundamentals-cohort-1-playlist",
     "mitpress-fundamentals-2026",
-    "discord"
+    "discord",
+    "youtube-fundamentals-cohort-1-playlist"
   ],
   "resourceGroups": [
     "projects",

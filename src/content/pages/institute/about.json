@@ -6,15 +6,15 @@
   "lede": "The Active Inference Institute is a volunteer-led 501(c)(3) nonprofit dedicated to improving the accessibility, rigor, and applicability of Active Inference. We welcome people of all backgrounds, time zones, and familiarity levels.",
   "primaryActions": [
     {
-      "label": "Institute home",
-      "sourceId": "official-activeinference-org"
+      "label": "Start learning",
+      "href": "/learning/"
     },
     {
-      "label": "Institute & Ecosystem document",
-      "sourceId": "ecosystem"
+      "label": "Get Involved",
+      "href": "/get-involved/"
     },
     {
-      "label": "Newsletter",
+      "label": "Subscribe to the newsletter",
       "sourceId": "official-newsletter"
     }
   ],
@@ -27,13 +27,15 @@
   "sections": [
     {
       "heading": "What We Do",
-      "body": "The Active Inference Institute identifies, establishes, scaffolds, and supports the sustainable implementation of: education and research services; participation, communication, advisory, and governance affordances within the Institute and the Active Inference Ecosystem; publishing and licensing protocols that establish open-source, fair-use, and effective dissemination of community products; and ecosystem support services including communications, educational programs, and collaborative projects.\n\nWe host Institute Programs and Projects, provide visibility for Ecosystem Projects, and steward the information commons for the Active Inference field.",
+      "body": "Volunteers run free courses, host research discussions and build open-source tools. You can explore a lesson, watch a recorded session or contribute to a project. Donations help keep these resources available to everyone.",
       "links": [
         {
-          "sourceId": "ecosystem"
+          "label": "Textbook Group",
+          "href": "/projects/textbook-group/"
         },
         {
-          "sourceId": "discord"
+          "label": "Philanthropy",
+          "href": "/programs/philanthropy/"
         },
         {
           "label": "Programs",

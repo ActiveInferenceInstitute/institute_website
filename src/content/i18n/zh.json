@@ -5181,5 +5181,15 @@
   "{n} structured public rows": "{n} 行结构化公开记录",
   "Partner": "合作伙伴",
   "Supporter": "支持者",
-  "Updates": "更新"
+  "Updates": "更新",
+  "Check the calendar for open events. For a textbook group, check the cohort details first. You can also follow the recordings at your own pace.": "请在日历中查看公开活动。如想参加教材研读小组，请先查看当期安排。也可以按自己的节奏观看录像。",
+  "Choose a recording. Pause before the group solves an exercise, try it yourself and compare your reasoning with the discussion.": "选一段录像。在小组解出一道题之前暂停，自己试着解题，再将自己的思路与小组讨论的内容进行比较。",
+  "Learning pathways include the 2022 textbook by Thomas Parr, Giovanni Pezzulo, and Karl J. Friston; the 2026 textbook Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers by Sanjeev V. Namjoshi, read by the Textbook Group's first 2026 cohort; Maxwell Ramstead's 2023 precis; Jared Tumiel's Spinning Up in Active Inference; Beren Millidge's paper repository; and work on Active Inference ontology and teams.": "学习路径包括 Thomas Parr、Giovanni Pezzulo 和 Karl J. Friston 于 2022 年出版的教科书，以及 Sanjeev V. Namjoshi 于 2026 年出版的《Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers》。后者由教材研读小组 2026 年首期班次研读；其他学习资源还包括 Maxwell Ramstead 于 2023 年撰写的概要、Jared Tumiel 的《Spinning Up in Active Inference》、Beren Millidge 的论文库，以及关于 Active Inference 本体和团队的工作。",
+  "Request group updates": "获取小组动态",
+  "The last cohort has finished. Use the form to hear about future groups. It does not reserve a place or subscribe you to the newsletter. You can study with the free recordings now.": "最近一期已经结束。填写表单即可获取后续小组的消息。这不会为你预留名额，也不会让你订阅通讯。现在就可以使用免费录像学习。",
+  "Try a short exercise": "试做一道小练习",
+  "Volunteers run free courses, host research discussions and build open-source tools. You can explore a lesson, watch a recorded session or contribute to a project. Donations help keep these resources available to everyone.": "志愿者开设免费课程、主持学术讨论并开发开源工具。你可以学习一节课、观看活动录像或参与项目。捐款有助于让所有人继续使用这些资源。",
+  "Watch the first cohort’s recordings, explore the code or request updates about future groups.": "观看第一期的录像、探索代码或申请获取后续小组的消息。",
+  "We are a volunteer-led nonprofit making active inference easier to learn, test and use. Start with a free lesson, explore open research or join a public event.": "我们是一家由志愿者运营的非营利组织，致力于让主动推断更易于学习、检验和应用。你可以从一节免费课程开始，探索开放研究或参加公开活动。",
+  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "你听到轻轻的敲击声。是下雨还是树枝在敲窗？想想这两种情况下分别会看到什么。现在向窗外看。眼前的证据会怎样改变你的猜测？在主动推断中，选择看向哪里本身就是帮助你学习的行动。"
 }

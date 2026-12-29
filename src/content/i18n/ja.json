@@ -5167,5 +5167,15 @@
   "{n} structured public rows": "構造化された公開行 {n} 件",
   "Partner": "パートナー",
   "Supporter": "サポーター",
-  "Updates": "更新情報"
+  "Updates": "更新情報",
+  "Check the calendar for open events. For a textbook group, check the cohort details first. You can also follow the recordings at your own pace.": "公開イベントはカレンダーでご確認ください。教科書の読書会については、まず各期の詳細をご覧ください。録画を使って自分のペースで学ぶこともできます。",
+  "Choose a recording. Pause before the group solves an exercise, try it yourself and compare your reasoning with the discussion.": "録画を一つ選びましょう。グループが問題を解く前に一時停止し、自分で解いてから、議論の内容と自分の考え方を比べてみましょう。",
+  "Learning pathways include the 2022 textbook by Thomas Parr, Giovanni Pezzulo, and Karl J. Friston; the 2026 textbook Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers by Sanjeev V. Namjoshi, read by the Textbook Group's first 2026 cohort; Maxwell Ramstead's 2023 precis; Jared Tumiel's Spinning Up in Active Inference; Beren Millidge's paper repository; and work on Active Inference ontology and teams.": "学習の選択肢には、Thomas Parr、Giovanni Pezzulo、Karl J. Fristonによる2022年の教科書や、Sanjeev V. Namjoshiによる2026年の教科書『Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers』があります。後者は、Textbook Groupの2026年最初のコホートが読みました。ほかにも、Maxwell Ramsteadによる2023年の概要解説、Jared Tumielの『Spinning Up in Active Inference』、Beren Millidgeの論文リポジトリ、Active Inferenceのオントロジーやチームに関する取り組みがあります。",
+  "Request group updates": "読書会の情報を希望する",
+  "The last cohort has finished. Use the form to hear about future groups. It does not reserve a place or subscribe you to the newsletter. You can study with the free recordings now.": "直近の読書会は終了しました。今後の案内をご希望の方はフォームをご利用ください。参加枠の確保やニュースレターの購読登録は行われません。無料の録画で今すぐ学べます。",
+  "Try a short exercise": "短い練習問題に挑戦する",
+  "Volunteers run free courses, host research discussions and build open-source tools. You can explore a lesson, watch a recorded session or contribute to a project. Donations help keep these resources available to everyone.": "ボランティアが無料講座を開き、研究についての議論を進行し、オープンソースのツールを開発しています。レッスンや録画を見たり、プロジェクトに参加したりできます。寄付は誰もがこれらの教材を利用できる環境づくりに役立ちます。",
+  "Watch the first cohort’s recordings, explore the code or request updates about future groups.": "第1期の録画を見たり、コードを調べたり、今後の読書会の案内を申し込んだりできます。",
+  "We are a volunteer-led nonprofit making active inference easier to learn, test and use. Start with a free lesson, explore open research or join a public event.": "私たちはボランティアが運営する非営利団体です。能動的推論をより手軽に学び、検証し、活用できるようにしています。無料レッスンを受けたり、オープンな研究に触れたり、公開イベントに参加したりしてみましょう。",
+  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "窓をたたくような音がします。雨でしょうか、それとも木の枝でしょうか。それぞれの場合に何が見えるか予想してみましょう。次に窓の外を見ます。見えたものによって予想はどう変わりましたか。能動的推論では、見る場所を選ぶこと自体が学びを助ける行動です。"
 }

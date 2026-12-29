@@ -3280,5 +3280,15 @@
   "{n} structured public rows": "구조화된 공개 행 {n}개",
   "Partner": "파트너",
   "Supporter": "후원자",
-  "Updates": "업데이트"
+  "Updates": "업데이트",
+  "Check the calendar for open events. For a textbook group, check the cohort details first. You can also follow the recordings at your own pace.": "달력에서 공개 행사를 확인하세요. 교재 스터디에 관심이 있다면 먼저 기수별 안내를 읽어 보세요. 녹화 영상으로 자신의 속도에 맞춰 공부할 수도 있습니다.",
+  "Choose a recording. Pause before the group solves an exercise, try it yourself and compare your reasoning with the discussion.": "녹화 영상을 하나 고르세요. 모임에서 문제를 풀기 전에 영상을 멈추고 직접 풀어 본 다음, 자신의 풀이 과정을 토론 내용과 비교해 보세요.",
+  "Learning pathways include the 2022 textbook by Thomas Parr, Giovanni Pezzulo, and Karl J. Friston; the 2026 textbook Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers by Sanjeev V. Namjoshi, read by the Textbook Group's first 2026 cohort; Maxwell Ramstead's 2023 precis; Jared Tumiel's Spinning Up in Active Inference; Beren Millidge's paper repository; and work on Active Inference ontology and teams.": "학습 경로에는 Thomas Parr, Giovanni Pezzulo, Karl J. Friston의 2022년 교과서와 Sanjeev V. Namjoshi의 2026년 교과서 \"Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers\"가 포함됩니다. 이 2026년 교과서는 Textbook Group의 2026년 첫 기수가 읽었습니다. 이 밖에도 Maxwell Ramstead의 2023년 개요문, Jared Tumiel의 \"Spinning Up in Active Inference\", Beren Millidge의 논문 저장소, Active Inference 온톨로지 및 팀에 관한 작업이 포함됩니다.",
+  "Request group updates": "모임 소식 받기",
+  "The last cohort has finished. Use the form to hear about future groups. It does not reserve a place or subscribe you to the newsletter. You can study with the free recordings now.": "지난 기수의 활동은 끝났습니다. 다음 모임 소식을 받으려면 양식을 작성하세요. 자리가 예약되거나 뉴스레터 구독이 신청되지는 않습니다. 무료 녹화 영상으로 지금 바로 공부할 수 있습니다.",
+  "Try a short exercise": "짧은 연습 문제 풀기",
+  "Volunteers run free courses, host research discussions and build open-source tools. You can explore a lesson, watch a recorded session or contribute to a project. Donations help keep these resources available to everyone.": "자원봉사자들이 무료 강좌를 열고 연구 토론을 진행하며 오픈 소스 도구를 만듭니다. 강의를 살펴보고 녹화 영상을 시청하거나 프로젝트에 기여할 수 있습니다. 후원금은 누구나 이 자료를 계속 이용할 수 있도록 돕습니다.",
+  "Watch the first cohort’s recordings, explore the code or request updates about future groups.": "첫 기수의 녹화 영상을 시청하거나 코드를 살펴보거나 다음 모임 소식을 신청하세요.",
+  "We are a volunteer-led nonprofit making active inference easier to learn, test and use. Start with a free lesson, explore open research or join a public event.": "저희는 자원봉사자가 운영하는 비영리 단체입니다. 능동 추론을 더 쉽게 배우고 검증하고 활용할 수 있도록 돕습니다. 무료 강의를 듣거나 공개 연구를 살펴보거나 공개 행사에 참여해 보세요.",
+  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "톡톡 두드리는 소리가 들립니다. 빗소리일까요, 나뭇가지일까요? 각각의 경우에 무엇이 보일지 예상한 뒤 창밖을 보세요. 눈으로 확인한 증거에 따라 추측이 어떻게 달라졌나요? 능동 추론에서는 어디를 볼지 선택하는 것 자체가 학습을 돕는 행동입니다."
 }
