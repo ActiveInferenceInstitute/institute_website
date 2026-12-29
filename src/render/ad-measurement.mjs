@@ -13,12 +13,17 @@ export function measurementFor(slug, config = siteData.adMeasurement) {
   return slug === config.slug ? config : null;
 }
 
+// Sits under the page heading, where a visitor from an ad sees it before signing up.
 // Hidden until ad-measurement.js finds an ad click or an earlier choice.
-export function measurementControl({ tagId, conversionLabel }) {
+export function measurementControl(config) {
+  if (!config) return "";
   return `
-            <div id="ad-measurement" class="ad-measurement" data-tag-id="${escapeHtml(tagId)}" data-conversion-label="${escapeHtml(conversionLabel)}" hidden>
-              <p id="ad-measurement-status" role="status" data-on="${escapeHtml(tr("Google may count your sign-up."))}" data-off="${escapeHtml(tr("Google does not count your sign-up."))}" data-ask="${escapeHtml(tr("May Google count your sign-up?"))}"></p>
-              <button type="button" class="button secondary" data-choice="allow">${escapeHtml(tr("Allow"))}</button>
-              <button type="button" class="button secondary" data-choice="deny">${escapeHtml(tr("No thanks"))}</button>
-            </div>`;
+  <section class="content-band muted" id="ad-measurement" data-tag-id="${escapeHtml(config.tagId)}" data-conversion-label="${escapeHtml(config.conversionLabel)}" aria-labelledby="ad-measurement-status" hidden>
+    <p id="ad-measurement-status" role="status" data-on="${escapeHtml(tr("Google may count your sign-up."))}" data-off="${escapeHtml(tr("Google does not count your sign-up."))}" data-ask="${escapeHtml(tr("May Google count your sign-up?"))}"></p>
+    <div class="hero-actions">
+      <button type="button" class="button secondary" data-choice="allow">${escapeHtml(tr("Allow"))}</button>
+      <button type="button" class="button secondary" data-choice="deny">${escapeHtml(tr("No thanks"))}</button>
+      <a href="#privacy-on-this-page">${escapeHtml(tr("What this means"))}</a>
+    </div>
+  </section>`;
 }
