@@ -25,6 +25,7 @@ from check_static_security import (
     frame_errors,
     jsonld_blocks,
     local_url,
+    measured_route,
     newsletter_anchor_allowed,
     newsletter_host_allowed,
     parse_html,
@@ -58,6 +59,19 @@ class UrlClassificationTests(unittest.TestCase):
             "",
         ):
             self.assertFalse(vetted_anchor_host(value), value)
+
+
+class AdMeasurementRouteTests(unittest.TestCase):
+    def test_only_the_configured_page_may_relax_its_policy(self):
+        on = {"slug": "signup", "tagId": "AW-123456789", "conversionLabel": "AbCdEf"}
+        self.assertTrue(measured_route("signup/index.html", on))
+        self.assertTrue(measured_route("es/signup/index.html", on))
+        for route in ("index.html", "learning/index.html", "projects/signup/index.html", "signup/x/index.html"):
+            self.assertFalse(measured_route(route, on), route)
+
+    def test_no_page_may_relax_its_policy_without_both_ids(self):
+        for ids in ({"tagId": "", "conversionLabel": ""}, {"tagId": "AW-123456789", "conversionLabel": ""}):
+            self.assertFalse(measured_route("signup/index.html", {"slug": "signup", **ids}))
 
 
 class NewsletterAllowlistTests(unittest.TestCase):

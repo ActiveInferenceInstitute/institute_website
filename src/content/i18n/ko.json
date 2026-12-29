@@ -3156,7 +3156,6 @@
   "How artificial agents could learn what people want, and what would count as evidence that they had.": "인공 에이전트가 사람들이 원하는 것을 어떻게 배울 수 있는지, 그리고 무엇이 그 증거가 되는지 살펴봅니다.",
   "Tonic dopamine is modeled as encoding confidence (precision) over policies, with possible links to Parkinson's disease and schizophrenia rather than classical reward-prediction-error accounts alone.": "긴장성 도파민은 정책에 대한 확신(정밀도)을 부호화하는 것으로 모델링되며, 고전적인 보상 예측 오류 설명뿐 아니라 파킨슨병 및 조현병과도 관련될 가능성이 있습니다.",
   "Empirical, data-driven ecological applications are still sparse compared to the rich theoretical and simulation literature, and belief language for non-cognitive systems remains a modeling metaphor rather than a settled ontological claim.": "데이터에 기반한 실증적 생태학 응용은 풍부한 이론 및 시뮬레이션 문헌에 비해 아직 드물며, 인지 능력이 없는 시스템에 믿음이라는 말을 쓰는 것은 확립된 존재론적 주장이 아니라 모델링을 위한 은유입니다.",
-  "130 curated public pages": "선별된 공개 페이지 130개",
   "270 structured public rows": "구조화된 공개 데이터 270행",
   "Literature (52)": "문헌 (52)",
   "52 public citation rows": "공개 인용 52행",
@@ -3290,5 +3289,17 @@
   "Volunteers run free courses, host research discussions and build open-source tools. You can explore a lesson, watch a recorded session or contribute to a project. Donations help keep these resources available to everyone.": "자원봉사자들이 무료 강좌를 열고 연구 토론을 진행하며 오픈 소스 도구를 만듭니다. 강의를 살펴보고 녹화 영상을 시청하거나 프로젝트에 기여할 수 있습니다. 후원금은 누구나 이 자료를 계속 이용할 수 있도록 돕습니다.",
   "Watch the first cohort’s recordings, explore the code or request updates about future groups.": "첫 기수의 녹화 영상을 시청하거나 코드를 살펴보거나 다음 모임 소식을 신청하세요.",
   "We are a volunteer-led nonprofit making active inference easier to learn, test and use. Start with a free lesson, explore open research or join a public event.": "저희는 자원봉사자가 운영하는 비영리 단체입니다. 능동 추론을 더 쉽게 배우고 검증하고 활용할 수 있도록 돕습니다. 무료 강의를 듣거나 공개 연구를 살펴보거나 공개 행사에 참여해 보세요.",
-  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "톡톡 두드리는 소리가 들립니다. 빗소리일까요, 나뭇가지일까요? 각각의 경우에 무엇이 보일지 예상한 뒤 창밖을 보세요. 눈으로 확인한 증거에 따라 추측이 어떻게 달라졌나요? 능동 추론에서는 어디를 볼지 선택하는 것 자체가 학습을 돕는 행동입니다."
+  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "톡톡 두드리는 소리가 들립니다. 빗소리일까요, 나뭇가지일까요? 각각의 경우에 무엇이 보일지 예상한 뒤 창밖을 보세요. 눈으로 확인한 증거에 따라 추측이 어떻게 달라졌나요? 능동 추론에서는 어디를 볼지 선택하는 것 자체가 학습을 돕는 행동입니다.",
+  "Hear about the next Textbook Group, or get the monthly newsletter.": "다음 교재 읽기 모임 소식이나 월간 뉴스레터를 받아 보세요.",
+  "If you have just sent the Textbook Group form, thank you. We have your request and will write to you when the next group has dates. Until then, you can watch the recordings of past sessions or join a public event.": "방금 교재 읽기 모임 양식을 보내셨다면 감사합니다. 요청이 접수되었으며, 다음 모임 일정이 정해지면 연락드리겠습니다. 그때까지 지난 모임의 녹화 영상을 보거나 공개 행사에 참여하실 수 있습니다.",
+  "In the Textbook Group, people read an active inference textbook together over several months and meet online to discuss it. The last cohort finished in December 2026, and the next one has no dates yet. Fill in the form to hear about future groups. It does not reserve a place or subscribe you to the newsletter.": "교재 읽기 모임에서는 참가자들이 여러 달 동안 능동적 추론 교재를 함께 읽고 온라인에서 만나 토론합니다. 지난 기수는 2026년 12월에 끝났고, 다음 기수의 일정은 아직 정해지지 않았습니다. 다음 모임 소식을 받으려면 양식을 작성하세요. 자리가 예약되거나 뉴스레터 구독이 신청되지는 않습니다.",
+  "Monthly Newsletter": "월간 뉴스레터",
+  "Privacy on This Page": "이 페이지의 개인정보 보호",
+  "Request Received": "요청 접수됨",
+  "Sign Up for Updates": "소식 받기 신청",
+  "Textbook Group Updates": "교재 읽기 모임 소식",
+  "The newsletter covers events, projects and research once a month. It is sent through Substack, and every issue has a link to unsubscribe.": "뉴스레터는 한 달에 한 번 행사, 프로젝트, 연구 소식을 전합니다. Substack을 통해 발송되며, 매 호에 구독 취소 링크가 있습니다.",
+  "This page sets no cookies and loads nothing from advertisers. GitHub hosts the site and keeps standard server logs, which include IP addresses. The form opens on Superhuman and the newsletter opens on Substack. Each service receives what you type there and has its own privacy terms.\n\nIn future, some visitors may arrive from a Google ad. We will ask those visitors whether Google may count their sign-up. Nothing will be sent to Google unless they choose to allow it.\n\nTo ask about your data or have it removed, write to blanket@activeinference.institute.": "이 페이지는 쿠키를 설정하지 않으며 광고주로부터 아무것도 불러오지 않습니다. 사이트는 GitHub에서 호스팅하며, GitHub는 IP 주소가 포함된 표준 서버 로그를 보관합니다. 양식은 Superhuman에서, 뉴스레터는 Substack에서 열립니다. 각 서비스는 그곳에 입력한 내용을 받으며 자체 개인정보 약관을 적용합니다.\n\n앞으로 일부 방문자가 Google 광고를 통해 들어올 수 있습니다. 그런 방문자에게는 Google이 신청을 집계해도 되는지 묻겠습니다. 허용을 선택하지 않는 한 Google에 아무것도 전송되지 않습니다.\n\n본인의 데이터에 대해 문의하거나 삭제를 요청하려면 blanket@activeinference.institute로 연락해 주세요.",
+  "We are a volunteer-led nonprofit that makes active inference easier to learn, test and use. Choose what you want to hear about. Both lists are free. You can also start with the free recordings now, without signing up.": "저희는 자원봉사자들이 이끄는 비영리 단체로, 능동적 추론을 더 쉽게 배우고 시험하고 활용할 수 있도록 돕습니다. 어떤 소식을 받고 싶은지 선택하세요. 두 목록 모두 무료입니다. 신청하지 않고도 무료 녹화 영상으로 지금 바로 시작할 수 있습니다.",
+  "131 curated public pages": "선별된 공개 페이지 131개"
 }

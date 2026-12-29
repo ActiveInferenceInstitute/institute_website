@@ -28,6 +28,7 @@ import { slugToHref, resolveInternalHref, relPrefix } from "./urls.mjs";
 import { instituteosFeatureSections } from "./feature-sections.mjs";
 import { autolinkInternal } from "./autolink.mjs";
 import { knowledgePreview } from "./knowledge.mjs";
+import { measurementControl, measurementFor } from "./ad-measurement.mjs";
 import {
   relatedProjectsSection,
   projectCatalogSection,
@@ -298,7 +299,10 @@ export function publicPage(page) {
           const links = linkChips(section.links, currentDir);
           const chips = links ? `\n            ${links}` : "";
           const heading = `<h2>${escapeHtml(tr(section.heading))}</h2>`;
-          const para = autolinkInternal(renderNarrativeBody(tr(section.body)), currentDir);
+          // The notice describes measurement only while it is switched on.
+          const measurement = section.adMeasurement ? measurementFor(page.slug) : null;
+          const control = measurement ? measurementControl(measurement) : "";
+          const para = autolinkInternal(renderNarrativeBody(tr(measurement ? measurement.notice : section.body)), currentDir) + control;
           // The DOM id stays English-stable (anchors must match across locales);
           // only the visible heading and body are translated.
           if (section.image && section.image.src) {

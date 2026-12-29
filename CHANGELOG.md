@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Add a sign-up page at `/signup/`. It explains the Textbook Group form and the newsletter
+  before a visitor leaves the site, says what happens after the form is sent, and has a
+  plain privacy notice. The page can count sign-ups for the Institute's Google ad grant.
+  This is off: no tag, cookie or Google request is on the site. If it is switched on, only
+  visitors who come from an ad are asked, and nothing loads unless they choose Allow.
 - Say on the Fellowship page how a Research Fellow asks for computing resources, facilities, and
   training workshops: by email, with each request handled individually. The Programs page no
   longer promises these to every Fellow. The new section is in English in every language until a

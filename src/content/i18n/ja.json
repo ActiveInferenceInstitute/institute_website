@@ -5038,7 +5038,6 @@
   "How artificial agents could learn what people want, and what would count as evidence that they had.": "人工エージェントは人々の望みをどのように学べるのか、そして何がその証拠になるのか。",
   "Tonic dopamine is modeled as encoding confidence (precision) over policies, with possible links to Parkinson's disease and schizophrenia rather than classical reward-prediction-error accounts alone.": "持続性のドーパミンは、方策に対する確信度（精度）を符号化するものとしてモデル化されます。古典的な報酬予測誤差による説明だけでなく、パーキンソン病や統合失調症との関連も考えられています。",
   "Empirical, data-driven ecological applications are still sparse compared to the rich theoretical and simulation literature, and belief language for non-cognitive systems remains a modeling metaphor rather than a settled ontological claim.": "データに基づく実証的な生態学への応用は、豊富な理論研究やシミュレーション研究に比べてまだ少数です。また、認知を持たない系について「信念」と呼ぶことは、確立した存在論的主張ではなく、モデル化のための比喩にとどまります。",
-  "130 curated public pages": "選定・整理された公開ページ130件",
   "270 structured public rows": "構造化された公開データ270行",
   "Literature (52)": "文献（52）",
   "52 public citation rows": "52 公開引用行",
@@ -5177,5 +5176,17 @@
   "Volunteers run free courses, host research discussions and build open-source tools. You can explore a lesson, watch a recorded session or contribute to a project. Donations help keep these resources available to everyone.": "ボランティアが無料講座を開き、研究についての議論を進行し、オープンソースのツールを開発しています。レッスンや録画を見たり、プロジェクトに参加したりできます。寄付は誰もがこれらの教材を利用できる環境づくりに役立ちます。",
   "Watch the first cohort’s recordings, explore the code or request updates about future groups.": "第1期の録画を見たり、コードを調べたり、今後の読書会の案内を申し込んだりできます。",
   "We are a volunteer-led nonprofit making active inference easier to learn, test and use. Start with a free lesson, explore open research or join a public event.": "私たちはボランティアが運営する非営利団体です。能動的推論をより手軽に学び、検証し、活用できるようにしています。無料レッスンを受けたり、オープンな研究に触れたり、公開イベントに参加したりしてみましょう。",
-  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "窓をたたくような音がします。雨でしょうか、それとも木の枝でしょうか。それぞれの場合に何が見えるか予想してみましょう。次に窓の外を見ます。見えたものによって予想はどう変わりましたか。能動的推論では、見る場所を選ぶこと自体が学びを助ける行動です。"
+  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "窓をたたくような音がします。雨でしょうか、それとも木の枝でしょうか。それぞれの場合に何が見えるか予想してみましょう。次に窓の外を見ます。見えたものによって予想はどう変わりましたか。能動的推論では、見る場所を選ぶこと自体が学びを助ける行動です。",
+  "Hear about the next Textbook Group, or get the monthly newsletter.": "次回の教科書読書会の案内や、月刊ニュースレターを受け取れます。",
+  "If you have just sent the Textbook Group form, thank you. We have your request and will write to you when the next group has dates. Until then, you can watch the recordings of past sessions or join a public event.": "教科書読書会のフォームを送信された方へ。ありがとうございます。ご希望を受け付けました。次回の日程が決まりましたらご連絡します。それまでは、過去の回の録画を見たり、公開イベントに参加したりできます。",
+  "In the Textbook Group, people read an active inference textbook together over several months and meet online to discuss it. The last cohort finished in December 2026, and the next one has no dates yet. Fill in the form to hear about future groups. It does not reserve a place or subscribe you to the newsletter.": "教科書読書会では、参加者が数か月かけて能動的推論の教科書を一緒に読み、オンラインで集まって話し合います。直近の読書会は2026年12月に終了し、次回の日程はまだ決まっていません。今後の案内をご希望の方はフォームにご記入ください。参加枠の確保やニュースレターの購読登録は行われません。",
+  "Monthly Newsletter": "月刊ニュースレター",
+  "Privacy on This Page": "このページのプライバシー",
+  "Request Received": "受付完了",
+  "Sign Up for Updates": "最新情報の受け取りを申し込む",
+  "Textbook Group Updates": "教科書読書会の最新情報",
+  "The newsletter covers events, projects and research once a month. It is sent through Substack, and every issue has a link to unsubscribe.": "ニュースレターは月に一度、イベント、プロジェクト、研究についてお届けします。Substackを通じて配信され、各号に配信停止のリンクがあります。",
+  "This page sets no cookies and loads nothing from advertisers. GitHub hosts the site and keeps standard server logs, which include IP addresses. The form opens on Superhuman and the newsletter opens on Substack. Each service receives what you type there and has its own privacy terms.\n\nIn future, some visitors may arrive from a Google ad. We will ask those visitors whether Google may count their sign-up. Nothing will be sent to Google unless they choose to allow it.\n\nTo ask about your data or have it removed, write to blanket@activeinference.institute.": "このページはCookieを設定せず、広告主からは何も読み込みません。サイトはGitHubがホストしており、GitHubはIPアドレスを含む標準的なサーバーログを保管します。フォームはSuperhumanで、ニュースレターはSubstackで開きます。入力した内容は各サービスに送られ、それぞれのプライバシー規約が適用されます。\n\n今後、Google広告からこのページに来る方がいるかもしれません。その方には、Googleが申し込みを集計してよいかをお尋ねします。許可を選ばないかぎり、Googleには何も送信されません。\n\nご自身のデータに関するお問い合わせや削除のご依頼は、blanket@activeinference.institute までご連絡ください。",
+  "We are a volunteer-led nonprofit that makes active inference easier to learn, test and use. Choose what you want to hear about. Both lists are free. You can also start with the free recordings now, without signing up.": "私たちはボランティアが運営する非営利団体で、能動的推論を学び、試し、使いやすくする活動をしています。受け取りたい情報をお選びください。どちらも無料です。申し込みをせずに、無料の録画で今すぐ学び始めることもできます。",
+  "131 curated public pages": "選定・整理された公開ページ131件"
 }
