@@ -123,7 +123,8 @@ def main() -> None:
             "python": platform.python_version()}
         for phase, path in (("before", args.before), ("after", args.after)):
             if path:
-                data[phase] = json.loads(path.read_text())
+                # Arms that were not measured again keep their earlier result.
+                data[phase] = {**data.get(phase, {}), **json.loads(path.read_text())}
         data["refreshed_at"] = datetime.now(timezone.utc).isoformat()
         data["command_source_sha256"] = command_signature()
         EVIDENCE.write_text(json.dumps(data, indent=2) + "\n")

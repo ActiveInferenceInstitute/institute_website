@@ -561,6 +561,6 @@
       "year": 2022
     }
   ],
-  "description": "Public past Scientific Advisory Board cohorts. The current cohort is not listed here -- it is derived from the Scientific Advisory Board institute role on the public entity records.",
+  "description": "Public past Scientific Advisory Board cohorts. Directory roles select current profiles; the dated articles establish the annual appointments. The current cohort is not listed here -- it is derived from the Scientific Advisory Board institute role on the public entity records.",
   "source": "instituteos/library/registries/sab_cohorts.json"
 }

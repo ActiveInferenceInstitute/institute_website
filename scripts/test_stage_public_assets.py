@@ -49,7 +49,7 @@ class StageTests(unittest.TestCase):
         self.root.mkdir()
         for folder in ["src", "assets", "data", ".well-known", "scripts", "docs", "simulations"]:
             (self.root / folder).mkdir()
-        for name in ["package.json", "src/page.mjs", "index.html", "robots.txt", "sitemap.xml", "feed.xml", "feed.json", "manifest.webmanifest", ".nojekyll", "CNAME", ".well-known/security.txt", "data/redirects.json"]:
+        for name in ["package.json", "src/page.mjs", "index.html", "robots.txt", "sitemap.xml", "sitemap-guide.xml", "feed.xml", "feed.json", "manifest.webmanifest", ".nojekyll", "CNAME", ".well-known/security.txt", "llms.txt", "data/redirects.json", "data/institute-facts.json", "data/guide-pages.json"]:
             (self.root / name).write_text("{}")
         (self.root / "data/public-html-files.json").write_text('["index.html"]')
         (self.root / "docs/private-audit.html").write_text("must not ship")
@@ -186,6 +186,7 @@ class ReleaseMetadataTests(unittest.TestCase):
         for folder in ("src", "assets", "simulations"):
             (self.root / folder).mkdir()
         (self.root / "package.json").write_text(json.dumps({"version": "1.2.3"}), encoding="utf-8")
+        (self.root / "CITATION.cff").write_text("version: 1.2.3\n", encoding="utf-8")
         self.lock = {"version": "1.2.3", "packages": {"": {"version": "1.2.3"}}}
         self.save_lock()
         (self.root / "sitemap.xml").write_text(

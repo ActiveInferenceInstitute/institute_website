@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse, urljoin
 from public_link_policy import normalized_external_url
-from site_paths import site_paths
+from site_paths import newsletter_originals, site_paths
 from source_identity import website_source_fingerprint
 
 
@@ -123,6 +123,26 @@ def slugify_anchor(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", str(value).lower()).strip("-")
 
 
+# Page-level surface sections own fixed ids enforced below and in the page guide.
+# Content section headings share the document id namespace, so src/lib/text.mjs
+# disambiguates collisions; keep this mirror in sync with contentSectionId().
+RESERVED_PAGE_SECTION_IDS = {
+    "next-actions",
+    "key-surfaces",
+    "resources",
+    "official-pages",
+    "repositories",
+    "related-pages",
+    "latest-newsletters",
+}
+
+
+def content_section_id(heading: str) -> str:
+    """Mirror of contentSectionId() in src/lib/text.mjs."""
+    slug = slugify_anchor(heading)
+    return f"section-{slug}" if slug in RESERVED_PAGE_SECTION_IDS else slug
+
+
 def html_path_for_slug(root: Path, slug: str) -> Path:
     return root / output_path_for_slug(slug)
 
@@ -137,6 +157,11 @@ def dir_for_html_path(root: Path, html_path: Path) -> str:
     relative = html_path.relative_to(root)
     parent = relative.parent
     return "" if str(parent) == "." else parent.as_posix()
+
+
+def served_at_any_depth(root: Path, html_path: Path) -> bool:
+    """404.html answers for any missing address, so its references start at the root."""
+    return html_path == root / "404.html"
 
 
 def href_for_slug(target_slug: str, current_dir: str = "", anchor: str = "") -> str:
@@ -1300,17 +1325,19 @@ def check_directory_page(root: Path, errors: list[str]) -> None:
             errors.append(f"directory.html missing {required_id}")
 
     # Every generated page must link to the directory and knowledge pages using a
-    # caller-relative clean URL computed from that page's own output directory.
+    # caller-relative clean URL computed from that page's own output directory. The
+    # 404 page starts at the site root instead.
     for html_path in generated_html_files(root):
         page_dir = dir_for_html_path(root, html_path)
         if page_dir == directory_dir:
             continue
         hrefs = {href for href, _class_name in parse_html(html_path).anchors}
-        directory_href = href_for_slug("directory", page_dir)
+        start = "/" if served_at_any_depth(root, html_path) else ""
+        directory_href = start + href_for_slug("directory", page_dir)
         if directory_href not in hrefs and not any(href.startswith(directory_href + "#") for href in hrefs):
             errors.append(f"{html_path.relative_to(root)} does not link to directory")
         if page_dir != url_dir_for_slug("knowledge"):
-            knowledge_href = href_for_slug("knowledge", page_dir)
+            knowledge_href = start + href_for_slug("knowledge", page_dir)
             if knowledge_href not in hrefs and not any(href.startswith(knowledge_href + "#") for href in hrefs):
                 errors.append(f"{html_path.relative_to(root)} does not link to knowledge")
 
@@ -1320,7 +1347,7 @@ def check_directory_page(root: Path, errors: list[str]) -> None:
         if f'href="{page_href}"' not in html:
             errors.append(f"directory.html missing page {page['slug']}")
         for section in page.get("sections", []):
-            anchor = re.sub(r"[^a-z0-9]+", "-", section["heading"].lower()).strip("-")
+            anchor = content_section_id(section["heading"])
             section_href = href_for_slug(page["slug"], directory_dir, anchor)
             if f'href="{section_href}"' not in html:
                 errors.append(f"directory.html missing section link {page['slug']}:{section['heading']}")
@@ -1384,7 +1411,7 @@ def check_design_system_contract(root: Path, errors: list[str]) -> None:
 
     for html_path in generated_html_files(root):
         page_dir = dir_for_html_path(root, html_path)
-        prefix = rel_prefix(page_dir)
+        prefix = "/" if served_at_any_depth(root, html_path) else rel_prefix(page_dir)
         expected = [f"{prefix}{href}" for href in REQUIRED_CSS_LINK_ORDER]
         stylesheets = [
             attrs.get("href", "")
@@ -1463,6 +1490,8 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
     # one <loc> per routed page (404 and noindex pages excluded, mirroring the
     # build), so a page added without sitemap entry — or removed while its
     # sitemap entry lingers — fails here instead of drifting silently.
+    # An archived issue that names its original post as canonical is excluded.
+    originals = newsletter_originals(root)
     expected_loc_urls: set[str] = set()
     # Every routed page (404 excluded) is rendered once per locale — including
     # noindex utility pages like /sitemap/, which the noindex filter below
@@ -1483,6 +1512,8 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
         locale_targets.add(page_dir)
         info = parse_html(html_path)
         if any("noindex" in attrs.get("content", "").lower() for attrs in info.metas if attrs.get("name", "").lower() == "robots"):
+            continue
+        if page_dir in originals:
             continue
         expected_loc_urls.add(f"{CANONICAL_BASE}{page_dir}/" if page_dir else CANONICAL_BASE)
     actual_loc_urls = {f"{loc.rstrip('/')}/" for loc in sitemap_locs if loc.startswith(CANONICAL_BASE)}
@@ -1519,8 +1550,11 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
                 english_dir = "/".join(parts[1:])
                 if english_dir.startswith("newsletter/") or (english_dir.startswith("video/") and english_dir != "video"):
                     expected_canonical = f"{CANONICAL_BASE}{english_dir}/"
+            else:
+                english_dir = page_dir
+            expected_canonical = originals.get(english_dir, expected_canonical)
         canonical = [attrs.get("href", "") for rel, attrs in info.links if rel.lower() == "canonical"]
-        if not canonical or not canonical[0].startswith(CANONICAL_BASE):
+        if not canonical or not canonical[0].startswith((CANONICAL_BASE, *originals.values())):
             errors.append(f"{html_path.relative_to(root)} has invalid canonical URL {canonical[:1]}")
         elif canonical[0] != expected_canonical:
             errors.append(
@@ -1577,6 +1611,16 @@ _WORKSPACE_ALLOWLIST = (
 )
 
 
+# These three existing public slugs are bookmarks. Scope the exception to
+# the complete, exact href attributes in the Resources directory. Check
+# the link labels, descriptions, all other attributes and hosts as usual.
+_PUBLIC_PROJECT_HREFS = (
+    'href="https://guide.activeinference.institute/active-inference-journal-workspace-236"',
+    'href="https://guide.activeinference.institute/active-inference-ontology-workspace-234"',
+    'href="https://guide.activeinference.institute/active-blockference-workspace-235"',
+)
+
+
 def check_no_public_coda_links(root: Path, errors: list[str]) -> None:
     public_paths = [
         *generated_html_files(root),
@@ -1596,6 +1640,9 @@ def check_no_public_coda_links(root: Path, errors: list[str]) -> None:
             errors.append(f"{path.relative_to(root)} contains a direct Coda URL")
         if path.suffix == ".html":
             scrubbed = lower
+            if path.parent.name == "resources" and path.name == "index.html":
+                for href in _PUBLIC_PROJECT_HREFS:
+                    scrubbed = scrubbed.replace(" " + href, "")
             for allowed in _WORKSPACE_ALLOWLIST:
                 scrubbed = scrubbed.replace(allowed, "")
             if "coda.io" in scrubbed or "coda " in scrubbed or "workspace" in scrubbed:
@@ -1646,6 +1693,21 @@ def check_version(root: Path, errors: list[str]) -> None:
             f"version.json site_version {version.get('site_version')!r} does not match "
             f"package.json version {package.get('version')!r}"
         )
+    citation_path = root / "CITATION.cff"
+    if not citation_path.exists():
+        errors.append("CITATION.cff is missing")
+    else:
+        citation_match = re.search(
+            r'^version:\s*"?([^"\n]+)"?\s*$',
+            citation_path.read_text(encoding="utf-8"),
+            re.MULTILINE,
+        )
+        citation_version = citation_match.group(1).strip() if citation_match else None
+        if citation_version != package.get("version"):
+            errors.append(
+                f"CITATION.cff version {citation_version!r} does not match "
+                f"package.json version {package.get('version')!r}"
+            )
     sitemap_route_count = (root / "sitemap.xml").read_text(encoding="utf-8").count("<loc>")
     if version.get("pages") != sitemap_route_count:
         errors.append(

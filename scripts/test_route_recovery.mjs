@@ -6,6 +6,7 @@ import { normalizePublicUrl } from "../src/public-links.mjs";
 import { setActiveLocale } from "../src/i18n/index.mjs";
 import { redirectEntries } from "../src/redirects.mjs";
 import { layout } from "../src/render/layout.mjs";
+import { rootAbsoluteReferences } from "../src/render/urls.mjs";
 
 test("public URLs preserve explicit locales and shared asset paths, and bypass legacy aliases", () => {
   setActiveLocale("ru");
@@ -55,6 +56,19 @@ test("404 recovery uses known destinations only and preserves query and fragment
   assert.deepEqual(run("/unrecognized/"), []);
   assert.deepEqual(run("/RU/ACTIVE-INFERENCE-AND-HEALTHCARE.html"), ["/ru/active-inference/healthcare/?ref=legacy#details"]);
   assert.deepEqual(run("/pt/simulations/Ink.html"), ["/simulations/Ink.html?ref=legacy#details"]);
+});
+
+test("404 page references start at the site root, so they work at any depth", () => {
+  assert.equal(
+    rootAbsoluteReferences('<a href="./">H</a><a href="about/#team">A</a><script src="assets/a.js" data-search-data="assets/s.js"></script>', "/base/"),
+    '<a href="/base/">H</a><a href="/base/about/#team">A</a><script src="/base/assets/a.js" data-search-data="/base/assets/s.js"></script>');
+  const unchanged = '<a href="#main">S</a><a href="https://example.org/a">E</a><a href="mailto:a@example.org">M</a><a href="/x/">R</a>';
+  assert.equal(rootAbsoluteReferences(unchanged, "/"), unchanged);
+  const html = readFileSync(new URL("../404.html", import.meta.url), "utf8");
+  const values = [...html.matchAll(/\s(?:href|src|data-search-data)="([^"]*)"/g)].map(match => match[1]);
+  assert.ok(values.includes("/assets/css/styles.css") && values.includes("/about/") && values.includes("/"));
+  const relative = values.filter(value => !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value));
+  assert.deepEqual(relative, []);
 });
 
 test("sitemap does not present one data-export timestamp as every page's modification date", () => {

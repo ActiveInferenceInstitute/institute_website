@@ -168,6 +168,404 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "citation-fields-2022-quantum-free-energy-principle",
+      "label": "A free energy principle for generic quantum systems",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.pbiomolbio.2022.05.006",
+      "doi": "10.1016/j.pbiomolbio.2022.05.006",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-huszar-houlsby-2012-adaptive-tomography",
+      "label": "Adaptive Bayesian quantum tomography",
+      "category": "Research",
+      "url": "https://doi.org/10.1103/PhysRevA.85.052120",
+      "doi": "10.1103/PhysRevA.85.052120",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-kravtsov-2013-adaptive-tomography-experiment",
+      "label": "Experimental adaptive Bayesian tomography",
+      "category": "Research",
+      "url": "https://doi.org/10.1103/PhysRevA.87.062122",
+      "doi": "10.1103/PhysRevA.87.062122",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-struchalin-2016-two-qubit-tomography",
+      "label": "Experimental adaptive quantum tomography of two-qubit states",
+      "category": "Research",
+      "url": "https://doi.org/10.1103/PhysRevA.93.012103",
+      "doi": "10.1103/PhysRevA.93.012103",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-piera-2025-born-rule-reinforcement-learning",
+      "label": "Synthesizing the Born rule with reinforcement learning",
+      "category": "Research",
+      "url": "https://doi.org/10.1103/PhysRevResearch.7.033042",
+      "doi": "10.1103/PhysRevResearch.7.033042",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-friston-2015-epistemic-value",
+      "label": "Active inference and epistemic value",
+      "category": "Research",
+      "url": "https://doi.org/10.1080/17588928.2015.1020053",
+      "doi": "10.1080/17588928.2015.1020053",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-fields-2023-control-flow-part-one",
+      "label": "Control Flow in Active Inference Systems—Part I: Classical and Quantum Formulations of Active Inference",
+      "category": "Research",
+      "url": "https://doi.org/10.1109/TMBMC.2023.3272150",
+      "doi": "10.1109/TMBMC.2023.3272150",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-fields-2024-thermodynamic-cost",
+      "label": "Making the Thermodynamic Cost of Active Inference Explicit",
+      "category": "Research",
+      "url": "https://doi.org/10.3390/e26080622",
+      "doi": "10.3390/e26080622",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-guenin-carlut-2026-two-principles",
+      "label": "A Tale of Two Principles—Towards a Relational Perspective on the Free Energy Principle",
+      "category": "Research",
+      "url": "https://doi.org/10.3390/e28101103",
+      "doi": "10.3390/e28101103",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-fields-2022-neurons-reference-frames",
+      "label": "Neurons as hierarchies of quantum reference frames",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.biosystems.2022.104714",
+      "doi": "10.1016/j.biosystems.2022.104714",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-wiest-puniani-2025-conscious-active-inference-one",
+      "label": "Conscious active inference I: A quantum model naturally implements the path integral needed for real-time planning and control",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.csbj.2025.09.017",
+      "doi": "10.1016/j.csbj.2025.09.017",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-wiest-puniani-2025-conscious-active-inference-two",
+      "label": "Conscious active inference II: Quantum orchestrated objective reduction among intraneuronal microtubules naturally accounts for discrete perceptual cycles",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.csbj.2025.09.016",
+      "doi": "10.1016/j.csbj.2025.09.016",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-wiest-puniani-2025-corrigendum",
+      "label": "Corrigendum to “Conscious active inference II”",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.csbj.2025.10.016",
+      "doi": "10.1016/j.csbj.2025.10.016",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-da-costa-2025-aligned-structure-learning",
+      "label": "Possible Principles for Aligned Structure Learning Agents",
+      "category": "Research",
+      "url": "https://doi.org/10.1162/NECO.a.39",
+      "doi": "10.1162/NECO.a.39",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-taniguchi-2026-symbiotic-alignment",
+      "label": "Symbiotic Alignment via Collective Predictive Coding: A Theoretical Framework for Co-Creative Human–AI Ecosystems",
+      "category": "Research",
+      "url": "https://doi.org/10.1162/ARTL.a.475",
+      "doi": "10.1162/ARTL.a.475",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-milliere-rathkopf-2026-anthropocentric-bias",
+      "label": "Anthropocentric Bias in Language Model Evaluation",
+      "category": "Research",
+      "url": "https://doi.org/10.1162/coli.a.582",
+      "doi": "10.1162/coli.a.582",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-constant-2025-normative-active-inference",
+      "label": "Normative active inference: A numerical proof of principle for a computational and economic legal analytic approach to AI governance",
+      "category": "Research",
+      "url": "https://doi.org/10.48550/arXiv.2511.19334",
+      "doi": "10.48550/arXiv.2511.19334",
+      "sourceBasis": "Work DOI, title, and authors verified against DataCite/arXiv metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-rao-ballard-1999-predictive-coding",
+      "label": "Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects",
+      "category": "Research",
+      "url": "https://doi.org/10.1038/4580",
+      "doi": "10.1038/4580",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-bastos-2012-canonical-microcircuits",
+      "label": "Canonical Microcircuits for Predictive Coding",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.neuron.2012.10.038",
+      "doi": "10.1016/j.neuron.2012.10.038",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-kok-2012-less-is-more",
+      "label": "Less Is More: Expectation Sharpens Representations in the Primary Visual Cortex",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.neuron.2012.04.034",
+      "doi": "10.1016/j.neuron.2012.04.034",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-adams-2015-oculomotor-pursuit",
+      "label": "Active inference and oculomotor pursuit: The dynamic causal modelling of eye movements",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.jneumeth.2015.01.003",
+      "doi": "10.1016/j.jneumeth.2015.01.003",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-adams-2016-precision-encoding-v1",
+      "label": "Dynamic causal modelling of eye movements during pursuit: Confirming precision-encoding in V1 using MEG",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.neuroimage.2016.02.055",
+      "doi": "10.1016/j.neuroimage.2016.02.055",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-isomura-2015-blind-source-separation",
+      "label": "Cultured Cortical Neurons Can Perform Blind Source Separation According to the Free-Energy Principle",
+      "category": "Research",
+      "url": "https://doi.org/10.1371/journal.pcbi.1004643",
+      "doi": "10.1371/journal.pcbi.1004643",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-isomura-2022-canonical-neural-networks",
+      "label": "Canonical neural networks perform active inference",
+      "category": "Research",
+      "url": "https://doi.org/10.1038/s42003-021-02994-2",
+      "doi": "10.1038/s42003-021-02994-2",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-isomura-2023-experimental-validation",
+      "label": "Experimental validation of the free-energy principle with in vitro neural networks",
+      "category": "Research",
+      "url": "https://doi.org/10.1038/s41467-023-40141-z",
+      "doi": "10.1038/s41467-023-40141-z",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-davidson-el-hady-2019-foraging",
+      "label": "Foraging as an evidence accumulation process",
+      "category": "Research",
+      "url": "https://doi.org/10.1371/journal.pcbi.1007060",
+      "doi": "10.1371/journal.pcbi.1007060",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-gordon-2002-harvester-ants",
+      "label": "The Regulation of Foraging Activity in Red Harvester Ant Colonies",
+      "category": "Research",
+      "url": "https://doi.org/10.1086/339461",
+      "doi": "10.1086/339461",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-constant-2018-niche-construction",
+      "label": "A variational approach to niche construction",
+      "category": "Research",
+      "url": "https://doi.org/10.1098/rsif.2017.0685",
+      "doi": "10.1098/rsif.2017.0685",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; the DOI resolver names the publisher page, which asks automated visitors to verify.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-bruineberg-2018-joint-agent-environment",
+      "label": "Free-energy minimization in joint agent-environment systems: A niche construction perspective",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.jtbi.2018.07.002",
+      "doi": "10.1016/j.jtbi.2018.07.002",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-ramstead-2019-variational-ecology",
+      "label": "Variational ecology and the physics of sentient systems",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.plrev.2018.12.002",
+      "doi": "10.1016/j.plrev.2018.12.002",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-fox-2021-human-ecosystem-engineering",
+      "label": "Multiscale Free Energy Analysis of Human Ecosystem Engineering",
+      "category": "Research",
+      "url": "https://doi.org/10.3390/e23040396",
+      "doi": "10.3390/e23040396",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-mcintosh-2026-dietary-affordances",
+      "label": "From intention–behavior gap to dietary affordances: an active inference account of sustainable eating",
+      "category": "Research",
+      "url": "https://doi.org/10.3389/fpsyg.2026.1779626",
+      "doi": "10.3389/fpsyg.2026.1779626",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-oliver-2022-humanoid-robot",
+      "label": "An Empirical Study of Active Inference on a Humanoid Robot",
+      "category": "Research",
+      "url": "https://doi.org/10.1109/TCDS.2021.3049907",
+      "doi": "10.1109/TCDS.2021.3049907",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-tschantz-2020-action-oriented-models",
+      "label": "Learning action-oriented models through active inference",
+      "category": "Research",
+      "url": "https://doi.org/10.1371/journal.pcbi.1007805",
+      "doi": "10.1371/journal.pcbi.1007805",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
+      "id": "citation-catal-2021-robot-navigation",
+      "label": "Robot navigation as hierarchical active inference",
+      "category": "Research",
+      "url": "https://doi.org/10.1016/j.neunet.2021.05.010",
+      "doi": "10.1016/j.neunet.2021.05.010",
+      "sourceBasis": "Work DOI, title, and authors verified against Crossref metadata; DOI destination checked directly.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:20:00Z"
+    },
+    {
       "id": "activeinference-org-simulations",
       "label": "ActiveInference.org simulations",
       "category": "Learning",
@@ -346,6 +744,16 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-11-02T16:46:09Z"
+    },
+    {
+      "id": "telegram-channel",
+      "label": "Telegram channel",
+      "category": "Community",
+      "url": "https://t.me/ActiveInferenceInstitute",
+      "sourceBasis": "Official Institute Telegram channel, opened in a browser on 24 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T00:10:00Z"
     },
     {
       "id": "donate",
@@ -742,6 +1150,17 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-11-30T00:00:00Z",
+      "knownBotBlocked": true
+    },
+    {
+      "id": "newsletter-year-in-review-2026",
+      "label": "2026 in review",
+      "category": "Updates",
+      "url": "https://activeinferenceinstitute.substack.com/p/2026-year-in-review",
+      "sourceBasis": "The 2026 year in review on the official Institute newsletter, published on 24 December 2026 and opened in a browser the same day. Substack challenges datacenter and CI IPs, so this is recorded as knownBotBlocked like official-newsletter.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T00:10:00Z",
       "knownBotBlocked": true
     },
     {
@@ -1296,6 +1715,17 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "person-samet-karadag",
+      "label": "Samet Karadag · ORCID",
+      "category": "People",
+      "url": "https://orcid.org/0000-0001-7468-6760",
+      "sourceBasis": "The Holographic Active Inference facilitator confirmed this public profile. The name and ORCID iD matched in a browser on 27 December 2026. Automated requests can encounter bot protection.",
+      "statusCode": 200,
+      "ok": true,
+      "knownBotBlocked": true,
+      "checkedAt": "2026-12-27T19:16:18Z"
+    },
+    {
       "id": "person-mahault-albarracin",
       "label": "Mahault Albarracin public page",
       "category": "People",
@@ -1780,6 +2210,26 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "battleship-game",
+      "label": "Play Battleship",
+      "category": "Learning",
+      "url": "https://activeinferenceinstitute.github.io/active_inference_battleship/",
+      "sourceBasis": "Public game published from the Institute repository active_inference_battleship, opened in a browser on 24 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T00:10:00Z"
+    },
+    {
+      "id": "repo-active-inference-battleship",
+      "label": "Battleship repository",
+      "category": "Repository",
+      "url": "https://github.com/ActiveInferenceInstitute/active_inference_battleship",
+      "sourceBasis": "Public repository in the ActiveInferenceInstitute GitHub namespace, opened in a browser on 24 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T00:10:00Z"
+    },
+    {
       "id": "repo-biofirm",
       "label": "Biofirm repository",
       "category": "Repository",
@@ -1788,6 +2238,16 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-11-02T16:46:09Z"
+    },
+    {
+      "id": "repo-active-chessference",
+      "label": "Chess repository",
+      "category": "Repository",
+      "url": "https://github.com/ActiveInferenceInstitute/Active_Chessference",
+      "sourceBasis": "Public repository in the ActiveInferenceInstitute GitHub namespace, opened in a browser on 24 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T00:10:00Z"
     },
     {
       "id": "repo-cerebrum",
@@ -2300,6 +2760,166 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "institute-guide",
+      "label": "Active Inference Institute Guide",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/",
+      "sourceBasis": "The Institute's public guide (Superhuman Docs) on its own subdomain, listed in the Institute's public settings as links/public_guide. Opened signed out over HTTPS on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T22:40:00Z"
+    },
+    {
+      "id": "guide-fields",
+      "label": "Institute guide: Domains of Application",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/domains-of-application-126",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-artificial-intelligence",
+      "label": "Institute guide: Artificial Intelligence and AI Alignment",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/artificial-intelligence-and-ai-alignment-199",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-computational",
+      "label": "Institute guide: Computational",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/computational-132",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-cybersecurity",
+      "label": "Institute guide: Security and Information Integrity",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/security-and-information-integrity-226",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-ecology",
+      "label": "Institute guide: Ecology and Environment",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/ecology-and-environment-202",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-economics",
+      "label": "Institute guide: Economics",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/economics-138",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-education",
+      "label": "Institute guide: Education",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/education-139",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-law",
+      "label": "Institute guide: Legal",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/legal-143",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-linguistics",
+      "label": "Institute guide: Language and Communication",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/language-and-communication-205",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-music",
+      "label": "Institute guide: Music and Sound",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/music-and-sound-208",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-neuroscience",
+      "label": "Institute guide: Neuroscience",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/neuroscience-182",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-quantum",
+      "label": "Institute guide: Quantum",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/quantum-197",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-robotics",
+      "label": "Institute guide: Robotics",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/robotics-142",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-scientific-method",
+      "label": "Institute guide: Scientific Method",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/scientific-method-146",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
+      "id": "guide-field-social",
+      "label": "Institute guide: Social",
+      "category": "Learning",
+      "url": "https://guide.activeinference.institute/social-144",
+      "sourceBasis": "Page of the public Institute guide, listed in data/guide-pages.json. Its address, title, and description were read from the guide on 24 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T03:40:00Z"
+    },
+    {
       "id": "start-docs",
       "label": "START documentation site",
       "category": "Learning",
@@ -2400,6 +3020,16 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "symposium-2021-video-3",
+      "label": "1st Symposium (2021) recording — part 3",
+      "category": "Activities",
+      "url": "https://www.youtube.com/watch?v=hW9IiOujS1E",
+      "sourceBasis": "Public Institute YouTube recording of the 1st Symposium, as listed on December 24, 2026 in youtube-publication.json.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T00:00:00Z"
+    },
+    {
       "id": "symposium-2022-program",
       "label": "2nd Symposium (2022) program",
       "category": "Activities",
@@ -2480,6 +3110,16 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "symposium-2024-abstracts",
+      "label": "4th Symposium (2024) book of abstracts",
+      "category": "Activities",
+      "url": "https://zenodo.org/records/14106553",
+      "sourceBasis": "Zenodo record 10.5281/zenodo.14106553, published November 12, 2024.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T21:28:00Z"
+    },
+    {
       "id": "symposium-2024-video-1",
       "label": "4th Symposium (2024) recording — part 1",
       "category": "Activities",
@@ -2518,6 +3158,16 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-11-02T16:46:09Z"
+    },
+    {
+      "id": "symposium-2025-abstracts",
+      "label": "5th Symposium (2025) book of abstracts",
+      "category": "Activities",
+      "url": "https://doi.org/10.5281/zenodo.17555266",
+      "sourceBasis": "All-versions DOI of Zenodo records 17555267 (version 1) and 17575211 (version 2, published November 10, 2025).",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-25T21:28:00Z"
     },
     {
       "id": "symposium-2025-video-1",
@@ -2696,7 +3346,7 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
-      "id": "youtube-activeblockference-playlist",
+      "id": "youtube-inferant-streams-playlist",
       "label": "InferAnt Streams playlist (Active Blockference)",
       "category": "Media",
       "url": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdpcuXO_NfcLoQXcAkkGYVUD",
@@ -2829,12 +3479,13 @@
       "id": "symposium-2026-presenter-program",
       "label": "2026 Presenter Program",
       "category": "Symposium",
-      "url": "https://zenodo.org/records/24409077",
-      "sourceBasis": "Zenodo version record 10.5281/zenodo.24409077, published November 21, 2026. The record lists the PDF, DOCX and release checksums.",
+      "url": "https://zenodo.org/records/24838459",
+      "sourceBasis": "Zenodo version record 10.5281/zenodo.24838459 (v3.4.1), published December 4, 2026. It corrects one abstract at the presenter's request. The all-versions DOI is 10.5281/zenodo.23986504.",
       "statusCode": 200,
       "ok": true,
-      "checkedAt": "2026-11-22T20:57:41Z",
+      "checkedAt": "2026-12-25T21:28:00Z",
       "previousUrls": [
+        "https://zenodo.org/records/24409077",
         "https://zenodo.org/records/24161029"
       ]
     },
@@ -2842,8 +3493,8 @@
       "id": "symposium-2026-presenter-program-pdf",
       "label": "Download the program (PDF)",
       "category": "Symposium",
-      "url": "https://zenodo.org/records/24409077/files/Active-Inference-Symposium-2026-Presenter-Program-v3.4.0.pdf?download=1",
-      "sourceBasis": "Public PDF file from Zenodo record 24409077. Verified with an HTTP byte-range request.",
+      "url": "https://zenodo.org/records/24838459/files/Active-Inference-Symposium-2026-Presenter-Program-v3.4.1.pdf?download=1",
+      "sourceBasis": "Public PDF file from Zenodo record 24838459, as listed in the release record of the Symposium repository.",
       "statusCode": 206,
       "ok": true,
       "checkedAt": "2026-11-22T20:57:41Z"
@@ -2852,8 +3503,8 @@
       "id": "symposium-2026-presenter-program-docx",
       "label": "Download the program (Word)",
       "category": "Symposium",
-      "url": "https://zenodo.org/records/24409077/files/Active-Inference-Symposium-2026-Presenter-Program-v3.4.0.docx?download=1",
-      "sourceBasis": "Public DOCX file from Zenodo record 24409077. Verified with an HTTP byte-range request.",
+      "url": "https://zenodo.org/records/24838459/files/Active-Inference-Symposium-2026-Presenter-Program-v3.4.1.docx?download=1",
+      "sourceBasis": "Public DOCX file from Zenodo record 24838459, as listed in the release record of the Symposium repository.",
       "statusCode": 206,
       "ok": true,
       "checkedAt": "2026-11-22T20:57:41Z"
@@ -3002,6 +3653,16 @@
       "checkedAt": "2026-12-10T21:58:00Z"
     },
     {
+      "id": "youtube-fundamentals-cohort-1-playlist",
+      "label": "Fundamentals of Active Inference session recordings",
+      "category": "Media",
+      "url": "https://www.youtube.com/playlist?list=PLNm0u2n1IwdrpoTg-9l37YIBiDrrOzTw-",
+      "sourceBasis": "Public playlist of the first 2026 Textbook Group cohort, verified directly on YouTube on 23 Dec 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T00:50:00Z"
+    },
+    {
       "id": "official-working-groups-link-overview",
       "label": "Working Groups overview",
       "category": "Programs",
@@ -3080,6 +3741,106 @@
       "statusCode": 200,
       "ok": true,
       "checkedAt": "2026-12-15T23:16:01Z"
+    },
+    {
+      "id": "dragolich-codeberg",
+      "label": "Dragolich Research Labs on Codeberg",
+      "category": "Projects",
+      "url": "https://codeberg.org/Dragolich_Research_Labs_LLC",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "research-zenodo-24948423",
+      "label": "Relational Observation Clustering (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/records/24948423",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "research-zenodo-24732313",
+      "label": "Holographic Active Inference, version 3.1 (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/records/24732313",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "question42-site",
+      "label": "Question42 website",
+      "category": "Projects",
+      "url": "https://question42.net/",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "question42-observatory",
+      "label": "Question42 Research Observatory",
+      "category": "Projects",
+      "url": "https://question42.net/research-observatory",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "question42-repo",
+      "label": "Question42 repository",
+      "category": "Repository",
+      "url": "https://github.com/btisler-DS/Question42",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "alphadynamics-zenodo",
+      "label": "AlphaDynamics records (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/communities/alphadynamics",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "research-zenodo-25138920",
+      "label": "AlphaDynamics Ground Zero Kit protocol (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/records/25138920",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "tssm-repo",
+      "label": "TSSM-FCABP repository",
+      "category": "Repository",
+      "url": "https://github.com/benrubixcubed/tssm-fcabp-experiment",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
+    },
+    {
+      "id": "research-zenodo-24412993",
+      "label": "TSSM Core v0.2.0 (Zenodo)",
+      "category": "Research",
+      "url": "https://zenodo.org/records/24412993",
+      "sourceBasis": "Public project material named in the project's proposal, opened in a browser before listing.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-24T17:20:00Z"
     }
   ]
 }

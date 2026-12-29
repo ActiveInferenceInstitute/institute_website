@@ -85,7 +85,7 @@ A `sourceId` link may add a `label` to override the source's default text.
 ## 3. No inline assets
 
 The site runs a strict CSP: no inline `<script>`/`<style>`, no `iframe`/`object`/
-`embed`/`form`, and no client-side fetch (`connect-src 'none'`). Page-specific JS must
+`embed`/`form` (except the YouTube player on video detail pages), and no client-side fetch (`connect-src 'none'`). Page-specific JS must
 be an external file under `assets/js/*.js`, referenced conditionally from
 [`src/render/layout.mjs`](../../../../src/render/layout.mjs). Do not embed scripts in
 page JSON.

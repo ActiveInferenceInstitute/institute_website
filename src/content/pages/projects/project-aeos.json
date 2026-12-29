@@ -35,7 +35,7 @@
     },
     {
       "heading": "Resources",
-      "body": "The AEOS repository and Zenodo record provide the framework documentation and publication. The project is one of the Applied & Computational Research efforts within the ReInference research unit, alongside AICACP, GEO-INFER, and related projects.",
+      "body": "The AEOS repository and Zenodo record provide the framework documentation and publication. The project belongs to the EduActive education unit, alongside the Active Inference Ontology.",
       "links": [
         {
           "sourceId": "repo-aeos"
@@ -56,15 +56,15 @@
           "sourceId": "discord"
         },
         {
-          "label": "ReInference Unit",
-          "href": "/reinference/"
+          "label": "EduActive Unit",
+          "href": "/eduactive/"
         }
       ]
     }
   ],
   "order": 85,
   "relatedSlugs": [
-    "reinference",
+    "eduactive",
     "projects",
     "project-active-inference-ontology",
     "active-inference"

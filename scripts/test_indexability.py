@@ -45,6 +45,25 @@ class IndexabilityTests(unittest.TestCase):
         self.assertIn("not exported", text)
         self.assertIn("index-public-canonical", text)
 
+    def test_archived_issue_names_its_original_and_stays_out_of_the_sitemap(self):
+        post = "https://newsletter.activeinference.institute/p/may"
+        self.write("src/content/instituteos/newsletter.json", json.dumps({"records": [
+            {"route": "may", "url": post},
+            {"route": "june", "url": "https://activeinferenceinstitute.substack.com/p/june"},
+        ]}))
+        for prefix, lang in (("", "en"), ("es/", "es")):
+            self.write(f"{prefix}newsletter/may/index.html", self.page("x/", lang=lang).replace(f"{self.base}x/", post))
+        self.assertEqual(audit(self.root).errors, [])
+        self.write("newsletter/may/index.html", self.page("newsletter/may/"))
+        self.assertEqual(
+            audit(self.root).errors,
+            ["newsletter/may/index.html: archived issue must name its original post as canonical"],
+        )
+        # The older address does not become a canonical.
+        self.write("newsletter/may/index.html", self.page("x/").replace(f"{self.base}x/", post))
+        self.write("newsletter/june/index.html", self.page("x/").replace(f"{self.base}x/", "https://activeinferenceinstitute.substack.com/p/june"))
+        self.assertTrue(any("june" in error for error in audit(self.root).errors))
+
     def test_sitemap_must_be_declared_and_crawlable(self):
         for declaration in (
             "",
@@ -64,46 +83,44 @@ class IndexabilityTests(unittest.TestCase):
         self.assertEqual(result.errors, ["about/index.html: email address used as a page link"])
         self.assertNotIn("reader", str(result.referring))
 
-    def test_video_objects_require_matching_publication_evidence_for_the_route(self):
+    def test_video_objects_must_match_the_public_video_list_for_the_route(self):
         video = {"id": "demo", "youtubeUrl": "https://youtu.be/synthetic01", "date": "2024-04-05"}
-        publication = {
-            "youtubeId": "synthetic01",
-            "uploadDate": "2024-04-06T12:00:00Z",
-            "thumbnailUrl": "https://i.ytimg.com/vi/synthetic01/hqdefault.jpg",
-        }
+        entry = {"uploadDate": "2024-04-06", "thumbnailUrl": "https://i.ytimg.com/vi/synthetic01/hqdefault.jpg"}
         node = {
             "@type": ["Thing", "https://schema.org/VideoObject"],
-            "url": video["youtubeUrl"],
-            "uploadDate": publication["uploadDate"],
-            "thumbnailUrl": publication["thumbnailUrl"],
+            "url": f"{self.base}video/demo/",
+            "sameAs": video["youtubeUrl"],
+            "embedUrl": "https://www.youtube-nocookie.com/embed/synthetic01",
+            **entry,
         }
-        registry = "src/content/instituteos/videos.json"
 
-        def check(payload):
+        def check(payload, videos=(video,), listed=None):
+            self.write("src/content/instituteos/videos.json", json.dumps({"videos": list(videos)}))
+            self.write("src/content/youtube-publication.json", json.dumps({"videos": {"synthetic01": entry} if listed is None else listed}))
             script = f'<script type="application/ld+json; charset=utf-8">{json.dumps(payload)}</script>'
-            self.write("es/video/demo/index.html", self.page("es/video/demo/", script, "es"))
+            self.write("es/video/demo/index.html", self.page("video/demo/", script, "es"))
             return [e for e in audit(self.root).errors if "VideoObject" in e]
 
-        self.assertTrue(check(node))
-        self.write(registry, json.dumps({"videos": [video]}))
-        self.assertTrue(check([{"@graph": [node]}]))
-        video["youtubePublication"] = {**publication, "uploadDate": video["date"]}
-        self.write(registry, json.dumps({"videos": [video]}))
-        self.assertTrue(check(node))
-        video["youtubePublication"] = publication
-        self.write(registry, json.dumps({"videos": [video]}))
         self.assertEqual(check([{"@graph": [node]}]), [])
+        self.assertTrue(check(node, videos=()))
+        self.assertTrue(check(node, listed={}))
         for url in ("http://youtu.be/synthetic01", "https://www.youtube.com/watch?v=synthetic01&v="):
             with self.subTest(url=url):
-                self.write(registry, json.dumps({"videos": [{**video, "youtubeUrl": url}]}))
-                self.assertTrue(check({**node, "url": url}))
-        self.write(registry, json.dumps({"videos": [video]}))
+                self.assertTrue(check({**node, "sameAs": url}, videos=[{**video, "youtubeUrl": url}]))
+        for change in (
+            {"uploadDate": "2024-04-06T12:00:00Z"}, {"uploadDate": "2024-02-30"},
+            {"thumbnailUrl": "https://i.ytimg.com/vi/synthetic02/hqdefault.jpg"},
+            {"thumbnailUrl": entry["thumbnailUrl"] + "?key=private"}, {"note": "unreviewed"},
+        ):
+            with self.subTest(entry=change):
+                self.assertTrue(check({**node, **change}, listed={"synthetic01": {**entry, **change}}))
         for invalid in (
             {"@type": "VideoObject"},
             {"@type": "schema:VideoObject"},
             {**node, "uploadDate": video["date"]},
             {**node, "thumbnailUrl": "https://example.org/card.jpg"},
-            {**node, "url": "https://youtu.be/synthetic02"},
+            {**node, "url": video["youtubeUrl"]},
+            {**node, "embedUrl": "https://www.youtube-nocookie.com/embed/synthetic02"},
         ):
             with self.subTest(node=invalid):
                 self.assertTrue(check({"@graph": [node, {"subjectOf": invalid}]}))

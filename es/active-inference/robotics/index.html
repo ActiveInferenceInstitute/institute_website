@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Inferencia Activa y Robótica | Active Inference Institute</title>
-  <meta name="description" content="Los robots perciben, actúan y aprenden continuamente bajo la incertidumbre utilizando sensores ruidosos y multimodales y actuadores imperfectos —…">
+  <meta name="description" content="Robots como perceptores y actores corporizados, limitados por la incertidumbre — una plataforma natural para la minimización de energía esperada.">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
   <link rel="icon" type="image/svg+xml" href="../../../assets/img/icon.svg">
@@ -32,7 +32,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Active Inference Institute">
   <meta property="og:title" content="Inferencia Activa y Robótica | Active Inference Institute">
-  <meta property="og:description" content="Los robots perciben, actúan y aprenden continuamente bajo la incertidumbre utilizando sensores ruidosos y multimodales y actuadores imperfectos —…">
+  <meta property="og:description" content="Robots como perceptores y actores corporizados, limitados por la incertidumbre — una plataforma natural para la minimización de energía esperada.">
   <meta property="og:locale" content="es_ES"><meta property="og:locale:alternate" content="en_US"> <meta property="og:locale:alternate" content="fr_FR"> <meta property="og:locale:alternate" content="de_DE"> <meta property="og:locale:alternate" content="pt_PT"> <meta property="og:locale:alternate" content="it_IT"> <meta property="og:locale:alternate" content="ru_RU"> <meta property="og:locale:alternate" content="zh_CN"> <meta property="og:locale:alternate" content="ja_JP"> <meta property="og:locale:alternate" content="ko_KR"> <meta property="og:locale:alternate" content="hi_IN"> <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:url" content="https://activeinference.institute/es/active-inference/robotics/">
   <meta property="og:image" content="https://activeinference.institute/assets/img/cards/active-inference-and-robotics.png">
@@ -43,7 +43,7 @@
   <meta name="twitter:site" content="@InferenceActive">
   <meta name="twitter:creator" content="@InferenceActive">
   <meta name="twitter:title" content="Inferencia Activa y Robótica | Active Inference Institute">
-  <meta name="twitter:description" content="Los robots perciben, actúan y aprenden continuamente bajo la incertidumbre utilizando sensores ruidosos y multimodales y actuadores imperfectos —…">
+  <meta name="twitter:description" content="Robots como perceptores y actores corporizados, limitados por la incertidumbre — una plataforma natural para la minimización de energía esperada.">
   <meta name="twitter:image" content="https://activeinference.institute/assets/img/cards/active-inference-and-robotics.png">
   <meta name="twitter:image:alt" content="Inferencia Activa y Robótica">
   <meta name="generator" content="institute_website v4.0.5">
@@ -125,14 +125,14 @@
     <nav class="breadcrumb" aria-label="Ruta de navegación">
     <a href="../../">Inicio</a>
     <span aria-hidden="true">/</span>
-    <a href="../">Inferencia activa</a>
+    <a href="../">Inferencia Activa</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">Inferencia Activa y Robótica</span>
   </nav>
     <p class="eyebrow">Robots, ingenieros de control y investigadores de inferencia activa evaluando si las arquitecturas unificadas percepción-acción-aprendizaje pueden superar o complementar el control y el aprendizaje por refuerzo clásicos.</p>
     <h1>Inferencia Activa y Robótica</h1>
     <p>Robots como perceptores y actores corporizados, limitados por la incertidumbre — una plataforma natural para la minimización de energía esperada.</p>
-    <div class="hero-actions"><a class="button primary" href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">Repositorios de proyectos</a><a class="button secondary" href="../">Resumen de Active Inference</a></div>
+    <div class="hero-actions"><a class="button primary" href="../../learning/">Empieza a aprender</a><a class="button secondary" href="../../get-involved/">¡Únete!</a><a class="button secondary" href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">Repositorios de proyectos</a><a class="button secondary" href="https://guide.activeinference.institute/robotics-142" target="_blank" rel="noopener noreferrer">Lista de lecturas en la guía del Instituto</a></div>
   </section>
   <section class="content-band page-index-band">
     <div class="page-index">
@@ -141,7 +141,7 @@
         <h2>Secciones</h2>
       </div>
       <nav aria-label="Inferencia Activa y Robótica secciones de la página">
-        <a href="#why-the-domain-fits">¿Por qué el dominio encaja?</a><a href="#application-patterns-in-the-literature">Patrones de aplicación en la literatura</a><a href="#key-projects-and-tools">Proyectos y herramientas clave</a><a href="#open-problems">Problemas abiertos</a><a href="#reference-backbone">Eje de Referencia</a>
+        <a href="#why-the-domain-fits">¿Por qué el dominio encaja?</a><a href="#how-a-robot-tells-whether-its-body-has-moved">How a robot tells whether its body has moved</a><a href="#application-patterns-in-the-literature">Patrones de aplicación en la literatura</a><a href="#key-projects-and-tools">Proyectos y herramientas clave</a><a href="#open-problems">Problemas abiertos</a><a href="#about-this-review">About this review</a><a href="#reference-backbone">Eje de Referencia</a>
         <a href="#next-actions">Mejores acciones siguientes</a>
         <a href="#key-surfaces">Superficies clave</a>
         <a href="../../knowledge/">Open Source Map</a>
@@ -159,18 +159,24 @@
       <article class="article-block" id="why-the-domain-fits">
             <h2>¿Por qué el dominio encaja?</h2>
             <p>El robótica clásica separa la estimación del estado (filtros de Kalman/partículas), el control (LQR, MPC, PID) y, cada vez más, el aprendizaje por refuerzo, cada uno resuelto como un módulo independiente. La inferencia activa en cambio plantea que los tres se consideran aproximaciones de inferencia bayesiana bajo un modelo generativo único, minimizando la energía variacional libre para la percepción y el aprendizaje y la energía libre esperada —que equilibra el valor epistémico (ganancia de información) y pragmático (satisfacción del objetivo)— para la selección de acciones. Los autores argumentan que esta unificación conceptual es exactamente lo que hace que los robots sean plataformas ideales de prueba: deben mantener creencias sobre variables ocultas (configuración corporal, estados de los objetos, dinámica) a partir de flujos de sensores ambiguos y actuar para mantener las observaciones dentro del rango esperado de su modelo. El análisis de Millidge et al. sobre la literatura del control como inferencia muestra que, bajo ciertas suposiciones, las políticas de inferencia activa reducen a soluciones de control óptimo estándar o RL, aclarando cómo los controladores existentes pueden leerse como casos especiales de minimización de energía libre.</p>
+          </article><article class="article-block" id="how-a-robot-tells-whether-its-body-has-moved">
+            <h2>How a robot tells whether its body has moved</h2>
+            <p>Pio-Lopez and colleagues (2016) controlled a simulated arm, where the researcher sets the relation between movement and sensory feedback. Oliver, Lanillos, and Cheng (2022) moved the question onto a physical humanoid, the iCub. The robot reached with its upper body and tracked objects with its head, even with noisy sensors and a model that did not match its body exactly. Each movement changed the visual and joint signals available for the next estimate. Tschantz, Seth, and Buckley (2020) asked which actions improve a learned model. In their simulations, agents that balanced goals with information seeking learned efficient models and avoided settling too early on poor ones. Çatal and colleagues (2021) treat navigation as hierarchical active inference, in which a robot plans over connected places as well as over its immediate movements. On a real robot, their model built consistent maps and found the way to a given goal.</p>
           </article><article class="article-block" id="application-patterns-in-the-literature">
             <h2>Patrones de aplicación en la literatura</h2>
             <p>Los modelos generativos en las implementaciones robóticas suelen estar estructurados alrededor de la física y la cinemática conocidas, más que aprendidos de extremo a extremo: el trabajo de percepción del cuerpo humanoide codifica la cinemática directa y los modelos de observación multimodales (visual/propioceptivos), mientras que los controladores de manipuladores codifican la dinámica de las articulaciones, la inercia y las fuerzas de contacto. Luego, la energía libre esperada impulsa la selección de políticas: el controlador adaptativo del manipulador de Pezzato, Ferrari y Hernández (publicado en IEEE Robotics and Automation Letters) se adapta en línea a la incertidumbre dinámica y los fallos de los sensores, y el agente de equilibrio de bola de Baioumy et al. muestra una energía libre esperada que induce un comportamiento genuinamente exploratorio, como si fuera curiosidad. El ajuste de peso preciso —ajustar la confianza en los canales sensoriales o las previas basándose en la fiabilidad inferida— se repite en este trabajo, particularmente en el esquema de residuos beta del grupo de Ferrari para detectar y compensar sensores defectuosos. Se discuten arquitecturas jerárquicas de múltiples niveles (por ejemplo, preferencias en el espacio de tareas sobre acciones en el espacio de articulaciones) pero las implementaciones jerárquicas concretas siguen siendo raras y en gran medida confinadas a la simulación.</p>
           </article><article class="article-block" id="key-projects-and-tools">
             <h2>Proyectos y herramientas clave</h2>
-            <p>pymdp es la biblioteca de software general de propósito con un nombre, una aplicación de Python de código abierto para la inferencia activa en estados discretos (POMDP) introducida a través de un tutorial paso a paso indexado en PubMed. El grupo de Riccardo Ferrari en la Universidad Técnica de Delft ha producido el cuerpo de trabajo más sostenido de control manipulador — el controlador adaptativo, estimación/control/aprendizaje de estado integrado (ICRA 2021), inferencia activa sin sesgos para el control clásico (IROS 2022) y tolerancia a fallas residuales beta — con código referenciado en su sitio de investigación. Pablo Lanillos y colaboradores (TU Múnich y socios con sede en Japón) lideran la línea humanaide: percepción corporal y alcance en un humanoide físico, y distinción espejo auto/otro combinando la inferencia activa con modelos predictivos de redes neuronales. El Laboratorio de Robótica de Bristol y el Laboratorio de Tacto Activo contribuyen a sistemas de exploración táctil bayesiana con sensores (matrices de puntas de contacto, bigotes) que encarnan los principios de la inferencia activa sin formalizarlos siempre como tales, y la publicación del blog de Verses AI indica un temprano interés industrial, aunque no está explícitamente revisada por pares.</p>
+            <p>pymdp is a general-purpose, open-source Python package for discrete-state (POMDP) active inference, introduced in a step-by-step tutorial. Riccardo Ferrari's group at Delft University of Technology has produced the most sustained manipulator-control body of work — the adaptive controller, integrated state-estimation/control/learning (ICRA 2021), unbiased active inference for classical control (IROS 2022), and beta-residual fault tolerance — with code referenced on his research site. Pablo Lanillos and collaborators (TU Munich and Japan-based partners) lead the humanoid line: body perception and reaching on a physical humanoid, and mirror self/other distinction combining active inference with neural network forward models. Bristol Robotics Lab and the Active Touch Laboratory contribute Bayesian active-sensing tactile exploration systems (fingertip arrays, whiskers) that embody active inference principles without always formalizing them as such, and Verses AI's blog post signals early industrial interest, though it is explicitly not peer-reviewed.</p>
           </article><article class="article-block" id="open-problems">
             <h2>Problemas abiertos</h2>
-            <p>El informe identifica cinco áreas sin resolver que requieren más evidencia: la escalabilidad de la evaluación de energía libre esperada a robots de alta dimensión y tiempo real (abordada hasta ahora solo en simulación por el preimpreso &quot;Escalando la inferencia activa&quot;); la especificación de modelos generativos que equilibra la física elaborada con componentes aprendidos; las pruebas comparativas cabeza contra cabeza sistemáticas frente a controladores clásicos y aprendizaje profundo, para las cuales aún no existe un conjunto de referencia estándar (análogo a los suites de RL de MuJoCo); la seguridad y la robustez bajo cambios en la distribución, donde el marco DR-FREE de Zorzi et al. (robustecimiento de la minimización de la energía libre sobre un conjunto de ambigüedad de modelos) se propone pero aún no se ha aplicado a robots físicos; y la adopción institucional, ya que las cadenas de herramientas de inferencia activa son mucho menos maduras que los stacks de ROS o aprendizaje profundo. El informe advierte explícitamente que muchas afirmaciones se basan en resultados cualitativos o de prueba de concepto más que en comparaciones sistemáticas.</p>
+            <p>Five areas need further evidence: scalability of expected-free-energy evaluation to high-dimensional, real-time robots (addressed only in simulation so far by the &quot;Scaling active inference&quot; preprint); principled generative-model specification that balances hand-crafted physics with learned components; systematic head-to-head benchmarking against classical controllers and deep RL, for which no standardized benchmark suite (analogous to MuJoCo-style RL suites) yet exists; safety and robustness under distributional shift, where Zorzi et al.'s DR-FREE framework (robustifying free energy minimization over an ambiguity set of models) is proposed but not yet applied to physical robots; and institutional adoption, since active inference toolchains remain far less mature than ROS or deep-learning stacks. Many claims rest on qualitative or proof-of-principle results rather than systematic comparison.</p>
+          </article><article class="article-block" id="about-this-review">
+            <h2>About this review</h2>
+            <p>This page was reviewed on 24 December 2026. The titles, authors, and DOIs below were checked against publisher records, and the findings against the papers’ abstracts. The review shares its source with the field pages of the Institute’s public guide, which also keep longer reading lists.</p>
           </article><article class="article-block" id="reference-backbone">
             <h2>Eje de Referencia</h2>
-            <p>Christopher L. Buckley, Chang Sub Kim, Simon McGregor, Anil K. Seth (2017). The free energy principle for action and perception: A mathematical review. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2017.09.004. Thomas Parr, Giovanni Pezzulo, Karl J. Friston (2022). Active Inference: The Free Energy Principle in Mind, Brain, and Behavior. MIT Press. Giovanni Pezzulo, Francesco Rigoli, Karl J. Friston (2015). Active Inference, homeostatic regulation and adaptive behavioural control. Progress in Neurobiology. DOI: 10.1016/j.pneurobio.2015.09.001. Pablo Lanillos, Cristian Meo, Corrado Pezzato, et al. (2021). Active Inference in Robotics and Artificial Agents: Survey and Challenges. arXiv. DOI: 10.48550/arXiv.2112.01871. Lancelot Da Costa, Thomas Parr, Noor Sajid, Sebastijan Veselic, Victorita Neacsu, Karl J. Friston (2020). Active inference on discrete state-spaces: A synthesis. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2020.102447.</p>
+            <p>Christopher L. Buckley, Chang Sub Kim, Simon McGregor, Anil K. Seth (2017). The free energy principle for action and perception: A mathematical review. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2017.09.004. Thomas Parr, Giovanni Pezzulo, Karl J. Friston (2022). Active Inference: The Free Energy Principle in Mind, Brain, and Behavior. MIT Press. Giovanni Pezzulo, Francesco Rigoli, Karl J. Friston (2015). Active Inference, homeostatic regulation and adaptive behavioural control. Progress in Neurobiology. DOI: 10.1016/j.pneurobio.2015.09.001. Pablo Lanillos, Cristian Meo, Corrado Pezzato, et al. (2021). Active Inference in Robotics and Artificial Agents: Survey and Challenges. arXiv. DOI: 10.48550/arXiv.2112.01871. Lancelot Da Costa, Thomas Parr, Noor Sajid, Sebastijan Veselic, Victorita Neacsu, Karl J. Friston (2020). Active inference on discrete state-spaces: A synthesis. Journal of Mathematical Psychology. DOI: 10.1016/j.jmp.2020.102447. Léo Pio-Lopez, Ange Nizard, Karl J. Friston, Giovanni Pezzulo (2016). Active inference and robot control: a case study. Journal of the Royal Society Interface. DOI: 10.1098/rsif.2016.0616. Guillermo Oliver, Pablo Lanillos, Gordon Cheng (2022). An Empirical Study of Active Inference on a Humanoid Robot. IEEE Transactions on Cognitive and Developmental Systems. DOI: 10.1109/TCDS.2021.3049907. Alexander Tschantz, Anil K. Seth, Christopher L. Buckley (2020). Learning action-oriented models through active inference. PLOS Computational Biology. DOI: 10.1371/journal.pcbi.1007805. Ozan Çatal, Tim Verbelen, Toon Van de Maele, Bart Dhoedt, Adam Safron (2021). Robot navigation as hierarchical active inference. Neural Networks. DOI: 10.1016/j.neunet.2021.05.010.</p>
           </article>
     </div>
   </section>
@@ -180,7 +186,7 @@
         <p class="eyebrow">Mejores acciones siguientes</p>
         <h2>¿A dónde ir ahora?</h2>
       </div>
-      <div class="link-chips"><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer"><span>Project repositories</span><em>Projects</em></a><a href="../"><span>Active Inference overview</span></a><a href="../../resources/#projects"><span>Recursos filtrados</span></a><a href="../../directory/"><span>Directorio global</span></a><a href="../"><span>Inferencia Activa</span></a><a href="../entomology/"><span>Inferencia Activa y Entomología</span></a></div>
+      <div class="link-chips"><a href="../../learning/"><span>Empieza a aprender</span></a><a href="../../get-involved/"><span>¡Únete!</span></a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer"><span>Repositorios de proyectos</span><em>Proyectos</em></a><a href="../../resources/#projects"><span>Recursos filtrados</span></a><a href="../../directory/"><span>Directorio global</span></a><a href="../"><span>Inferencia Activa</span></a><a href="../entomology/"><span>Inferencia Activa y Entomología</span></a></div>
     </div>
   </section>
 
@@ -210,38 +216,38 @@
     <p class="eyebrow">Recursos relacionados</p>
     <h2>Enlaces públicos para esta página</h2>
   </div>
-    <div class="resource-grid"><article class="resource-card" data-type="repository" data-category="projects" data-audience="developer" data-tags="projects github-org" data-search="github organization repository projects developer public github organization for institute repositories and open-source work. projects github-org ">
-        <span class="resource-kicker">Repository / Projects</span>
-        <h3><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub organization</a></h3>
-        <p class="resource-audience">Audience: Developer</p>
+    <div class="resource-grid"><article class="resource-card" data-type="repository" data-category="projects" data-audience="developer" data-tags="projects github-org" data-search="organización en github repositorio proyectos desarrollador public github organization for institute repositories and open-source work. projects github-org ">
+        <span class="resource-kicker">Repositorio / Proyectos</span>
+        <h3><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">Organización en GitHub</a></h3>
+        <p class="resource-audience">Audiencia: Desarrollador</p>
         <p>Public GitHub organization for Institute repositories and open-source work.</p>
 
         <div class="tag-row"><span>projects</span><span>github-org</span></div>
-        <div class="mini-links" aria-label="Related pages"><a href="../../projects/">Projects</a><a href="../../programs/">Programs</a></div>
-      </article><article class="resource-card" data-type="repository" data-category="projects" data-audience="developer" data-tags="projects active-inferants" data-search="active inferants repository repository projects developer project repository for multiagent active inference modeling work. projects active-inferants ">
-        <span class="resource-kicker">Repository / Projects</span>
+        <div class="mini-links" aria-label="Páginas relacionadas"><a href="../../projects/">Proyectos</a><a href="../../programs/">Programas</a></div>
+      </article><article class="resource-card" data-type="repository" data-category="projects" data-audience="developer" data-tags="projects active-inferants" data-search="active inferants repository repositorio proyectos desarrollador project repository for multiagent active inference modeling work. projects active-inferants ">
+        <span class="resource-kicker">Repositorio / Proyectos</span>
         <h3><a href="https://github.com/ActiveInferenceInstitute/Active_InferAnts" target="_blank" rel="noopener noreferrer">Active InferAnts repository</a></h3>
-        <p class="resource-audience">Audience: Developer</p>
+        <p class="resource-audience">Audiencia: Desarrollador</p>
         <p>Project repository for multiagent Active Inference modeling work.</p>
 
         <div class="tag-row"><span>projects</span><span>active-inferants</span></div>
-        <div class="mini-links" aria-label="Related pages"><a href="../../projects/">Projects</a><a href="../../ecosystem/">Ecosystem</a></div>
-      </article><article class="resource-card" data-type="research" data-category="research" data-audience="researcher" data-tags="papers research fep" data-search="fep and active inference papers repository research research researcher continuously updated bibliography of free energy principle and active inference papers, maintained in the open on github. papers research fep ">
-        <span class="resource-kicker">Research</span>
+        <div class="mini-links" aria-label="Páginas relacionadas"><a href="../../projects/">Proyectos</a><a href="../../ecosystem/">Ecosistema</a></div>
+      </article><article class="resource-card" data-type="research" data-category="research" data-audience="researcher" data-tags="papers research fep" data-search="fep and active inference papers repository investigación investigación investigador continuously updated bibliography of free energy principle and active inference papers, maintained in the open on github. papers research fep ">
+        <span class="resource-kicker">Investigación</span>
         <h3><a href="https://github.com/BerenMillidge/FEP_Active_Inference_Papers" target="_blank" rel="noopener noreferrer">FEP and Active Inference papers repository</a></h3>
-        <p class="resource-audience">Audience: Researcher</p>
+        <p class="resource-audience">Audiencia: Investigador</p>
         <p>Continuously updated bibliography of Free Energy Principle and active inference papers, maintained in the open on GitHub.</p>
 
         <div class="tag-row"><span>papers</span><span>research</span><span>fep</span></div>
-        <div class="mini-links" aria-label="Related pages"><a href="../../learning/">Learning and Research</a><a href="../../ecosystem/">Ecosystem</a></div>
-      </article><article class="resource-card" data-type="research" data-category="research" data-audience="researcher" data-tags="arxiv research foundations" data-search="active inference on discrete state-spaces: a synthesis (da costa et al., arxiv) research research researcher synthesis paper on active inference over discrete state-spaces (da costa et al., 2020); a standard reference for the discrete formulation. arxiv research foundations ">
-        <span class="resource-kicker">Research</span>
+        <div class="mini-links" aria-label="Páginas relacionadas"><a href="../../learning/">Aprendizaje e Investigación</a><a href="../../ecosystem/">Ecosistema</a></div>
+      </article><article class="resource-card" data-type="research" data-category="research" data-audience="researcher" data-tags="arxiv research foundations" data-search="active inference on discrete state-spaces: a synthesis (da costa et al., arxiv) investigación investigación investigador synthesis paper on active inference over discrete state-spaces (da costa et al., 2020); a standard reference for the discrete formulation. arxiv research foundations ">
+        <span class="resource-kicker">Investigación</span>
         <h3><a href="https://arxiv.org/abs/2001.07203" target="_blank" rel="noopener noreferrer">Active inference on discrete state-spaces: A synthesis (Da Costa et al., arXiv)</a></h3>
-        <p class="resource-audience">Audience: Researcher</p>
+        <p class="resource-audience">Audiencia: Investigador</p>
         <p>Synthesis paper on active inference over discrete state-spaces (Da Costa et al., 2020); a standard reference for the discrete formulation.</p>
 
         <div class="tag-row"><span>arxiv</span><span>research</span><span>foundations</span></div>
-        <div class="mini-links" aria-label="Related pages"><a href="../../learning/">Learning and Research</a><a href="../">Active Inference</a></div>
+        <div class="mini-links" aria-label="Páginas relacionadas"><a href="../../learning/">Aprendizaje e Investigación</a><a href="../">Inferencia Activa</a></div>
       </article></div>
   </section>
 
@@ -287,12 +293,12 @@
     <div class="social-links" aria-label="Enlaces públicos verificados">
       <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
     </div>
-    <p class="build-stamp">v4.0.5 · build 551f6b73423d</p>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
   </footer>
   <script src="../../../assets/js/theme.js" defer></script>
   <script src="../../../assets/js/accent.js" defer></script>
   <script src="../../../assets/js/tts.js" defer></script>
   <script src="../../../assets/js/site.js" defer></script>
-  <script src="../../../assets/js/search.js" data-search-data="../../../assets/js/search-data.js" defer></script>
+  <script src="../../../assets/js/search.js" data-search-data="../../../es/assets/js/search-data.js" defer></script>
 </body>
 </html>

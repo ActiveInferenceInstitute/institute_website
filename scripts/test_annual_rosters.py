@@ -117,6 +117,14 @@ class AnnualRosterTests(unittest.TestCase):
                     self.assertIn("Daniel Friedman (President and Treasurer)", nonvoting)
                     self.assertIn("Alexandra Mikhailova (Vice-President and Secretary)", nonvoting)
 
+    def test_past_cohort_description_names_roles_and_dated_appointments(self):
+        description = json.loads(
+            (ROOT / "src/content/instituteos/sab_cohorts.json").read_text(encoding="utf-8")
+        )["description"]
+        self.assertIn("Directory roles select current profiles", description)
+        self.assertIn("dated articles establish the annual appointments", description)
+        self.assertIn("current cohort is not listed here", description)
+
     def test_past_cohorts_render_once_in_source_order_without_the_annual_article(self):
         cohorts = json.loads((ROOT / "src/content/instituteos/sab_cohorts.json").read_text())["cohorts"]
         expected = [(row["year"], [person["name"] for person in row["members"]]) for row in cohorts]

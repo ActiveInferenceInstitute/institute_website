@@ -9,17 +9,22 @@ the content JSON; never edit a built `*/index.html`.**
 
 Every page wraps its body in [`layout()`](layout.mjs). The strict CSP
 ([`security.mjs`](security.mjs)) forbids inline script/style, iframes/objects,
-forms, and any client-side fetch (`connect-src 'none'`), so all page behaviour
+forms, and any client-side fetch (`connect-src 'none'`). The one exception is the
+YouTube player on video detail pages ([`youtube.mjs`](youtube.mjs)). All page behaviour
 ships as external `assets/js/*.js` referenced conditionally from `layout()`.
 
 ## The `layout()` contract — [`layout.mjs`](layout.mjs)
 
 `layout({ title, description, currentDir, canonicalPath, body, bodyClass, slug,
-robots, ogType, redirects })` returns a full `<!doctype html>` document: head
+robots, ogType, redirects, searchTitle, searchDescription, originalUrl })` returns a full `<!doctype html>` document: head
 metadata, header (brand, `nav()`, search box, language switcher, theme/accent/TTS
 controls), `<main>`, footer, and the shared `assets/js/*` script tags.
 
 Key behaviours:
+
+- **Search text.** `searchTitle` and `searchDescription` arrive already localized
+  and replace the visible title and lede in the `<head>`. `originalUrl` names an
+  outside original as canonical, for the newsletter archive only.
 
 - **Relative depth.** `relPrefix(currentDir)` ([`urls.mjs`](urls.mjs)) computes
   the `../` hops to site root so every asset/href resolves from any directory.
@@ -63,10 +68,14 @@ add `linkAttrs()` (`target="_blank" rel="noopener noreferrer"`) for external hre
 
 - [`seo.mjs`](seo.mjs) — `structuredData()` (Organization/WebSite, BreadcrumbList,
   per-project `SoftwareSourceCode`/`CreativeWork`, collection ItemList for hubs),
-  `metaDescription()` clipping, per-slug OG cards, JSON-LD escaping. `sameAs` and
+  `searchSummary()` for complete descriptions, `metaDescription()` clipping, per-slug OG cards, JSON-LD escaping. `sameAs` and
   all URLs derive from verified sources / `absoluteUrl()` — no hardcoded literals.
 - [`security.mjs`](security.mjs) — single source of the `cspContent()` string
-  emitted into every `<head>`.
+  emitted into every `<head>`. `frameSource` opens frames to one origin, for the
+  video player only.
+- [`youtube.mjs`](youtube.mjs) — `publishedVideo(record)` finds a session in
+  [`youtube-publication.json`](../content/youtube-publication.json). It decides whether
+  the page gets the player, the `frame-src` directive and VideoObject markup.
 - [`urls.mjs`](urls.mjs) — `relPrefix`, `absoluteUrl`, `externalHref`,
   `resolveInternalHref` (maps legacy `<slug>.html` and root-absolute `/dir/`
   references back through the slug taxonomy), and `isVerifiedExternalUrl`.

@@ -1,0 +1,88 @@
+{
+  "slug": "active-inference-and-quantum",
+  "title": "Active Inference and Quantum Information",
+  "subtitle": "How an observer chooses the next measurement, and what a physical system can learn across its boundary.",
+  "audience": "Physicists, quantum information researchers, and Active Inference learners who want to know where the two fields meet and what has been tested.",
+  "lede": "Quantum experiments and active inference share a practical question: which measurement should come next? In the laboratory, choosing each measurement from the results so far can reduce the number needed to estimate a quantum state. In theory, Chris Fields, Karl Friston, and colleagues have written the free energy principle for generic quantum systems. This page keeps three kinds of work apart: experiments, formal theory, and proposals about the brain that still need a decisive test.",
+  "primaryActions": [
+    {
+      "label": "Research resources",
+      "sourceId": "journal"
+    },
+    {
+      "label": "Physics as Information Processing course",
+      "href": "/projects/physics-course/"
+    }
+  ],
+  "resourceGroups": [
+    "research",
+    "learning"
+  ],
+  "sections": [
+    {
+      "heading": "Choosing the next measurement",
+      "body": "Estimating an unknown quantum state, called tomography, means measuring many identically prepared systems. Huszár and Houlsby (2012) described an adaptive Bayesian method that picks each measurement for its expected information gain and needs fewer measurements than designs fixed in advance. Kravtsov and colleagues (2013) tried the method on the polarization of photons. For pure states, the reconstruction error fell almost in proportion to the number of detections, while the best nonadaptive protocols improved only with the square root of that number. Four times as many detections would cut the error to about a quarter in the first case and to about a half in the second. Struchalin and colleagues (2016) extended the work to pairs of photons. They found an advantage for nearly pure states, and none for mixed states when each photon had to be measured separately."
+    },
+    {
+      "heading": "Information gain in both fields",
+      "body": "Active inference gives this idea a general form. Friston and colleagues (2015) call the information an action is expected to bring its epistemic value, and weigh it against the outcomes an agent prefers. An adaptive tomography experiment pursues information alone, because the experimenter has no preference about what the state turns out to be. That makes tomography a clean setting for the information-seeking half of the theory and a poor one for studying preference. Piera and colleagues (2025) take another route. They simulate a reinforcement-learning agent that bets on measurement outcomes, measure how far its choices depart from the Born rule, and propose an experiment with single photons."
+    },
+    {
+      "heading": "A free energy principle for quantum systems",
+      "body": "Fields, Friston, Glazebrook, and Levin (2022) consider two interacting systems whose joint state is approximately separable. Each system interprets the signals at the boundary between them with a quantum reference frame, which serves as its measuring standard. In a limiting case, they argue, the free energy principle and unitary evolution are equivalent. The result is formal and depends on that separability. Later papers ask how a system switches between sensing and acting (Fields and colleagues, 2023), and separate the thermodynamic energy that a system spends from variational free energy, which is a statistical quantity (Fields, Goldstein, and Sandved-Smith, 2024). Guénin-Carlut (2026) starts one step earlier and asks how the variables that a Markov blanket is defined over become observable at all."
+    },
+    {
+      "heading": "Proposals about the brain",
+      "body": "Some authors go further and propose quantum processes inside neurons. Wiest and Puniani (2025) argue that a quantum model implements the path integral behind planning, and point to microtubules as the site. They published a corrigendum to the second of their two papers in the same year. Fields, Glazebrook, and Levin (2022) use quantum reference frames as a formal description of how neurons organize information. A quantum model can fit people’s reports without any quantum process in the tissue, so a good fit does not settle the question. The useful test is a measurement or an intervention on which a quantum account and a classical account disagree."
+    },
+    {
+      "heading": "Learn with the Institute",
+      "body": "Chris Fields taught the Institute course Physics as Information Processing in 2023, with Ander Aguirre as course assistant. Livestream 040, from 2022, follows the quantum free energy paper from an introduction to two group discussions. ModelStream 013 covers the work on learning the Born rule with Jacques Pienaar. All of the recordings are free to watch."
+    },
+    {
+      "heading": "About this review",
+      "body": "This page was reviewed on 24 December 2026. The titles, authors, and DOIs below were checked against publisher records, and the findings against the papers’ abstracts. The review shares its source with the field pages of the Institute’s public guide, which also keep longer reading lists."
+    },
+    {
+      "heading": "Reference Backbone",
+      "body": "Ferenc Huszár, Neil M. T. Houlsby (2012). Adaptive Bayesian quantum tomography. Physical Review A. DOI: 10.1103/PhysRevA.85.052120. K. S. Kravtsov, S. S. Straupe, I. V. Radchenko, N. M. T. Houlsby, F. Huszár, S. P. Kulik (2013). Experimental adaptive Bayesian tomography. Physical Review A. DOI: 10.1103/PhysRevA.87.062122. G. I. Struchalin, I. A. Pogorelov, S. S. Straupe, K. S. Kravtsov, I. V. Radchenko, S. P. Kulik (2016). Experimental adaptive quantum tomography of two-qubit states. Physical Review A. DOI: 10.1103/PhysRevA.93.012103. Karl J. Friston, Francesco Rigoli, Dimitri Ognibene, Christoph Mathys, Thomas FitzGerald, Giovanni Pezzulo (2015). Active inference and epistemic value. Cognitive Neuroscience. DOI: 10.1080/17588928.2015.1020053. Rodrigo S. Piera, John B. DeBrota, Matthew B. Weiss, Gabriela B. Lemos, Jailson Sales Araújo, Gabriel H. Aguilar, Jacques L. Pienaar (2025). Synthesizing the Born rule with reinforcement learning. Physical Review Research. DOI: 10.1103/PhysRevResearch.7.033042. Chris Fields, Karl J. Friston, James F. Glazebrook, Michael Levin (2022). A free energy principle for generic quantum systems. Progress in Biophysics and Molecular Biology. DOI: 10.1016/j.pbiomolbio.2022.05.006. Chris Fields, Filippo Fabrocini, Karl J. Friston, James F. Glazebrook, Hananel Hazan, Michael Levin, Antonino Marcianò (2023). Control Flow in Active Inference Systems—Part I: Classical and Quantum Formulations of Active Inference. IEEE Transactions on Molecular, Biological and Multi-Scale Communications. DOI: 10.1109/TMBMC.2023.3272150. Chris Fields, Adam Goldstein, Lars Sandved-Smith (2024). Making the Thermodynamic Cost of Active Inference Explicit. Entropy. DOI: 10.3390/e26080622. Avel Guénin-Carlut (2026). A Tale of Two Principles—Towards a Relational Perspective on the Free Energy Principle. Entropy. DOI: 10.3390/e28101103. Chris Fields, James F. Glazebrook, Michael Levin (2022). Neurons as hierarchies of quantum reference frames. Biosystems. DOI: 10.1016/j.biosystems.2022.104714. Michael C. Wiest, Arjan Singh Puniani (2025). Conscious active inference I: A quantum model naturally implements the path integral needed for real-time planning and control. Computational and Structural Biotechnology Journal. DOI: 10.1016/j.csbj.2025.09.017. Michael C. Wiest, Arjan Singh Puniani (2025). Conscious active inference II: Quantum orchestrated objective reduction among intraneuronal microtubules naturally accounts for discrete perceptual cycles. Computational and Structural Biotechnology Journal. DOI: 10.1016/j.csbj.2025.09.016. Michael C. Wiest, Arjan Singh Puniani (2025). Corrigendum to “Conscious active inference II”. Computational and Structural Biotechnology Journal. DOI: 10.1016/j.csbj.2025.10.016."
+    }
+  ],
+  "cards": [
+    {
+      "title": "Tested in the laboratory",
+      "text": "Photon experiments show that choosing each measurement from earlier results reduces the error of a state estimate, most clearly for pure or nearly pure states."
+    },
+    {
+      "title": "Formal, with stated assumptions",
+      "text": "The quantum free energy principle assumes two systems whose joint state is approximately separable. The assumptions are worth checking before the result is applied to a real system."
+    },
+    {
+      "title": "Open in the brain",
+      "text": "Quantum accounts of neural activity need a measurement on which they and a classical account predict different results."
+    }
+  ],
+  "order": 90,
+  "relatedSlugs": [
+    "active-inference",
+    "project-physics-course",
+    "active-inference-and-neuroscience",
+    "active-inference-and-computational"
+  ],
+  "externalSourceIds": [
+    "journal",
+    "citation-huszar-houlsby-2012-adaptive-tomography",
+    "citation-kravtsov-2013-adaptive-tomography-experiment",
+    "citation-struchalin-2016-two-qubit-tomography",
+    "citation-friston-2015-epistemic-value",
+    "citation-piera-2025-born-rule-reinforcement-learning",
+    "citation-fields-2022-quantum-free-energy-principle",
+    "citation-fields-2023-control-flow-part-one",
+    "citation-fields-2024-thermodynamic-cost",
+    "citation-guenin-carlut-2026-two-principles",
+    "citation-fields-2022-neurons-reference-frames",
+    "citation-wiest-puniani-2025-conscious-active-inference-one",
+    "citation-wiest-puniani-2025-conscious-active-inference-two",
+    "citation-wiest-puniani-2025-corrigendum"
+  ]
+}

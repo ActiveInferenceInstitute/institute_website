@@ -65,10 +65,38 @@ export const slugifyAnchor = (value = "") =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+// Page-level surface sections own fixed ids required by the site contract and
+// page guide (#next-actions, #related-pages, #resources, …). Content headings
+// share the document id namespace, so a section titled "Resources" would
+// duplicate the page's #resources band. Disambiguate only those collisions so
+// every other historical content anchor stays stable.
+export const RESERVED_PAGE_SECTION_IDS = new Set([
+  "next-actions",
+  "key-surfaces",
+  "resources",
+  "official-pages",
+  "repositories",
+  "related-pages",
+  "latest-newsletters",
+]);
+
+export const contentSectionId = (heading = "") => {
+  const slug = slugifyAnchor(heading);
+  return RESERVED_PAGE_SECTION_IDS.has(slug) ? `section-${slug}` : slug;
+};
+
 // Title-case a snake/kebab token for human-readable labels.
 export function title_case_token_js(value = "") {
   return String(value)
     .replaceAll("_", " ")
     .replaceAll("-", " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+/** "Series #number" for a recorded session. A few exported numbers hold the
+ * source of a rich-text cell instead of its text; keep only the text inside. */
+export function sessionLabel(record) {
+  const raw = String(record.number || "");
+  const number = raw.startsWith("{") ? raw.match(/'text': '([^']*)'/)?.[1] || "" : raw;
+  return [record.series, number].filter(Boolean).join(" ");
 }

@@ -2,7 +2,8 @@
 
 Self-origin CSS, JavaScript, and images for the Active Inference Institute
 website. The site enforces a **strict CSP**: no inline `<script>`/`<style>`, no
-iframe/object/embed/form, and `connect-src 'none'` (no client-side `fetch`).
+iframe/object/embed/form (except the YouTube player on video detail pages), and
+`connect-src 'none'` (no client-side `fetch`).
 Therefore **every behavior ships as an external, same-origin file under
 `assets/js/`** referenced conditionally from [`../src/render/layout.mjs`](../src/render/layout.mjs).
 JS reads data from `localStorage`, the DOM, the CSSOM, browser-native APIs

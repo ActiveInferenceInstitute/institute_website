@@ -18,6 +18,15 @@ export function isVerifiedExternalUrl(url = "") {
   return [url, normalized, canonical].some((value) => value && (liveSourceUrlSet.has(value) || liveSourceUrlSet.has(value.replace(/\/+$/, ""))));
 }
 
+// Rewrite a rendered page's local references to start at the site root. Only the
+// 404 page needs this: the host serves the one file at whatever address was
+// requested, so "assets/css/styles.css" would resolve under "/projects/missing/".
+// Full URLs, other schemes and same-page "#fragment" links are left as they are.
+export function rootAbsoluteReferences(html, base = new URL(siteData.site.baseUrl).pathname) {
+  return html.replace(/(\s(?:href|src|data-search-data)=")([^"]*)"/g, (match, attribute, value) =>
+    !value || /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(value) ? match : `${attribute}${base}${value.replace(/^\.\//, "")}"`);
+}
+
 // Backwards-compatible thin wrapper: slugToHref resolves a slug to a
 // caller-relative clean directory URL. Every caller threads the CURRENT page dir.
 export const slugToHref = (slug, currentDir = "", anchor = "") => hrefForSlug(slug, currentDir, anchor);

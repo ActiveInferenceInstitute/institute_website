@@ -6,7 +6,7 @@ import { layout } from "../render/layout.mjs";
 import { sectionHeading } from "../render/components.mjs";
 import { resolveLink } from "../render/links.mjs";
 import { tr, activeLocale, localeMeta } from "../i18n/index.mjs";
-import { newsletterBody } from "./newsletter-content.mjs";
+import { newsletterBody, sanitizeNewsletterSearch } from "./newsletter-content.mjs";
 
 const MONTHS = [
   "January",
@@ -59,6 +59,17 @@ function displayDate(value) {
 function typeLabel(record) {
   return record.type === "newsletter" ? tr("Newsletter") : tr("Announcement");
 }
+/**
+ * The post at the publication's own address, which search engines should treat as
+ * the original. Records name the older substack.com address until the publication
+ * moves, and return "" until then, so the original changes address only once.
+ */
+export function newsletterOriginalUrl(record) {
+  if (!URL.canParse(record.url || "")) return "";
+  const { protocol, hostname, pathname, href } = new URL(record.url);
+  return protocol === "https:" && hostname === "newsletter.activeinference.institute" && /^\/p\/[^/]+$/.test(pathname) ? href : "";
+}
+
 function originalLink(record, label = tr("Read the original on Substack ↗")) {
   if (!record.url) {
     return "";
@@ -67,7 +78,7 @@ function originalLink(record, label = tr("Read the original on Substack ↗")) {
 }
 
 function issueCard(record, currentDir, filterable = false) {
-  const search = [record.title, record.author, record.date, displayDate(record.date), typeLabel(record), ...(record.tags || []), record.body_markdown].filter(Boolean).join(" ");
+  const search = sanitizeNewsletterSearch([record.title, record.author, record.date, displayDate(record.date), typeLabel(record), ...(record.tags || []), record.body_markdown].filter(Boolean).join(" "));
   const attributes = filterable ? ` data-newsletter-card data-newsletter-id="${escapeHtml(record.id)}" data-year="${escapeHtml(record.date.slice(0, 4))}" data-type="${escapeHtml(record.type)}" data-search="${escapeHtml(search)}"` : "";
   return `<article class="info-card newsletter-card"${attributes}>
     <p class="eyebrow">${escapeHtml(typeLabel(record))} · ${escapeHtml(displayDate(record.date))}</p>
@@ -176,6 +187,8 @@ export function newsletterIssuePage(record) {
     description: tr("{type} published {date} by the Active Inference Institute.").replace("{type}", typeLabel(record)).replace("{date}", displayDate(record.date)),
     currentDir,
     canonicalPath: newsletterIssueOutputPath(record.route),
+    // Once a record names the publication's own address, that post is the original.
+    originalUrl: newsletterOriginalUrl(record),
     body,
     // Issue pages are not routed page slugs, but layout derives the hreflang
     // alternates and the language switcher from `slug`. Passing the synthetic
@@ -190,6 +203,7 @@ export function newsletterIssuePage(record) {
 export function newsletterIssuePages() {
   return records().map((record) => ({
     route: record.route,
+    originalUrl: newsletterOriginalUrl(record),
     render: () => newsletterIssuePage(record),
   }));
 }

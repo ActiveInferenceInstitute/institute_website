@@ -10,7 +10,7 @@ import {
 } from "./data.mjs";
 import { LOCALES, DEFAULT_LOCALE, setActiveLocale, writeExtracted, extractedStrings, compareExtracted, activeLocale, EXTRACT_CHECK } from "./i18n/index.mjs";
 import { writeFile } from "./lib/output.mjs";
-import { absoluteUrl } from "./render/urls.mjs";
+import { absoluteUrl, rootAbsoluteReferences } from "./render/urls.mjs";
 import { layout } from "./render/layout.mjs";
 import { buildSearchIndex } from "./render/search.mjs";
 import { buildLlmsTxt, buildManifest, buildSecurityTxt } from "./render/metadata.mjs";
@@ -25,6 +25,7 @@ import { searchPage } from "./pages/search.mjs";
 import { simulationsPage } from "./pages/simulations.mjs";
 import { buildRedirects } from "./redirects.mjs";
 import { websiteSourceFingerprint } from "./build-identity.mjs";
+import { GUIDE_SITEMAP_FILE, buildGuideSitemap } from "./lib/guide-pages.mjs";
 import { calendarPage } from "./pages/calendar.mjs";
 import { sitemapPage } from "./pages/sitemap.mjs";
 import { newsletterIssuePages, newsletterPage, newsletterIssueOutputPath } from "./pages/newsletter.mjs";
@@ -93,31 +94,42 @@ function build() {
         emit(outputPathForSlug(slug), () => videoDetailPage(record));
       }
     }
+    // Each locale ships its own search index so results and destinations stay
+    // in that locale. Layout points to <locale>/assets/js/search-data.js from
+    // pages inside the locale subtree.
+    const localeSearchAsset = locale.code === DEFAULT_LOCALE
+      ? path.join("assets", "js", "search-data.js")
+      : path.join(locale.code, "assets", "js", "search-data.js");
+    const searchIndex = buildSearchIndex();
+    if (!EXTRACT_CHECK) writeFile(localeSearchAsset, searchIndex);
   }
   setActiveLocale(DEFAULT_LOCALE);
   const aliases = buildRedirects(realFiles);
-  // 404 stays a flat root file (GitHub Pages requires /404.html). Its links use
-  // the root-relative clean paths (currentDir "").
+  // 404 stays a flat root file (GitHub Pages requires /404.html). The host serves
+  // it at the missing address, at any depth, so its references start at the root.
   writeFile(
     "404.html",
-    layout({
+    rootAbsoluteReferences(layout({
       title: "Page not found",
       currentDir: "",
       canonicalPath: "404.html",
       robots: "noindex",
       redirects: true,
       body: `<section class="page-hero compact"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="${hrefForSlug("index", "")}">Home</a><span aria-hidden="true">/</span><span aria-current="page">404</span></nav><p class="eyebrow">404</p><h1>Page not found</h1><p>That page has moved or never existed. Use the search box above, or jump to a main destination:</p><div class="mini-links"><a href="${hrefForSlug("index", "")}">Home</a><a href="${hrefForSlug("directory", "")}">Directory</a><a href="${hrefForSlug("resources", "")}">Resources</a><a href="${hrefForSlug("knowledge", "")}">Open Source Map</a><a href="${hrefForSlug("get-involved", "")}">Get involved</a><a href="${hrefForSlug("search", "")}">Search</a></div><a class="button primary" href="${hrefForSlug("index", "")}">Back to home</a></section>`,
-    }),
+    })),
   );
   writeFile(
     "robots.txt",
-    `User-agent: *\nAllow: /\nSitemap: ${absoluteUrl("sitemap.xml")}\n`,
+    `User-agent: *\nAllow: /\nSitemap: ${absoluteUrl("sitemap.xml")}\nSitemap: ${absoluteUrl(GUIDE_SITEMAP_FILE)}\n`,
   );
+  // The public guide's pages, on a separate host that serves no sitemap.
+  writeFile(GUIDE_SITEMAP_FILE, buildGuideSitemap(root));
   // Sitemap + version urls: one clean directory URL per routed page (404 excluded).
   // absoluteUrl collapses <dir>/index.html to /<dir>/ (and root to /).
   const urls = [
     ...slugRenderers.map(([slug]) => outputPathForSlug(slug)),
-    ...newsletterIssuePages().map((issue) => newsletterIssueOutputPath(issue.route)),
+    // An archived issue whose canonical is its original post is not submitted here.
+    ...newsletterIssuePages().filter((issue) => !issue.originalUrl).map((issue) => newsletterIssueOutputPath(issue.route)),
     ...allVideoSlugs().map((slug) => outputPathForSlug(slug)),
   ];
   // No lastmod: a shared registry-export date does not establish when each
@@ -199,7 +211,6 @@ function build() {
   writeFile("manifest.webmanifest", buildManifest());
   writeFile(path.join(".well-known", "security.txt"), buildSecurityTxt());
   writeFile("llms.txt", buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }));
-  writeFile(path.join("assets", "js", "search-data.js"), buildSearchIndex());
   const simulationFiles = fs.readdirSync(path.join(root, "simulations")).filter(name => name.endsWith(".html") && name !== "index.html").map(name => `simulations/${name}`);
   writeFile("data/public-html-files.json", JSON.stringify([...new Set([...realFiles, "404.html", ...aliases.map(entry => entry.file), ...simulationFiles])].sort(), null, 2) + "\n");
   const stringsFile = path.join(root, "src", "content", "i18n", "_strings.json");

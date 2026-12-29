@@ -60,7 +60,8 @@ A few conventions worth knowing:
 
 - The site ships a strict Content-Security-Policy. Generated pages use **external,
   same-origin** scripts and styles only — no inline `<script>`, no inline event
-  handlers, and no third-party resources.
+  handlers, and no third-party resources. The one exception is the YouTube player
+  on video detail pages.
 - External links must be backed by the verified source registry
   (`src/content/live-sources.json`) and open in a new tab with
   `rel="noopener noreferrer"`.

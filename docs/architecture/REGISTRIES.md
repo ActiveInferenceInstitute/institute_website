@@ -82,6 +82,11 @@ registries.
 - **Structure**: Array of `{ value, label }` objects
 - **Used by**: Home page hero section
 
+## `youtube-publication.json`
+- **Purpose**: Institute videos that are public on YouTube, with their publication dates and thumbnails
+- **Structure**: Object with `description`, `asOf` and `videos`, an object keyed by YouTube ID, each `{ uploadDate, thumbnailUrl }`
+- **Used by**: Video detail pages (player and VideoObject markup)
+
 ## `audience-pathways.json`
 - **Purpose**: Audience-specific entry points and resource curation
 - **Structure**: Object with `description` and `pathways[]` array where each pathway has:

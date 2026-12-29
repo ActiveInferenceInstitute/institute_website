@@ -23,7 +23,7 @@
           "sourceId": "repo-activeblockference"
         },
         {
-          "sourceId": "youtube-activeblockference-playlist",
+          "sourceId": "youtube-inferant-streams-playlist",
           "label": "InferAnt Streams playlist"
         }
       ]
@@ -65,7 +65,7 @@
     "repo-activeblockference",
     "active-inferants",
     "discord",
-    "youtube-activeblockference-playlist"
+    "youtube-inferant-streams-playlist"
   ],
   "resourceGroups": [
     "projects",

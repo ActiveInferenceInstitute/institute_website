@@ -1,0 +1,71 @@
+{
+  "slug": "project-question42",
+  "title": "Question42: An Open Research Observatory for Human Inquiry",
+  "subtitle": "A public collection of questions, proposed solutions and responses for research on how people inquire.",
+  "audience": "Researchers and contributors interested in independent, open collaboration.",
+  "lede": "Question42, founded by Bruce Tisler, is a public website where people record questions, proposed solutions and responses. Its Research Observatory offers versioned datasets, a data dictionary and a read-only API, and the application code is open source. The project invites researchers to use the data to study uncertainty, information seeking and epistemic value. It aims to pass 1,000 individual inputs by December 2027. Participation takes place on the project's own website, under its own terms.",
+  "order": 104,
+  "primaryActions": [
+    {
+      "sourceId": "question42-site"
+    },
+    {
+      "sourceId": "discord"
+    }
+  ],
+  "resourceGroups": [
+    "projects",
+    "research"
+  ],
+  "sections": [
+    {
+      "heading": "Participate",
+      "body": "Discuss the proposed scope, review available artifacts and agree on a bounded first milestone with the project facilitator. Progress and open questions can be shared through the Institute's project forms.",
+      "links": [
+        {
+          "sourceId": "discord"
+        },
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    },
+    {
+      "heading": "Publications and links",
+      "body": "These public materials are maintained by the project.",
+      "links": [
+        {
+          "sourceId": "question42-site"
+        },
+        {
+          "sourceId": "question42-observatory"
+        },
+        {
+          "sourceId": "question42-repo"
+        }
+      ]
+    },
+    {
+      "heading": "About this listing",
+      "body": "This listing invites voluntary collaboration. It does not establish Institute funding, a partnership or endorsement of the project's claims. The Institute has not verified the project's results.",
+      "links": [
+        {
+          "sourceId": "prepareform"
+        }
+      ]
+    }
+  ],
+  "cards": [],
+  "relatedSlugs": [
+    "reinference",
+    "projects",
+    "project-geometric-inquiry"
+  ],
+  "externalSourceIds": [
+    "discord",
+    "prepareform",
+    "question42-site",
+    "question42-observatory",
+    "question42-repo"
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "slug": "project-model-centric-cognition",
   "title": "Model-Centric Cognition",
-  "subtitle": "Developing the Wave Hypothesis and model-centric approaches to cognition and knowledge representation.",
+  "subtitle": "Develops and tests the idea that brains need an analogue model of space as short-term memory, a departure from the brain-as-computer view, building on the wave hypothesis.",
   "audience": "Cognitive scientists, AI researchers, and philosophers working on model-centric theories of mind.",
-  "lede": "Model-Centric Cognition is an Ecosystem project developing a model-centric theory of cognition anchored in the Wave Hypothesis. It examines how cognitive systems represent and update internal models, drawing on Active Inference and existing wave-based theoretical traditions.",
+  "lede": "Model-Centric Cognition develops its central idea, raises awareness of it, and assesses whether this departure from the brain-as-computer paradigm is needed; pushback is expected and welcomed. Building on the existing wave hypothesis, it proposes that Free Energy Principle models of brains may need an analogue model of space as a short-term memory, or blackboard.",
   "primaryActions": [
     {
       "label": "Wave Hypothesis",

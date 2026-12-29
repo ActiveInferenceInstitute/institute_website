@@ -2,9 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { hrefForSlug, urlDirForSlug } from "../url-taxonomy.mjs";
-import { escapeHtml } from "../lib/text.mjs";
+import { escapeHtml, sessionLabel } from "../lib/text.mjs";
 import { sectionHeading } from "../render/components.mjs";
 import { layout } from "../render/layout.mjs";
+import { publishedVideo } from "../render/youtube.mjs";
 import { tr } from "../i18n/index.mjs";
 
 const _dir = path.dirname(fileURLToPath(import.meta.url));
@@ -54,31 +55,48 @@ export function allVideoSlugs() {
   return loadVideoRecords().map((r) => `video-${r.id}`);
 }
 
-// These pages are transcript/reference archives linking to an external watch
-// page. Session dates only describe the recording. The SEO renderer separately
-// checks publisher-reviewed metadata against the corresponding public record.
+// Some source titles end in a detached full stop.
+const sessionTitle = (record) => tr(record.title || "Untitled session").trim().replace(/\s+\.$/, "");
+const isTextbookSession = (record) => Boolean(record.number && record.title?.startsWith("Textbook Group meeting for "));
+// Sessions of one series share a title, and repeat sessions share a label too.
+let _labelCounts = null;
+function isRepeatedLabel(record) {
+  if (_labelCounts === null) {
+    _labelCounts = new Map();
+    for (const { title, ...rest } of loadVideoRecords()) {
+      const key = `${title}\n${sessionLabel(rest)}`;
+      _labelCounts.set(key, (_labelCounts.get(key) || 0) + 1);
+    }
+  }
+  return _labelCounts.get(`${record.title}\n${sessionLabel(record)}`) > 1;
+}
+
+/** A page title that names the session, so no two sessions share one. */
+export function videoSearchTitle(record) {
+  const title = sessionTitle(record);
+  const label = sessionLabel(record);
+  const date = isRepeatedLabel(record) ? formatDate(record.date) : "";
+  // The Textbook Group title only repeats the book, so lead with the session.
+  if (isTextbookSession(record)) {
+    const book = record.series.replace(/\s+Textbook$/, "");
+    return `Textbook ${record.number.trim()}: ${book}${date ? ` (${date})` : ""}`;
+  }
+  const detail = [label, date].filter(Boolean).join(", ");
+  return detail ? `${title} (${detail})` : title;
+}
 
 /**
- * Build a deterministic meta description from the record's structured fields.
- * The raw ASR transcript opening previously fed the <meta>/OG description and
- * truncated mid-sentence; the description is now a title/series/date summary so
- * every video page advertises a clean, complete sentence. layout() runs the
- * result through metaDescription() + escapeHtml(), so no extra escaping here.
+ * A deterministic search description from the record's structured fields, never
+ * from the transcript. Take the fullest version that fits a search snippet.
  */
-function buildDescription(record) {
-  const title = record.title || tr("Untitled session");
-  const seriesLabel = [record.series, record.number].filter(Boolean).join(" ");
-  const guestList = (record.guests || []).filter(Boolean).join(", ");
-  const dateStr = formatDate(record.date);
-
-  const parts = [seriesLabel ? `${seriesLabel} ${tr("session")}` : tr("Recorded session")];
-  if (dateStr && dateStr !== tr("Undated")) {
-    parts.push(`${tr("recorded")} ${dateStr}`);
-  }
-  if (guestList) {
-    parts.push(`${tr("with")} ${guestList}`);
-  }
-  return `${title} — ${parts.join(", ")}.`;
+export function videoSearchDescription(record) {
+  const guests = (record.guests || []).filter(Boolean);
+  const session = sessionLabel(record) ? `${sessionLabel(record)} ${tr("session")}` : tr("Recorded session");
+  const when = record.date ? `${session}, ${tr("recorded")} ${formatDate(record.date)}` : session;
+  const people = guests.length ? `, ${tr("with")} ${guests.join(", ")}` : "";
+  const title = sessionTitle(record);
+  const options = isTextbookSession(record) ? [`${when}${people}.`, `${when}.`] : [`${title} — ${when}${people}.`, `${title} — ${when}.`, `${title} (${formatDate(record.date)}).`, `${when}${people}.`, `${when}.`];
+  return options.find((text) => text.length <= 160) || options.at(-1);
 }
 
 /**
@@ -89,7 +107,7 @@ function buildDescription(record) {
 export function videoDetailPage(record) {
   const slug = `video-${record.id}`;
   const currentDir = urlDirForSlug(slug);
-  const seriesLabel = [record.series, record.number].filter(Boolean).join(" ");
+  const seriesLabel = sessionLabel(record);
   const dateStr = formatDate(record.date);
 
   const guestNames = (record.guests || []).filter(Boolean);
@@ -100,6 +118,14 @@ export function videoDetailPage(record) {
   // YouTube link
   const youtubeLink = record.youtubeUrl
     ? `<a class="button primary" href="${escapeHtml(record.youtubeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tr("▶ Watch on YouTube ↗"))}</a>`
+    : "";
+
+  // Present in the served HTML, not added by a script, so crawlers find the video.
+  const published = publishedVideo(record);
+  const player = published
+    ? `
+    <iframe class="video-player" src="${escapeHtml(published.embedUrl)}" title="${escapeHtml(`${tr("Video player")}: ${record.title || seriesLabel}`)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+    <p class="video-note">${escapeHtml(tr("This player loads from YouTube."))}</p>`
     : "";
 
   // Transcript section
@@ -147,7 +173,7 @@ export function videoDetailPage(record) {
       : "";
 
   const body = `
-  <section class="page-hero compact">
+  <section class="page-hero compact${published ? " watch" : ""}">
     <nav class="breadcrumb" aria-label="${escapeHtml(tr("Breadcrumb"))}">
       <a href="${hrefForSlug("index", currentDir)}">${escapeHtml(tr("Home"))}</a>
       <span aria-hidden="true">/</span>
@@ -157,7 +183,7 @@ export function videoDetailPage(record) {
     </nav>
     <p class="eyebrow">${escapeHtml(seriesLabel || tr("Video session"))}</p>
     <h1>${escapeHtml(record.title || tr("Untitled"))}</h1>
-    <p>${escapeHtml(dateStr)}${guestList ? ` · ${tr("with")} ${guestList}` : ""}</p>
+    <p>${escapeHtml(dateStr)}${guestList ? ` · ${tr("with")} ${guestList}` : ""}</p>${player}
     ${youtubeLink}
   </section>
 
@@ -197,7 +223,8 @@ export function videoDetailPage(record) {
 
   return layout({
     title: record.title || tr("Video session"),
-    description: buildDescription(record),
+    searchTitle: videoSearchTitle(record),
+    searchDescription: videoSearchDescription(record),
     currentDir,
     body,
     slug,

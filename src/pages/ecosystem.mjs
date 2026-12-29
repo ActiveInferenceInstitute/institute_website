@@ -188,6 +188,8 @@ export function ecosystemTopicPages() {
   </section>`;
       return layout({
         title: topic.title,
+        // A project page can carry the same name; tell the two apart in search.
+        searchTitle: siteData.pages.some((page) => page.title === topic.title) ? `${topic.title} (${tr("Ecosystem")})` : "",
         description: `Public Active Inference Institute narrative and projects for the ${topic.title} topic in the Active Inference ecosystem.`,
         currentDir,
         body,

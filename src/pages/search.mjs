@@ -33,7 +33,7 @@ export function searchPage() {
     <p>${escapeHtml(tr("Search every public page, repository, concept, policy, process, and person indexed by this site. Results are grouped by type and drawn from the embedded, self-hosted search index — no network requests."))}</p>
   </section>
   <section class="content-band" id="search-page-mount">
-    <div class="search-page" role="search" aria-label="${escapeHtml(tr("Search results"))}">
+    <div class="search-page" role="search" aria-label="${escapeHtml(tr("Search results"))}" data-msg-min-chars="${escapeHtml(tr("Type at least two characters to search."))}" data-msg-no-matches="${escapeHtml(tr("No matches found."))}" data-msg-one-result="${escapeHtml(tr("1 result found."))}" data-msg-n-results="${escapeHtml(tr("{n} results found."))}" data-msg-truncated="${escapeHtml(tr("Showing {n} of {total} — refine your search for more precise results."))}">
       <label class="search-page-label" for="search-page-input">${escapeHtml(searchLabel)}</label>
       <input type="search" id="search-page-input" name="q" class="search-page-input" placeholder="${escapeHtml(tr("Search pages, repositories, concepts, policies, processes, and people…"))}" autocomplete="off" spellcheck="false" aria-describedby="search-page-status" aria-controls="search-page-results">
       <p id="search-page-status" class="search-page-status" role="status" aria-live="polite">${escapeHtml(tr("Type at least two characters to search."))}</p>

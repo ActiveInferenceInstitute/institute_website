@@ -13,13 +13,21 @@ in [all 11 non-English locales](../../src/i18n/locales.json)
 ([#62](https://github.com/ActiveInferenceInstitute/institute_website/issues/62)).
 Readers can follow existing links and keep navigating in their chosen language.
 Individual videos and newsletter posts share an English body across locales,
-so their canonical links identify a single English version.
+so their canonical links identify a single version.
+
+On 24 December 2026, the maintainers chose Substack as the original version of
+each newsletter issue and announcement, from the date when the publication moves
+to `newsletter.activeinference.institute`. Until then each archive copy keeps its
+English page as canonical. The switch follows the `url` of the record in
+`newsletter.json`: refresh the export after the move, and every archive copy, in
+all 12 languages, names its post as canonical and leaves the XML sitemap.
 
 | Localized route | Canonical URL | `hreflang` in the page head and XML sitemap |
 | --- | --- | --- |
 | Section indexes for projects, strategy, grants, years, ecosystem, video and newsletter | The localized page itself | All locales and `x-default` |
 | Project, ecosystem and year details | The localized page itself | All locales and `x-default` |
-| Video and newsletter details | The corresponding English page | Omitted |
+| Video details | The corresponding English page | Omitted |
+| Newsletter details | The corresponding English page; after the move, the original post | Omitted |
 
 For example, `/es/video/` is its own canonical. A reader opening
 `/es/video/roundtable-2026-4/` stays on that URL with Spanish navigation,
@@ -45,7 +53,8 @@ Read `archives.groups` by section, level and locale. These rows cover
 projects, strategy, grants, years, ecosystem, video and newsletter. Each
 page contributes to one canonical category. The `self` count means the
 canonical URL matches the page. The `default_language` count requires the
-same route in the default locale. The `other` count includes missing,
+same route in the default locale. The `original` count covers newsletter copies
+that name their original post. The `other` count includes missing,
 ambiguous and unexpected targets. Review the main audit errors alongside
 these counts.
 
@@ -108,42 +117,42 @@ controls in seven demos. Original model scripts and desktop calculations remain
 unchanged. Simulation bodies retain their vendored security behavior, while indexability checks now
 require their metadata instead of exempting it.
 
-Video detail pages are transcript/reference archives linking to external watch
-pages. Their current public records contain session dates, not verified upload
-timestamps. The renderer no longer invents a default upload date, appends a
-fabricated timezone, assumes a thumbnail exists, or substitutes a generic social
-card into VideoObject metadata. Normal page metadata and English archive
-canonicals remain. Restoring rich-result markup requires authentic publication
-timestamps, verified representative thumbnails and a deliberate watch-page
-experience; metadata alone cannot establish eligibility or Google indexing.
+Each video detail page plays its video in YouTube's privacy-enhanced player and
+describes it in a VideoObject, when the video is listed in
+[`youtube-publication.json`](../../src/content/youtube-publication.json). The list
+holds each public video's YouTube date (Pacific time) and thumbnail address, copied
+from the Institute's resource catalog. The President approved the player on
+24 December 2026. It is the one exception to the rule against frames.
 
-The public export may supply `youtubePublication` on a `videos.json` record
-after the publisher confirms the exact `youtubeId`, original `uploadDate`
-(timestamp with seconds and a UTC offset or `Z`), and a representative
-`thumbnailUrl` (HTTPS `i.ytimg.com/vi/<same-id>/<size>.jpg`). Omit the whole
-object until all three fields are confirmed. Do not edit the generated registry
-or infer a URL from the video ID. The transcript projection preserves the
-reviewed object even for sessions without a Journal transcript.
+- **Dates**: correct a wrong date in the catalog, never in the list alone. Session
+  dates only describe the recording, so never use one as an upload date.
+- **Addresses**: InstituteOS records every page ID, so an address stays when a session
+  is renumbered. The capture stops if a published row disappears.
+- **Not listed**: a page whose video is private, unlisted or removed keeps its text
+  and shows no player and no VideoObject.
+- **Listed without a title**: the page plays the video but has no VideoObject.
+- **Archives**: localized video pages keep the English canonical.
 
-`npm run check:transcripts` detects stale or partial evidence. After a build,
-`npm run check:indexability` checks each JSON-LD VideoObject against the public
-registry for that route, including localized archives. These offline checks
-cannot verify the publisher's timestamp or thumbnail availability.
+To bring new recordings to the site, work in this order:
 
-The renderer adds a video description to the existing JSON-LD graph only
-when the registry and transcript projection agree on the reviewed fields,
-the session has a title and the HTTPS watch link identifies that video.
-The transcript checker rejects publication evidence on HTTP links and
-on watch URLs with repeated video parameters, including blank duplicates.
-The graph uses the public watch URL. The watch link remains prominent in
-the page header. The site embeds no player and supplies no direct media URL.
-The archive retains its English canonical across locales.
+1. In InstituteOS, refresh the video registry and run
+   `instituteos export-website --only videos`. Never run a full export for this.
+2. Run [`sync_youtube_publication.py`](../../scripts/sync_youtube_publication.py) on a
+   saved read of the whole catalog table. It lists the public videos that have no
+   YouTube date, and leaves them out.
+3. Run `npm run sync:transcripts -- --journal-root <path>` with a current
+   ActiveInferenceJournal checkout. Pages keep the transcript excerpt they have. Add
+   `--refresh-excerpts` only to replace them all.
+4. Run `npm run i18n:extract`, then
+   [`hold_video_titles.py`](../../scripts/hold_video_titles.py). New titles stay in
+   English in every language. If the command lists other new text, translate that text.
+5. Run `npm run build`, review the diff, and run the gates on the exact commit.
 
-Run `node --test scripts/test_video_metadata.mjs` to exercise both outcomes
-in memory. The synthetic pair checks the renderer without adding examples
-to the public export. Before publication, review each real date and image
-at the source, rebuild, run the offline gates and inspect the rendered page.
-Assess watch-page eligibility separately after deployment.
+`npm run check:indexability` compares each VideoObject with the list and with that
+session's watch link, and refuses a malformed entry. `npm run check:security` refuses
+any other frame, and this one on any other page. These offline checks cannot verify a
+date or whether a thumbnail exists. Metadata cannot establish indexing: check the
+Video pages report in Search Console after deployment.
 
 ## Current participation information
 

@@ -47,6 +47,9 @@ class LinkParser(HTMLParser):
         # Fragment targets declared in this document (id="" / name="" anchors),
         # used to verify that #fragment links resolve to a real anchor.
         self.fragments: set[str] = set()
+        # Duplicate id= values break anchor targets and are invalid HTML.
+        self.duplicate_ids: list[str] = []
+        self._ids: set[str] = set()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         for name, value in attrs:
@@ -55,6 +58,10 @@ class LinkParser(HTMLParser):
             if name == "srcset" and value:
                 for url in srcset_candidates(value):
                     self.links.append((tag, url))
+            if name == "id" and value:
+                if value in self._ids:
+                    self.duplicate_ids.append(value)
+                self._ids.add(value)
             if name in ("id", "name") and value:
                 self.fragments.add(value)
 
@@ -161,6 +168,10 @@ def check_links(root: Path) -> int:
         parser = LinkParser()
         parser.feed(html_file.read_text(encoding="utf-8"))
         fragment_cache[html_file] = parser.fragments
+        for duplicate in parser.duplicate_ids:
+            errors.append(
+                f"{html_file.relative_to(root)}: duplicate id={duplicate!r} in rendered HTML"
+            )
         for tag, raw_url in parser.links:
             if email_as_page(raw_url, site_host):
                 # Never echo the address, even if the ordinary local check would.

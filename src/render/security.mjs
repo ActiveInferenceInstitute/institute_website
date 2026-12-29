@@ -1,6 +1,7 @@
 // ── Content Security Policy ───────────────────────────────────────────────────
 // The single Content-Security-Policy string emitted into every page <head>.
-export function cspContent() {
+// `frameSource` opens frames to one origin, for the video player only.
+export function cspContent({ frameSource = "" } = {}) {
   return [
     "default-src 'self'",
     "script-src 'self'",
@@ -9,6 +10,7 @@ export function cspContent() {
     "font-src 'self'",
     "connect-src 'none'",
     "object-src 'none'",
+    ...(frameSource ? [`frame-src ${frameSource}`] : []),
     "base-uri 'self'",
     "form-action 'none'",
     "upgrade-insecure-requests",

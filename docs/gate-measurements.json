@@ -1,7 +1,7 @@
 {
-  "host": "Darwin 27.0.0 arm64 (historical before), Darwin 27.3.0 arm64 (gnn, build and browser measurements retained from 21 Dec 2026), Linux x86_64 shared host (lint and docs, 22 Dec 2026; fast and full, 23 Dec 2026)",
+  "host": "Darwin 27.0.0 arm64 (historical before), Darwin 27.3.0 arm64 (fast, docs, full, browser and GNN, 25 Dec 2026), Linux x86_64 (lint and build, 27 Dec 2026)",
   "node": "v26.13.0 (historical before); v24.22.3 (current measurements)",
-  "python": "3.15.2 (historical before); 3.14.10 (current measurements)",
+  "python": "3.15.2 (historical before); 3.14.10 (current measurements); 3.12.16 (gnn)",
   "before": {
     "lint": {
       "seconds": 0.539,
@@ -39,43 +39,43 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-23T18:40:19.262161+00:00",
-  "command_source_sha256": "76f8b3f7d620db7f2110dd86885fc434cc7cd5a8c384214f3c5b1499bae1bcfb",
+  "refreshed_at": "2026-12-27T20:46:54.861791+00:00",
+  "command_source_sha256": "a0d2ea15e5040aa02dfa2cb8e227e1dbef9ba3e407c5bb833d476fe6d41ba732",
   "after": {
     "lint": {
-      "seconds": 0.794,
+      "seconds": 0.644,
       "exit_code": 0,
       "command": "./run.sh lint"
     },
     "fast": {
-      "seconds": 3.338,
+      "seconds": 3.474,
       "exit_code": 0,
       "command": "./run.sh fast"
     },
-    "build": {
-      "seconds": 8.393,
-      "exit_code": 0,
-      "command": "./run.sh build"
-    },
-    "gnn": {
-      "seconds": 0.99,
-      "exit_code": 0,
-      "command": "./run.sh gnn --exemplar PINNED_FILE"
-    },
     "docs": {
-      "seconds": 1.044,
+      "seconds": 0.417,
       "exit_code": 0,
       "command": "./run.sh docs"
     },
+    "build": {
+      "seconds": 18.852,
+      "exit_code": 0,
+      "command": "./run.sh build"
+    },
+    "browser": {
+      "seconds": 266.349,
+      "exit_code": 0,
+      "command": "./run.sh browser"
+    },
     "full": {
-      "seconds": 368.033,
+      "seconds": 501.304,
       "exit_code": 0,
       "command": "./run.sh full"
     },
-    "browser": {
-      "seconds": 192.919,
+    "gnn": {
+      "seconds": 3.872,
       "exit_code": 0,
-      "command": "./run.sh browser"
+      "command": "./run.sh gnn"
     }
   }
 }

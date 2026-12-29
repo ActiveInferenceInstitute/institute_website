@@ -3,13 +3,13 @@
 
 Use --check for a checkout-independent record check. Add --journal-root (or
 JOURNAL_ROOT) to compare against a fresh projection of that Journal checkout.
-The command writes only when run without --check.
+The command writes only when run without --check. A page keeps the excerpt it has;
+--refresh-excerpts replaces every excerpt with the one in the Journal checkout.
 """
 
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -62,40 +62,6 @@ def extract_youtube_id(url: str) -> str | None:
     else:
         return None
     return candidate if YOUTUBE_ID.fullmatch(candidate) else None
-
-
-def publication_evidence(video: dict) -> dict | None:
-    """Admit only a complete publisher-reviewed pair bound to this video's URL.
-
-    The public export owns verification. An offline match cannot establish when
-    YouTube published a video or whether a thumbnail exists and represents it.
-    """
-    if "youtubePublication" not in video:
-        return None
-    evidence = video["youtubePublication"]
-    youtube_id = extract_youtube_id(video.get("youtubeUrl", ""))
-    if (
-        not youtube_id
-        or urlsplit(video["youtubeUrl"]).scheme != "https"
-        or not isinstance(evidence, dict)
-        or evidence.keys() != {"youtubeId", "uploadDate", "thumbnailUrl"}
-        or evidence["youtubeId"] != youtube_id
-    ):
-        raise ValueError(f"Invalid YouTube publication evidence for {video['id']}")
-    stamp = evidence["uploadDate"]
-    if not isinstance(stamp, str) or not re.fullmatch(
-        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?"
-        r"(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", stamp, re.ASCII
-    ):
-        raise ValueError(f"Missing or incomplete upload timestamp for {video['id']}")
-    datetime.fromisoformat(stamp)  # Reject impossible calendar dates and times.
-    thumbnail = evidence["thumbnailUrl"]
-    if not isinstance(thumbnail, str) or not re.fullmatch(
-        rf"https://i\.ytimg\.com/vi/{re.escape(youtube_id)}/"
-        r"(?:default|mqdefault|hqdefault|sddefault|maxresdefault)\.jpg", thumbnail
-    ):
-        raise ValueError(f"Invalid YouTube thumbnail for {video['id']}")
-    return evidence.copy()
 
 
 def public_item_path(path: object) -> bool:
@@ -188,6 +154,7 @@ def excerpt_from_transcript(text: str, max_chars: int = MAX_EXCERPT_CHARS) -> st
         for line in text.splitlines()
         if line.strip() and not line.startswith("## ")
     )
+    content = re.sub(r"\bSPEAKER_\d+:\s*", "", content)
     if len(content) > max_chars:
         content = content[:max_chars].rsplit(" ", 1)[0] + "…"
     return sanitize_public_text(content)
@@ -219,9 +186,6 @@ def project_record(
         "paperTitle": "",
         "githubUrl": video.get("githubUrl", ""),
     }
-    publication = publication_evidence(video)
-    if publication is not None:
-        record["youtubePublication"] = publication
     item = journal_index.get(youtube_id)
     if item is None:
         return record
@@ -272,13 +236,8 @@ def validate_record(record: dict, video: dict) -> bool:
     youtube_id = extract_youtube_id(video.get("youtubeUrl", ""))
     if youtube_id and record.get("youtubeId") != youtube_id:
         return False
-    publication = publication_evidence(video)
-    if (
-        ("youtubePublication" in record) != (publication is not None)
-        or record.get("youtubePublication") != publication
-        or "uploadDate" in record
-        or "thumbnailUrl" in record
-    ):
+    # Publication dates and thumbnails live in youtube-publication.json only.
+    if record.keys() & {"youtubePublication", "uploadDate", "thumbnailUrl"}:
         return False
     source = record.get("transcriptSource")
     excerpt = record.get("transcriptExcerpt")
@@ -339,8 +298,23 @@ def check_transcripts(
     return 0
 
 
-def write_transcripts(records: dict[str, dict]) -> None:
+def keep_excerpt(record: dict, published: dict) -> dict:
+    """Keep the published excerpt of an unchanged video, so a routine run edits no page text."""
+    same_video = published.get("youtubeId") == record["youtubeId"]
+    if same_video and record["hasTranscript"] and published.get("transcriptExcerpt"):
+        return {**record, "transcriptExcerpt": published["transcriptExcerpt"]}
+    return record
+
+
+def write_transcripts(records: dict[str, dict], *, refresh_excerpts: bool) -> None:
     existing = read_output()
+    if not refresh_excerpts:
+        records = {
+            key: keep_excerpt(record, json.loads(existing[key].read_text(encoding="utf-8")))
+            if key in existing
+            else record
+            for key, record in records.items()
+        }
     TRANSCRIPTS_OUT.mkdir(parents=True, exist_ok=True)
     for key, record in records.items():
         content = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
@@ -374,6 +348,11 @@ def main() -> int:
         "--journal-root", type=Path, help="Select the ActiveInferenceJournal checkout"
     )
     parser.add_argument("--check", action="store_true", help="Validate without writing")
+    parser.add_argument(
+        "--refresh-excerpts",
+        action="store_true",
+        help="Also replace the excerpts of pages that already have one",
+    )
     args = parser.parse_args()
     journal_root = args.journal_root or os.environ.get("JOURNAL_ROOT")
 
@@ -390,7 +369,7 @@ def main() -> int:
         }
         if args.check:
             return check_transcripts(videos, projected)
-        write_transcripts(projected)
+        write_transcripts(projected, refresh_excerpts=args.refresh_excerpts)
     except (OSError, ValueError) as error:
         print(f"Video transcript projection failed: {error}", file=sys.stderr)
         return 1

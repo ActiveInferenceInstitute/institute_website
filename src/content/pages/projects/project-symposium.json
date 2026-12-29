@@ -1,9 +1,9 @@
 {
   "slug": "project-symposium",
   "title": "Applied Active Inference Symposium",
-  "subtitle": "An annual gathering of Active Inference researchers, practitioners, and contributors from around the world.",
+  "subtitle": "The Institute's annual online symposium on applied Active Inference, held every year since 2021.",
   "audience": "Researchers, practitioners, speakers, sponsors, and participants interested in the annual Symposium.",
-  "lede": "The Applied Active Inference Symposium is a yearly online gathering of the global Active Inference community. The 6th Applied Active Inference Symposium took place online on 12–13 November 2026. Explore the program, read the book of abstracts, and watch the recordings from both days.",
+  "lede": "The Applied Active Inference Symposium is the Institute's annual event for applied Active Inference research and practice. The project has put on the Symposium every year since 2021, with six editions so far: 2021, 2022, 2023, 2024, 2025, and 2026. It is a joint project of EduActive and ReInference, organized by a team of co-organizers for each edition. Recordings of every edition are public, and details of the next one are at symposium.activeinference.institute.",
   "primaryActions": [
     {
       "sourceId": "official-symposium-involved-shortlink",
@@ -53,6 +53,10 @@
         {
           "sourceId": "symposium-2021-video-2",
           "label": "Recording — part 2"
+        },
+        {
+          "sourceId": "symposium-2021-video-3",
+          "label": "Recording — part 3"
         },
         {
           "sourceId": "symposium-2021-transcript"
@@ -114,6 +118,9 @@
         },
         {
           "sourceId": "symposium-2024-program"
+        },
+        {
+          "sourceId": "symposium-2024-abstracts"
         }
       ]
     },
@@ -135,12 +142,15 @@
         },
         {
           "sourceId": "symposium-2025-program"
+        },
+        {
+          "sourceId": "symposium-2025-abstracts"
         }
       ]
     },
     {
       "heading": "6th Symposium (2026)",
-      "body": "The 6th Applied Active Inference Symposium took place online on 12–13 November 2026. Karl Friston joined the keynote and panel.\n\nThe final program lists 55 contributions across 19 scheduled sessions, with 53 supplied abstracts and two pending abstracts. The program explorer lists sessions in UTC.\n\nThe final 2026 Presenter Program (v3.4.0) was published on November 21, 2026. The final book of abstracts is available on Zenodo as a PDF and an editable Word document. DOI 10.5281/zenodo.24409077.",
+      "body": "The 6th Applied Active Inference Symposium took place online on 12–13 November 2026. Karl Friston joined the keynote and panel.\n\nThe final program lists 55 contributions across 19 scheduled sessions, with 53 supplied abstracts and two pending abstracts. The program explorer lists sessions in UTC.\n\nThe final 2026 Presenter Program (v3.4.1) was published on December 4, 2026. The final book of abstracts is available on Zenodo as a PDF and an editable Word document. DOI 10.5281/zenodo.24838459.",
       "links": [
         {
           "sourceId": "symposium-2026-presenter-program"
@@ -277,7 +287,9 @@
     "symposium-2022-program",
     "symposium-2023-program",
     "symposium-2024-program",
+    "symposium-2024-abstracts",
     "symposium-2025-program",
+    "symposium-2025-abstracts",
     "repo-symposium",
     "youtube",
     "donate",

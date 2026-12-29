@@ -23,7 +23,19 @@ CONTENT_DIR = PROJECT_ROOT / "src" / "content"
 # intentionally exempt from the first-party CSP/no-inline-script contract; only
 # generated, first-party pages are validated here.
 EXCLUDED_PARTS = {".git", ".cache", ".graft", "graft", "node_modules", "__pycache__", "src", "scripts", "simulations"}
-DISALLOWED_TAGS = {"form", "iframe", "object", "embed"}
+DISALLOWED_TAGS = {"form", "object", "embed"}
+# The one permitted frame: YouTube's privacy-enhanced player, once, on a video
+# detail page. Such a page, and no other, opens frame-src to that origin.
+PLAYER_ORIGIN = "https://www.youtube-nocookie.com"
+PLAYER_ROUTE_RE = re.compile(r"(?:[a-z]{2}/)?video/[^/]+/index\.html")
+PLAYER_SRC_RE = re.compile(re.escape(PLAYER_ORIGIN) + r"/embed/[A-Za-z0-9_-]{11}")
+PLAYER_SANDBOX = {
+    "allow-scripts", "allow-same-origin", "allow-presentation",
+    "allow-popups", "allow-popups-to-escape-sandbox",
+}
+PLAYER_ATTRS = {
+    "class", "src", "title", "loading", "referrerpolicy", "sandbox", "allow", "allowfullscreen",
+}
 # Public, well-known destination hosts that may back an external anchor WITHOUT a
 # per-URL live-sources.json entry. Used for data-driven links from public feeds
 # (e.g. per-event YouTube/Zoom livestream links on the calendar) where the exact
@@ -48,6 +60,158 @@ VETTED_ANCHOR_HOST_SUFFIXES = (
     "beren.io",
 )
 ALLOWED_INSTITUTEOS_ASSETS = {"ActInferServe.png", "Dark_ActInfServe.png"}
+# Email-provider click trackers are never published anywhere in generated HTML,
+# including searchable data-* attributes such as newsletter hubs' data-search.
+NEWSLETTER_TRACKER_HOSTS = (
+    "clicks.aweber.com",
+    "click.convertkit-mail.com",
+    "email.mg.substack.com",
+)
+# Explicit destinations permitted inside archived newsletter bodies. This is a
+# reviewed allowlist of public hosts, not a scrape of whatever URLs the archive
+# happens to contain: an unreviewed host or click tracker must be registered
+# here before its anchors can publish.
+NEWSLETTER_ALLOWED_HOSTS = frozenset({
+    "2025.activeinference.institute",
+    "2026.activeinference.institute",
+    "2026present.activeinference.institute",
+    "2026symposium.activeinference.institute",
+    "academic.oup.com",
+    "activeinference.institute",
+    "activeinference.podbean.com",
+    "activeinferenceinstitute.github.io",
+    "activeinferenceinstitute.substack.com",
+    "activities.activeinference.institute",
+    "adeelrazi.substack.com",
+    "affordances.activeinference.institute",
+    "agi-conference.org",
+    "aicacp.activeinference.institute",
+    "apps.okn.us",
+    "artificial-sentience.blogspot.com",
+    "arxiv.org",
+    "bod.activeinference.institute",
+    "bodform.activeinference.institute",
+    "bsky.app",
+    "cadcad.org",
+    "careers.withwaymo.com",
+    "chrisfieldsresearch.com",
+    "cimc.ai",
+    "cohere.com",
+    "cpomdp.inferogenesis.com",
+    "daveey.github.io",
+    "direct.mit.edu",
+    "discord.activeinference.institute",
+    "discord.com",
+    "discord.gg",
+    "docs.google.com",
+    "doi.org",
+    "donate.activeinference.institute",
+    "drive.google.com",
+    "ecosystem.activeinference.institute",
+    "eduactive.activeinference.institute",
+    "explore-the-unknown.vercel.app",
+    "explorer.gitcoin.co",
+    "fellows.activeinference.institute",
+    "forms.gle",
+    "github.com",
+    "groups.google.com",
+    "hjpae.github.io",
+    "hyperfy.io",
+    "ic2s2-2024.org",
+    "intern.activeinference.institute",
+    "isef.net",
+    "iwaiworkshop.github.io",
+    "kairos-research.org",
+    "lazydynamics.com",
+    "learnableloop.com",
+    "learninglab.emmersionpublishing.com",
+    "link.springer.com",
+    "linktr.ee",
+    "measure.activeinference.institute",
+    "meet.google.com",
+    "michelevannucci.me",
+    "mitpress.mit.edu",
+    "neuremind.com",
+    "newsletter.activeinference.institute",
+    "obsidian.activeinference.institute",
+    "oncyber.io",
+    "ontology.activeinference.institute",
+    "open.spotify.com",
+    "openneuro.org",
+    "osf.io",
+    "papers.ssrn.com",
+    "partnership.activeinference.institute",
+    "partnerships.activeinference.institute",
+    "philarchive.org",
+    "podcasts.apple.com",
+    "podcasts.google.com",
+    "preciousadeniyi.github.io",
+    "prepare.activeinference.institute",
+    "psyarxiv.com",
+    "psychology.org.au",
+    "pubs.acs.org",
+    "pymdp-rtd.readthedocs.io",
+    "quantuminquiry.org",
+    "registersymposium2026.activeinference.institute",
+    "reinference.activeinference.institute",
+    "royalsocietypublishing.org",
+    "rxinfer.activeinference.institute",
+    "rxinfer.com",
+    "rxinfer.ml",
+    "sab.activeinference.institute",
+    "sabform.activeinference.institute",
+    "scholar.google.com",
+    "shianghuacheng.notion.site",
+    "shocklab.net",
+    "sotensional.github.io",
+    "structure.activeinference.institute",
+    "substack.com",
+    "symposium.activeinference.institute",
+    "symposiumsponsor.activeinference.institute",
+    "textbook-group.activeinference.institute",
+    "textbookregister.activeinference.institute",
+    "theconversation.com",
+    "tnb.activeinference.institute",
+    "v2.oncyber.io",
+    "waymo.com",
+    "workinggroups.activeinference.institute",
+    "workinggroupsbackground.activeinference.institute",
+    "workinggroupscharter.activeinference.institute",
+    "workinggroupsip.activeinference.institute",
+    "workinggroupsjoin.activeinference.institute",
+    "workinggroupsprocedures.activeinference.institute",
+    "workinggroupspropose.activeinference.institute",
+    "workinggroupspublic.activeinference.institute",
+    "workinggroupsupdates.activeinference.institute",
+    "www.actincycle.com",
+    "www.activeinference.institute",
+    "www.activeinference.org",
+    "www.adamsafron.com",
+    "www.authorea.com",
+    "www.bayeslanguage.org",
+    "www.dmagazine.com",
+    "www.facebook.com",
+    "www.figma.com",
+    "www.fp1.ai",
+    "www.frontiersin.org",
+    "www.frontline-associates.org",
+    "www.linkedin.com",
+    "www.mdpi.com",
+    "www.mlss-melbourne.com",
+    "www.nature.com",
+    "www.nsf.gov",
+    "www.openearth.org",
+    "www.podbean.com",
+    "www.schmidtsciences.org",
+    "www.sciencedirect.com",
+    "www.shahmaitraresearch.com",
+    "www.youtube.com",
+    "www.zeffy.com",
+    "x.com",
+    "youtu.be",
+    "youtube.com",
+    "zenodo.org",
+})
 # Same patterns used by scripts/sync_instituteos_public_data.py's PII gate,
 # reused here against rendered *text* (not JSON string values) so both gates
 # stay in lockstep. Generic email pattern; tight NANP phone grouping to avoid
@@ -94,6 +258,26 @@ VETTED_PUBLIC_EMAILS = {
     "blanket@activeinference.institute",
     "theoreticalneurobiology@gmail.com",
 }
+# Role addresses that only the published facts file may carry. The Institute marks
+# each one Public in its settings register (keys contact/*).
+VETTED_FILE_EMAILS = {
+    "institute-facts.json": frozenset({"wg-liaison@activeinference.institute"}),
+}
+
+# Facilitator consent covers the project detail page in each language only.
+# Never extend this exception to indexes, feeds or exported data.
+_LOCALE_CONFIG = json.loads((PROJECT_ROOT / "src/i18n/locales.json").read_text(encoding="utf-8"))
+_PROJECT_CONTACT_PAGES = {
+    Path("" if locale["code"] == _LOCALE_CONFIG["defaultLocale"] else locale["code"])
+    / "projects/holographic-active-inference/index.html": frozenset({"sametkaradag@gmail.com"})
+    for locale in _LOCALE_CONFIG["locales"]
+}
+
+
+def public_page_emails(relative: Path) -> frozenset[str]:
+    return _PROJECT_CONTACT_PAGES.get(relative, frozenset())
+
+
 REQUIRED_CSP_DIRECTIVES = {
     "default-src 'self'",
     "script-src 'self'",
@@ -191,6 +375,62 @@ def shipped_svg_files() -> list[Path]:
     return sorted(assets.glob("*.svg"))
 
 
+def check_simulation_demo(path: Path) -> list[str]:
+    """Validate the vendored simulation demos against the static security floor.
+
+    The demos keep their self-contained inline scripts and styles (explicitly
+    permitted by their own CSP), but must not load remote resources, must carry
+    a CSP and referrer policy, and external new-tab anchors must be safe.
+    """
+    errors: list[str] = []
+    relative = path.relative_to(PROJECT_ROOT)
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    parser = parse_html(path)
+    csp_values = [
+        attrs.get("content", "")
+        for attrs in parser.metas
+        if attrs.get("http-equiv", "").lower() == "content-security-policy"
+    ]
+    if not csp_values:
+        errors.append(f"{relative}: missing Content-Security-Policy meta tag")
+    else:
+        csp_parts = {part.strip() for part in csp_values[0].split(";") if part.strip()}
+        missing = {"default-src 'self'", "connect-src 'none'", "object-src 'none'"} - csp_parts
+        if missing:
+            errors.append(f"{relative}: CSP missing directives {sorted(missing)}")
+    referrers = [attrs.get("content", "") for attrs in parser.metas if attrs.get("name", "").lower() == "referrer"]
+    if "strict-origin-when-cross-origin" not in referrers:
+        errors.append(f"{relative}: missing strict referrer policy")
+    for script in parser.scripts:
+        src = script.get("src", "")
+        if src and not local_url(src):
+            errors.append(f"{relative}: external script is not allowed: {src}")
+    for image in parser.images:
+        src = image.get("src", "")
+        if src and not local_url(src) and not src.startswith("data:"):
+            errors.append(f"{relative}: external image is not allowed: {src}")
+    for link in parser.links:
+        href = link.get("href", "")
+        rel = link.get("rel", "").lower()
+        if rel in {"canonical", "alternate"}:
+            continue
+        if href and not local_url(href):
+            errors.append(f"{relative}: external link resource is not allowed: {href}")
+    if re.search(r"@import\s+url\(\s*['\"]?https?://", raw, re.IGNORECASE):
+        errors.append(f"{relative}: remote CSS import is not allowed")
+    for anchor in parser.anchors:
+        href = anchor.get("href", "")
+        if not external_url(href):
+            continue
+        if anchor.get("target") == "_blank":
+            rel_tokens = set(anchor.get("rel", "").split())
+            if not {"noopener", "noreferrer"}.issubset(rel_tokens):
+                errors.append(f"{relative}: external anchor missing noopener noreferrer: {href}")
+        elif not {"noopener", "noreferrer"}.issubset(set(anchor.get("rel", "").split())):
+            errors.append(f"{relative}: external anchor missing rel=noopener noreferrer: {href}")
+    return errors
+
+
 def check_svg(path: Path) -> list[str]:
     """Deterministic text-level scan of an SVG for script injection vectors.
 
@@ -248,15 +488,36 @@ def _redact(value: str) -> str:
     return f"<redacted, len={len(value)}, fingerprint={digest}>"
 
 
-def find_pii(text: str) -> list[tuple[str, str]]:
+def find_pii(text: str, also_allowed: frozenset[str] = frozenset()) -> list[tuple[str, str]]:
     """Return (kind, matched-value) pairs for emails/phones not on the allowlist."""
     findings: list[tuple[str, str]] = []
     for email in EMAIL_RE.findall(text):
-        if email.lower() not in {allowed.lower() for allowed in VETTED_PUBLIC_EMAILS}:
+        if email.lower() not in {allowed.lower() for allowed in VETTED_PUBLIC_EMAILS | also_allowed}:
             findings.append(("email", email))
     for phone in PHONE_RE.findall(text):
         findings.append(("phone", phone))
     return findings
+
+
+def frame_errors(route: str, frames: list[dict[str, str]], csp_parts: set[str]) -> list[str]:
+    """Report any frame other than one YouTube player on a video detail page."""
+    errors = []
+    allowed = {f"frame-src {PLAYER_ORIGIN}"} if frames else set()
+    sources = {part for part in csp_parts if part.startswith(("frame-src", "child-src"))}
+    if sources != allowed:
+        errors.append(f"CSP frame sources must be {sorted(allowed)}, found {sorted(sources)}")
+    if frames and (len(frames) > 1 or not PLAYER_ROUTE_RE.fullmatch(route)):
+        errors.append("a frame is allowed only once, on a video detail page")
+    for frame in frames:
+        if (
+            frame.keys() != PLAYER_ATTRS
+            or not PLAYER_SRC_RE.fullmatch(frame["src"])
+            or not frame["title"].strip()
+            or set(frame["sandbox"].split()) != PLAYER_SANDBOX
+            or "autoplay" in frame["allow"]
+        ):
+            errors.append("frame is not the approved YouTube player")
+    return errors
 
 
 def live_urls() -> set[str]:
@@ -274,29 +535,24 @@ def live_urls() -> set[str]:
     return urls | {normalized_external_url(url) for url in urls}
 
 
-def newsletter_urls() -> set[str]:
-    """Return external URLs explicitly projected from the public archive feed."""
-    path = CONTENT_DIR / "instituteos" / "newsletter.json"
-    if not path.exists():
-        return set()
-    data = json.loads(path.read_text(encoding="utf-8"))
-    urls: set[str] = set()
-    for record in data.get("records", []):
-        values = [record.get("url", ""), record.get("body_markdown", "")]
-        for value in values:
-            for match in re.findall(r"https?://[^\s<>\])]+", str(value)):
-                clean = match.rstrip(".,;:!?\\")
-                urls.add(normalized_external_url(clean))
-                urls.add(clean)
-                urls.add(clean.rstrip("/"))
-                urls.add(f"{clean.rstrip('/')}/")
-    return urls
+def newsletter_host_allowed(value: str) -> bool:
+    """True when a newsletter anchor points at a reviewed public archive host."""
+    return (urlparse(value).hostname or "").lower() in NEWSLETTER_ALLOWED_HOSTS
+
+
+def newsletter_anchor_allowed(relative: Path, anchor: dict[str, str]) -> bool:
+    """Limit the archive exception to marked links inside individual issues."""
+    return (
+        relative.parts[-3:-2] == ("newsletter",)
+        and relative.name == "index.html"
+        and anchor.get("data-newsletter-link") == "true"
+        and newsletter_host_allowed(anchor.get("href", ""))
+    )
 
 
 def check_security() -> int:
     errors: list[str] = []
     allowed_live_urls = live_urls()
-    allowed_newsletter_urls = newsletter_urls()
     known_institute_hosts = {urlparse(url).hostname for url in allowed_live_urls}
     known_institute_hosts.update({"activeinference.institute", "activeinference.org"})
     known_institute_hosts.update(json.loads((CONTENT_DIR / "inbound-forwards.json").read_text())["knownExternalHosts"])
@@ -313,9 +569,19 @@ def check_security() -> int:
 
     for svg_path in shipped_svg_files():
         errors.extend(check_svg(svg_path))
+    simulation_dir = PROJECT_ROOT / "simulations"
+    if simulation_dir.exists():
+        for simulation in sorted(simulation_dir.glob("*.html")):
+            if simulation.name == "index.html":
+                continue
+            errors.extend(check_simulation_demo(simulation))
 
     for html_path in html_files:
         relative = html_path.relative_to(PROJECT_ROOT)
+        raw_html = html_path.read_text(encoding="utf-8").lower()
+        for tracker_host in NEWSLETTER_TRACKER_HOSTS:
+            if tracker_host in raw_html:
+                errors.append(f"{relative}: click tracker host is published in generated HTML: {tracker_host}")
         parser = parse_html(html_path)
 
         csp_values = [
@@ -330,6 +596,8 @@ def check_security() -> int:
             missing = REQUIRED_CSP_DIRECTIVES - csp_parts
             if missing:
                 errors.append(f"{relative}: CSP missing directives {sorted(missing)}")
+            frames = [attrs for tag, attrs in parser.tags if tag == "iframe"]
+            errors.extend(f"{relative}: {error}" for error in frame_errors(relative.as_posix(), frames, csp_parts))
 
         referrers = [attrs.get("content", "") for attrs in parser.metas if attrs.get("name", "").lower() == "referrer"]
         if "strict-origin-when-cross-origin" not in referrers:
@@ -383,8 +651,7 @@ def check_security() -> int:
             backed = (
                 href in allowed_live_urls
                 or href.rstrip("/") in allowed_live_urls
-                or href in allowed_newsletter_urls
-                or href.rstrip("/") in allowed_newsletter_urls
+                or newsletter_anchor_allowed(relative, anchor)
                 or vetted_anchor_host(href)
                 or (institute_host(urlparse(href).hostname) and urlparse(href).hostname in known_institute_hosts)
             )
@@ -410,7 +677,10 @@ def check_security() -> int:
         # content="1200" and content="630" onto prose fabricates phone-shaped
         # strings (a false positive), while per-value scanning still catches
         # any address wholly contained in one attribute.
-        pii_candidates = [" ".join(parser.text_chunks)]
+        # Page-specific contact consent covers visible copy and mailto links,
+        # not metadata, machine-readable data or arbitrary attributes.
+        page_emails = public_page_emails(relative)
+        pii_candidates = []
         for tag, attrs in parser.tags:
             for name, value in attrs.items():
                 if value and (name in PII_ATTRS or name.startswith(PII_ATTRS_PREFIXES)):
@@ -426,10 +696,10 @@ def check_security() -> int:
                     f"{relative}: JSON-LD script block at byte offset {offset} does not parse as JSON: {exc}"
                 )
             pii_candidates.append(body)
-        pii_findings: set[tuple[str, str]] = set()
+        pii_findings = set(find_pii(" ".join(parser.text_chunks), page_emails))
         for candidate in pii_candidates:
             pii_findings.update(find_pii(candidate))
-        vetted_lower = {allowed.lower() for allowed in VETTED_PUBLIC_EMAILS}
+        vetted_lower = {allowed.lower() for allowed in VETTED_PUBLIC_EMAILS | page_emails}
         for anchor in parser.anchors:
             href = anchor.get("href", "")
             if href.startswith("mailto:"):
@@ -444,7 +714,10 @@ def check_security() -> int:
             )
 
     for data_path in pii_data_files():
-        findings = find_pii(data_path.read_text(encoding="utf-8", errors="replace"))
+        findings = find_pii(
+            data_path.read_text(encoding="utf-8", errors="replace"),
+            VETTED_FILE_EMAILS.get(data_path.name, frozenset()),
+        )
         for kind, value in sorted(set(findings)):
             errors.append(
                 f"{data_path.relative_to(PROJECT_ROOT)}: possible {kind} address found in committed data {_redact(value)} — "

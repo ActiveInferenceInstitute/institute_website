@@ -40,10 +40,14 @@ local runtime pins and the measurement producer. No separate Python/JavaScript t
 | `npm run check:projects` | [`check_project_discoverability.py`](check_project_discoverability.py) — every project page linked from `/projects/` |
 | `npm run check:catalog` | [`check_project_catalog_coverage.mjs`](check_project_catalog_coverage.mjs) — `data/projects.json` vs rendered project pages |
 | `npm run sync:instituteos` | `sync_instituteos_public_data.py` (writes) |
+| `python3 scripts/sync_institute_facts.py` | [`sync_institute_facts.py`](sync_institute_facts.py) `--input` writes the public facts file from a reviewed capture, and `--pages` from the saved pages of one read; `--check` validates it. Tests run in `check:source-controls` |
+| `node scripts/apply_institute_facts.mjs` | [`apply_institute_facts.mjs`](apply_institute_facts.mjs) — gives a link its new address when its public fact changed, binds new repeats, and lists the wording that a person has to approve; `--check` only reports |
 | `npm run i18n:extract` | `I18N_EXTRACT=1 node src/build.mjs` → `src/content/i18n/_strings.json` |
 | `npm run i18n:translate` | [`i18n_translate.mjs`](i18n_translate.mjs) |
 | `npm run i18n:check-terms` | [`i18n_check_terminology.mjs`](i18n_check_terminology.mjs) — terminology QA report over the committed catalogs (`--fix` re-translates findings offline) |
-| `npm run sync:transcripts` | [`sync_video_transcripts.py`](sync_video_transcripts.py) — syncs video transcript excerpts from ActiveInferenceJournal |
+| `npm run sync:transcripts` | [`sync_video_transcripts.py`](sync_video_transcripts.py) — syncs video transcript excerpts from ActiveInferenceJournal; keeps existing excerpts unless `--refresh-excerpts` is given |
+| `python3 scripts/sync_youtube_publication.py` | [`sync_youtube_publication.py`](sync_youtube_publication.py) — copies YouTube dates and thumbnails from a saved read of the resource catalog; `--check` reports differences |
+| `python3 scripts/hold_video_titles.py` | [`hold_video_titles.py`](hold_video_titles.py) — keeps new video titles in English after `npm run i18n:extract` |
 | `npm run check:transcripts` | `sync_video_transcripts.py --check` — validates published transcript records and their provenance |
 | `npm run check:i18n` | `node --test` over the `test_i18n_*.mjs` files: translation-helper logic (masking, degeneration guard), terminology-QA classification rules, catalog review and [`test_i18n_extraction.mjs`](test_i18n_extraction.mjs), which fails when `_strings.json` no longer matches the text the site renders |
 | `npm run check:standalone` | [`check_standalone_payloads.py`](check_standalone_payloads.py) — exercises the CI-only (no-InstituteOS-root) fallback branch of the sync `--check` |
@@ -112,7 +116,8 @@ The strict CSP/static-safety gate. Every generated page must carry the
 `connect-src 'none'`, `object-src 'none'`, `form-action 'none'`,
 `upgrade-insecure-requests`, …) and a `strict-origin-when-cross-origin`
 referrer. Rejects inline `<script>`/style, inline `on*` handlers,
-`<form>/<iframe>/<object>/<embed>`, external scripts/stylesheets/images, images
+`<form>/<iframe>/<object>/<embed>` (except one `youtube-nocookie.com` player on a
+video detail page), external scripts/stylesheets/images, images
 without `alt`, direct Coda anchors, and external anchors missing
 `target="_blank"` + `rel="noopener noreferrer"` or not backed by
 `live-sources.json` / a vetted host (`youtube.com`, `zoom.us`, `github.com`, …).

@@ -7,6 +7,141 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Describe the 2026 Board in the past tense on the Structure and Board pages, in all
   12 languages, now that its term ended on 31 December 2026.
+- Say on the Fellowship page how a Research Fellow asks for computing resources, facilities, and
+  training workshops: by email, with each request handled individually. The Programs page no
+  longer promises these to every Fellow. The new section is in English in every language until a
+  speaker reviews a translation.
+- Refresh the page list of the public guide after its sections were rebuilt and put in
+  alphabetical order. It holds 187 pages: four were merged into others and are retired,
+  seven have new titles, and most have a new section. Every page keeps its number, so
+  older addresses still open.
+- Bring the History, About, and Ecosystem texts in line with the corrected public guide.
+  Claims without a record are gone, such as *dozens of individuals* and *cutting-edge*.
+  The largest Advisory Board cohort is described for its year, 2024. The first Board
+  meeting has its date, and the newsletter text says which months the archive holds.
+  The eleven translations of the History page match.
+- Let links follow the public facts. When a fact has a new address,
+  `scripts/apply_institute_facts.mjs` gives it to every link that repeats it, in all
+  languages, and keeps the old address working. A changed sentence is only listed, because
+  a person approves it with its translations. The facts file can now be refreshed from a
+  saved read, which stops if a row is missing or a fact disappeared.
+- Compare the site with the public facts. [`src/content/fact-bindings.json`](src/content/fact-bindings.json)
+  names the fact behind 121 links and 19 wordings, and the checks fail when the two differ.
+  Refresh the facts file from 325 to 390 facts: the archive of all six Symposia, the
+  cohort playlists of the Textbook Group, the calendar feeds, and facts on GEO-INFER.
+- Link version 3.4.1 of the 2026 Presenter Program, which corrects one abstract at the
+  presenter's request. Add the books of abstracts of 2024 and 2025 and the third
+  recording of 2021 to the Symposium page.
+- Make the refresh of the video list repeatable. A script copies the YouTube dates and
+  thumbnails from the Institute's resource catalog and refuses a partial read. Another
+  keeps new video titles in English. A transcript run keeps the excerpts that pages
+  already have, and the number of recordings no longer needs a new translation.
+- Keep the browser check from failing when a redirect page leaves while it is being read,
+  and keep the timing of gates that were not measured again.
+- Name the release commit of 4.0.4 as it is in the rewritten history, so that the release
+  check passes in a new clone. Both commits hold the same files.
+- Add the guide's ten new software pages to its page list and sitemap: ActiveInference.jl,
+  JAX, NumPyro, PyTorch, Stan, DisCoPy, bnlearn, ngc-learn, cpomdp, and THRML. Refresh two
+  descriptions. Document how to confirm a page's number without a browser.
+- Translate the programmatic directory, resources, shared tables and link lists in
+  every locale; emit a locale-specific search index and search URL; mirror the
+  layout with logical CSS properties for right-to-left Arabic; keep titles within
+  search length limits without repeating the brand; publish Article structured
+  data and a canonical `og:url` on archived newsletter issues; strip archived
+  email click-tracker links and replace retired hosts; validate the vendored
+  simulation demos' CSP, local fonts and external-anchor safety; and align the
+  citation version, release notes and site checks.
+- Give every public Institute video a page. The video list grows from 694 to 947
+  records, and 929 pages play their video. Existing pages keep their addresses; one
+  page of a video that was listed twice redirects to the other. Pages of private
+  videos stay, without a player. Fourteen older pages now link to the right recording.
+  New titles are held in English until a speaker reviews a translation, and speaker
+  labels such as `SPEAKER_00:` no longer appear in new transcript excerpts.
+- Help search engines and AI assistants find the pages of the public Institute guide. Its
+  host serves no sitemap, and its pages need JavaScript. Publish `sitemap-guide.xml` and
+  the page list [`data/guide-pages.json`](data/guide-pages.json), announce them in
+  `robots.txt` and `llms.txt`, and link each field page to the guide's page on the same
+  field or to its list of fields. Refresh five guide addresses in the public facts file.
+  Claude, an AI model, wrote the 22 translations of the two labels.
+- Play each public video on its own page, in YouTube's privacy-enhanced player, and
+  describe it to search engines with its YouTube date and thumbnail. The player is the
+  site's only embedded third party. The security policy opens to it on those pages
+  only. Private and unlisted videos get no player. Claude, an AI model, wrote the 11
+  translations of its two labels.
+- Correct the translated title of the Applied Active Inference Symposium in eight
+  languages. Five had an opening quotation mark with no closing one. Claude, an AI
+  model, wrote the new titles.
+- Link the 2026 year in review from the 2026 page, the annual reports list, and the
+  communications page, with the Battleship game and the Battleship, chess, and
+  FEP_Formal repositories it features. Register those links and the Institute's Telegram
+  channel. Claude, an AI model, wrote the 11 translations.
+- Show the Institute's name as "Active Inference Institute" in Arabic, German, French,
+  and Russian, where one page carried a wrong machine translation of it.
+- Open the Active Inference page with a plain definition, a short account of how the
+  theory works and where it comes from, and a "Start learning" button. Search results
+  now show it as "What is Active Inference?". Claude, an AI model, wrote the 11
+  translations.
+- Give every field page "Start learning" and "Get Involved" as its first buttons. The
+  first button used to open a source outside the site. Name the overview page
+  correctly in their breadcrumbs.
+- Name the series, number and, where needed, the date in every video page title. 337
+  pages used to share a title with another page, 143 of them Textbook Group sessions.
+- Write each search description as a complete text. 317 used to be cut off with an
+  ellipsis.
+- Prepare the newsletter archive for the move to `newsletter.activeinference.institute`.
+  Once a refreshed export names a post at that address, its archive copy names the
+  post as the original and leaves the XML sitemap. Nothing changes until then.
+- Show the session number on three livestream pages and in the video list, where the
+  source of a rich-text cell appeared instead.
+- Show the approved description of the Applied Active Inference Symposium, on its page
+  and in the project list: one project that has put on the Symposium every year since
+  2021. Link its public repository. Claude, an AI model, wrote the 11 translations.
+- Publish the Institute's 390 public facts as one file,
+  [`data/institute-facts.json`](data/institute-facts.json), and link it from `llms.txt`.
+  It includes the legal name, EIN, mailing address, officers, and official links, each
+  with the date it was last checked. Approved by the President on 24 December 2026.
+  Many are facts that the public guide states, such as the working group rules, the
+  terms editions, the addresses of project workspaces, and the version, DOIs, and
+  licenses of Generalized Notation Notation.
+- Add field pages for Quantum Information and Artificial Intelligence, and extend the
+  Neuroscience, Ecology, and Robotics pages with reviews of specific experiments. The
+  five pages add 35 papers to the bibliography, each linked by DOI. Titles and summaries
+  are translated in 11 locales by Claude, an AI model. The reviews, and five reworded
+  passages on the three older pages, show in English until a speaker reviews a translation.
+- Link the public guide at its new address, https://guide.activeinference.institute, from
+  the Learning page and `llms.txt`.
+- Count the projects newly linked to the Active Inference and Free Energy Principle
+  topic maps in the public ontology data. No page text changes.
+- Show the descriptions that the facilitators approved for Geometric Inquiry Theory,
+  cpomdp and Model-Centric Cognition, on their pages and in the project list. Claude,
+  an AI model, wrote the 11 translations.
+- State on the Internship page that the Institute replies to each application by email
+  within two weeks, in all 12 languages. Claude, an AI model, wrote the 11
+  translations.
+- List the 19 Active Inference field pages in `llms.txt`, each with its one-line
+  summary, so that AI assistants can find them. The list follows the field pages
+  and updates with them.
+- Fix the "Page not found" page at nested addresses such as `/projects/missing/`. It
+  loaded without styles and its links led to further missing pages, because they
+  were relative to the missing address. They now start at the site root.
+- List six Ecosystem projects from the Institute's project proposals: Active
+  Inference Loop Architecture, ROC-GIT-EFE, Holographic Active Inference,
+  Question42, One Operator, One Live Zone (AlphaDynamics) and the Thermodynamic
+  State-Space Model (TSSM). Each page links public materials checked in a browser
+  and states that a listing is not funding, partnership or endorsement. Claude, an
+  AI model, wrote the 11 translations.
+- Show the AEOS resources sentence in Korean. Claude, an AI model, reviewed the
+  translation because no Korean speaker was available.
+- List the Active Inference Ontology and the Active Entity Ontology for Science
+  (AEOS) under EduActive, the education unit, on the Structure, EduActive, Projects
+  and AEOS pages, in all 12 languages. The Structure summary also places the Active
+  Inference Journal under EduActive, as the unit pages already did. Correct the
+  translated name of AEOS where its abbreviation or wording was garbled.
+- Show the past year of sessions for repeating calendar events, such as the Textbook
+  Group and RxInfer.jl meetings. The calendar page now lists 444 events, up from 308.
+- Record that the first Textbook Group cohort on Fundamentals of Active Inference
+  finished in December 2026, and link its session recordings. Update the Textbook
+  Group, Fundamentals, Learning and 2026 pages and their 11 translations.
 - Add Megan Shabram, Michał Piekarski and Victoria Klimaj to the 2027 Scientific
   Advisory Board on the Structure and advisor pages, in all 12 languages. The list
   now has 85 members.

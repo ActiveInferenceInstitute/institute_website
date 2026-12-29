@@ -1351,7 +1351,7 @@
     {
       "id": "geometric-inquiry",
       "title": "Geometric Inquiry Theory",
-      "description": "Geometric Inquiry Theory develops a geometric framework for understanding inquiry as a structured dynamic process — establishing Q-State Dynamics and the structural basis of inquiry as a coherent mathematical theory, drawing on a multi-decade background spanning paramedicine, network engineering, and culinary arts as informal laboratories.",
+      "description": "Geometric Inquiry Theory (GIT) asks what gives rise to a question and how one question leads to another. Its starting point is the published argument that who, what, where, when, how, and why form a minimal basis for primitive state-of-affairs inquiry. Dr. Jaya Goyal reviewed the six-interrogative result as part of her independent assessment of the research program; independent verification of the proof remains open. The project has since brought GIT together with Relational Observation Clustering (ROC) and Expected Free Energy (EFE) to study how an investigator identifies what remains unresolved, keeps observations tied to the same occurrence, and evaluates what to examine next. The combined mechanism was independently reproduced on supplied finite cases without a language model. A separate program of preregistered multi-agent experiments examines interrogative behavior under controlled conditions.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -1367,13 +1367,14 @@
         "q-state-dynamics",
         "reinference"
       ],
-      "summary": "Geometric Inquiry Theory develops a geometric framework for understanding inquiry as a structured dynamic process through Q-State Dynamics and the structural basis of inquiry as a coherent mathematical theory.",
+      "summary": "The Geometric Inquiry Theory project builds on its published argument about the six interrogatives and brings GIT, Relational Observation Clustering (ROC), and Expected Free Energy (EFE) together to study how questions arise, how evidence stays tied to the same occurrence, and how an investigator decides what to examine next.",
       "website_slug": "project-geometric-inquiry",
       "links": {
         "website": "project-geometric-inquiry.html",
         "ecosystem": "https://ecosystem.activeinference.institute/",
         "discord": "https://discord.activeinference.institute",
-        "coda": "https://quantuminquiry.org/"
+        "coda": "https://quantuminquiry.org/",
+        "project": "https://quantuminquiry.org/"
       },
       "tasks": [],
       "affiliation": "ecosystem",
@@ -1741,7 +1742,7 @@
     {
       "id": "model-centric-cognition",
       "title": "Model-Centric Cognition",
-      "description": "Model-Centric Cognition is an Ecosystem project developing a model-centric theory of cognition anchored in the Wave Hypothesis. It examines how cognitive systems represent and update internal models, drawing on Active Inference and existing wave-based theoretical traditions.",
+      "description": "Model-Centric Cognition develops its central idea, raises awareness of it, and assesses whether this departure from the brain-as-computer paradigm is needed; pushback is expected and welcomed. Building on the existing wave hypothesis, it proposes that Free Energy Principle models of brains may need an analogue model of space as a short-term memory, or blackboard.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -1757,13 +1758,14 @@
         "theoretical-cognition",
         "wave-hypothesis"
       ],
-      "summary": "Developing the Wave Hypothesis and model-centric approaches to cognition and knowledge representation.",
+      "summary": "Develops and tests the idea that brains need an analogue model of space as short-term memory, a departure from the brain-as-computer view, building on the wave hypothesis.",
       "website_slug": "project-model-centric-cognition",
       "links": {
         "website": "project-model-centric-cognition.html",
         "wave-hypothesis": "https://wave-hypothesis.activeinference.institute",
         "ecosystem": "https://ecosystem.activeinference.institute/",
-        "discord": "https://discord.activeinference.institute"
+        "discord": "https://discord.activeinference.institute",
+        "project": "https://activeinference.institute/projects/model-centric-cognition/"
       },
       "tasks": [],
       "affiliation": "ecosystem",
@@ -2303,11 +2305,11 @@
     {
       "id": "symposium",
       "title": "Applied Active Inference Symposium",
-      "description": "The Applied Active Inference Symposium is the Institute's flagship annual event bringing together researchers, educators, practitioners, and community members applying Active Inference across scientific and practical domains. The event features talks, panels, workshops, and community sessions, with recordings made publicly available after each edition. The 6th Symposium was held on 12–13 November 2026 as a joint project of the EduActive and ReInference units. Its final presenter program and both recordings are available.",
+      "description": "The Applied Active Inference Symposium is the Institute's annual event for applied Active Inference research and practice. The project has put on the Symposium every year since 2021, with six editions so far: 2021, 2022, 2023, 2024, 2025, and 2026. It is a joint project of EduActive and ReInference, organized by a team of co-organizers for each edition. Recordings of every edition are public, and details of the next one are at symposium.activeinference.institute.",
       "version": "0.1",
       "status": "active",
       "category": "research",
-      "repository_url": null,
+      "repository_url": "https://github.com/ActiveInferenceInstitute/Symposium",
       "start_date": null,
       "end_date": null,
       "topics": [
@@ -2323,7 +2325,7 @@
         "robotics",
         "symposium"
       ],
-      "summary": "The annual online Symposium shares applied Active Inference research and practice. The 6th edition was held on 12–13 November 2026. Read the final presenter program (v3.4.0) on Zenodo and watch both recordings.",
+      "summary": "The Institute's annual online symposium on applied Active Inference, held every year since 2021.",
       "website_slug": "project-symposium",
       "links": {
         "symposium_website": "https://symposium.activeinference.institute/",
@@ -2336,7 +2338,9 @@
         "website": "project-symposium.html",
         "symposium_page": "https://activeinference.institute/projects/symposium/",
         "symposium_shortlink": "https://symposium.activeinference.institute/",
-        "github_repository": "https://github.com/ActiveInferenceInstitute/Symposium"
+        "github_repository": "https://github.com/ActiveInferenceInstitute/Symposium",
+        "project": "https://activeinference.institute/projects/symposium/",
+        "github": "https://github.com/ActiveInferenceInstitute/Symposium"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -2939,7 +2943,7 @@
     {
       "id": "cpomdp",
       "title": "cpomdp — Continuous Active Inference for Python",
-      "description": "cpomdp is an open-source Python library for continuous-state Active Inference. It provides factor-graph message passing, Kalman and reference filtering, state-dependent noise, certifiable tolerances, and matched classical control baselines.",
+      "description": "cpomdp is a Python library for continuous active inference: agents keep Gaussian beliefs over continuous states, update them by message passing on a factor graph, and choose actions by minimizing expected free energy, with the epistemic and pragmatic terms reported separately. Correctness is a core design principle, with every inference kernel checked against an independent reference and clear statements of what is certified. It is the continuous linear-Gaussian counterpart to discrete tools such as pymdp, and aims to let anyone with a linear algebra background run a model.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -2954,10 +2958,11 @@
         "reinference",
         "control-theory"
       ],
-      "summary": "A tested, documented continuous-state Active Inference Python library with certifiable tolerances and reference implementations.",
+      "summary": "A tested, documented Python library that makes continuous active inference accessible, with reproducible linear-Gaussian results and state-dependent sensing.",
       "website_slug": "project-cpomdp",
       "links": {
-        "website": "project-cpomdp.html"
+        "website": "project-cpomdp.html",
+        "project": "https://activeinference.institute/projects/cpomdp/"
       },
       "tasks": [],
       "affiliation": "ecosystem",
@@ -3094,6 +3099,170 @@
       "website_slug": "project-selfdet-runtime",
       "links": {
         "website": "https://selfdet.com/"
+      },
+      "tasks": [],
+      "affiliation": "ecosystem",
+      "people": []
+    },
+    {
+      "id": "active-inference-loop-architecture",
+      "title": "Active Inference Loop Architecture: A bare-metal approach to the FEP",
+      "description": "Daniel Dragolich proposes open testing of Active Inference loops written in assembly and C. He describes the code as running directly on x86-64 hardware without an operating system and using only integer arithmetic. It was developed on a 2012 laptop. The project asks others to run the code, try to break it and report their own measurements of speed and energy use. Independent measurements are still needed.",
+      "version": "0.1",
+      "status": "active",
+      "category": "research",
+      "repository_url": null,
+      "start_date": null,
+      "end_date": null,
+      "topics": [
+        "active-inference",
+        "energy-efficiency",
+        "integer-arithmetic",
+        "low-level-systems",
+        "reinference"
+      ],
+      "summary": "An independent proposal to test Active Inference loops that run directly on older computers, without an operating system.",
+      "website_slug": "project-active-inference-loop-architecture",
+      "links": {
+        "website": "https://codeberg.org/Dragolich_Research_Labs_LLC"
+      },
+      "tasks": [],
+      "affiliation": "ecosystem",
+      "people": []
+    },
+    {
+      "id": "roc-git-efe",
+      "title": "ROC-GIT-EFE: Development of a Hybrid AI Agent for Autonomous Inquiry",
+      "description": "Bruce Tisler of Quantum Inquiry is developing a hybrid AI agent that combines Relational Observation Clustering (ROC), Geometric Inquiry Theory (GIT) and parts of Expected Free Energy (EFE), with a language model as its communication layer. Earlier experiments ran in a controlled setting without a language model. Whether the agent can find gaps in its own knowledge remains an open question. The project seeks mathematical review, independent replication and collaborators.",
+      "version": "0.1",
+      "status": "active",
+      "category": "research",
+      "repository_url": null,
+      "start_date": null,
+      "end_date": null,
+      "topics": [
+        "active-inference",
+        "agent-architectures",
+        "expected-free-energy",
+        "inquiry-theory",
+        "reinference"
+      ],
+      "summary": "A study of whether a hybrid AI agent can notice what it does not know, ask a question and judge when the evidence is sufficient.",
+      "website_slug": "project-roc-git-efe",
+      "links": {
+        "website": "https://quantuminquiry.org/",
+        "paper": "https://zenodo.org/records/24948423"
+      },
+      "tasks": [],
+      "affiliation": "ecosystem",
+      "owner_entity_id": "bruce-tisler",
+      "owner_name": "Bruce Tisler",
+      "people": []
+    },
+    {
+      "id": "holographic-active-inference",
+      "title": "Holographic Active Inference: Thermodynamic Bounds & Finite-Bath AQEC Verification",
+      "description": "Samet Karadag is developing an open mathematical framework that links Active Inference with quantum thermodynamics and approximate quantum error correction (AQEC). The preprint separates proved identities, reproducible numerical checks and conditional conjectures about quantum gravity. The manuscript and Python scripts are public under a CC BY 4.0 license. The project seeks independent runs of the scripts, mathematical review and collaborators. The preprint has not yet been peer reviewed.",
+      "version": "0.1",
+      "status": "active",
+      "category": "research",
+      "repository_url": null,
+      "start_date": null,
+      "end_date": null,
+      "topics": [
+        "active-inference",
+        "mathematical-physics",
+        "quantum-error-correction",
+        "quantum-thermodynamics",
+        "reinference"
+      ],
+      "summary": "An open framework linking Active Inference with quantum thermodynamics and approximate quantum error correction.",
+      "website_slug": "project-holographic-active-inference",
+      "links": {
+        "paper": "https://zenodo.org/records/24732313"
+      },
+      "tasks": [],
+      "affiliation": "ecosystem",
+      "people": []
+    },
+    {
+      "id": "question42",
+      "title": "Question42: An Open Research Observatory for Human Inquiry",
+      "description": "Question42, founded by Bruce Tisler, is a public website where people record questions, proposed solutions and responses. Its Research Observatory offers versioned datasets, a data dictionary and a read-only API, and the application code is open source. The project invites researchers to use the data to study uncertainty, information seeking and epistemic value. It aims to pass 1,000 individual inputs by December 2027. Participation takes place on the project's own website, under its own terms.",
+      "version": "0.1",
+      "status": "active",
+      "category": "research",
+      "repository_url": null,
+      "start_date": null,
+      "end_date": null,
+      "topics": [
+        "active-inference",
+        "epistemics",
+        "information-seeking",
+        "open-data",
+        "reinference"
+      ],
+      "summary": "A public collection of questions, proposed solutions and responses for research on how people inquire.",
+      "website_slug": "project-question42",
+      "links": {
+        "website": "https://question42.net/",
+        "github": "https://github.com/btisler-DS/Question42"
+      },
+      "tasks": [],
+      "affiliation": "ecosystem",
+      "owner_entity_id": "bruce-tisler",
+      "owner_name": "Bruce Tisler",
+      "people": []
+    },
+    {
+      "id": "alphadynamics-live-zone-test",
+      "title": "One Operator, One Live Zone: A Preregistered Test of AlphaDynamics Against a Conventional Flow Model",
+      "description": "Tommie Shea of AlphaDynamics LLC proposes an independent, preregistered test of a single ratio, the AlphaDynamics Operator. The test asks whether the ratio can show when a water or power zone needs a flow adjustment. The plan fixes the measurements and failure criteria in advance and compares the result with a conventional flow model for the same zone and period. The outcome is published either way. The project seeks a cooperating zone operator and collaborators on the test design. The test has not yet been run.",
+      "version": "0.1",
+      "status": "active",
+      "category": "research",
+      "repository_url": null,
+      "start_date": null,
+      "end_date": null,
+      "topics": [
+        "flow-modeling",
+        "infrastructure",
+        "measurement",
+        "preregistration",
+        "reinference"
+      ],
+      "summary": "A proposed preregistered comparison of the AlphaDynamics Operator with a conventional flow model in one water or power zone.",
+      "website_slug": "project-alphadynamics-live-zone-test",
+      "links": {
+        "website": "https://zenodo.org/communities/alphadynamics",
+        "protocol": "https://zenodo.org/records/25138920"
+      },
+      "tasks": [],
+      "affiliation": "ecosystem",
+      "people": []
+    },
+    {
+      "id": "tssm",
+      "title": "Thermodynamic State-Space Model (TSSM): Neuroenergetics of Doxastic States and Active Inference",
+      "description": "The Thermodynamic State-Space Model (TSSM) treats belief, disbelief and epistemic neutrality as metabolically constrained control policies, integrating the Free Energy Principle and Active Inference with neuroenergetics. It provides pymdp-compatible Python libraries, BIDS-compliant behavioral benchmarks and falsifiable neuroimaging paradigms.",
+      "version": "0.1",
+      "status": "active",
+      "category": "research",
+      "repository_url": null,
+      "start_date": null,
+      "end_date": null,
+      "topics": [
+        "active-inference",
+        "belief-dynamics",
+        "computational-neuroscience",
+        "neuroenergetics",
+        "reinference"
+      ],
+      "summary": "Models belief, disbelief and epistemic neutrality as metabolically constrained control policies, integrating Active Inference with neuroenergetics.",
+      "website_slug": "project-tssm",
+      "links": {
+        "github": "https://github.com/benrubixcubed/tssm-fcabp-experiment",
+        "paper": "https://zenodo.org/records/24412993"
       },
       "tasks": [],
       "affiliation": "ecosystem",

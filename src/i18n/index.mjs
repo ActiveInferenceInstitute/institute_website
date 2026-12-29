@@ -123,6 +123,17 @@ export function compareExtracted(committed, current = extractedStrings()) {
 // Returns the active-locale translation, falling back to the source text. Only
 // non-empty strings are translatable; anything else passes through untouched so
 // callers can wrap freely. In extract mode the source string is recorded.
+// Translate a content value when a reviewed catalog entry exists, without
+// adding arbitrary page/resource data to the extracted UI string list.
+export function lookupTranslation(text) {
+  if (typeof text !== "string" || text.trim() === "" || _active === DEFAULT_LOCALE) {
+    return text;
+  }
+  const catalog = catalogFor(_active);
+  const hit = catalog[text];
+  return typeof hit === "string" && hit.trim() !== "" ? hit : text;
+}
+
 export function tr(text) {
   if (typeof text !== "string" || text.trim() === "") {
     return text;

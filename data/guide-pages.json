@@ -1,0 +1,2050 @@
+{
+  "schemaVersion": 1,
+  "title": "Active Inference Institute Guide: page list",
+  "description": "Every visible page of the public guide, with its title, description, section, and address. The number at the end of an address identifies the page and stays the same when the page is renamed.",
+  "publisher": "Active Inference Institute",
+  "url": "https://activeinference.institute/data/guide-pages.json",
+  "guideUrl": "https://guide.activeinference.institute/",
+  "license": "CC-BY-4.0",
+  "exportedAt": "2026-12-27",
+  "count": 291,
+  "pages": [
+    {
+      "number": 1,
+      "title": "Welcome",
+      "description": "Learn Active Inference, join a discussion or contribute to open research.",
+      "section": "",
+      "url": "https://guide.activeinference.institute/welcome-1"
+    },
+    {
+      "number": 354,
+      "title": "Learn",
+      "description": "Start with a worked example of Active Inference, choose a course or study with a group",
+      "section": "",
+      "url": "https://guide.activeinference.institute/learn-354"
+    },
+    {
+      "number": 69,
+      "title": "Active Inference",
+      "description": "What Active Inference is, explained with a worked example, free energy, applications and first readings",
+      "section": "Learn",
+      "url": "https://guide.activeinference.institute/active-inference-69"
+    },
+    {
+      "number": 25,
+      "title": "Courses",
+      "description": "Free recorded courses on Active Inference for social science and physics learners",
+      "section": "Learn",
+      "url": "https://guide.activeinference.institute/courses-25"
+    },
+    {
+      "number": 112,
+      "title": "Physics Course",
+      "description": "Physics as Information Processing with Chris Fields: a free intermediate course recorded in 2023",
+      "section": "Learn › Courses",
+      "url": "https://guide.activeinference.institute/physics-course-112"
+    },
+    {
+      "number": 238,
+      "title": "Physics as Information Processing ~ Chris Fields ~ AII 2023",
+      "description": "The course document: syllabus, lectures and discussions",
+      "section": "Learn › Courses › Physics Course",
+      "url": "https://guide.activeinference.institute/physics-as-information-processing-chris-fields-aii-2023-238"
+    },
+    {
+      "number": 114,
+      "title": "Social Science Course",
+      "description": "Active Inference for the Social Sciences: a free beginner course recorded in 2023, with syllabus and videos",
+      "section": "Learn › Courses",
+      "url": "https://guide.activeinference.institute/social-science-course-114"
+    },
+    {
+      "number": 237,
+      "title": "Active Inference for the Social Sciences ~ AII 2023",
+      "description": "The course document: syllabus, sessions and materials",
+      "section": "Learn › Courses › Social Science Course",
+      "url": "https://guide.activeinference.institute/active-inference-for-the-social-sciences-aii-2023-237"
+    },
+    {
+      "number": 109,
+      "title": "Fundamentals of Active Inference",
+      "description": "Sanjeev Namjoshi's engineering textbook on Active Inference, with study sessions and author interviews",
+      "section": "Learn",
+      "url": "https://guide.activeinference.institute/fundamentals-of-active-inference-109"
+    },
+    {
+      "number": 155,
+      "title": "Seasonal School",
+      "description": "A planned intensive school in Active Inference, and the free courses you can take meanwhile",
+      "section": "Learn",
+      "url": "https://guide.activeinference.institute/seasonal-school-155"
+    },
+    {
+      "number": 4,
+      "title": "Textbook Group",
+      "description": "Read an Active Inference textbook with others: books, registration, meetings and past recordings",
+      "section": "Learn",
+      "url": "https://guide.activeinference.institute/textbook-group-4"
+    },
+    {
+      "number": 355,
+      "title": "Research & Tools",
+      "description": "Find papers and recordings, compare models and choose software for an Active Inference question",
+      "section": "",
+      "url": "https://guide.activeinference.institute/research-tools-355"
+    },
+    {
+      "number": 171,
+      "title": "Active Inference Publications Library",
+      "description": "A comprehensive bibliography of scholarly literature on Active Inference and the Free Energy Principle",
+      "section": "Research & Tools",
+      "url": "https://guide.activeinference.institute/active-inference-publications-library-171"
+    },
+    {
+      "number": 126,
+      "title": "Domains of Application",
+      "description": "A guide to the literature, evidence and open questions in Active Inference",
+      "section": "Research & Tools",
+      "url": "https://guide.activeinference.institute/domains-of-application-126"
+    },
+    {
+      "number": 216,
+      "title": "Anthropology and Human Evolution",
+      "description": "How skills appear, vanish and return as people learn from one another",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/anthropology-and-human-evolution-216"
+    },
+    {
+      "number": 198,
+      "title": "Art, Creativity and Aesthetics",
+      "description": "Why a second look can change the pleasure of seeing",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/art-creativity-and-aesthetics-198"
+    },
+    {
+      "number": 199,
+      "title": "Artificial Intelligence and AI Alignment",
+      "description": "How to test what an artificial agent learned to value",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/artificial-intelligence-and-ai-alignment-199"
+    },
+    {
+      "number": 209,
+      "title": "Attention and Perception",
+      "description": "Where to look next, and how far to trust what you see",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/attention-and-perception-209"
+    },
+    {
+      "number": 184,
+      "title": "Behavior and Decision-making",
+      "description": "Exploration, planning and the value of knowing what comes next",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/behavior-and-decision-making-184"
+    },
+    {
+      "number": 127,
+      "title": "Biology",
+      "description": "How cells maintain patterns and organisms shape their environments",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/biology-127"
+    },
+    {
+      "number": 130,
+      "title": "Bioregional Modeling",
+      "description": "How communities change the landscapes they learn from",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/bioregional-modeling-130"
+    },
+    {
+      "number": 187,
+      "title": "Business and Entrepreneurship",
+      "description": "Learning about a market while helping to create it",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/business-and-entrepreneurship-187"
+    },
+    {
+      "number": 131,
+      "title": "Category Theory",
+      "description": "What diagrams reveal about combining probabilistic models",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/category-theory-131"
+    },
+    {
+      "number": 210,
+      "title": "Cells, Plants and Minimal Minds",
+      "description": "What learning could mean in a system without a brain",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/cells-plants-and-minimal-minds-210"
+    },
+    {
+      "number": 211,
+      "title": "Child Development",
+      "description": "What babies learn from surprise, and from the people who care for them",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/child-development-211"
+    },
+    {
+      "number": 193,
+      "title": "Children's Books",
+      "description": "What researchers have learned from stories and shared reading",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/children-s-books-193"
+    },
+    {
+      "number": 200,
+      "title": "Collective Intelligence and Multi-Agent Systems",
+      "description": "When a group learns more than its members",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/collective-intelligence-and-multi-agent-systems-200"
+    },
+    {
+      "number": 212,
+      "title": "Communications and Edge Computing",
+      "description": "How many small machines share work without a central controller",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/communications-and-edge-computing-212"
+    },
+    {
+      "number": 132,
+      "title": "Computational",
+      "description": "Comparing how agents learn, plan and act under uncertainty",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/computational-132"
+    },
+    {
+      "number": 189,
+      "title": "Concepts and Methods",
+      "description": "Six routes through the foundations, mathematics and practice of Active Inference",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/concepts-and-methods-189"
+    },
+    {
+      "number": 201,
+      "title": "Consciousness and Phenomenology",
+      "description": "Separating experience, attention and the act of reporting",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/consciousness-and-phenomenology-201"
+    },
+    {
+      "number": 213,
+      "title": "Contemplative Practice and Religion",
+      "description": "What changes when a practice loosens, or strengthens, a belief",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/contemplative-practice-and-religion-213"
+    },
+    {
+      "number": 185,
+      "title": "Cybernetics and Systems",
+      "description": "Feedback, anticipation and the control of changing systems",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/cybernetics-and-systems-185"
+    },
+    {
+      "number": 147,
+      "title": "Decentralized Science (DeSci)",
+      "description": "How research communities share, evaluate and revise claims",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/decentralized-science-desci-147"
+    },
+    {
+      "number": 202,
+      "title": "Ecology and Environment",
+      "description": "How organisms reshape the evidence available to them",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/ecology-and-environment-202"
+    },
+    {
+      "number": 138,
+      "title": "Economics",
+      "description": "The value of information in individual choice, markets and the commons",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/economics-138"
+    },
+    {
+      "number": 139,
+      "title": "Education",
+      "description": "How surprise, regularity and exploration shape learning",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/education-139"
+    },
+    {
+      "number": 214,
+      "title": "Emotion and Mood",
+      "description": "How feelings report on whether things are going better or worse than expected",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/emotion-and-mood-214"
+    },
+    {
+      "number": 215,
+      "title": "Energy, Buildings and Industry",
+      "description": "Running heat, power and machines when demand and wear are uncertain",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/energy-buildings-and-industry-215"
+    },
+    {
+      "number": 203,
+      "title": "Ethics and Normativity",
+      "description": "Why following a rule and justifying it are different questions",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/ethics-and-normativity-203"
+    },
+    {
+      "number": 217,
+      "title": "Games and Play",
+      "description": "Why an uncertain game is more fun than a sure win",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/games-and-play-217"
+    },
+    {
+      "number": 192,
+      "title": "Geospatial",
+      "description": "From neural representations of space to models of navigation",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/geospatial-192"
+    },
+    {
+      "number": 196,
+      "title": "Governance",
+      "description": "How people form rules, sustain cooperation and shape what others can learn",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/governance-196"
+    },
+    {
+      "number": 218,
+      "title": "Human–Computer Interaction",
+      "description": "How people and interactive systems guess what the other will do",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/human-computer-interaction-218"
+    },
+    {
+      "number": 204,
+      "title": "Interoception and Physiology",
+      "description": "How bodily rhythms change what we perceive",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/interoception-and-physiology-204"
+    },
+    {
+      "number": 205,
+      "title": "Language and Communication",
+      "description": "How speakers and listeners converge on meaning",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/language-and-communication-205"
+    },
+    {
+      "number": 219,
+      "title": "Learning, Memory and Curiosity",
+      "description": "When to refine an idea, and when to replace it",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/learning-memory-and-curiosity-219"
+    },
+    {
+      "number": 143,
+      "title": "Legal",
+      "description": "How expectations shape judgment, rule following and the use of legal evidence",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/legal-143"
+    },
+    {
+      "number": 145,
+      "title": "Logistics",
+      "description": "Route choice, traffic signals and decisions under uncertain demand",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/logistics-145"
+    },
+    {
+      "number": 206,
+      "title": "Medicine and Healthcare",
+      "description": "What context changes in a clinical encounter",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/medicine-and-healthcare-206"
+    },
+    {
+      "number": 129,
+      "title": "Mental Health",
+      "description": "How bodily signals, expectations and mood interact",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/mental-health-129"
+    },
+    {
+      "number": 207,
+      "title": "Morphogenesis and Development",
+      "description": "How local interactions restore the shape of a tissue",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/morphogenesis-and-development-207"
+    },
+    {
+      "number": 220,
+      "title": "Movement and Motor Control",
+      "description": "How a prediction about the body becomes a movement",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/movement-and-motor-control-220"
+    },
+    {
+      "number": 208,
+      "title": "Music and Sound",
+      "description": "How a listener finds the beat and musicians stay together",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/music-and-sound-208"
+    },
+    {
+      "number": 221,
+      "title": "Narrative and Literature",
+      "description": "What a story prepares us for, and when it misleads",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/narrative-and-literature-221"
+    },
+    {
+      "number": 222,
+      "title": "Neurodiversity",
+      "description": "Testing whether brains differ in what they expect, or in how they adjust",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/neurodiversity-222"
+    },
+    {
+      "number": 223,
+      "title": "Neurology and Aging",
+      "description": "What injury and recovery reveal about a predictive brain",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/neurology-and-aging-223"
+    },
+    {
+      "number": 182,
+      "title": "Neuroscience",
+      "description": "Testing models of neural computation against behavior and brain activity",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/neuroscience-182"
+    },
+    {
+      "number": 186,
+      "title": "Organizations and Management",
+      "description": "How teams coordinate work when knowledge is distributed",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/organizations-and-management-186"
+    },
+    {
+      "number": 232,
+      "title": "Pain",
+      "description": "Why pain can persist, and what expectations can and cannot explain",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/pain-232"
+    },
+    {
+      "number": 140,
+      "title": "Philosophy",
+      "description": "What it means to explain perception and action in terms of inference",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/philosophy-140"
+    },
+    {
+      "number": 141,
+      "title": "Physics",
+      "description": "Statistical boundaries, thermodynamics and the meanings of free energy",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/physics-141"
+    },
+    {
+      "number": 224,
+      "title": "Politics and Conflict",
+      "description": "Why disputed beliefs persist, and what experiments say about polarization",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/politics-and-conflict-224"
+    },
+    {
+      "number": 183,
+      "title": "Psychiatry and Clinical Science",
+      "description": "How researchers test accounts of perception and belief in clinical populations",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/psychiatry-and-clinical-science-183"
+    },
+    {
+      "number": 225,
+      "title": "Psychotherapy",
+      "description": "How a relationship could help someone revise what they expect",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/psychotherapy-225"
+    },
+    {
+      "number": 197,
+      "title": "Quantum",
+      "description": "How observers choose measurements and what experiments can test",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/quantum-197"
+    },
+    {
+      "number": 142,
+      "title": "Robotics",
+      "description": "How embodied agents combine uncertain signals to guide movement",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/robotics-142"
+    },
+    {
+      "number": 146,
+      "title": "Scientific Method",
+      "description": "Testing computational models and combining evidence across researchers",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/scientific-method-146"
+    },
+    {
+      "number": 226,
+      "title": "Security and Information Integrity",
+      "description": "How to investigate a threat when the evidence may be faked",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/security-and-information-integrity-226"
+    },
+    {
+      "number": 227,
+      "title": "Self and Agency",
+      "description": "How a body comes to feel like yours, and an action like your doing",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/self-and-agency-227"
+    },
+    {
+      "number": 228,
+      "title": "Sleep and Dreaming",
+      "description": "What a brain could learn while it receives almost no new evidence",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/sleep-and-dreaming-228"
+    },
+    {
+      "number": 144,
+      "title": "Social",
+      "description": "The links between shared expectations, social influence and coordination",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/social-144"
+    },
+    {
+      "number": 188,
+      "title": "Software and Tooling",
+      "description": "How software choices shape a model and its reproducibility",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/software-and-tooling-188"
+    },
+    {
+      "number": 229,
+      "title": "Sport and Skilled Performance",
+      "description": "How experts act before the evidence is complete",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/sport-and-skilled-performance-229"
+    },
+    {
+      "number": 230,
+      "title": "Transport and Driving",
+      "description": "How road users handle what they cannot see and whom they cannot ask",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/transport-and-driving-230"
+    },
+    {
+      "number": 231,
+      "title": "Trust, Empathy and Cooperation",
+      "description": "What it takes to read another mind and act together",
+      "section": "Research & Tools › Domains of Application",
+      "url": "https://guide.activeinference.institute/trust-empathy-and-cooperation-231"
+    },
+    {
+      "number": 133,
+      "title": "Implementations of Active Inference",
+      "description": "Compare software for Active Inference, pick a tool for your question and check its results",
+      "section": "Research & Tools",
+      "url": "https://guide.activeinference.institute/implementations-of-active-inference-133"
+    },
+    {
+      "number": 242,
+      "title": "ActiveInference.jl",
+      "description": "A Julia library for discrete Active Inference agents that can also be fitted to data",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/activeinference-jl-242"
+    },
+    {
+      "number": 248,
+      "title": "bnlearn",
+      "description": "Exact inference in Bayesian networks, used to follow beliefs about a small discrete model",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/bnlearn-248"
+    },
+    {
+      "number": 250,
+      "title": "cpomdp",
+      "description": "Active Inference agents for continuous states, with an exact filter and scored plans",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/cpomdp-250"
+    },
+    {
+      "number": 247,
+      "title": "DisCoPy",
+      "description": "String diagrams that show how the parts of a generative model connect",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/discopy-247"
+    },
+    {
+      "number": 243,
+      "title": "JAX",
+      "description": "Array programs for discrete and continuous models, with the widest coverage of GNN examples",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/jax-243"
+    },
+    {
+      "number": 249,
+      "title": "ngc-learn",
+      "description": "A Python library for predictive coding and spiking neural circuits, and its place in GNN",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/ngc-learn-249"
+    },
+    {
+      "number": 244,
+      "title": "NumPyro",
+      "description": "Probabilistic programs in Python that compare a filter with Markov chain Monte Carlo sampling",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/numpyro-244"
+    },
+    {
+      "number": 135,
+      "title": "PyMDP",
+      "description": "Modeling perception and action in discrete state spaces with Python",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/pymdp-135"
+    },
+    {
+      "number": 245,
+      "title": "PyTorch",
+      "description": "Tensor programs for discrete agents and Gaussian filters, ready to sit beside neural networks",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/pytorch-245"
+    },
+    {
+      "number": 134,
+      "title": "RxInfer.jl",
+      "description": "Reactive Bayesian inference and message passing in Julia",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/rxinfer-jl-134"
+    },
+    {
+      "number": 136,
+      "title": "SPM (Statistical Parametric Mapping)",
+      "description": "From statistical maps to comparisons of generative models",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/spm-statistical-parametric-mapping-136"
+    },
+    {
+      "number": 246,
+      "title": "Stan",
+      "description": "Bayesian estimation of a model's parameters from a recorded sequence of actions and observations",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/stan-246"
+    },
+    {
+      "number": 251,
+      "title": "THRML",
+      "description": "Gibbs sampling on graphical models, used to look back over a whole sequence of observations",
+      "section": "Research & Tools › Implementations of Active Inference",
+      "url": "https://guide.activeinference.institute/thrml-251"
+    },
+    {
+      "number": 93,
+      "title": "Open Source",
+      "description": "How Active Inference Institute materials and software are licensed, with a list of repositories",
+      "section": "Research & Tools",
+      "url": "https://guide.activeinference.institute/open-source-93"
+    },
+    {
+      "number": 47,
+      "title": "Research Outputs",
+      "description": "Papers, preprints, talks and code from the Active Inference Institute and its participants, by year",
+      "section": "Research & Tools",
+      "url": "https://guide.activeinference.institute/research-outputs-47"
+    },
+    {
+      "number": 50,
+      "title": "Control Flow",
+      "description": "Supplementary table and citations for \"Control flow in active inference systems\", Parts I and II",
+      "section": "Research & Tools › Research Outputs",
+      "url": "https://guide.activeinference.institute/control-flow-50"
+    },
+    {
+      "number": 51,
+      "title": "Variational Evolution",
+      "description": "Citation, DOI and reading notes for \"A Variational Synthesis of Evolutionary and Developmental Dynamics\"",
+      "section": "Research & Tools › Research Outputs",
+      "url": "https://guide.activeinference.institute/variational-evolution-51"
+    },
+    {
+      "number": 7,
+      "title": "Activities",
+      "description": "Active Inference events, study groups, recordings and projects you can join or catch up on",
+      "section": "",
+      "url": "https://guide.activeinference.institute/activities-7"
+    },
+    {
+      "number": 190,
+      "title": "Series and Programs",
+      "description": "Roundtables, ReviewStreams, Symposium, OrgStreams and Insights, with the Institute resources from each",
+      "section": "Activities",
+      "url": "https://guide.activeinference.institute/series-and-programs-190"
+    },
+    {
+      "number": 157,
+      "title": "Weekly Update",
+      "description": "Upcoming Active Inference livestreams, study groups and meetings at the Institute, from the live calendar",
+      "section": "Activities",
+      "url": "https://guide.activeinference.institute/weekly-update-157"
+    },
+    {
+      "number": 18,
+      "title": "Get Involved",
+      "description": "Ways for individuals and organizations to learn, contribute and collaborate on Active Inference",
+      "section": "",
+      "url": "https://guide.activeinference.institute/get-involved-18"
+    },
+    {
+      "number": 154,
+      "title": "Affordances",
+      "description": "Specific tasks where Active Inference projects want your contribution",
+      "section": "Get Involved",
+      "url": "https://guide.activeinference.institute/affordances-154"
+    },
+    {
+      "number": 165,
+      "title": "Code of Conduct",
+      "description": "What we expect of everyone who takes part, and how to report a concern. Version 1, adopted 20 November 2025.",
+      "section": "Get Involved",
+      "url": "https://guide.activeinference.institute/code-of-conduct-165"
+    },
+    {
+      "number": 85,
+      "title": "Institute Programs",
+      "description": "Compare volunteering, internships, mentorship, fellowships, partnership and giving at the Institute",
+      "section": "Get Involved",
+      "url": "https://guide.activeinference.institute/institute-programs-85"
+    },
+    {
+      "number": 94,
+      "title": "Ecosystem Support",
+      "description": "Services the Institute offers people and teams working on Active Inference anywhere",
+      "section": "Get Involved › Institute Programs",
+      "url": "https://guide.activeinference.institute/ecosystem-support-94"
+    },
+    {
+      "number": 91,
+      "title": "Grants",
+      "description": "Grant awards and published applications from the Active Inference Institute and its teams",
+      "section": "Get Involved › Institute Programs",
+      "url": "https://guide.activeinference.institute/grants-91"
+    },
+    {
+      "number": 87,
+      "title": "Internship",
+      "description": "Learn Active Inference through a project: the internship format, benefits, responsibilities and how to apply",
+      "section": "Get Involved › Institute Programs",
+      "url": "https://guide.activeinference.institute/internship-87"
+    },
+    {
+      "number": 88,
+      "title": "Mentorship",
+      "description": "One-to-one support for Institute volunteers and interns, and how to ask for a mentor",
+      "section": "Get Involved › Institute Programs",
+      "url": "https://guide.activeinference.institute/mentorship-88"
+    },
+    {
+      "number": 24,
+      "title": "Partnership",
+      "description": "How organizations can work with the Active Inference Institute on research, education and applications",
+      "section": "Get Involved › Institute Programs",
+      "url": "https://guide.activeinference.institute/partnership-24"
+    },
+    {
+      "number": 158,
+      "title": "Current Partners",
+      "description": "Organizations that work with the Active Inference Institute now, and past partnerships",
+      "section": "Get Involved › Institute Programs › Partnership",
+      "url": "https://guide.activeinference.institute/current-partners-158"
+    },
+    {
+      "number": 44,
+      "title": "Partnership Application",
+      "description": "The stages and the five sections of a partnership application to the Active Inference Institute",
+      "section": "Get Involved › Institute Programs › Partnership",
+      "url": "https://guide.activeinference.institute/partnership-application-44"
+    },
+    {
+      "number": 43,
+      "title": "Partnership Terms",
+      "description": "Terms and conditions of the Active Inference Institute Partnership Program. Version 1, April 2024.",
+      "section": "Get Involved › Institute Programs › Partnership",
+      "url": "https://guide.activeinference.institute/partnership-terms-43"
+    },
+    {
+      "number": 90,
+      "title": "Philanthropy",
+      "description": "Donate to the nonprofit Active Inference Institute and see what your gift supports",
+      "section": "Get Involved › Institute Programs",
+      "url": "https://guide.activeinference.institute/philanthropy-90"
+    },
+    {
+      "number": 42,
+      "title": "Research Fellows",
+      "description": "The Research Fellows program at the Active Inference Institute: the role, how to apply and current Fellows",
+      "section": "Get Involved › Institute Programs",
+      "url": "https://guide.activeinference.institute/research-fellows-42"
+    },
+    {
+      "number": 46,
+      "title": "Research Fellow Application",
+      "description": "What to send with a Research Fellow application: proposal, CV, letters and publications",
+      "section": "Get Involved › Institute Programs › Research Fellows",
+      "url": "https://guide.activeinference.institute/research-fellow-application-46"
+    },
+    {
+      "number": 45,
+      "title": "Research Fellows Terms",
+      "description": "Terms for unpaid Research Fellows at the Active Inference Institute. Version 1, April 2024.",
+      "section": "Get Involved › Institute Programs › Research Fellows",
+      "url": "https://guide.activeinference.institute/research-fellows-terms-45"
+    },
+    {
+      "number": 86,
+      "title": "Volunteer",
+      "description": "Offer your time or skills to an Active Inference project. All backgrounds and time zones are welcome.",
+      "section": "Get Involved › Institute Programs",
+      "url": "https://guide.activeinference.institute/volunteer-86"
+    },
+    {
+      "number": 10,
+      "title": "Projects",
+      "description": "Find an Active Inference project, propose your own or report what you learned",
+      "section": "",
+      "url": "https://guide.activeinference.institute/projects-10"
+    },
+    {
+      "number": 125,
+      "title": "Ecosystem Projects",
+      "description": "Community-led Active Inference projects, and how to list your own",
+      "section": "Projects",
+      "url": "https://guide.activeinference.institute/ecosystem-projects-125"
+    },
+    {
+      "number": 169,
+      "title": "AI²C: Active Inference Alignment Coalition",
+      "description": "A coalition of institutions using Active Inference for AI alignment, governance and embodied experiments",
+      "section": "Projects › Ecosystem Projects",
+      "url": "https://guide.activeinference.institute/ai-c-active-inference-alignment-coalition-169"
+    },
+    {
+      "number": 63,
+      "title": "CogNarr (Cognitive Narrative) Ecosystem: Facilitating Group Cognition at Scale",
+      "description": "How large groups can think together: papers, talks and plans from the CogNarr project, led by John Boik",
+      "section": "Projects › Ecosystem Projects",
+      "url": "https://guide.activeinference.institute/cognarr-cognitive-narrative-ecosystem-facilitating-group-cognition-at-scale-63"
+    },
+    {
+      "number": 170,
+      "title": "Foundations of Ideology",
+      "description": "Alexander Hemming's research on how political beliefs form, persist and change, using prediction error",
+      "section": "Projects › Ecosystem Projects",
+      "url": "https://guide.activeinference.institute/foundations-of-ideology-170"
+    },
+    {
+      "number": 163,
+      "title": "Myth of Objectivity",
+      "description": "Shagor Rahman's research on how morality and symbolic thought co-evolved, modeled with Active Inference",
+      "section": "Projects › Ecosystem Projects",
+      "url": "https://guide.activeinference.institute/myth-of-objectivity-163"
+    },
+    {
+      "number": 168,
+      "title": "Perspective Architectures for Coherent and Attuned Artificial Agency",
+      "description": "A CEAR Lab research prospectus on how artificial agents could form and keep a coherent perspective",
+      "section": "Projects › Ecosystem Projects",
+      "url": "https://guide.activeinference.institute/perspective-architectures-for-coherent-and-attuned-artificial-agency-168"
+    },
+    {
+      "number": 137,
+      "title": "Symbolic Cognitive Robotics",
+      "description": "How symbolic agents connect perception, inference and action",
+      "section": "Projects › Ecosystem Projects",
+      "url": "https://guide.activeinference.institute/symbolic-cognitive-robotics-137"
+    },
+    {
+      "number": 61,
+      "title": "Wave Hypothesis",
+      "description": "Robert Worden's papers and recorded talks on brain waves, consciousness and spatial cognition",
+      "section": "Projects › Ecosystem Projects",
+      "url": "https://guide.activeinference.institute/wave-hypothesis-61"
+    },
+    {
+      "number": 101,
+      "title": "Institute Projects",
+      "description": "Active Inference projects the Institute hosts or supports, by unit and by interest, and how projects run",
+      "section": "Projects",
+      "url": "https://guide.activeinference.institute/institute-projects-101"
+    },
+    {
+      "number": 83,
+      "title": "EduActive (Education)",
+      "description": "Active Inference education projects: courses, textbook groups, the Journal and the Symposium",
+      "section": "Projects › Institute Projects",
+      "url": "https://guide.activeinference.institute/eduactive-education-83"
+    },
+    {
+      "number": 104,
+      "title": "Active Entity Ontology for Science (AEOS)",
+      "description": "A framework for describing how centralized and decentralized science organize people, evidence, and decisions",
+      "section": "Projects › Institute Projects › EduActive (Education)",
+      "url": "https://guide.activeinference.institute/active-entity-ontology-for-science-aeos-104"
+    },
+    {
+      "number": 102,
+      "title": "Active Inference Journal",
+      "description": "Searchable transcripts and translations of Active Inference livestreams, courses, and talks",
+      "section": "Projects › Institute Projects › EduActive (Education)",
+      "url": "https://guide.activeinference.institute/active-inference-journal-102"
+    },
+    {
+      "number": 236,
+      "title": "Active Inference Journal Workspace",
+      "description": "The working document of the Active Inference Journal, for its members, and the public project page",
+      "section": "Projects › Institute Projects › EduActive (Education) › Active Inference Journal",
+      "url": "https://guide.activeinference.institute/active-inference-journal-workspace-236"
+    },
+    {
+      "number": 103,
+      "title": "Active Inference Ontology",
+      "description": "Definitions, examples, and translations of Active Inference terms, maintained in the open",
+      "section": "Projects › Institute Projects › EduActive (Education)",
+      "url": "https://guide.activeinference.institute/active-inference-ontology-103"
+    },
+    {
+      "number": 234,
+      "title": "Active Inference Ontology Workspace",
+      "description": "The live working document of the Active Inference Ontology project",
+      "section": "Projects › Institute Projects › EduActive (Education) › Active Inference Ontology",
+      "url": "https://guide.activeinference.institute/active-inference-ontology-workspace-234"
+    },
+    {
+      "number": 54,
+      "title": "Applied Active Inference Symposium",
+      "description": "Programs, recordings and abstracts from every Applied Active Inference Symposium, and how to take part next",
+      "section": "Projects › Institute Projects › EduActive (Education)",
+      "url": "https://guide.activeinference.institute/applied-active-inference-symposium-54"
+    },
+    {
+      "number": 62,
+      "title": "Call for Presenters",
+      "description": "How to present at the Applied Active Inference Symposium, with the most recent call kept as a record",
+      "section": "Projects › Institute Projects › EduActive (Education) › Applied Active Inference Symposium",
+      "url": "https://guide.activeinference.institute/call-for-presenters-62"
+    },
+    {
+      "number": 65,
+      "title": "Sponsorship at the Symposium",
+      "description": "Support the Applied Active Inference Symposium with financial or in-kind donations",
+      "section": "Projects › Institute Projects › EduActive (Education) › Applied Active Inference Symposium",
+      "url": "https://guide.activeinference.institute/sponsorship-at-the-symposium-65"
+    },
+    {
+      "number": 107,
+      "title": "Educational Standards & Qualifications",
+      "description": "Learning paths in Active Inference, from first encounter to fellowship and advisory roles",
+      "section": "Projects › Institute Projects › EduActive (Education)",
+      "url": "https://guide.activeinference.institute/educational-standards-qualifications-107"
+    },
+    {
+      "number": 121,
+      "title": "Production",
+      "description": "Active Inference videos, livestreams and podcasts: formats, playlists and how to find the paper behind a talk",
+      "section": "Projects › Institute Projects › EduActive (Education)",
+      "url": "https://guide.activeinference.institute/production-121"
+    },
+    {
+      "number": 194,
+      "title": "Videos and Podcasts",
+      "description": "Filter every public Active Inference Institute recording by title",
+      "section": "Projects › Institute Projects › EduActive (Education) › Production",
+      "url": "https://guide.activeinference.institute/videos-and-podcasts-194"
+    },
+    {
+      "number": 151,
+      "title": "START Curriculum Builder",
+      "description": "Open source software that builds Active Inference curricula for a chosen audience, field, and language",
+      "section": "Projects › Institute Projects › EduActive (Education)",
+      "url": "https://guide.activeinference.institute/start-curriculum-builder-151"
+    },
+    {
+      "number": 84,
+      "title": "ReInference (Research)",
+      "description": "Active Inference research projects at the Institute, with public pages and ways to contribute",
+      "section": "Projects › Institute Projects",
+      "url": "https://guide.activeinference.institute/reinference-research-84"
+    },
+    {
+      "number": 116,
+      "title": "Active Blockference",
+      "description": "Open source multi-agent simulations that combine cadCAD with Active Inference",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/active-blockference-116"
+    },
+    {
+      "number": 235,
+      "title": "Active Blockference Workspace",
+      "description": "The live project documentation for Active Blockference",
+      "section": "Projects › Institute Projects › ReInference (Research) › Active Blockference",
+      "url": "https://guide.activeinference.institute/active-blockference-workspace-235"
+    },
+    {
+      "number": 117,
+      "title": "Active InferAnts",
+      "description": "Modeling ants and their environment as Active Inference agents that communicate through pheromone trails",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/active-inferants-117"
+    },
+    {
+      "number": 162,
+      "title": "AICACP",
+      "description": "AI Capabilities & Alignment Consensus Project: journal collections and workshops on world models and agency",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/aicacp-162"
+    },
+    {
+      "number": 108,
+      "title": "FarmWorks",
+      "description": "Decentralized AI agents for farm-scale decisions: a published proposal and its follow-up work",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/farmworks-108"
+    },
+    {
+      "number": 110,
+      "title": "Generalized Notation Notation",
+      "description": "GNN: a text format for Active Inference models that software can check, draw, and run",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/generalized-notation-notation-110"
+    },
+    {
+      "number": 167,
+      "title": "GEO-INFER",
+      "description": "Open source Python software for modeling places with Active Inference, from one river to a whole state",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/geo-infer-167"
+    },
+    {
+      "number": 111,
+      "title": "Knowledge Engineering",
+      "description": "A systematic analysis of the Active Inference and Free Energy Principle literature, with data and code",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/knowledge-engineering-111"
+    },
+    {
+      "number": 239,
+      "title": "Literature explorer",
+      "description": "Browse the dataset behind the 2022 literature analysis",
+      "section": "Projects › Institute Projects › ReInference (Research) › Knowledge Engineering",
+      "url": "https://guide.activeinference.institute/literature-explorer-239"
+    },
+    {
+      "number": 159,
+      "title": "Obsidian Repository",
+      "description": "Linked notes on Active Inference and neighboring topics, to browse online or download from GitHub",
+      "section": "Projects › Institute Projects › ReInference (Research) › Knowledge Engineering",
+      "url": "https://guide.activeinference.institute/obsidian-repository-159"
+    },
+    {
+      "number": 161,
+      "title": "Interactive Obsidian Knowledge Base",
+      "description": "The embedded knowledge base of linked Active Inference notes",
+      "section": "Projects › Institute Projects › ReInference (Research) › Knowledge Engineering › Obsidian Repository",
+      "url": "https://guide.activeinference.institute/interactive-obsidian-knowledge-base-161"
+    },
+    {
+      "number": 240,
+      "title": "Robotics & Embodied",
+      "description": "The live workspace for robotics and embodied Active Inference projects",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/robotics-embodied-240"
+    },
+    {
+      "number": 113,
+      "title": "RxInfer.jl Learning Group",
+      "description": "What the group learning Bayesian inference in Julia with RxInfer does, when it meets, and what it planned",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/rxinfer-jl-learning-group-113"
+    },
+    {
+      "number": 241,
+      "title": "RxInfer 2024 ~ Active Inference Institute",
+      "description": "The working document of the RxInfer.jl Learning Group, for its members, and the public project page",
+      "section": "Projects › Institute Projects › ReInference (Research) › RxInfer.jl Learning Group",
+      "url": "https://guide.activeinference.institute/rxinfer-2024-active-inference-institute-241"
+    },
+    {
+      "number": 118,
+      "title": "Systems Approach",
+      "description": "How third-generation systems thinking and Active Inference help design systems that adapt",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/systems-approach-118"
+    },
+    {
+      "number": 120,
+      "title": "Tech Tree",
+      "description": "Mapping which ideas and technologies depend on one another in Active Inference",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/tech-tree-120"
+    },
+    {
+      "number": 156,
+      "title": "Theoretical Neurobiology (TNB) Group",
+      "description": "Weekly online talks on active inference and the free energy principle, founded by Karl Friston",
+      "section": "Projects › Institute Projects › ReInference (Research)",
+      "url": "https://guide.activeinference.institute/theoretical-neurobiology-tnb-group-156"
+    },
+    {
+      "number": 12,
+      "title": "Project ~ Measurement",
+      "description": "MEASURE: report progress or results from an Active Inference project, with a short or a full form",
+      "section": "Projects",
+      "url": "https://guide.activeinference.institute/project-measurement-12"
+    },
+    {
+      "number": 11,
+      "title": "Project ~ Preparation",
+      "description": "PREPARE: propose an Active Inference project. Preview the questions, then open the form.",
+      "section": "Projects",
+      "url": "https://guide.activeinference.institute/project-preparation-11"
+    },
+    {
+      "number": 252,
+      "title": "Repositories",
+      "description": "Every public code, model, and data repository of the Active Inference Institute, with a page for each",
+      "section": "Projects",
+      "url": "https://guide.activeinference.institute/repositories-252"
+    },
+    {
+      "number": 253,
+      "title": "Agents and Language Models",
+      "description": "Repositories about software agents, language models, and how they can use Active Inference",
+      "section": "Projects › Repositories",
+      "url": "https://guide.activeinference.institute/agents-and-language-models-253"
+    },
+    {
+      "number": 294,
+      "title": "Active Inference Language Model",
+      "description": "A language model built from discrete probabilistic levels, with no neural network",
+      "section": "Projects › Repositories › Agents and Language Models",
+      "url": "https://guide.activeinference.institute/active-inference-language-model-294"
+    },
+    {
+      "number": 295,
+      "title": "Bots",
+      "description": "A placeholder for bot and agent work, with pointers to the agents that exist today",
+      "section": "Projects › Repositories › Agents and Language Models",
+      "url": "https://guide.activeinference.institute/bots-295"
+    },
+    {
+      "number": 296,
+      "title": "Garden of Iris",
+      "description": "Experimental tools for Iris, a language model shaped by a community's tagged thoughts",
+      "section": "Projects › Repositories › Agents and Language Models",
+      "url": "https://guide.activeinference.institute/garden-of-iris-296"
+    },
+    {
+      "number": 297,
+      "title": "GEN24",
+      "description": "Scripts that draft and translate introduction letters and calls to action for different fields",
+      "section": "Projects › Repositories › Agents and Language Models",
+      "url": "https://guide.activeinference.institute/gen24-297"
+    },
+    {
+      "number": 298,
+      "title": "NoOrg",
+      "description": "A TypeScript runtime that coordinates software agents and records the state of their tasks",
+      "section": "Projects › Repositories › Agents and Language Models",
+      "url": "https://guide.activeinference.institute/noorg-298"
+    },
+    {
+      "number": 299,
+      "title": "On-Policy Distillation",
+      "description": "How training a student model on its own outputs can be read as Active Inference",
+      "section": "Projects › Repositories › Agents and Language Models",
+      "url": "https://guide.activeinference.institute/on-policy-distillation-299"
+    },
+    {
+      "number": 300,
+      "title": "PyMCP",
+      "description": "A server that lets AI agents build and run PyMDP models over the Model Context Protocol or REST",
+      "section": "Projects › Repositories › Agents and Language Models",
+      "url": "https://guide.activeinference.institute/pymcp-300"
+    },
+    {
+      "number": 254,
+      "title": "GNN Domain Studies",
+      "description": "Small, reproducible studies that ask one question in one field, each with a GNN model and a paper",
+      "section": "Projects › Repositories",
+      "url": "https://guide.activeinference.institute/gnn-domain-studies-254"
+    },
+    {
+      "number": 255,
+      "title": "Ants (GNN Study)",
+      "description": "How simulated ant colonies decide when to send more workers and when to leave a trail",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/ants-gnn-study-255"
+    },
+    {
+      "number": 256,
+      "title": "Astronomy (GNN Study)",
+      "description": "Choosing which short-lived events in the sky to follow up, and correcting for what was observed",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/astronomy-gnn-study-256"
+    },
+    {
+      "number": 257,
+      "title": "Auctions (GNN Study)",
+      "description": "How many bundle values a market must ask for before it finds a good allocation",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/auctions-gnn-study-257"
+    },
+    {
+      "number": 258,
+      "title": "Baseball (GNN Study)",
+      "description": "How much a batter learns from a pitch in flight, with separate beliefs for each player",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/baseball-gnn-study-258"
+    },
+    {
+      "number": 259,
+      "title": "Bees (GNN Study)",
+      "description": "How simulated honeybees choose a nest and adapt when the nectar moves",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/bees-gnn-study-259"
+    },
+    {
+      "number": 260,
+      "title": "Bird Migration (GNN Study)",
+      "description": "Telling a change in bird arrivals from a change in who was watching",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/bird-migration-gnn-study-260"
+    },
+    {
+      "number": 261,
+      "title": "Case Law (GNN Study)",
+      "description": "Finding the right opinion, and the rule still in force, in an archive of invented cases",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/case-law-gnn-study-261"
+    },
+    {
+      "number": 262,
+      "title": "Causal Discovery (GNN Study)",
+      "description": "What an experiment can show when people do not follow their assigned treatment",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/causal-discovery-gnn-study-262"
+    },
+    {
+      "number": 263,
+      "title": "Community Energy (GNN Study)",
+      "description": "When buildings that cooperate on energy create a new peak in demand",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/community-energy-gnn-study-263"
+    },
+    {
+      "number": 264,
+      "title": "Coupled City (GNN Study)",
+      "description": "When an electric bus fleet and the power grid should plan together",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/coupled-city-gnn-study-264"
+    },
+    {
+      "number": 265,
+      "title": "Cumulative Culture (GNN Study)",
+      "description": "Which ways of learning from others keep an invention alive across generations",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/cumulative-culture-gnn-study-265"
+    },
+    {
+      "number": 266,
+      "title": "Distributed Consensus (GNN Study)",
+      "description": "What one computer can know about agreement when messages arrive late",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/distributed-consensus-gnn-study-266"
+    },
+    {
+      "number": 267,
+      "title": "Fisheries (GNN Study)",
+      "description": "When a fishery manager should pay for a better survey",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/fisheries-gnn-study-267"
+    },
+    {
+      "number": 268,
+      "title": "Healthcare Records (GNN Study)",
+      "description": "Turning a synthetic health record into a field index that can be turned back without loss",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/healthcare-records-gnn-study-268"
+    },
+    {
+      "number": 269,
+      "title": "Inscriptions (GNN Study)",
+      "description": "Which missing mark would settle the origin of a damaged ancient text",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/inscriptions-gnn-study-269"
+    },
+    {
+      "number": 270,
+      "title": "Irrigation (GNN Study)",
+      "description": "What keeps downstream users in a shared irrigation system",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/irrigation-gnn-study-270"
+    },
+    {
+      "number": 271,
+      "title": "Language (GNN Study)",
+      "description": "When asking a question works better than guessing what someone means",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/language-gnn-study-271"
+    },
+    {
+      "number": 272,
+      "title": "Manufacturing (GNN Study)",
+      "description": "Where an inspection on a production line is worth the delay",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/manufacturing-gnn-study-272"
+    },
+    {
+      "number": 273,
+      "title": "Maps (GNN Study)",
+      "description": "Which part of a map made by many people needs another look",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/maps-gnn-study-273"
+    },
+    {
+      "number": 274,
+      "title": "Motor Learning (GNN Study)",
+      "description": "Telling whether a tool changed or a movement drifted",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/motor-learning-gnn-study-274"
+    },
+    {
+      "number": 275,
+      "title": "Music (GNN Study)",
+      "description": "Following tempo and harmony in an ensemble when cues are late or missing",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/music-gnn-study-275"
+    },
+    {
+      "number": 276,
+      "title": "Open Source Maintenance (GNN Study)",
+      "description": "Which order of review keeps a queue of code changes moving",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/open-source-maintenance-gnn-study-276"
+    },
+    {
+      "number": 277,
+      "title": "Participatory Budgeting (GNN Study)",
+      "description": "Whose priorities remain uncertain after a city votes on its projects",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/participatory-budgeting-gnn-study-277"
+    },
+    {
+      "number": 278,
+      "title": "Phenotypes (GNN Study)",
+      "description": "Inferring a hidden trait in a person, a fruit fly, an ant, and a bee from uncertain examinations",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/phenotypes-gnn-study-278"
+    },
+    {
+      "number": 279,
+      "title": "Proof Repair (GNN Study)",
+      "description": "Keeping computer-checked proofs valid when the parts they depend on change",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/proof-repair-gnn-study-279"
+    },
+    {
+      "number": 280,
+      "title": "Replication Design (GNN Study)",
+      "description": "Which study is worth repeating when samples overlap and some results go unreported",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/replication-design-gnn-study-280"
+    },
+    {
+      "number": 281,
+      "title": "Supply Chains (GNN Study)",
+      "description": "What a demand report is worth to a shop that must order in advance",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/supply-chains-gnn-study-281"
+    },
+    {
+      "number": 282,
+      "title": "Team Sport (GNN Study)",
+      "description": "Whether what each player can see explains a team's next pass",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/team-sport-gnn-study-282"
+    },
+    {
+      "number": 283,
+      "title": "Transit (GNN Study)",
+      "description": "When a vehicle should wait for a connection, and when it should keep its spacing",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/transit-gnn-study-283"
+    },
+    {
+      "number": 284,
+      "title": "Tutoring (GNN Study)",
+      "description": "When a tutor should teach, test, or wait",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/tutoring-gnn-study-284"
+    },
+    {
+      "number": 285,
+      "title": "Vision (GNN Study)",
+      "description": "Which glance reveals the most about a scene",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/vision-gnn-study-285"
+    },
+    {
+      "number": 286,
+      "title": "Warehouse (GNN Study)",
+      "description": "Which shared signal keeps warehouse robots from blocking each other",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/warehouse-gnn-study-286"
+    },
+    {
+      "number": 287,
+      "title": "Weather (GNN Study)",
+      "description": "Where one more weather measurement would help a forecast most",
+      "section": "Projects › Repositories › GNN Domain Studies",
+      "url": "https://guide.activeinference.institute/weather-gnn-study-287"
+    },
+    {
+      "number": 288,
+      "title": "GNN Models and Tools",
+      "description": "Software that writes, checks, runs, connects, and draws models in Generalized Notation Notation",
+      "section": "Projects › Repositories",
+      "url": "https://guide.activeinference.institute/gnn-models-and-tools-288"
+    },
+    {
+      "number": 301,
+      "title": "COGANT",
+      "description": "Translates a codebase into a GNN model of its states, observations, and actions",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/cogant-301"
+    },
+    {
+      "number": 302,
+      "title": "gnn-a16z-2027",
+      "description": "Forty-six published technology ideas for 2027, each written as a small GNN model",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-a16z-2027-302"
+    },
+    {
+      "number": 303,
+      "title": "gnn-benchmarks",
+      "description": "Independent checks of the scores reported by the GNN domain studies",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-benchmarks-303"
+    },
+    {
+      "number": 304,
+      "title": "gnn-categorical",
+      "description": "Reads a GNN model as a mathematical theory, with links to machine-checked proofs",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-categorical-304"
+    },
+    {
+      "number": 305,
+      "title": "gnn-connector",
+      "description": "Converts models between GNN and other formats, and reports what each conversion loses",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-connector-305"
+    },
+    {
+      "number": 306,
+      "title": "gnn-execute",
+      "description": "Runs a GNN model with PyMDP or RxInfer and checks the answer against exact arithmetic",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-execute-306"
+    },
+    {
+      "number": 307,
+      "title": "gnn-life",
+      "description": "GNN models for healthcare records and phenotypes, with tests on public survey data",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-life-307"
+    },
+    {
+      "number": 308,
+      "title": "gnn-models",
+      "description": "A small catalog of example GNN models, each with a stable ID and a result to check",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-models-308"
+    },
+    {
+      "number": 309,
+      "title": "gnn-orchestrate",
+      "description": "Runs a network of GNN models, programs, and human reviewers from one coordinator",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-orchestrate-309"
+    },
+    {
+      "number": 310,
+      "title": "gnn-research",
+      "description": "The shared methods and directory of the GNN domain studies",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-research-310"
+    },
+    {
+      "number": 311,
+      "title": "gnn-router",
+      "description": "Connects separate GNN models, services, and people through named inputs and outputs",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-router-311"
+    },
+    {
+      "number": 312,
+      "title": "gnn-viz",
+      "description": "Draws the connections, messages, and beliefs of a network of GNN models",
+      "section": "Projects › Repositories › GNN Models and Tools",
+      "url": "https://guide.activeinference.institute/gnn-viz-312"
+    },
+    {
+      "number": 289,
+      "title": "Institute Software and Websites",
+      "description": "The code behind the Institute's websites, publications, Symposium, and shared standards",
+      "section": "Projects › Repositories",
+      "url": "https://guide.activeinference.institute/institute-software-and-websites-289"
+    },
+    {
+      "number": 313,
+      "title": "Active Inference Un0",
+      "description": "An archived placeholder whose scope was never defined",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/active-inference-un0-313"
+    },
+    {
+      "number": 314,
+      "title": "aii-config",
+      "description": "Follows an equation across editions of a work and checks where each version came from",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/aii-config-314"
+    },
+    {
+      "number": 315,
+      "title": "aii-evidence",
+      "description": "Finds the claims and figures that need another look when a result changes",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/aii-evidence-315"
+    },
+    {
+      "number": 316,
+      "title": "aii-org",
+      "description": "The source of the Institute's showcase website, with interactive simulations",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/aii-org-316"
+    },
+    {
+      "number": 317,
+      "title": "aii-publish",
+      "description": "Numbers and links equations and statements in a manuscript, and builds web and print editions",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/aii-publish-317"
+    },
+    {
+      "number": 318,
+      "title": "aii-software",
+      "description": "Lists the software versions that scientific projects depend on and proposes updates to review",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/aii-software-318"
+    },
+    {
+      "number": 319,
+      "title": "aii-visualize",
+      "description": "Turns a small table of numbers into an accessible figure with a record of its inputs",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/aii-visualize-319"
+    },
+    {
+      "number": 320,
+      "title": "gen25",
+      "description": "Documentation and maintenance code for a project whose main sources are not published here",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/gen25-320"
+    },
+    {
+      "number": 321,
+      "title": "GitHub Defaults",
+      "description": "Shared defaults and the quality standard for every Institute repository",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/github-defaults-321"
+    },
+    {
+      "number": 322,
+      "title": "Institute Website",
+      "description": "The source of activeinference.institute, the Institute's main website",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/institute-website-322"
+    },
+    {
+      "number": 323,
+      "title": "Symposium Program and Tools",
+      "description": "The program, abstracts, and publishing tools of the Applied Active Inference Symposium",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/symposium-program-and-tools-323"
+    },
+    {
+      "number": 324,
+      "title": "Working Groups Documents",
+      "description": "The Charter, Operating Procedures, and position paper of the Working Groups",
+      "section": "Projects › Repositories › Institute Software and Websites",
+      "url": "https://guide.activeinference.institute/working-groups-documents-324"
+    },
+    {
+      "number": 290,
+      "title": "Knowledge and Literature",
+      "description": "Transcripts, vocabularies, literature data, and tools for finding a way through them",
+      "section": "Projects › Repositories",
+      "url": "https://guide.activeinference.institute/knowledge-and-literature-290"
+    },
+    {
+      "number": 325,
+      "title": "Active Inference Meta-Analysis",
+      "description": "A map of the Active Inference literature, built from more than a thousand papers",
+      "section": "Projects › Repositories › Knowledge and Literature",
+      "url": "https://guide.activeinference.institute/active-inference-meta-analysis-325"
+    },
+    {
+      "number": 326,
+      "title": "ATLAS",
+      "description": "Organizes knowledge around questions, with entities, patterns, and typed links",
+      "section": "Projects › Repositories › Knowledge and Literature",
+      "url": "https://guide.activeinference.institute/atlas-326"
+    },
+    {
+      "number": 327,
+      "title": "FieldShifter",
+      "description": "A study of 961 machine-written research drafts that move ideas between 31 fields",
+      "section": "Projects › Repositories › Knowledge and Literature",
+      "url": "https://guide.activeinference.institute/fieldshifter-327"
+    },
+    {
+      "number": 328,
+      "title": "ISSS Document Tools",
+      "description": "Collects and converts documents of the International Society for the Systems Sciences",
+      "section": "Projects › Repositories › Knowledge and Literature",
+      "url": "https://guide.activeinference.institute/isss-document-tools-328"
+    },
+    {
+      "number": 329,
+      "title": "Journal Utilities",
+      "description": "The tools that download, transcribe, and publish the Institute's video library",
+      "section": "Projects › Repositories › Knowledge and Literature",
+      "url": "https://guide.activeinference.institute/journal-utilities-329"
+    },
+    {
+      "number": 330,
+      "title": "Research Discovery Engine",
+      "description": "Prototypes for exploring scientific knowledge as a connected graph",
+      "section": "Projects › Repositories › Knowledge and Literature",
+      "url": "https://guide.activeinference.institute/research-discovery-engine-330"
+    },
+    {
+      "number": 291,
+      "title": "Learning Materials",
+      "description": "Courses, notebooks, and companions to textbooks, from first steps to research",
+      "section": "Projects › Repositories",
+      "url": "https://guide.activeinference.institute/learning-materials-291"
+    },
+    {
+      "number": 331,
+      "title": "Active Inference and Category Theory",
+      "description": "A self-paced route into Active Inference papers that use category theory",
+      "section": "Projects › Repositories › Learning Materials",
+      "url": "https://guide.activeinference.institute/active-inference-and-category-theory-331"
+    },
+    {
+      "number": 332,
+      "title": "Active Inference Implementations (Notebooks)",
+      "description": "Notebooks that teach Bayesian inference step by step with RxInfer.jl",
+      "section": "Projects › Repositories › Learning Materials",
+      "url": "https://guide.activeinference.institute/active-inference-implementations-notebooks-332"
+    },
+    {
+      "number": 333,
+      "title": "Active Inference Skills",
+      "description": "Instructions that teach AI assistants to work with Active Inference models and evidence",
+      "section": "Projects › Repositories › Learning Materials",
+      "url": "https://guide.activeinference.institute/active-inference-skills-333"
+    },
+    {
+      "number": 334,
+      "title": "Active Skillference",
+      "description": "Short lessons on Active Inference, ordered by what a learner needs first",
+      "section": "Projects › Repositories › Learning Materials",
+      "url": "https://guide.activeinference.institute/active-skillference-334"
+    },
+    {
+      "number": 335,
+      "title": "Curricula from Kindergarten to PhD",
+      "description": "The same eight topics for every age, from stories and drawing to proofs",
+      "section": "Projects › Repositories › Learning Materials",
+      "url": "https://guide.activeinference.institute/curricula-from-kindergarten-to-phd-335"
+    },
+    {
+      "number": 336,
+      "title": "Fundamentals Python Companion",
+      "description": "Python code that follows the 2026 textbook by Sanjeev Namjoshi, chapter by chapter",
+      "section": "Projects › Repositories › Learning Materials",
+      "url": "https://guide.activeinference.institute/fundamentals-python-companion-336"
+    },
+    {
+      "number": 337,
+      "title": "Parr et al. 2022 Textbook Materials",
+      "description": "A reading plan and notebooks for the 2022 textbook by Parr, Pezzulo, and Friston",
+      "section": "Projects › Repositories › Learning Materials",
+      "url": "https://guide.activeinference.institute/parr-et-al-2022-textbook-materials-337"
+    },
+    {
+      "number": 338,
+      "title": "Step-by-Step Active Inference",
+      "description": "A runnable companion to the 2022 tutorial by Smith, Friston, and Whyte",
+      "section": "Projects › Repositories › Learning Materials",
+      "url": "https://guide.activeinference.institute/step-by-step-active-inference-338"
+    },
+    {
+      "number": 292,
+      "title": "Models and Simulations",
+      "description": "Active Inference agents in games, ecosystems, computers, and groups that you can run and change",
+      "section": "Projects › Repositories",
+      "url": "https://guide.activeinference.institute/models-and-simulations-292"
+    },
+    {
+      "number": 339,
+      "title": "ActInf RxInfer",
+      "description": "A small, tested Julia project that connects Active Inference with RxInfer.jl",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/actinf-rxinfer-339"
+    },
+    {
+      "number": 340,
+      "title": "Active Cardference",
+      "description": "Card games played by Active Inference agents, with a version to play in the browser",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/active-cardference-340"
+    },
+    {
+      "number": 341,
+      "title": "Active Chessference",
+      "description": "Active Inference agents for chess, from a tiny board to the full game",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/active-chessference-341"
+    },
+    {
+      "number": 342,
+      "title": "Active Computeference",
+      "description": "Models of computers as inference, from hardware to distributed services",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/active-computeference-342"
+    },
+    {
+      "number": 343,
+      "title": "Active Fedference",
+      "description": "How separate agents can combine beliefs without sharing their data",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/active-fedference-343"
+    },
+    {
+      "number": 344,
+      "title": "Active FractalRabbit",
+      "description": "How much an observer can infer about a traveler between rare location reports",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/active-fractalrabbit-344"
+    },
+    {
+      "number": 345,
+      "title": "Active Inference Battleship",
+      "description": "A browser game of Battleship that shows what the agent believes at each move",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/active-inference-battleship-345"
+    },
+    {
+      "number": 346,
+      "title": "Active Inference Power Suite",
+      "description": "Simulations that estimate the statistical power of studies run by an adaptive agent",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/active-inference-power-suite-346"
+    },
+    {
+      "number": 347,
+      "title": "Biofirm",
+      "description": "Compares Active Inference with simple control rules in a simulated ecosystem",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/biofirm-347"
+    },
+    {
+      "number": 348,
+      "title": "Cognitive Active Inference",
+      "description": "A Python package for Active Inference agents with a linked knowledge base",
+      "section": "Projects › Repositories › Models and Simulations",
+      "url": "https://guide.activeinference.institute/cognitive-active-inference-348"
+    },
+    {
+      "number": 293,
+      "title": "Theory and Formal Methods",
+      "description": "Proofs, exact models, and mathematical frameworks for the Free Energy Principle and Active Inference",
+      "section": "Projects › Repositories",
+      "url": "https://guide.activeinference.institute/theory-and-formal-methods-293"
+    },
+    {
+      "number": 349,
+      "title": "CEREBRUM",
+      "description": "A modeling framework that borrows the idea of grammatical case to say what role a model plays",
+      "section": "Projects › Repositories › Theory and Formal Methods",
+      "url": "https://guide.activeinference.institute/cerebrum-349"
+    },
+    {
+      "number": 350,
+      "title": "FEP Evolution",
+      "description": "When Active Inference and classical evolutionary ecology give the same answer",
+      "section": "Projects › Repositories › Theory and Formal Methods",
+      "url": "https://guide.activeinference.institute/fep-evolution-350"
+    },
+    {
+      "number": 351,
+      "title": "FEP Formal",
+      "description": "Statements about the Free Energy Principle, written and checked in the Lean proof language",
+      "section": "Projects › Repositories › Theory and Formal Methods",
+      "url": "https://guide.activeinference.institute/fep-formal-351"
+    },
+    {
+      "number": 352,
+      "title": "Policy Entanglement",
+      "description": "What happens when choices in separate streams of behavior depend on each other",
+      "section": "Projects › Repositories › Theory and Formal Methods",
+      "url": "https://guide.activeinference.institute/policy-entanglement-352"
+    },
+    {
+      "number": 353,
+      "title": "PyDMB",
+      "description": "Finding and tracking the boundaries that form in simulated complex systems, in Python",
+      "section": "Projects › Repositories › Theory and Formal Methods",
+      "url": "https://guide.activeinference.institute/pydmb-353"
+    },
+    {
+      "number": 66,
+      "title": "Institute & Ecosystem",
+      "description": "A living guide to the Active Inference Institute, the wider community and the field, with dated editions to cite",
+      "section": "",
+      "url": "https://guide.activeinference.institute/institute-ecosystem-66"
+    },
+    {
+      "number": 122,
+      "title": "Active Inference Ecosystem",
+      "description": "The global community that studies and applies Active Inference: fields, projects, tools and people",
+      "section": "Institute & Ecosystem",
+      "url": "https://guide.activeinference.institute/active-inference-ecosystem-122"
+    },
+    {
+      "number": 124,
+      "title": "Ecosystem Development: Structure and Growth",
+      "description": "How the Active Inference community grows, and who takes part in it",
+      "section": "Institute & Ecosystem › Active Inference Ecosystem",
+      "url": "https://guide.activeinference.institute/ecosystem-development-structure-and-growth-124"
+    },
+    {
+      "number": 123,
+      "title": "Ecosystem Priorities and Challenge Areas",
+      "description": "Open problems for Active Inference in education, research, technology, business and society",
+      "section": "Institute & Ecosystem › Active Inference Ecosystem",
+      "url": "https://guide.activeinference.institute/ecosystem-priorities-and-challenge-areas-123"
+    },
+    {
+      "number": 172,
+      "title": "Technology Roadmap",
+      "description": "A community-led technology roadmap for Active Inference, organized through open working groups",
+      "section": "Institute & Ecosystem › Active Inference Ecosystem",
+      "url": "https://guide.activeinference.institute/technology-roadmap-172"
+    },
+    {
+      "number": 174,
+      "title": "Notable Technology Roadmap Examples",
+      "description": "Technology roadmaps from other fields that inform the Active Inference roadmap",
+      "section": "Institute & Ecosystem › Active Inference Ecosystem › Technology Roadmap",
+      "url": "https://guide.activeinference.institute/notable-technology-roadmap-examples-174"
+    },
+    {
+      "number": 173,
+      "title": "Technology Roadmap Working Groups Charter",
+      "description": "What Active Inference working groups produce, how a group forms and which safeguards apply",
+      "section": "Institute & Ecosystem › Active Inference Ecosystem › Technology Roadmap",
+      "url": "https://guide.activeinference.institute/technology-roadmap-working-groups-charter-173"
+    },
+    {
+      "number": 70,
+      "title": "Active Inference Institute",
+      "description": "What the nonprofit Active Inference Institute does in education, research and community support",
+      "section": "Institute & Ecosystem",
+      "url": "https://guide.activeinference.institute/active-inference-institute-70"
+    },
+    {
+      "number": 95,
+      "title": "Communications",
+      "description": "How to contact the Active Inference Institute, follow its channels and find what it publishes",
+      "section": "Institute & Ecosystem › Active Inference Institute",
+      "url": "https://guide.activeinference.institute/communications-95"
+    },
+    {
+      "number": 98,
+      "title": "Discord",
+      "description": "Join the Active Inference community on Discord to ask questions, meet project teams and attend sessions",
+      "section": "Institute & Ecosystem › Active Inference Institute › Communications",
+      "url": "https://guide.activeinference.institute/discord-98"
+    },
+    {
+      "number": 100,
+      "title": "Newsletter",
+      "description": "Subscribe to the monthly Active Inference newsletter, read past issues or suggest an item",
+      "section": "Institute & Ecosystem › Active Inference Institute › Communications",
+      "url": "https://guide.activeinference.institute/newsletter-100"
+    },
+    {
+      "number": 71,
+      "title": "History of the Institute",
+      "description": "Follow the Institute’s history from the first meetings in 2020 through incorporation, annual Symposia and community projects.",
+      "section": "Institute & Ecosystem › Active Inference Institute",
+      "url": "https://guide.activeinference.institute/history-of-the-institute-71"
+    },
+    {
+      "number": 153,
+      "title": "2025 Timeline",
+      "description": "What the Active Inference Institute did in 2025, month by month, with newsletters and Quarterly Roundtables",
+      "section": "Institute & Ecosystem › Active Inference Institute › History of the Institute",
+      "url": "https://guide.activeinference.institute/2025-timeline-153"
+    },
+    {
+      "number": 166,
+      "title": "2026 Timeline",
+      "description": "What the Active Inference Institute did in 2026, month by month, with newsletters and Quarterly Roundtables",
+      "section": "Institute & Ecosystem › Active Inference Institute › History of the Institute",
+      "url": "https://guide.activeinference.institute/2026-timeline-166"
+    },
+    {
+      "number": 76,
+      "title": "Institute Structure",
+      "description": "Who governs, advises and runs the Active Inference Institute, and which unit hosts each project",
+      "section": "Institute & Ecosystem › Active Inference Institute",
+      "url": "https://guide.activeinference.institute/institute-structure-76"
+    },
+    {
+      "number": 78,
+      "title": "Board of Directors",
+      "description": "Find Directors by term, distinguish elected seats from non-voting service and learn how to apply.",
+      "section": "Institute & Ecosystem › Active Inference Institute › Institute Structure",
+      "url": "https://guide.activeinference.institute/board-of-directors-78"
+    },
+    {
+      "number": 80,
+      "title": "Members",
+      "description": "The voting Members of the Active Inference Institute, who elect its Board of Directors",
+      "section": "Institute & Ecosystem › Active Inference Institute › Institute Structure",
+      "url": "https://guide.activeinference.institute/members-80"
+    },
+    {
+      "number": 79,
+      "title": "Officers",
+      "description": "Current and past officers of the Active Inference Institute, with their responsibilities",
+      "section": "Institute & Ecosystem › Active Inference Institute › Institute Structure",
+      "url": "https://guide.activeinference.institute/officers-79"
+    },
+    {
+      "number": 81,
+      "title": "Organizational Units",
+      "description": "The three units that carry out Institute work: Administrative, EduActive and ReInference",
+      "section": "Institute & Ecosystem › Active Inference Institute › Institute Structure",
+      "url": "https://guide.activeinference.institute/organizational-units-81"
+    },
+    {
+      "number": 77,
+      "title": "Scientific Advisory Board",
+      "description": "The scientists and practitioners who advise the Active Inference Institute, by yearly cohort",
+      "section": "Institute & Ecosystem › Active Inference Institute › Institute Structure",
+      "url": "https://guide.activeinference.institute/scientific-advisory-board-77"
+    },
+    {
+      "number": 20,
+      "title": "Strategy",
+      "description": "See how participants identify challenges, the Institute chooses projects and the wider community tests the results.",
+      "section": "Institute & Ecosystem › Active Inference Institute",
+      "url": "https://guide.activeinference.institute/strategy-20"
+    },
+    {
+      "number": 75,
+      "title": "Directions for the Institute",
+      "description": "Compare the Institute’s proposed directions, what each could produce and how to test its effect.",
+      "section": "Institute & Ecosystem › Active Inference Institute › Strategy",
+      "url": "https://guide.activeinference.institute/directions-for-the-institute-75"
+    },
+    {
+      "number": 74,
+      "title": "Focus Areas for the Institute",
+      "description": "The challenges participants identified for Active Inference, and the Institute's response to each",
+      "section": "Institute & Ecosystem › Active Inference Institute › Strategy",
+      "url": "https://guide.activeinference.institute/focus-areas-for-the-institute-74"
+    },
+    {
+      "number": 96,
+      "title": "Quality, Performance, and Growth Evaluation",
+      "description": "How the Institute evaluates participant experience, its own performance and the wider community",
+      "section": "Institute & Ecosystem › Active Inference Institute › Strategy",
+      "url": "https://guide.activeinference.institute/quality-performance-and-growth-evaluation-96"
+    },
+    {
+      "number": 72,
+      "title": "Vision, Mission, Values, and Principles",
+      "description": "The Vision and Mission of the Active Inference Institute, and the values that guide its work",
+      "section": "Institute & Ecosystem › Active Inference Institute",
+      "url": "https://guide.activeinference.institute/vision-mission-values-and-principles-72"
+    },
+    {
+      "number": 19,
+      "title": "About",
+      "description": "A nonprofit open science institute making Active Inference more accessible, rigorous and useful",
+      "section": "",
+      "url": "https://guide.activeinference.institute/about-19"
+    },
+    {
+      "number": 67,
+      "title": "About This Guide",
+      "description": "What this guide to the Active Inference Institute and Ecosystem covers, and how to use it",
+      "section": "About",
+      "url": "https://guide.activeinference.institute/about-this-guide-67"
+    },
+    {
+      "number": 179,
+      "title": "AII Settings",
+      "description": "Public facts about the Active Inference Institute, one Key per row: names, links, contacts and program details",
+      "section": "About",
+      "url": "https://guide.activeinference.institute/aii-settings-179"
+    },
+    {
+      "number": 68,
+      "title": "Authors and Editions",
+      "description": "Who writes this guide, and which published edition to cite",
+      "section": "About",
+      "url": "https://guide.activeinference.institute/authors-and-editions-68"
+    },
+    {
+      "number": 99,
+      "title": "Citing and Correcting This Guide",
+      "description": "How to cite a page, identify its version and report a correction to this guide or our websites",
+      "section": "About",
+      "url": "https://guide.activeinference.institute/citing-and-correcting-this-guide-99"
+    },
+    {
+      "number": 148,
+      "title": "Discussion and Future Directions",
+      "description": "Where the Institute and the wider Active Inference community could go next",
+      "section": "About",
+      "url": "https://guide.activeinference.institute/discussion-and-future-directions-148"
+    },
+    {
+      "number": 233,
+      "title": "For AI Agents and Search",
+      "description": "How AI assistants and search tools can read, cite and check the Active Inference Institute's public guide",
+      "section": "About",
+      "url": "https://guide.activeinference.institute/for-ai-agents-and-search-233"
+    }
+  ]
+}

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Active Inference | Active Inference Institute</title>
-  <meta name="description" content="Active Inference is the central scientific and practical framework around which the Institute organizes education, research, applications, and ecosystem…">
+  <title>What is Active Inference? | Active Inference Institute</title>
+  <meta name="description" content="Active Inference is a theory of how living and artificial agents perceive, learn, and act. See how it works, where it is used, and how to start learning free.">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
   <link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
@@ -31,8 +31,8 @@
   <link rel="alternate" hreflang="x-default" href="https://activeinference.institute/active-inference/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Active Inference Institute">
-  <meta property="og:title" content="Active Inference | Active Inference Institute">
-  <meta property="og:description" content="Active Inference is the central scientific and practical framework around which the Institute organizes education, research, applications, and ecosystem…">
+  <meta property="og:title" content="What is Active Inference? | Active Inference Institute">
+  <meta property="og:description" content="Active Inference is a theory of how living and artificial agents perceive, learn, and act. See how it works, where it is used, and how to start learning free.">
   <meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_ES"> <meta property="og:locale:alternate" content="fr_FR"> <meta property="og:locale:alternate" content="de_DE"> <meta property="og:locale:alternate" content="pt_PT"> <meta property="og:locale:alternate" content="it_IT"> <meta property="og:locale:alternate" content="ru_RU"> <meta property="og:locale:alternate" content="zh_CN"> <meta property="og:locale:alternate" content="ja_JP"> <meta property="og:locale:alternate" content="ko_KR"> <meta property="og:locale:alternate" content="hi_IN"> <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:url" content="https://activeinference.institute/active-inference/">
   <meta property="og:image" content="https://activeinference.institute/assets/img/cards/active-inference.png">
@@ -42,8 +42,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@InferenceActive">
   <meta name="twitter:creator" content="@InferenceActive">
-  <meta name="twitter:title" content="Active Inference | Active Inference Institute">
-  <meta name="twitter:description" content="Active Inference is the central scientific and practical framework around which the Institute organizes education, research, applications, and ecosystem…">
+  <meta name="twitter:title" content="What is Active Inference? | Active Inference Institute">
+  <meta name="twitter:description" content="Active Inference is a theory of how living and artificial agents perceive, learn, and act. See how it works, where it is used, and how to start learning free.">
   <meta name="twitter:image" content="https://activeinference.institute/assets/img/cards/active-inference.png">
   <meta name="twitter:image:alt" content="Active Inference">
   <meta name="generator" content="institute_website v4.0.5">
@@ -130,14 +130,37 @@
     <p class="eyebrow">Newcomers, learners, researchers, builders, and collaborators.</p>
     <h1>Active Inference</h1>
     <p>A framework for understanding perception, action, learning, cognition, and adaptive systems.</p>
-    <div class="hero-actions"><a class="button primary" href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">Watch introduction</a><a class="button secondary" href="https://obsidian.activeinference.institute" target="_blank" rel="noopener noreferrer">Open knowledge base</a></div>
+    <div class="hero-actions"><a class="button primary" href="../learning/">Start learning</a><a class="button secondary" href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">Watch introduction</a><a class="button secondary" href="https://obsidian.activeinference.institute" target="_blank" rel="noopener noreferrer">Open knowledge base</a></div>
+  </section>
+  <section class="content-band page-index-band">
+    <div class="page-index">
+      <div>
+        <p class="eyebrow">On this page</p>
+        <h2>Sections</h2>
+      </div>
+      <nav aria-label="Active Inference page sections">
+        <a href="#how-it-works">How it works</a><a href="#where-it-comes-from">Where it comes from</a><a href="#what-active-inference-provides">What Active Inference Provides</a><a href="#how-to-approach-the-field">How to Approach the Field</a><a href="#implementations">Implementations</a><a href="#applications">Applications</a>
+        <a href="#next-actions">Best next actions</a>
+        <a href="#key-surfaces">Key surfaces</a>
+        <a href="../knowledge/">Open Source Map</a>
+        <a href="#resources">Related resources</a>
+        <a href="#official-pages">Official pages</a>
+        <a href="#repositories">Repositories</a>
+        <a href="#related-pages">Related pages</a>
+      </nav>
+    </div>
   </section>
 
-
   <section class="content-band">
-    <p class="lede">Active Inference is the central scientific and practical framework around which the Institute organizes education, research, applications, and ecosystem support.</p>
+    <p class="lede">Active Inference is a theory of how living and artificial agents perceive, learn, and act. An agent uses a model of its world to predict what it will sense, then closes the gap by updating its beliefs or by acting.</p>
     <div class="article-stack">
-      <article class="article-block" id="what-active-inference-provides">
+      <article class="article-block" id="how-it-works">
+            <h2>How it works</h2>
+            <p>Perception and action serve one aim. When what an agent senses differs from what it predicted, it can change its beliefs or change the world. If you feel cold, you can accept that the room is cold, or you can put on a sweater. Planning weighs two things: how likely an action is to bring about what the agent prefers, and how much the action will teach it. Formally, the agent minimizes variational free energy, an upper bound on how surprising its observations are under its model. When it plans, it favors the actions with the lowest expected free energy.</p>
+          </article><article class="article-block" id="where-it-comes-from">
+            <h2>Where it comes from</h2>
+            <p>Active Inference grew out of the free energy principle, developed by the neuroscientist Karl Friston. Researchers use it to model perception, decisions, and behavior in neuroscience, psychology, robotics, and other fields. How much it explains is still being tested. Each field page describes the evidence so far and the open problems.</p>
+          </article><article class="article-block" id="what-active-inference-provides">
             <h2>What Active Inference Provides</h2>
             <p>Active Inference connects perception, action, uncertainty, and model-based adaptation. The Institute presents it as a shared framework for scientific inquiry, engineering practice, education, and collective sensemaking.</p>
           </article><article class="article-block" id="how-to-approach-the-field">
@@ -151,7 +174,7 @@
           </article><article class="article-block" id="applications">
             <h2>Applications</h2>
             <p>Active Inference appears across domains including biology, neuroscience, mental health, robotics, education, economics, physics, social systems, logistics, decentralized science, and scientific method. The Institute publishes a dedicated deep-dive page for each domain covering the state of the literature, key projects and tools, and open problems.</p>
-            <div class="link-chips"><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER" target="_blank" rel="noopener noreferrer"><span>GEO-INFER repository</span><em>Projects</em></a><a href="https://github.com/ActiveInferenceInstitute/Active_InferAnts" target="_blank" rel="noopener noreferrer"><span>Active InferAnts repository</span><em>Projects</em></a><a href="healthcare/"><span>Healthcare</span></a><a href="robotics/"><span>Robotics</span></a><a href="ecology/"><span>Ecology</span></a><a href="medicine/"><span>Medicine</span></a><a href="psychology/"><span>Psychology</span></a><a href="entomology/"><span>Entomology</span></a><a href="economics/"><span>Economics</span></a><a href="climate/"><span>Climate Science</span></a><a href="education/"><span>Education</span></a><a href="law/"><span>Law and Policy</span></a><a href="neuroscience/"><span>Neuroscience</span></a><a href="linguistics/"><span>Linguistics</span></a><a href="urban-planning/"><span>Urban Planning</span></a><a href="music/"><span>Music and Sound</span></a><a href="agriculture/"><span>Agriculture</span></a><a href="cybersecurity/"><span>Cybersecurity</span></a><a href="computational/"><span>Computational Tools</span></a><a href="social/"><span>Social Systems</span></a><a href="scientific-method/"><span>Scientific Method</span></a></div>
+            <div class="link-chips"><a href="https://github.com/ActiveInferenceInstitute/GEO_INFER" target="_blank" rel="noopener noreferrer"><span>GEO-INFER repository</span><em>Projects</em></a><a href="https://github.com/ActiveInferenceInstitute/Active_InferAnts" target="_blank" rel="noopener noreferrer"><span>Active InferAnts repository</span><em>Projects</em></a><a href="healthcare/"><span>Healthcare</span></a><a href="robotics/"><span>Robotics</span></a><a href="ecology/"><span>Ecology</span></a><a href="medicine/"><span>Medicine</span></a><a href="psychology/"><span>Psychology</span></a><a href="entomology/"><span>Entomology</span></a><a href="economics/"><span>Economics</span></a><a href="climate/"><span>Climate Science</span></a><a href="education/"><span>Education</span></a><a href="law/"><span>Law and Policy</span></a><a href="neuroscience/"><span>Neuroscience</span></a><a href="linguistics/"><span>Linguistics</span></a><a href="urban-planning/"><span>Urban Planning</span></a><a href="music/"><span>Music and Sound</span></a><a href="agriculture/"><span>Agriculture</span></a><a href="cybersecurity/"><span>Cybersecurity</span></a><a href="computational/"><span>Computational Tools</span></a><a href="social/"><span>Social Systems</span></a><a href="scientific-method/"><span>Scientific Method</span></a><a href="quantum/"><span>Quantum Information</span></a><a href="artificial-intelligence/"><span>Artificial Intelligence</span></a></div>
           </article>
     </div>
   </section>
@@ -161,7 +184,7 @@
         <p class="eyebrow">Best next actions</p>
         <h2>Where to go next</h2>
       </div>
-      <div class="link-chips"><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer"><span>Watch introduction</span><em>Media</em></a><a href="https://obsidian.activeinference.institute" target="_blank" rel="noopener noreferrer"><span>Open knowledge base</span><em>Learning</em></a><a href="../resources/#learning"><span>Filtered resources</span></a><a href="../directory/"><span>Global directory</span></a><a href="../learning/"><span>Learning and Research</span></a><a href="../projects/"><span>Projects</span></a></div>
+      <div class="link-chips"><a href="../learning/"><span>Start learning</span></a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer"><span>Watch introduction</span><em>Media</em></a><a href="https://obsidian.activeinference.institute" target="_blank" rel="noopener noreferrer"><span>Open knowledge base</span><em>Learning</em></a><a href="../resources/#learning"><span>Filtered resources</span></a><a href="../directory/"><span>Global directory</span></a><a href="../learning/"><span>Learning and Research</span></a><a href="../projects/"><span>Projects</span></a></div>
     </div>
   </section>
 
@@ -423,7 +446,7 @@
     <div class="social-links" aria-label="Verified public links">
       <a href="https://discord.activeinference.institute" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.youtube.com/@ActiveInference/" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/InferenceActive" target="_blank" rel="noopener noreferrer">X</a><a href="https://bsky.app/profile/activeinference.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a><a href="https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub" target="_blank" rel="noopener noreferrer">Insights</a><a href="https://www.facebook.com/ActiveInference" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.linkedin.com/company/active-inference/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/ActiveInferenceInstitute" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://activeinferenceinstitute.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter</a>
     </div>
-    <p class="build-stamp">v4.0.5 · build 551f6b73423d</p>
+    <p class="build-stamp">v4.0.5 · build 58a09fc21904</p>
   </footer>
   <script src="../assets/js/theme.js" defer></script>
   <script src="../assets/js/accent.js" defer></script>

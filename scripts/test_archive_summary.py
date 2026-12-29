@@ -16,6 +16,7 @@ class ArchiveSummaryTests(unittest.TestCase):
         self.base = "https://example.org/"
         self.result = Audit()
         self.write("src/content/site.json", {"baseUrl": self.base})
+        self.publish()
         self.write("src/i18n/locales.json", {
             "locales": [{"code": "en"}, {"code": "es"}], "defaultLocale": "en",
         })
@@ -75,13 +76,14 @@ class ArchiveSummaryTests(unittest.TestCase):
         })
         self.assertEqual(report["coverage"]["newsletter"]["en"]["matched"], 0)
 
-    def test_publication_pair_and_emitted_markup_are_separate(self):
-        self.video["youtubePublication"] = {
-            "youtubeId": "abcdefghijk", "uploadDate": "2025-07-01T08:00:00Z",
-            "thumbnailUrl": "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
-        }
-        path = "src/content/instituteos/videos.json"
-        self.write(path, {"videos": [self.video]})
+    def publish(self, *ids):
+        self.write("src/content/youtube-publication.json", {"videos": {
+            key: {"uploadDate": "2025-07-01", "thumbnailUrl": f"https://i.ytimg.com/vi/{key}/hqdefault.jpg"}
+            for key in ids
+        }})
+
+    def test_published_videos_and_emitted_markup_are_separate(self):
+        self.publish("abcdefghijk")
         self.page("video/session", "video/session")
         report = archive_summary(self.root, self.result)
         self.assertEqual(report["video"]["publication_pairs"], 1)
@@ -90,18 +92,14 @@ class ArchiveSummaryTests(unittest.TestCase):
                   '{"@graph":[{"@type":"VideoObject"}]}</script>')
         report = archive_summary(self.root, self.result)
         self.assertEqual(report["video"]["pages_with_video_object"], 1)
-        self.video["youtubePublication"]["youtubeId"] = "abcdefghij0"
-        self.write(path, {"videos": [self.video]})
+        self.publish("abcdefghij")
         with self.assertRaises(ValueError):
             archive_summary(self.root, self.result)
 
     def test_publisher_review_groups_ids_without_copying_evidence_or_guessing_urls(self):
-        pair = {
-            "youtubeId": "abcdefghijk", "uploadDate": "2025-07-01T08:00:00Z",
-            "thumbnailUrl": "https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg",
-        }
+        self.publish("abcdefghijk")
         rows = [
-            self.video, {"id": "other", "youtubeUrl": "https://youtu.be/abcdefghijk", "youtubePublication": pair},
+            self.video, {"id": "other", "youtubeUrl": "https://youtu.be/abcdefghijk"},
             {"id": "solo", "youtubeUrl": "https://youtu.be/synthetic01"}, {"id": "absent"},
             {"id": "empty", "youtubeUrl": ""}, {"id": "long", "youtubeUrl": "https://youtu.be/abcdefghijkl"},
             {"id": "ambiguous", "youtubeUrl": self.video["youtubeUrl"] + "&v="},
@@ -111,7 +109,7 @@ class ArchiveSummaryTests(unittest.TestCase):
             self.write(path, {"videos": order})
             report = archive_summary(self.root, self.result)["video"]
             self.assertEqual(report["records"], 7)
-            self.assertEqual(report["publication_pairs"], 1)
+            self.assertEqual(report["publication_pairs"], 2)
             self.assertEqual(report["identity"], {
                 "matched_records": 3, "distinct_ids": 2,
                 "shared_ids": {"abcdefghijk": ["other", "session"]},

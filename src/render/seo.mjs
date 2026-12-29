@@ -1,12 +1,12 @@
 import fs from "node:fs";
-import { isDeepStrictEqual } from "node:util";
 import path from "node:path";
 import { loadProjectsData, pageBySlug, siteData } from "../data.mjs";
 import { out } from "../lib/paths.mjs";
 import { outputPathForSlug, urlDirForSlug, stripLocalePrefix, localeOutputPathForSlug } from "../url-taxonomy.mjs";
-import { tr } from "../i18n/index.mjs";
+import { lookupTranslation, tr } from "../i18n/index.mjs";
 import { resolveLink } from "./links.mjs";
 import { absoluteUrl } from "./urls.mjs";
+import { publishedVideo } from "./youtube.mjs";
 
 // Absolute URLs for the 1200x630 social-share card and the square logo/icon.
 export const OG_IMAGE = () => absoluteUrl("assets/img/social-card.png");
@@ -89,7 +89,7 @@ export function collectionStructuredNode(currentDir, canonicalUrl, rawTitle, des
   const itemListElement = childPages.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: p.title,
+    name: lookupTranslation(p.title),
     url: absoluteUrl(outputPathForSlug(p.slug)),
   }));
   const itemList = {
@@ -157,52 +157,46 @@ export function faqStructuredNode(canonicalUrl, qanda) {
     "@id": `${canonicalUrl}#faq`,
     mainEntity: items.map((item) => ({
       "@type": "Question",
-      name: item.title,
-      acceptedAnswer: { "@type": "Answer", text: item.body },
+      name: lookupTranslation(item.title),
+      acceptedAnswer: { "@type": "Answer", text: lookupTranslation(item.body) },
     })),
   };
 }
 
-// The public export owns the publisher review. Require an exact copy in
-// the transcript projection before using it on that session's archive page.
-function videoStructuredNode(record, description) {
-  const evidence = record.youtubePublication;
-  if (!evidence || !record.title?.trim()) return null;
-  const source = siteData.instituteos.videos.videos.find(video => video.id === record.id);
-  if (!source || source.youtubeUrl !== record.youtubeUrl ||
-      !isDeepStrictEqual(source.youtubePublication, evidence)) return null;
-
-  const { youtubeId, uploadDate, thumbnailUrl } = evidence;
-  if (Object.keys(evidence).length !== 3 || typeof youtubeId !== "string" ||
-      !/^[\w-]{11}$/.test(youtubeId) || record.youtubeId !== youtubeId ||
-      !matchesWatchUrl(record.youtubeUrl, youtubeId)) return null;
-  const thumbnail = typeof thumbnailUrl === "string" &&
-    /^https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\/(?:default|mqdefault|hqdefault|sddefault|maxresdefault)\.jpg$/.exec(thumbnailUrl);
-  if (!thumbnail || thumbnail[1] !== youtubeId) return null;
-
-  // Date.parse alone accepts rollover dates such as 30 February.
-  if (typeof uploadDate !== "string" ||
-      !/^(?!0000)\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(uploadDate)) return null;
-  const day = uploadDate.slice(0, 10);
-  if (!Number.isFinite(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day) return null;
-
-  // This is an external watch page, never an embed or a direct media URL.
+// Only for a page that plays the video, so a listed video without a title gets none.
+function videoStructuredNode(record, description, pageUrl) {
+  const published = publishedVideo(record);
+  if (!published || !record.title?.trim()) return null;
   return {
-    "@type": "VideoObject", name: record.title, description, url: record.youtubeUrl,
-    uploadDate, thumbnailUrl,
+    "@type": "VideoObject", name: record.title.trim(), description, url: pageUrl,
+    embedUrl: published.embedUrl, sameAs: record.youtubeUrl,
+    uploadDate: published.uploadDate, thumbnailUrl: published.thumbnailUrl,
   };
 }
 
-function matchesWatchUrl(value, id) {
-  if (!URL.canParse(value)) return false;
-  const url = new URL(value);
-  if (url.protocol !== "https:" || url.username || url.password || url.port) return false;
-  const route = url.pathname.replace(/\/$/, "");
-  if (url.hostname === "youtu.be") return route === "/" + id;
-  if (!["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname)) return false;
-  const videos = url.searchParams.getAll("v");
-  if (route === "/watch") return videos.length === 1 && videos[0] === id;
-  return ["live", "shorts", "embed"].some(kind => route === "/" + kind + "/" + id);
+// schema.org Article/BlogPosting node for an archived newsletter issue. The
+// route is the source of truth for the date, author and type; every URL derives
+// from the chosen canonical so an issue hosted at its publication address keeps
+// its Article markup pointed at the same URL as <link rel=canonical> and og:url.
+function newsletterStructuredNode(slug, rawTitle, canonicalUrl, description, lang) {
+  if (!slug.startsWith("newsletter/")) return null;
+  const route = slug.slice("newsletter/".length);
+  const record = (siteData.instituteos.newsletter?.records || []).find((item) => item.route === route);
+  if (!record) return null;
+  const node = {
+    "@type": record.type === "newsletter" ? "BlogPosting" : "Article",
+    "@id": `${canonicalUrl}#article`,
+    headline: rawTitle,
+    url: canonicalUrl,
+    mainEntityOfPage: { "@id": canonicalUrl },
+    author: { "@type": "Organization", name: record.author || siteData.site.name },
+    publisher: { "@id": `${absoluteUrl("index.html")}#org` },
+  };
+  if (record.date) node.datePublished = record.date;
+  if (record.updatedAt || record.date) node.dateModified = record.updatedAt || record.date;
+  if (description) node.description = description;
+  if (lang) node.inLanguage = lang;
+  return node;
 }
 
 export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", description = "", minimalSeo = false, lang = "", video) {
@@ -281,8 +275,12 @@ export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", de
   }
   items.push({ "@type": "ListItem", position, name: rawTitle, item: canonicalUrl });
   const breadcrumb = { "@type": "BreadcrumbList", "@id": `${canonicalUrl}#breadcrumb`, itemListElement: items };
+  const article = newsletterStructuredNode(slug, rawTitle, canonicalUrl, description, lang);
+  if (article) {
+    return jsonLdScript({ "@context": "https://schema.org", "@graph": [breadcrumb, article, orgNode] });
+  }
   if (video && slug === `video-${video.id}`) {
-    const node = videoStructuredNode(video, description);
+    const node = videoStructuredNode(video, description, canonicalUrl);
     if (node) return jsonLdScript({ "@context": "https://schema.org", "@graph": [breadcrumb, node, orgNode] });
   }
   // On project pages, merge a SoftwareSourceCode/CreativeWork node into a single
@@ -310,6 +308,43 @@ export function structuredData(rawTitle, currentDir, canonicalUrl, slug = "", de
   // Inner pages carry the breadcrumb plus a brand Organization reference so the
   // entity (and its sameAs) reaches crawlers entering via deep pages.
   return jsonLdScript({ "@context": "https://schema.org", "@graph": [breadcrumb, orgNode] });
+}
+
+const SNIPPET_LIMIT = 160;
+const collapse = (text) => String(text || "").replace(/\s+/g, " ").trim();
+
+// Whole sentences from the start of the text that fit in a search snippet.
+// A sentence ends at terminal punctuation followed by a space and a letter that
+// does not continue the sentence, or at CJK terminal punctuation.
+function leadingSentences(text) {
+  let end = 0;
+  for (const match of text.matchAll(/[.!?।؟]["'”’)»]*(?=\s+(?!\p{Ll})\S|$)|[。！？]["'”’」』）]*/gu)) {
+    const stop = match.index + match[0].length;
+    if (stop > SNIPPET_LIMIT) break;
+    end = stop;
+  }
+  return text.slice(0, end);
+}
+
+/**
+ * Choose a complete search description from localized texts, best first. The
+ * first text wins if it fits; otherwise its opening sentences, then a later text
+ * that fits, then the longest opening clause. Nothing ends in an ellipsis.
+ */
+export function searchSummary(texts) {
+  const list = texts.map(collapse).filter(Boolean);
+  if (!list.length) return "";
+  if (list[0].length <= SNIPPET_LIMIT) return list[0];
+  const dense = /[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/u.test(list[0]);
+  const opening = leadingSentences(list[0]);
+  if (opening.length >= (dense ? 30 : 60)) return opening;
+  const whole = list.slice(1).find((text) => text.length <= SNIPPET_LIMIT);
+  if (whole) return whole;
+  const source = list[1] || list[0];
+  const window = source.slice(0, SNIPPET_LIMIT + 1);
+  const clauses = [...window.matchAll(/(?<=[?!.]["”»])\s|\s+[—–]\s|[,;:،؛]\s|[，、；：]/gu)].filter((match) => match.index >= (dense ? 25 : 50));
+  const cut = clauses.length ? clauses.at(-1).index : window.replace(/\s+\S*$/, "").length;
+  return source.slice(0, cut).trim();
 }
 
 // Search-snippet-safe meta description: collapse whitespace and clip to ~157

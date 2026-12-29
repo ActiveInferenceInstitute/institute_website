@@ -1,9 +1,9 @@
 {
   "slug": "project-geometric-inquiry",
   "title": "Geometric Inquiry Theory",
-  "subtitle": "Establishing geometric bases for inquiry through Q-State Dynamics and the structural basis of inquiry.",
+  "subtitle": "The Geometric Inquiry Theory project builds on its published argument about the six interrogatives and brings GIT, Relational Observation Clustering (ROC), and Expected Free Energy (EFE) together to study how questions arise, how evidence stays tied to the same occurrence, and how an investigator decides what to examine next.",
   "audience": "Mathematicians, physicists, and theoreticians working on the geometric and formal foundations of inquiry and cognition.",
-  "lede": "Geometric Inquiry Theory develops a geometric framework for understanding inquiry as a structured dynamic process — establishing Q-State Dynamics and the structural basis of inquiry as a coherent mathematical theory, drawing on a multi-decade background spanning paramedicine, network engineering, and culinary arts as informal laboratories.",
+  "lede": "Geometric Inquiry Theory (GIT) asks what gives rise to a question and how one question leads to another. Its starting point is the published argument that who, what, where, when, how, and why form a minimal basis for primitive state-of-affairs inquiry. Dr. Jaya Goyal reviewed the six-interrogative result as part of her independent assessment of the research program; independent verification of the proof remains open. The project has since brought GIT together with Relational Observation Clustering (ROC) and Expected Free Energy (EFE) to study how an investigator identifies what remains unresolved, keeps observations tied to the same occurrence, and evaluates what to examine next. The combined mechanism was independently reproduced on supplied finite cases without a language model. A separate program of preregistered multi-agent experiments examines interrogative behavior under controlled conditions.",
   "primaryActions": [
     {
       "label": "Ecosystem",

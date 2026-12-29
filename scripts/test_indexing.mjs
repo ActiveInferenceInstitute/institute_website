@@ -40,7 +40,7 @@ test("public anchors remove dead links, normalize HTTPS, and keep on-site routes
   assert.equal(isVerifiedExternalUrl("http://faculty.washington.edu/gmobus/"), true);
   assert.equal(isVerifiedExternalUrl("http://jakubsmekal.com/"), true);
   assert.equal(isVerifiedExternalUrl("https://www.activeinference.institute/"), true);
-  assert.equal(normalizePublicAnchors('<a href="https://onboard.activeinference.org/x"><strong>Join</strong></a>'), "<strong>Join</strong>");
+  assert.equal(normalizePublicAnchors('<a href="https://onboard.activeinference.org/x"><strong>Join</strong></a>'), '<a href="/ru/get-involved/"><strong>Join</strong></a>');
   assert.equal(normalizePublicAnchors('<a href="https://ecosystem.activeinference.institute/" target="_blank" rel="noopener noreferrer">Map</a>'), '<a href="/ru/ecosystem/">Map</a>');
   setActiveLocale("en");
 });

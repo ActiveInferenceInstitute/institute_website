@@ -8,9 +8,22 @@
   var status = document.getElementById("search-page-status");
   var index = window.__SEARCH_INDEX__;
   var synonyms = window.__SEARCH_SYNONYMS__ || {};
+  var categoryLabels = window.__SEARCH_CATEGORY_LABELS__ || {};
   if (!input || !results || !index) {
     return;
   }
+  // Localized UI strings are rendered by src/pages/search.mjs via tr() onto the
+  // .search-page region; fall back to the English source strings.
+  var region = input.closest(".search-page");
+  function msg(name, fallback) {
+    var value = region ? region.getAttribute(name) : null;
+    return value || fallback;
+  }
+  var MSG_MIN_CHARS = msg("data-msg-min-chars", "Type at least two characters to search.");
+  var MSG_NO_MATCHES = msg("data-msg-no-matches", "No matches found.");
+  var MSG_ONE_RESULT = msg("data-msg-one-result", "1 result found.");
+  var MSG_N_RESULTS = msg("data-msg-n-results", "{n} results found.");
+  var MSG_TRUNCATED = msg("data-msg-truncated", "Showing {n} of {total} — refine your search for more precise results.");
 
   // Stable display order for the result-type groups. "Process" is deliberately
   // NOT included: process/workflow mechanics are internal governance content
@@ -165,14 +178,14 @@
     var query = String(rawQuery || "").trim().toLowerCase();
     if (query.length < 2) {
       results.innerHTML = "";
-      status.textContent = "Type at least two characters to search.";
+      status.textContent = MSG_MIN_CHARS;
       return;
     }
     var terms = query.split(/\s+/).filter(Boolean);
     var matches = rank(query);
     if (!matches.length) {
       results.innerHTML = "";
-      status.textContent = 'No matches found for "' + query + '".';
+      status.textContent = MSG_NO_MATCHES;
       return;
     }
 
@@ -204,16 +217,14 @@
       var shown = items.length > GROUP_RENDER_CAP ? items.slice(0, GROUP_RENDER_CAP) : items;
       var truncationNote =
         items.length > GROUP_RENDER_CAP
-          ? '<p class="search-page-group-truncated">Showing ' +
-            GROUP_RENDER_CAP +
-            " of " +
-            items.length +
-            ' — refine your search for more precise results.</p>'
+          ? '<p class="search-page-group-truncated">' +
+            escapeHtml(MSG_TRUNCATED.replace("{n}", String(GROUP_RENDER_CAP)).replace("{total}", String(items.length))) +
+            "</p>"
           : "";
       html +=
         '<section class="search-page-group">' +
         "<h2>" +
-        escapeHtml(group) +
+        escapeHtml(categoryLabels[group] || group) +
         ' <span class="search-page-group-count">' +
         items.length +
         "</span></h2>" +
@@ -230,7 +241,7 @@
 
     results.innerHTML = html;
     status.textContent =
-      matches.length + (matches.length === 1 ? " result" : " results") + ' for "' + query + '".';
+      matches.length === 1 ? MSG_ONE_RESULT : MSG_N_RESULTS.replace("{n}", String(matches.length));
   }
 
   // Read the ?q= prefill once at load.

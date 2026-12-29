@@ -3,7 +3,8 @@
 The Active Inference Institute website is a static, dependency-free GitHub Pages
 site. It ships no forms, no third-party scripts, and no client-side network
 requests (strict CSP: `script-src 'self'`, `connect-src 'none'`), so its attack
-surface is deliberately small. We still welcome responsible disclosure.
+surface is deliberately small. One third party is embedded: YouTube's
+privacy-enhanced player, in a sandboxed frame on video detail pages. We still welcome responsible disclosure.
 
 ## Reporting a vulnerability
 
@@ -32,6 +33,9 @@ external publications) and any private InstituteOS repositories.
 - Every rendered page carries a strict Content-Security-Policy meta tag and a
   `strict-origin-when-cross-origin` referrer policy, enforced by
   `scripts/check_static_security.py` (`npm run check:security`).
+- Frames are blocked, except one `https://www.youtube-nocookie.com` player on the
+  detail page of a video that is public on YouTube. Only those pages carry the
+  matching `frame-src` directive. Opening one contacts YouTube.
 - External anchors resolve through the verified registry in
   `src/content/live-sources.json`; unregistered external links fail the gate.
 - No secrets or credentials are stored in this repository; generated files

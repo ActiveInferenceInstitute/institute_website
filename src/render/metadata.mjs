@@ -1,5 +1,8 @@
-import { siteData, EXPORTED_AT } from "../data.mjs";
+import { siteData, root, EXPORTED_AT } from "../data.mjs";
 import { absoluteUrl } from "./urls.mjs";
+import { domainPages } from "./domains.mjs";
+import { FACTS_FILE, readInstituteFacts } from "../lib/institute-facts.mjs";
+import { GUIDE_PAGES_FILE, readGuidePages } from "../lib/guide-pages.mjs";
 
 export function buildManifest() {
   return (
@@ -73,6 +76,7 @@ export function buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }) {
     "",
     source("newsletter-start-here", "where newcomers begin: programs, learning paths and how to take part"),
     page("Active Inference", "active-inference", "what Active Inference is, with domain overviews"),
+    source("institute-guide", "the full public guide: activities, projects, field reviews, and the publications library (its pages need JavaScript, so use the page list below to find one)"),
     page("Learning and Research", "learning", "learning pathways, courses and the textbook group"),
     page("Get Involved", "get-involved", "volunteering, working groups and programs"),
     "",
@@ -81,6 +85,10 @@ export function buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }) {
     page("Projects", "projects", "every Institute project, with status and links"),
     page("Bibliography", "bibliography", "publications and references"),
     page("Annual Reports", "years", "year-by-year record of Institute activity"),
+    "",
+    "## Active Inference by field",
+    "",
+    ...domainPages().map((entry) => page(entry.title, entry.slug, entry.subtitle)),
     "",
     "## Media and updates",
     "",
@@ -91,6 +99,9 @@ export function buildLlmsTxt({ hrefForSlug, sourceFor, publicHrefForSource }) {
     "## Optional",
     "",
     page("About the Institute", "about", "mission, history and structure"),
+    `- [Institute facts](${absoluteUrl(FACTS_FILE)}): ${readInstituteFacts(root).count} public facts as JSON, including the legal name, EIN, mailing address, officers, and official links, each with the date it was last checked`,
+    `- [Browse the Institute guide](${absoluteUrl("resources/index.html")}#guide): search the guide by chapter, subject or tool`,
+    `- [Institute guide page list](${absoluteUrl(GUIDE_PAGES_FILE)}): ${readGuidePages(root).count} pages of the public guide as JSON, with the title, description, section, and address of each`,
     `- [Sitemap](${absoluteUrl("sitemap.xml")}): every public page`,
   ];
   return lines.filter((line) => line !== null).join("\n") + "\n";

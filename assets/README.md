@@ -2,7 +2,7 @@
 
 Static assets for the Active Inference Institute website. The site enforces a
 strict CSP (`script-src 'self'`, `connect-src 'none'`, no inline script/style, no
-iframes/forms), so every behavior ships as an external, same-origin file under
+iframes/forms except the YouTube player on video detail pages), so every behavior ships as an external, same-origin file under
 `js/` and reads data from `localStorage`, the DOM, the CSSOM, browser APIs, or
 build-baked JSON — never the network.
 

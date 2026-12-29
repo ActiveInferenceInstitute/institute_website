@@ -59,11 +59,20 @@ async function settle(evaluate, path, width) {
   const started = performance.now();
   let readyState;
   do {
-    readyState = await evaluate("document.readyState");
-    const elapsed = performance.now() - started;
-    if (elapsed >= timeoutMs) break;
-    if (readyState === "complete") return { elapsedMs: Math.round(elapsed), timeoutMs };
-    await pause(Math.min(50, timeoutMs - elapsed));
+    try {
+      readyState = await evaluate("document.readyState");
+      const elapsed = performance.now() - started;
+      if (elapsed >= timeoutMs) break;
+      if (readyState === "complete") {
+        await evaluate("document.fonts.ready.then(()=>true)");
+        return { elapsedMs: Math.round(elapsed), timeoutMs };
+      }
+    } catch (error) {
+      // A redirect page can leave while it is being read; then read the next page.
+      if (!error.message.includes("Inspected target navigated or closed")) throw error;
+      readyState = "navigating";
+    }
+    await pause(50);
   } while (performance.now() - started < timeoutMs);
   throw new Error(`Page did not finish loading at ${path} (${width}px, ${timeoutMs}ms, readyState=${readyState})`);
 }
@@ -75,7 +84,7 @@ async function browse(path, width, extra = {}) {
     await command("Page.addScriptToEvaluateOnNewDocument", { source: observe });
     await command("Page.navigate", { url: origin + path });
     const documentReady = await settle(evaluate, path, width);
-    await evaluate("document.fonts.ready.then(()=>true)"); await pause(extra.performance ? 900 : 100);
+    await pause(extra.performance ? 900 : 100);
     if(extra.pageScale)await command("Emulation.setPageScaleFactor",{pageScaleFactor:extra.pageScale});
     const state = await evaluate(`(()=>{const s=document.querySelector('.build-stamp');return {url:location.href,width:innerWidth,scroll:document.documentElement.scrollWidth,title:document.title,shifts:window.__auditShifts||[],fontStatus:document.fonts.status,stamp:s?{color:getComputedStyle(s).color,opacity:getComputedStyle(s).opacity,background:getComputedStyle(document.body).backgroundColor}:null,controls:[...document.querySelectorAll('button,input,select')].map(e=>({tag:e.tagName,type:e.type||'',id:e.id,label:e.getAttribute('aria-label')||e.textContent.trim().slice(0,80)}))}})()`);
     state.documentReady = documentReady;

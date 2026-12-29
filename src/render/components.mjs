@@ -1,4 +1,4 @@
-import { escapeHtml, slugifyAnchor } from "../lib/text.mjs";
+import { escapeHtml, contentSectionId } from "../lib/text.mjs";
 import { hrefForSlug, stripLocalePrefix } from "../url-taxonomy.mjs";
 import { tr } from "../i18n/index.mjs";
 import { linkChips, linkList } from "./page-sections.mjs";
@@ -11,12 +11,15 @@ export const PROFILE_NOTE = "These are selected public profiles. See Institute S
 // site across the site (dozens of literal eyebrows/titles) becomes localized
 // from a single place. Each input is the English source string; tr() returns the
 // active-locale translation or falls back to English.
-export function sectionHeading({ eyebrow, title, text }) {
+// `titleValues` fills the placeholders of an English title after it is translated,
+// so a changing count needs no new translation.
+export function sectionHeading({ eyebrow, title, titleValues = {}, text }) {
   const parts = ['<div class="section-heading">'];
   if (eyebrow) {
     parts.push(`    <p class="eyebrow">${escapeHtml(tr(eyebrow))}</p>`);
   }
-  parts.push(`    <h2>${escapeHtml(tr(title))}</h2>`);
+  const heading = Object.entries(titleValues).reduce((filled, [name, value]) => filled.replace(`{${name}}`, value), tr(title));
+  parts.push(`    <h2>${escapeHtml(heading)}</h2>`);
   if (text) {
     parts.push(`    <p>${escapeHtml(tr(text))}</p>`);
   }
@@ -52,7 +55,8 @@ export function breadcrumb(page, currentDir = "") {
   let parentLink = "";
   if (parts.length >= 2) {
     const section = parts[0];
-    const label = section.charAt(0).toUpperCase() + section.slice(1);
+    // "active-inference" needs its page title; the other sections read well as is.
+    const label = section === "active-inference" ? "Active Inference" : section.charAt(0).toUpperCase() + section.slice(1);
     parentLink = `<a href="${hrefForSlug(section, currentDir)}">${escapeHtml(tr(label))}</a>
     <span aria-hidden="true">/</span>
     `;
@@ -76,7 +80,7 @@ export function pageGuide(page, currentDir = "", surfaceIds = []) {
     return "";
   }
   const sectionLinks = page.sections
-    .map((section) => `<a href="#${escapeHtml(slugifyAnchor(section.heading))}">${escapeHtml(tr(section.heading))}</a>`)
+    .map((section) => `<a href="#${escapeHtml(contentSectionId(section.heading))}">${escapeHtml(tr(section.heading))}</a>`)
     .join("");
   return `<section class="content-band page-index-band">
     <div class="page-index">

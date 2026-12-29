@@ -80,102 +80,102 @@ export function tableSection({ id, eyebrow, title, text, countLabel, countPatter
 
 export function projectsTable(rows = projectRows()) {
   const columns = [
-    { label: "Repository", render: (item) => sourceAnchor(item.sourceId, item.title) },
-    { label: "Family", render: (item) => escapeHtml(item.projectFamily) },
-    { label: "Type", render: (item) => escapeHtml(item.repoType) },
-    { label: "Language", render: (item) => escapeHtml(item.language || "Unspecified") },
-    { label: "Stars", render: (item) => String(Number(item.stars || 0)) },
-    { label: "Updated", render: (item) => escapeHtml((item.updatedAt || "").slice(0, 10)) },
+    { label: tr("Repository"), render: (item) => sourceAnchor(item.sourceId, item.title) },
+    { label: tr("Family"), render: (item) => escapeHtml(item.projectFamily) },
+    { label: tr("Type"), render: (item) => escapeHtml(item.repoType) },
+    { label: tr("Language"), render: (item) => escapeHtml(item.language || tr("Unspecified")) },
+    { label: tr("Stars"), render: (item) => String(Number(item.stars || 0)) },
+    { label: tr("Updated"), render: (item) => escapeHtml((item.updatedAt || "").slice(0, 10)) },
     {
-      label: "Docs",
-      render: (item) => (item.docsSourceId ? sourceAnchor(item.docsSourceId, "Open docs") : "Repository"),
+      label: tr("Docs"),
+      render: (item) => (item.docsSourceId ? sourceAnchor(item.docsSourceId, tr("Open docs")) : tr("Repository")),
     },
   ];
-  return dataTable({ caption: "Public ActiveInferenceInstitute repositories and open-source project rows.", columns, rows });
+  return dataTable({ caption: tr("Public ActiveInferenceInstitute repositories and open-source project rows."), columns, rows });
 }
 
 export function ideasTable(rows = ideaRows()) {
   const columns = [
-    { label: "Idea", render: (item) => `<a href="#${escapeHtml(item.rowId)}">${escapeHtml(item.label)}</a>` },
-    { label: "Type", render: (item) => escapeHtml(title_case_token_js(item.nodeType)) },
-    { label: "Maturity", render: (item) => escapeHtml(item.maturity) },
-    { label: "Summary", render: (item) => escapeHtml(item.summary) },
-    { label: "Tags", render: (item) => escapeHtml(listText(item.tags)) },
-    { label: "Tree", render: (item) => escapeHtml(listText(item.trees)) },
+    { label: tr("Idea"), render: (item) => `<a href="#${escapeHtml(item.rowId)}">${escapeHtml(item.label)}</a>` },
+    { label: tr("Type"), render: (item) => escapeHtml(title_case_token_js(item.nodeType)) },
+    { label: tr("Maturity"), render: (item) => escapeHtml(item.maturity) },
+    { label: tr("Summary"), render: (item) => escapeHtml(item.summary) },
+    { label: tr("Tags"), render: (item) => escapeHtml(listText(item.tags)) },
+    { label: tr("Tree"), render: (item) => escapeHtml(listText(item.trees)) },
   ];
-  return dataTable({ caption: "Public ideas and methods from the Active Inference concept graph.", columns, rows });
+  return dataTable({ caption: tr("Public ideas and methods from the Active Inference concept graph."), columns, rows });
 }
 
 export function ontologyTable(rows = ontologyRows()) {
   const columns = [
-    { label: "Relationship", render: (item) => `<a href="#${escapeHtml(item.rowId)}">${escapeHtml(item.sourceLabel)} -> ${escapeHtml(item.targetLabel)}</a>` },
-    { label: "Tree", render: (item) => escapeHtml(item.treeTitle) },
-    { label: "From", render: (item) => escapeHtml(item.sourceLabel) },
-    { label: "Relation", render: (item) => escapeHtml(item.relationship) },
-    { label: "To", render: (item) => escapeHtml(item.targetLabel) },
-    { label: "Maturity", render: (item) => `${escapeHtml(item.sourceMaturity)} -> ${escapeHtml(item.targetMaturity)}` },
+    { label: tr("Relationship"), render: (item) => `<a href="#${escapeHtml(item.rowId)}">${escapeHtml(item.sourceLabel)} -> ${escapeHtml(item.targetLabel)}</a>` },
+    { label: tr("Tree"), render: (item) => escapeHtml(item.treeTitle) },
+    { label: tr("From"), render: (item) => escapeHtml(item.sourceLabel) },
+    { label: tr("Relation"), render: (item) => escapeHtml(item.relationship) },
+    { label: tr("To"), render: (item) => escapeHtml(item.targetLabel) },
+    { label: tr("Maturity"), render: (item) => `${escapeHtml(item.sourceMaturity)} -> ${escapeHtml(item.targetMaturity)}` },
   ];
-  return dataTable({ caption: "Public ontology relationship table from the Active Inference concept graph.", columns, rows });
+  return dataTable({ caption: tr("Public ontology relationship table from the Active Inference concept graph."), columns, rows });
 }
 
 // Full Active Inference Ontology term table (v5 CSV): one row per term, each row
 // carries id={term-slug} so the companion graph's node links resolve to it.
 export function ontologyTermsTable(rows) {
   const columns = [
-    { label: "Term", render: (item) => `<a href="#${escapeHtml(item.id)}">${escapeHtml(item.term)}</a>` },
-    { label: "Tag", render: (item) => escapeHtml(item.tag) },
-    { label: "Definition", render: (item) => escapeHtml(item.definition || item.definition2 || "") },
-    { label: "Example", render: (item) => escapeHtml(item.examples || "") },
+    { label: tr("Term"), render: (item) => `<a href="#${escapeHtml(item.id)}">${escapeHtml(item.term)}</a>` },
+    { label: tr("Tag"), render: (item) => escapeHtml(item.tag) },
+    { label: tr("Definition"), render: (item) => escapeHtml(item.definition || item.definition2 || "") },
+    { label: tr("Example"), render: (item) => escapeHtml(item.examples || "") },
   ];
-  return dataTable({ caption: "Active Inference Ontology (v5) terms with tags, definitions, and examples.", columns, rows });
+  return dataTable({ caption: tr("Active Inference Ontology (v5) terms with tags, definitions, and examples."), columns, rows });
 }
 
 export function governanceMembersTable(rows = entityPeopleRows()) {
   const columns = [
-    { label: "Name", render: (item) => escapeHtml(item.name) },
-    { label: "Roles", render: (item) => escapeHtml((item.roles || []).join(" · ")) },
+    { label: tr("Name"), render: (item) => escapeHtml(item.name) },
+    { label: tr("Roles"), render: (item) => escapeHtml((item.roles || []).join(" · ")) },
   ];
-  return dataTable({ caption: "Public governance members in the Active Inference Institute registry.", columns, rows });
+  return dataTable({ caption: tr("Public governance members in the Active Inference Institute registry."), columns, rows });
 }
 
 export function publicationsTable(rows = communicationRows(), currentDir = "") {
   const columns = [
     {
-      label: "Title",
+      label: tr("Title"),
       render: (item) => {
         const title = escapeHtml(item.title);
         return item.route ? `<a href="${escapeHtml(newsletterIssueHref(item.route, currentDir))}">${title}</a>` : title;
       },
     },
-    { label: "Type", render: (item) => escapeHtml(title_case_token_js(item.type || "")) },
-    { label: "Date", render: (item) => escapeHtml((item.date || "").slice(0, 10)) },
-    { label: "Author", render: (item) => escapeHtml(item.author || "") },
-    { label: "Reference", render: (item) => escapeHtml(item.referenceNumber || "") },
+    { label: tr("Type"), render: (item) => escapeHtml(title_case_token_js(item.type || "")) },
+    { label: tr("Date"), render: (item) => escapeHtml((item.date || "").slice(0, 10)) },
+    { label: tr("Author"), render: (item) => escapeHtml(item.author || "") },
+    { label: tr("Reference"), render: (item) => escapeHtml(item.referenceNumber || "") },
   ];
-  return dataTable({ caption: "Approved public communications from the Active Inference Institute.", columns, rows });
+  return dataTable({ caption: tr("Approved public communications from the Active Inference Institute."), columns, rows });
 }
 
 export function policiesTable(rows = policyRows()) {
   const columns = [
-    { label: "Policy", render: (item) => `<a href="#${escapeHtml(item.rowId)}">${escapeHtml(item.title)}</a>` },
-    { label: "Category", render: (item) => categoryTag(item.category) },
-    { label: "Status", render: (item) => statusBadge(item.status) },
-    { label: "Version", render: (item) => escapeHtml(item.currentVersion || "") },
-    { label: "Description", render: (item) => escapeHtml(sanitizePublicProse(item.description || "").slice(0, 120)) },
-    { label: "Tags", render: (item) => escapeHtml(listText(item.tags)) },
+    { label: tr("Policy"), render: (item) => `<a href="#${escapeHtml(item.rowId)}">${escapeHtml(item.title)}</a>` },
+    { label: tr("Category"), render: (item) => categoryTag(item.category) },
+    { label: tr("Status"), render: (item) => statusBadge(item.status) },
+    { label: tr("Version"), render: (item) => escapeHtml(item.currentVersion || "") },
+    { label: tr("Description"), render: (item) => escapeHtml(sanitizePublicProse(item.description || "").slice(0, 120)) },
+    { label: tr("Tags"), render: (item) => escapeHtml(listText(item.tags)) },
   ];
-  return dataTable({ caption: "Public governance policy registry for the Active Inference Institute.", columns, rows });
+  return dataTable({ caption: tr("Public governance policy registry for the Active Inference Institute."), columns, rows });
 }
 
 export function programsTable(rows = programRows()) {
   const columns = [
-    { label: "Program", render: (item) => `<a href="#${escapeHtml(item.rowId)}">${escapeHtml(item.name)}</a>` },
-    { label: "Category", render: (item) => categoryTag(item.category) },
-    { label: "Status", render: (item) => statusBadge(item.status) },
-    { label: "Summary", render: (item) => escapeHtml(sanitizePublicProse(item.summary || item.description || "").slice(0, 140)) },
-    { label: "Topics", render: (item) => escapeHtml(listText(item.topics)) },
+    { label: tr("Program"), render: (item) => `<a href="#${escapeHtml(item.rowId)}">${escapeHtml(item.name)}</a>` },
+    { label: tr("Category"), render: (item) => categoryTag(item.category) },
+    { label: tr("Status"), render: (item) => statusBadge(item.status) },
+    { label: tr("Summary"), render: (item) => escapeHtml(sanitizePublicProse(item.summary || item.description || "").slice(0, 140)) },
+    { label: tr("Topics"), render: (item) => escapeHtml(listText(item.topics)) },
   ];
-  return dataTable({ caption: "Public participation and support programs at the Active Inference Institute.", columns, rows });
+  return dataTable({ caption: tr("Public participation and support programs at the Active Inference Institute."), columns, rows });
 }
 
 export function citationsTable(rows = citationRows(), sources = liveSourceById) {
@@ -183,12 +183,12 @@ export function citationsTable(rows = citationRows(), sources = liveSourceById) 
   const resolved = new Map(rows.map((item) => [item, resolveCitationSource(item, sources)]));
   const anchor = (source, label) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
   const columns = [
-    { label: "Work", render: (item) => resolved.get(item) ? anchor(resolved.get(item), item.title) : escapeHtml(item.title) },
-    { label: "Authors", render: (item) => escapeHtml(listText(item.authors)) },
-    { label: "Year", render: (item) => escapeHtml(item.year || "n.d.") },
-    { label: "Venue", render: (item) => escapeHtml(item.venue || "") },
+    { label: tr("Work"), render: (item) => resolved.get(item) ? anchor(resolved.get(item), item.title) : escapeHtml(item.title) },
+    { label: tr("Authors"), render: (item) => escapeHtml(listText(item.authors)) },
+    { label: tr("Year"), render: (item) => escapeHtml(item.year || "n.d.") },
+    { label: tr("Venue"), render: (item) => escapeHtml(item.venue || "") },
     {
-      label: "DOI",
+      label: tr("DOI"),
       render: (item) => {
         const source = resolved.get(item);
         const doi = escapeHtml(item.doi || "");
@@ -197,5 +197,5 @@ export function citationsTable(rows = citationRows(), sources = liveSourceById) 
       },
     },
   ];
-  return dataTable({ caption: "Public bibliography records used by Active Inference research domain pages.", columns, rows });
+  return dataTable({ caption: tr("Public bibliography records used by Active Inference research domain pages."), columns, rows });
 }

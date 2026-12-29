@@ -310,11 +310,18 @@ garbled. The site shows the English text for them until a speaker of the languag
 translation. The Institute's President made this decision on 22 December 2026
 ([issue #117](https://github.com/ActiveInferenceInstitute/institute_website/issues/117)).
 
+The titles of recordings added since 24 December 2026 are also held here. The recordings
+are in English, and nobody has reviewed a translation of their titles.
+[`hold_video_titles.py`](../../scripts/hold_video_titles.py) adds new titles after `npm run i18n:extract`.
+
 - A routine translation run skips these strings, so a model cannot refill them. Name them with
   `--keys-file` to draft them for a reviewer.
 - After a speaker approves a translation, add it to `<code>.json` and delete the string from
   `_english_fallback.json` in the same change. `npm run check:i18n` fails if a string is in both, in
   neither, or no longer on the site.
+- One exception, decided by the Institute's President on 23 December 2026: with no Korean speaker
+  available, Claude (an AI model) reviewed the Korean sentence about the AEOS repository and
+  Zenodo record. A Korean speaker has not checked it. The other held strings still need a speaker.
 - English text shown this way has no separate `lang` attribute: `tr()` returns plain text that is
   also used in attributes, so the page keeps the language of its route.
 
