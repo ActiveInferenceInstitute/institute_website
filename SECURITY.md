@@ -36,6 +36,11 @@ external publications) and any private InstituteOS repositories.
 - Frames are blocked, except one `https://www.youtube-nocookie.com` player on the
   detail page of a video that is public on YouTube. Only those pages carry the
   matching `frame-src` directive. Opening one contacts YouTube.
+- One page, `/signup/`, can carry Google's conversion tag for the Institute's ad grant.
+  It is off: [`src/content/ad-measurement.json`](src/content/ad-measurement.json) holds no
+  IDs, and the page keeps the strict policy. When it is on, that page alone allows the
+  Google hosts listed in `src/render/security.mjs`, and nothing loads until a visitor who
+  came from an ad chooses Allow.
 - External anchors resolve through the verified registry in
   `src/content/live-sources.json`; unregistered external links fail the gate.
 - No secrets or credentials are stored in this repository; generated files

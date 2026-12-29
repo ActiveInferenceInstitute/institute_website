@@ -545,6 +545,13 @@ The strict **Content Security Policy (CSP)** and static-asset safety contract. A
   - `form-action 'none'` — no form submissions
   - `upgrade-insecure-requests` — auto-upgrade `http://` to `https://`
 - `frame-src https://www.youtube-nocookie.com` appears on the pages that hold the video player, and on no others
+- `/signup/` keeps this policy while `src/content/ad-measurement.json` holds no IDs. With both IDs set, that page and its translations must carry the exact ad measurement policy, and no other page may
+
+**To switch ad measurement on:** put the tag ID (`AW-…`) and the conversion label from the
+Institute's Google Ads grant account in `src/content/ad-measurement.json`. Run
+`npm run i18n:extract`, translate the notice and the control text, then build and run the
+gates. **To switch it off:** empty both values and rebuild. The visitor's choice and the
+count are covered by `scripts/test_ad_measurement.mjs`.
 
 **Failure messages:**
 ```

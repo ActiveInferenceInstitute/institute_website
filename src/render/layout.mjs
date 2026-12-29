@@ -3,6 +3,7 @@ import { escapeHtml } from "../lib/text.mjs";
 import { hrefForSlug, crossLocaleHref, localeOutputPathForSlug } from "../url-taxonomy.mjs";
 import { metaDescription, ogImageForSlug, structuredData } from "./seo.mjs";
 import { cspContent } from "./security.mjs";
+import { measurementFor } from "./ad-measurement.mjs";
 import { PLAYER_ORIGIN, publishedVideo } from "./youtube.mjs";
 import { absoluteUrl, relPrefix } from "./urls.mjs";
 import { nav, socialLinks } from "./page-sections.mjs";
@@ -155,6 +156,8 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   const hasVideoTable = normalizedBody.includes("video-table-mount");
   const videoTableScript = hasVideoTable ? `\n  <script src="${prefix}assets/js/video-table.js" defer></script>` : "";
   const newsletterScript = normalizedBody.includes('id="newsletter-controls"') ? `\n  <script src="${prefix}assets/js/newsletter.js" defer></script>` : "";
+  const adMeasurement = measurementFor(slug);
+  const measurementScript = adMeasurement ? `\n  <script src="${prefix}assets/js/ad-measurement.js" defer></script>` : "";
   // Alias stubs load the shared redirect runtime synchronously; the 404
   // fallback defers it. An ABSOLUTE base path means it
   // resolves even when the unmatched request is several segments deep (relative
@@ -170,7 +173,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="${escapeHtml(cspContent({ frameSource: publishedVideo(video) ? PLAYER_ORIGIN : "" }))}">
+  <meta http-equiv="Content-Security-Policy" content="${escapeHtml(cspContent({ frameSource: publishedVideo(video) ? PLAYER_ORIGIN : "", adMeasurement: Boolean(adMeasurement) }))}">
   <meta name="referrer" content="strict-origin-when-cross-origin">${robotsTag}${refreshTag}
   <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(pageDescription)}">
@@ -269,7 +272,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   <script src="${prefix}assets/js/accent.js" defer></script>
   <script src="${prefix}assets/js/tts.js" defer></script>
   <script src="${prefix}assets/js/site.js" defer></script>
-  <script src="${prefix}assets/js/search.js" data-search-data="${escapeHtml(searchDataSrc)}" defer></script>${searchPageScript}${graphScript}${videoTableScript}${newsletterScript}${redirectScript}
+  <script src="${prefix}assets/js/search.js" data-search-data="${escapeHtml(searchDataSrc)}" defer></script>${searchPageScript}${graphScript}${videoTableScript}${newsletterScript}${measurementScript}${redirectScript}
 </body>
 </html>`;
 }

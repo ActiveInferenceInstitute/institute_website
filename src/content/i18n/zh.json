@@ -5053,7 +5053,6 @@
   "How artificial agents could learn what people want, and what would count as evidence that they had.": "人工智能体如何学习人们想要什么，以及什么可以证明它们已经学会。",
   "Tonic dopamine is modeled as encoding confidence (precision) over policies, with possible links to Parkinson's disease and schizophrenia rather than classical reward-prediction-error accounts alone.": "在模型中，强直性多巴胺编码对策略的信心（精度），这可能与帕金森病和精神分裂症有关，而不仅限于经典的奖励预测误差解释。",
   "Empirical, data-driven ecological applications are still sparse compared to the rich theoretical and simulation literature, and belief language for non-cognitive systems remains a modeling metaphor rather than a settled ontological claim.": "与丰富的理论和模拟文献相比，基于数据的实证生态学应用仍然很少；对非认知系统使用“信念”一词仍是一种建模隐喻，而不是已有定论的本体论主张。",
-  "130 curated public pages": "130 个经筛选整理的公开页面",
   "270 structured public rows": "270 条结构化公开记录",
   "Literature (52)": "文献（52）",
   "52 public citation rows": "52 条公开引用记录",
@@ -5192,5 +5191,17 @@
   "Volunteers run free courses, host research discussions and build open-source tools. You can explore a lesson, watch a recorded session or contribute to a project. Donations help keep these resources available to everyone.": "志愿者开设免费课程、主持学术讨论并开发开源工具。你可以学习一节课、观看活动录像或参与项目。捐款有助于让所有人继续使用这些资源。",
   "Watch the first cohort’s recordings, explore the code or request updates about future groups.": "观看第一期的录像、探索代码或申请获取后续小组的消息。",
   "We are a volunteer-led nonprofit making active inference easier to learn, test and use. Start with a free lesson, explore open research or join a public event.": "我们是一家由志愿者运营的非营利组织，致力于让主动推断更易于学习、检验和应用。你可以从一节免费课程开始，探索开放研究或参加公开活动。",
-  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "你听到轻轻的敲击声。是下雨还是树枝在敲窗？想想这两种情况下分别会看到什么。现在向窗外看。眼前的证据会怎样改变你的猜测？在主动推断中，选择看向哪里本身就是帮助你学习的行动。"
+  "You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.": "你听到轻轻的敲击声。是下雨还是树枝在敲窗？想想这两种情况下分别会看到什么。现在向窗外看。眼前的证据会怎样改变你的猜测？在主动推断中，选择看向哪里本身就是帮助你学习的行动。",
+  "Hear about the next Textbook Group, or get the monthly newsletter.": "了解下一期教科书小组的消息，或订阅每月通讯。",
+  "If you have just sent the Textbook Group form, thank you. We have your request and will write to you when the next group has dates. Until then, you can watch the recordings of past sessions or join a public event.": "如果你刚刚提交了教科书小组的表单，谢谢你。我们已收到你的请求，下一期小组确定日期后会写信通知你。在此之前，你可以观看往期活动的录像，或参加公开活动。",
+  "In the Textbook Group, people read an active inference textbook together over several months and meet online to discuss it. The last cohort finished in December 2026, and the next one has no dates yet. Fill in the form to hear about future groups. It does not reserve a place or subscribe you to the newsletter.": "在教科书小组中，大家用几个月的时间一起阅读一本主动推理教科书，并在线上见面讨论。最近一期已于2026年12月结束，下一期的日期尚未确定。填写表单即可获取后续小组的消息。这不会为你预留名额，也不会让你订阅通讯。",
+  "Monthly Newsletter": "每月通讯",
+  "Privacy on This Page": "本页面的隐私说明",
+  "Request Received": "已收到请求",
+  "Sign Up for Updates": "登记以获取最新消息",
+  "Textbook Group Updates": "教科书小组最新消息",
+  "The newsletter covers events, projects and research once a month. It is sent through Substack, and every issue has a link to unsubscribe.": "通讯每月一期，介绍活动、项目和研究。它通过 Substack 发送，每期都有退订链接。",
+  "This page sets no cookies and loads nothing from advertisers. GitHub hosts the site and keeps standard server logs, which include IP addresses. The form opens on Superhuman and the newsletter opens on Substack. Each service receives what you type there and has its own privacy terms.\n\nIn future, some visitors may arrive from a Google ad. We will ask those visitors whether Google may count their sign-up. Nothing will be sent to Google unless they choose to allow it.\n\nTo ask about your data or have it removed, write to blanket@activeinference.institute.": "本页面不设置 Cookie，也不加载任何广告商的内容。网站由 GitHub 托管，GitHub 会保留包含 IP 地址的常规服务器日志。表单在 Superhuman 上打开，通讯在 Substack 上打开。各项服务会收到你在那里填写的内容，并适用各自的隐私条款。\n\n今后，部分访客可能会通过 Google 广告来到这里。我们会询问这些访客是否允许 Google 统计他们的登记。除非他们选择允许，否则不会向 Google 发送任何内容。\n\n如需询问或删除你的数据，请写信至 blanket@activeinference.institute。",
+  "We are a volunteer-led nonprofit that makes active inference easier to learn, test and use. Choose what you want to hear about. Both lists are free. You can also start with the free recordings now, without signing up.": "我们是一家由志愿者主导的非营利组织，致力于让主动推理更容易学习、检验和使用。请选择你想了解的内容。两个列表都是免费的。你也可以不登记，现在就从免费录像开始学习。",
+  "131 curated public pages": "131 个经筛选整理的公开页面"
 }
