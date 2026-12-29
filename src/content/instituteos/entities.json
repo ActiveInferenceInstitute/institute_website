@@ -222,8 +222,8 @@
       "url": null
     },
     {
-      "description": "Research collaborative working toward a science of mindful agents, societies, and observer languages; current Institute partner since 2024.",
-      "ecosystem": true,
+      "description": "Research collaborative working toward a science of mindful agents, societies, and observer languages.",
+      "ecosystem": false,
       "id": "first-principles-first",
       "memberIds": [],
       "name": "First Principles First",
