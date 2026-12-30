@@ -5,6 +5,11 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Translate the nine project descriptions and the two Seasonal School notices
+  into all 11 additional languages. Correct project titles and lead labels.
+  Keep the direct newsletter link on the sign-up page and remove its redundant
+  reference to a static page. Recognize the Hindi and Chinese catalog terms.
+
 - Update nine Institute project descriptions in the directory, project feed and detail pages.
   List Alexander Sabine as Seasonal School lead and describe the Textbook Group
   through its recorded discussions now that the first Fundamentals cohort has ended.

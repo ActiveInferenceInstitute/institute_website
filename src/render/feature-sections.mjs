@@ -11,7 +11,7 @@ import { hrefForSlug } from "../url-taxonomy.mjs";
 import { PROFILE_NOTE, sectionHeading } from "./components.mjs";
 import { relPrefix, isVerifiedExternalUrl } from "./urls.mjs";
 import { sourceAnchor } from "./sources.mjs";
-import { formatNumber, tr } from "../i18n/index.mjs";
+import { formatNumber, lookupTranslation, tr } from "../i18n/index.mjs";
 import { normalizePublicUrl } from "../public-links.mjs";
 
 // Book-cover feature section: renders a page's `books[]` (cover image + title,
@@ -270,11 +270,16 @@ function activitiesFeatureSection(currentDir = "") {
     .sort((a, b) => String(a.title || "").localeCompare(String(b.title || "")));
   const projRows = projects
     .map((p) => {
-      const title = escapeHtml(p.title || p.id || "");
-      const summary = escapeHtml(p.summary || p.description || "");
+      const name = p.title || p.id || "";
+      const source = p.summary || p.description || "";
+      const localName = lookupTranslation(name);
+      const localSummary = lookupTranslation(source);
+      const title = escapeHtml(localName);
+      const summary = escapeHtml(localSummary);
+      const aliases = [localName !== name ? localName : "", localSummary !== source ? localSummary : ""].filter(Boolean).join(" ");
       const slug = p.website_slug || "";
       const titleCell = slug ? `<a href="${hrefForSlug(slug, currentDir)}">${title}</a>` : title;
-      const search = escapeHtml(`${p.title || ""} ${p.summary || ""} ${p.description || ""} ${(p.topics || []).join(" ")}`.toLowerCase());
+      const search = escapeHtml(`${p.title || ""} ${p.summary || ""} ${p.description || ""} ${(p.topics || []).join(" ")} ${aliases}`.trimEnd().toLowerCase());
       return `<tr data-activity-row data-search="${search}"><td>${titleCell}</td><td>${summary}</td></tr>`;
     })
     .join("");

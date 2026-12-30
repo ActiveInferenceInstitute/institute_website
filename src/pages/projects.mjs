@@ -5,7 +5,7 @@ import { autolinkInternal } from "../render/autolink.mjs";
 import { slugToHref } from "../render/urls.mjs";
 import { sectionHeading } from "../render/components.mjs";
 import { linkChips } from "../render/page-sections.mjs";
-import { formatNumber, tr } from "../i18n/index.mjs";
+import { formatNumber, lookupTranslation, tr } from "../i18n/index.mjs";
 
 // Map a data/projects.json project id to its generated page slug. Prefers the
 // explicit website_slug; falls back to the conventional project-<id> form when a
@@ -130,13 +130,17 @@ function catalogProjectRow(project, currentDir) {
     .map((topic) => escapeHtml(title_case_token_js(topic)))
     .join(", ");
   const topicKeys = escapeHtml(project.topics.map((topic) => String(topic).toLowerCase()).join(" "));
-  const summary = escapeHtml(sanitizePublicProse(project.summary).slice(0, 200));
+  const title = lookupTranslation(project.title);
+  const localized = lookupTranslation(project.summary);
+  // The English feed limits preview length. Keep complete translated sentences.
+  const summary = escapeHtml(sanitizePublicProse(localized === project.summary ? localized.slice(0, 200) : localized));
+  const aliases = [title !== project.title ? title : "", localized !== project.summary ? localized : ""].filter(Boolean).join(" ");
   // The registry id and page slug are part of the searchable text: a project is
   // often known by its short handle ("gnn", "pymdp") rather than by the full
   // title the table prints, and without these a search for the handle finds
   // nothing.
   const search = escapeHtml(
-    `${project.title} ${project.id} ${project.slug} ${project.summary} ${project.topics.join(" ")} ${project.owner} ${(project.people || []).map((person) => person.name).join(" ")}`.toLowerCase(),
+    `${project.title} ${project.id} ${project.slug} ${project.summary} ${project.topics.join(" ")} ${project.owner} ${(project.people || []).map((person) => person.name).join(" ")} ${aliases}`.trimEnd().toLowerCase(),
   );
   const lead = project.owner ? escapeHtml(sanitizePublicProse(project.owner)) : "";
   // The registry lists the lead again inside `people`; drop that repeat so the
@@ -150,7 +154,7 @@ function catalogProjectRow(project, currentDir) {
     .filter(Boolean)
     .join("<br>");
   return `<tr data-catalog-row data-affiliation="${escapeHtml(project.affiliation)}" data-status="${escapeHtml(project.status)}" data-topics="${topicKeys}" data-search="${search}">
-          <th scope="row"><a href="${slugToHref(project.slug, currentDir)}">${escapeHtml(sanitizePublicProse(project.title))}</a></th>
+          <th scope="row"><a href="${slugToHref(project.slug, currentDir)}">${escapeHtml(sanitizePublicProse(title))}</a></th>
           <td>${summary}</td>
           <td>${topics}</td>
           <td>${peopleCell}</td>
@@ -291,10 +295,12 @@ export function relatedProjectsSection(page, currentDir = "") {
       const reason = entry.sharedTopics.length
         ? `Shared topics: ${entry.sharedTopics.map((topic) => title_case_token_js(topic)).join(", ")}`
         : `Same category: ${title_case_token_js(project.category || "")}`;
-      const summary = sanitizePublicProse(project.summary || project.description || "").slice(0, 160);
+      const source = project.summary || project.description || "";
+      const translated = lookupTranslation(source);
+      const summary = sanitizePublicProse(translated === source ? source.slice(0, 160) : translated);
       return `<a class="resource-card internal-card related-project-card" href="${slugToHref(project.website_slug, currentDir)}">
         <span>${escapeHtml(title_case_token_js(project.category || "Project"))}</span>
-        <strong>${escapeHtml(sanitizePublicProse(project.title))}</strong>
+        <strong>${escapeHtml(sanitizePublicProse(lookupTranslation(project.title)))}</strong>
         <p>${escapeHtml(summary)}</p>
         <em>${escapeHtml(reason)}</em>
       </a>`;

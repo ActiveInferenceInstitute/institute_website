@@ -19,6 +19,16 @@ test("a recognized native rendering is not a finding", () => {
   assert.equal(findings.length, 0);
 });
 
+test("recognize the Chinese and Hindi catalog terms without accepting generic inference", () => {
+  for (const [locale, term, generic] of [
+    ["zh", "主动推断", "推断"],
+    ["hi", "एक्टिव इन्फ़रेंस", "इन्फ़रेंस"],
+  ]) {
+    assert.equal(entryPasses("Active Inference", term, locale), true);
+    assert.equal(entryPasses("Active Inference", generic, locale), false);
+  }
+});
+
 test("a value that lost the term entirely is flagged as omitted", () => {
   const { findings, stats } = scanCatalog(
     { "Fundamentals of Active Inference": "Fundamentos del razonamiento activo" },

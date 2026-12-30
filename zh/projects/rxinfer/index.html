@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>RxInfer.jl 学习与开发组 | Active Inference Institute</title>
-  <meta name="description" content="Participants build and run models with RxInfer.jl, a Julia package for Bayesian inference by reactive message passing.">
+  <meta name="description" content="参与者使用 RxInfer.jl 构建和运行模型。这个 Julia 软件包通过反应式消息传递进行贝叶斯推断。大家比较新观测数据陆续到来时估计值如何变化，并分享代码，供他人改编以解决主动推断问题。">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f9fafb">
   <link rel="icon" type="image/svg+xml" href="../../../assets/img/icon.svg">
@@ -32,7 +32,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Active Inference Institute">
   <meta property="og:title" content="RxInfer.jl 学习与开发组 | Active Inference Institute">
-  <meta property="og:description" content="Participants build and run models with RxInfer.jl, a Julia package for Bayesian inference by reactive message passing.">
+  <meta property="og:description" content="参与者使用 RxInfer.jl 构建和运行模型。这个 Julia 软件包通过反应式消息传递进行贝叶斯推断。大家比较新观测数据陆续到来时估计值如何变化，并分享代码，供他人改编以解决主动推断问题。">
   <meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_US"> <meta property="og:locale:alternate" content="es_ES"> <meta property="og:locale:alternate" content="fr_FR"> <meta property="og:locale:alternate" content="de_DE"> <meta property="og:locale:alternate" content="pt_PT"> <meta property="og:locale:alternate" content="it_IT"> <meta property="og:locale:alternate" content="ru_RU"> <meta property="og:locale:alternate" content="ja_JP"> <meta property="og:locale:alternate" content="ko_KR"> <meta property="og:locale:alternate" content="hi_IN"> <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:url" content="https://activeinference.institute/zh/projects/rxinfer/">
   <meta property="og:image" content="https://activeinference.institute/assets/img/cards/project-rxinfer.png">
@@ -43,13 +43,13 @@
   <meta name="twitter:site" content="@InferenceActive">
   <meta name="twitter:creator" content="@InferenceActive">
   <meta name="twitter:title" content="RxInfer.jl 学习与开发组 | Active Inference Institute">
-  <meta name="twitter:description" content="Participants build and run models with RxInfer.jl, a Julia package for Bayesian inference by reactive message passing.">
+  <meta name="twitter:description" content="参与者使用 RxInfer.jl 构建和运行模型。这个 Julia 软件包通过反应式消息传递进行贝叶斯推断。大家比较新观测数据陆续到来时估计值如何变化，并分享代码，供他人改编以解决主动推断问题。">
   <meta name="twitter:image" content="https://activeinference.institute/assets/img/cards/project-rxinfer.png">
   <meta name="twitter:image:alt" content="RxInfer.jl 学习与开发组">
   <meta name="generator" content="institute_website v4.0.5">
   <link rel="stylesheet" href="../../../assets/css/instituteos-ds.css">
   <link rel="stylesheet" href="../../../assets/css/styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/zh/projects/rxinfer/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"家","item":"https://activeinference.institute/zh/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://activeinference.institute/zh/projects/"},{"@type":"ListItem","position":3,"name":"RxInfer.jl 学习与开发组","item":"https://activeinference.institute/zh/projects/rxinfer/"}]},{"@type":"SoftwareSourceCode","@id":"https://activeinference.institute/zh/projects/rxinfer/#project","name":"RxInfer.jl 学习与开发组","url":"https://activeinference.institute/zh/projects/rxinfer/","description":"Participants build and run models with RxInfer.jl, a Julia package for Bayesian inference by reactive message passing.","codeRepository":"https://github.com/ActiveInferenceInstitute/ActInf_RxInfer"},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https://activeinference.institute/zh/projects/rxinfer/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"家","item":"https://activeinference.institute/zh/"},{"@type":"ListItem","position":2,"name":"项目","item":"https://activeinference.institute/zh/projects/"},{"@type":"ListItem","position":3,"name":"RxInfer.jl 学习与开发组","item":"https://activeinference.institute/zh/projects/rxinfer/"}]},{"@type":"SoftwareSourceCode","@id":"https://activeinference.institute/zh/projects/rxinfer/#project","name":"RxInfer.jl 学习与开发组","url":"https://activeinference.institute/zh/projects/rxinfer/","description":"参与者使用 RxInfer.jl 构建和运行模型。这个 Julia 软件包通过反应式消息传递进行贝叶斯推断。大家比较新观测数据陆续到来时估计值如何变化，并分享代码，供他人改编以解决主动推断问题。","codeRepository":"https://github.com/ActiveInferenceInstitute/ActInf_RxInfer"},{"@type":"Organization","@id":"https://activeinference.institute/#org","additionalType":"https://schema.org/NGO","name":"Active Inference Institute","url":"https://activeinference.institute/","logo":"https://activeinference.institute/assets/img/icon-512.png","description":"A participatory open science institute supporting education, research, training, and applications related to Active Inference.","email":"blanket@activeinference.institute","contactPoint":{"@type":"ContactPoint","contactType":"general inquiries","email":"blanket@activeinference.institute"},"sameAs":["https://discord.activeinference.institute","https://www.youtube.com/@ActiveInference/","https://x.com/InferenceActive","https://bsky.app/profile/activeinference.bsky.social","https://www.youtube.com/playlist?list=PLNm0u2n1IwdozjlqtVSAVC5_mNIpkHdub","https://www.facebook.com/ActiveInference","https://www.linkedin.com/company/active-inference/","https://github.com/ActiveInferenceInstitute","https://activeinferenceinstitute.substack.com/"]}]}</script>
 </head>
 <body class="" data-backtotop-label="回到顶部">
   <a class="skip-link" href="#main">跳转到内容</a>
@@ -131,14 +131,14 @@
   </nav>
     <p class="eyebrow">Julia 程序员、概率建模师和 Active Inference 实践者，使用 RxInfer.jl。</p>
     <h1>RxInfer.jl 学习与开发组</h1>
-    <p>The RxInfer.jl learning group explores Bayesian inference through worked examples of generative models in Julia.</p>
-    <p class="project-lead">领导: Daniel Friedman</p>
+    <p>RxInfer.jl 学习小组通过用 Julia 构建生成模型的分步实例探索贝叶斯推断。</p>
+    <p class="project-lead">负责人: Daniel Friedman</p>
     <div class="hero-actions"><a class="button primary" href="/zh/projects/rxinfer/">RxInfer 短链接</a></div>
   </section>
 
 
   <section class="content-band">
-    <p class="lede">Participants build and run models with RxInfer.jl, a Julia package for Bayesian inference by reactive message passing. They compare how estimates change as observations arrive and share code that others can adapt to Active Inference problems.</p>
+    <p class="lede">参与者使用 RxInfer.jl 构建和运行模型。这个 Julia 软件包通过反应式消息传递进行贝叶斯推断。大家比较新观测数据陆续到来时估计值如何变化，并分享代码，供他人改编以解决主动推断问题。</p>
     <div class="article-stack">
       <article class="article-block" id="overview">
             <h2>概述</h2>
@@ -175,33 +175,33 @@
   </div>
     <div class="resource-grid compact-grid"><a class="resource-card internal-card related-project-card" href="../rxinfer-visualization/">
         <span>Research</span>
-        <strong>Improving RxInfer.jl Model Visualization</strong>
-        <p>Developing visualization capabilities for RxInfer.jl probabilistic models.</p>
+        <strong>改进RxInfer.jl模型可视化</strong>
+        <p>为RxInfer.jl概率模型开发可视化能力。</p>
         <em>Shared topics: Active Inference, Bayesian Inference, Julia</em>
       </a><a class="resource-card internal-card related-project-card" href="../active-blockference/">
         <span>Research</span>
-        <strong>Active Blockference</strong>
+        <strong>主动推断</strong>
         <p>Active Inference examples and tools for decentralized and blockchain-adjacent systems</p>
         <em>Shared topics: Active Inference, Open Source, Reinference</em>
       </a><a class="resource-card internal-card related-project-card" href="../active-inferants/">
         <span>Research</span>
-        <strong>Active InferAnts</strong>
-        <p>Multiagent modeling of collective behavior using Active Inference, with connections to ant colony research.</p>
+        <strong>活跃的推断者</strong>
+        <p>使用Active Inference对集体行为进行多智能体建模，并与蚁群研究建立联系。</p>
         <em>Shared topics: Active Inference, Open Source, Reinference</em>
       </a><a class="resource-card internal-card related-project-card" href="../cognitive-agent-modeling/">
         <span>Research</span>
-        <strong>Cognitive Agent Modeling</strong>
-        <p>Developing minimal cognitive agent models using Active Inference principles.</p>
+        <strong>认知代理建模</strong>
+        <p>使用Active Inference原理开发最小认知智能体模型。</p>
         <em>Shared topics: Active Inference, Machine Learning, Reinference</em>
       </a><a class="resource-card internal-card related-project-card" href="../cpomdp/">
         <span>Research</span>
-        <strong>cpomdp — Continuous Active Inference for Python</strong>
-        <p>A tested, documented Python library that makes continuous active inference accessible, with reproducible linear-Gaussian results and state-dependent sensing.</p>
+        <strong>cpomdp — 连续 Active Inference 对 Python</strong>
+        <p>一个经过测试、文档完备的 Python 库，让连续主动推断更易使用，提供可复现的线性高斯结果和依赖状态的感知。</p>
         <em>Shared topics: Active Inference, Open Source, Reinference</em>
       </a><a class="resource-card internal-card related-project-card" href="../geo-infer/">
         <span>Research</span>
-        <strong>GEO-INFER</strong>
-        <p>Geospatial modeling using Active Inference and spatial data analysis techniques.</p>
+        <strong>地理推断</strong>
+        <p>使用 Active Inference 和空间数据分析技术的地理空间建模。</p>
         <em>Shared topics: Active Inference, Open Source, Reinference</em>
       </a></div>
   </section>

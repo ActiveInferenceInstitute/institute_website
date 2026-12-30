@@ -155,3 +155,21 @@ test("localized export metrics retain exact provenance values and escape interpo
     assert.ok(!html.includes("<img src=x"));
   }
 });
+
+test("project rows show translated copy and support searches in both languages", () => {
+  const project = originalProjects.find(row => row.id === "seasonal-school");
+  assert.ok(project);
+  data.projects = [project];
+  for (const { code } of NON_DEFAULT_LOCALES) {
+    setActiveLocale(code);
+    const html = projectCatalogSection(code + "/projects");
+    const search = html.match(/data-catalog-row[^>]*data-search="([^"]*)"/)?.[1];
+    assert.ok(search, code);
+    for (const text of [project.title, project.summary]) {
+      const local = tr(text);
+      assert.notEqual(local, text, code);
+      assert.ok(html.includes(">" + escapeHtml(local) + "<"), code);
+      for (const value of [text, local]) assert.ok(search.includes(escapeHtml(value.toLowerCase())), code);
+    }
+  }
+});
