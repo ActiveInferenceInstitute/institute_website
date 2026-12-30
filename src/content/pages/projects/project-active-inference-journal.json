@@ -1,9 +1,9 @@
 {
   "slug": "project-active-inference-journal",
   "title": "Active Inference Journal",
-  "subtitle": "A community publication and knowledge channel for Active Inference research and discussion.",
+  "subtitle": "The Active Inference Journal turns recorded talks and discussions into searchable transcripts that readers can cite.",
   "audience": "Researchers, writers, and knowledge contributors producing and consuming Active Inference publications.",
-  "lede": "The Active Inference Journal is an Institute publication and community knowledge channel launched in 2021. It supports the development and dissemination of Active Inference research, discussion, and learning through volunteer-led editorial work and open publishing.",
+  "lede": "Volunteers edit automated transcripts of Institute presentations, livestreams and discussions. Readers can find a passage by topic, compare it with the recording and suggest a correction through the public repository.",
   "primaryActions": [
     {
       "label": "Journal",

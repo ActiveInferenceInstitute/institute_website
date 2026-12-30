@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Update nine Institute project descriptions in the directory, project feed and detail pages.
+  List Alexander Sabine as Seasonal School lead and describe the Textbook Group
+  through its recorded discussions now that the first Fundamentals cohort has ended.
+
 - Add a sign-up page at `/signup/`. It explains the Textbook Group form and the newsletter
   before a visitor leaves the site, says what happens after the form is sent, and has a
   plain privacy notice. The page can count sign-ups for the Institute's Google ad grant.

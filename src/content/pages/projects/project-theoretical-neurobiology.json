@@ -1,9 +1,9 @@
 {
   "slug": "project-theoretical-neurobiology",
   "title": "Theoretical Neurobiology Group",
-  "subtitle": "Weekly research seminars on active inference and the free energy principle.",
+  "subtitle": "The Theoretical Neurobiology Group brings researchers together to discuss active inference and the free energy principle.",
   "audience": "Researchers and learners in neuroscience, mathematics, machine learning, psychology, philosophy, medicine, and biology.",
-  "lede": "Founded by Prof. Karl Friston, the Theoretical Neurobiology (TNB) Group advances research on active inference and the free energy principle through interdisciplinary talks and discussion.",
+  "lede": "Founded by Karl Friston, the group hosts research talks and discussions across disciplines. Speakers bring experimental findings, simulations and mathematical models for others to examine. The Institute supports these meetings through ReInference.",
   "primaryActions": [
     {
       "label": "Join the mailing list",
