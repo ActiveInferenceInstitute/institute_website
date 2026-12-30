@@ -2,7 +2,7 @@
 // The single Content-Security-Policy string emitted into every page <head>.
 // `frameSource` opens frames to one origin, for the video player only.
 // `adMeasurement` opens the hosts that Google documents for a conversion tag. It is
-// true on the sign-up page only, and only while ad-measurement.json holds the IDs.
+// true on the English learning page only, and only while ad-measurement.json holds the IDs.
 const TAG_HOST = "https://www.googletagmanager.com";
 const TAG_SCRIPTS = `${TAG_HOST} https://www.googleadservices.com https://www.google.com`;
 const TAG_REQUESTS = `${TAG_SCRIPTS} https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com`;

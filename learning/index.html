@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com; font-src 'self'; connect-src https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com; object-src 'none'; frame-src https://www.googletagmanager.com; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Learning and Research | Active Inference Institute</title>
   <meta name="description" content="Textbook groups, videos, podcasts, courses, research resources, implementations, and technical foundations.">
@@ -141,6 +141,43 @@
       <article class="article-block" id="how-to-start">
             <h2>How to Start</h2>
             <p>You hear a tapping sound. Is it rain or a branch? Predict what you would see in each case. Now look out the window. How does the evidence change your guess? In active inference, choosing where to look is itself an action that helps you learn.</p>
+    <section id="tapping-exercise" hidden aria-labelledby="exercise-title">
+      <h3 id="exercise-title">Rain or a branch?</h3>
+      <p>Try three questions. You can retry each one. No registration is needed.</p>
+      <div id="ad-measurement" data-tag-id="AW-18666028364" data-conversion-label="gLhYCNyzzNgdEMz608RF" hidden>
+    <p><strong>May Google Ads count this exercise when you finish?</strong></p>
+    <p>If you allow it and finish all three questions, Google receives your ad click ID, IP address, browser details and a completion event. Google may set advertising cookies. We do not send your answers or use this choice to subscribe you. Choose No thanks or skip this question to keep measurement off. Your choice applies only to this visit. You can clear cookies in your browser.</p>
+    <div class="hero-actions">
+      <button type="button" class="button secondary" data-choice="allow" aria-pressed="false">Allow</button>
+      <button type="button" class="button secondary" data-choice="deny" aria-pressed="false">No thanks</button>
+    </div>
+    <p role="status" id="ad-measurement-status" data-allow="Allowed for this exercise. You can change your choice until you finish." data-deny="Off. You can still finish the exercise."></p>
+  </div>
+
+      <div data-step="0">
+        <h4 tabindex="-1">1 / 3 · Predict</h4>
+        <p>Suppose the tapping is rain. What would you expect to find?</p>
+        <div class="hero-actions"><button type="button" class="button secondary" data-answer="yes">Drops scattered over the window</button><button type="button" class="button secondary" data-answer="retry">A dry window with one fresh scratch</button></div>
+        <p data-hint="Think of the traces that many falling drops would leave." role="status"></p>
+      </div>
+      <div data-step="1" hidden>
+        <h4 tabindex="-1">2 / 3 · Choose an action</h4>
+        <p>What could help you tell the two explanations apart?</p>
+        <div class="hero-actions"><button type="button" class="button secondary" data-answer="retry">Repeat your first guess</button><button type="button" class="button secondary" data-answer="yes">Watch the glass as you hear the tapping</button></div>
+        <p data-hint="Look for evidence that would differ between rain and a branch." role="status"></p>
+      </div>
+      <div data-step="2" hidden>
+        <h4 tabindex="-1">3 / 3 · Update</h4>
+        <p>The glass is dry. Each tap coincides with a twig touching the window. Which explanation fits better now?</p>
+        <div class="hero-actions"><button type="button" class="button secondary" data-answer="retry">Rain</button><button type="button" class="button secondary" data-answer="yes">A branch</button></div>
+        <p data-hint="Which event happens at the same moment as each tap?" role="status"></p>
+      </div>
+      <div data-step="3" hidden>
+        <h4 tabindex="-1">Exercise complete</h4>
+        <p>You predicted what rain would look like, chose a way to check and revised your explanation. Looking was an action that reduced uncertainty. Active inference also asks how we choose actions that bring about outcomes we prefer.</p>
+        <div class="hero-actions"><a class="button primary" href="../signup/">Sign Up for Updates</a></div>
+      </div>
+    </section>
             <div class="link-chips"><a href="../active-inference/"><span>What is Active Inference?</span></a><a href="../video/modelstream-025-1/"><span>Watch introduction</span></a><a href="https://activeinferenceinstitute.github.io/Start/" target="_blank" rel="noopener noreferrer"><span>Start learning</span><em>Learning</em></a></div>
           </article><article class="article-block" id="core-readings">
             <h2>Core Readings</h2>
@@ -527,5 +564,6 @@
   <script src="../assets/js/site.js" defer></script>
   <script src="../assets/js/search.js" data-search-data="../assets/js/search-data.js" defer></script>
   <script src="../assets/js/graphs.js" defer></script>
+  <script src="../assets/js/ad-measurement.js" defer></script>
 </body>
 </html>

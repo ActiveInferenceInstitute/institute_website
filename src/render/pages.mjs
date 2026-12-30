@@ -28,7 +28,7 @@ import { slugToHref, resolveInternalHref, relPrefix } from "./urls.mjs";
 import { instituteosFeatureSections } from "./feature-sections.mjs";
 import { autolinkInternal } from "./autolink.mjs";
 import { knowledgePreview } from "./knowledge.mjs";
-import { measurementControl, measurementFor } from "./ad-measurement.mjs";
+import { exercise } from "./ad-measurement.mjs";
 import {
   relatedProjectsSection,
   projectCatalogSection,
@@ -288,7 +288,7 @@ export function publicPage(page) {
     <h1>${escapeHtml(tr(page.title))}</h1>
     <p>${escapeHtml(tr(page.subtitle))}</p>${projectLeadLine}${archivedProjectNotice}
     ${actionButtons(pageActions(page), currentDir)}
-  </section>${measurementControl(measurementFor(page.slug))}
+  </section>
   ${pageGuide(page, currentDir, surfaceIds)}${yearNewsletters ? "\n" + yearNewsletters : ""}
   ${page.syllabus ? syllabusGrid(page.syllabus, currentDir) : ""}
   <section class="content-band">
@@ -299,9 +299,8 @@ export function publicPage(page) {
           const links = linkChips(section.links, currentDir);
           const chips = links ? `\n            ${links}` : "";
           const heading = `<h2>${escapeHtml(tr(section.heading))}</h2>`;
-          // The notice describes measurement only while it is switched on.
-          const measurement = section.adMeasurement ? measurementFor(page.slug) : null;
-          const para = autolinkInternal(renderNarrativeBody(tr(measurement ? measurement.notice : section.body)), currentDir);
+          const para = autolinkInternal(renderNarrativeBody(tr(section.body)), currentDir);
+          const activity = exercise(page.slug, section.heading, hrefForSlug("signup", currentDir));
           // The DOM id stays English-stable (anchors must match across locales);
           // only the visible heading and body are translated.
           if (section.image && section.image.src) {
@@ -315,7 +314,7 @@ export function publicPage(page) {
           }
           return `<article class="article-block" id="${escapeHtml(contentSectionId(section.heading))}">
             ${heading}
-            ${para}${chips}
+            ${para}${activity}${chips}
           </article>`;
         })
         .join("")}

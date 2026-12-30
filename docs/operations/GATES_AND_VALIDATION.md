@@ -545,13 +545,23 @@ The strict **Content Security Policy (CSP)** and static-asset safety contract. A
   - `form-action 'none'` — no form submissions
   - `upgrade-insecure-requests` — auto-upgrade `http://` to `https://`
 - `frame-src https://www.youtube-nocookie.com` appears on the pages that hold the video player, and on no others
-- `/signup/` keeps this policy while `src/content/ad-measurement.json` holds no IDs. With both IDs set, that page and its translations must carry the exact ad measurement policy, and no other page may
+- Only the English `/learning/` page can carry the Google Ads policy. It does so only with both identifiers configured. All translations and `/signup/` retain their normal policies.
 
-**To switch ad measurement on:** put the tag ID (`AW-…`) and the conversion label from the
-Institute's Google Ads grant account in `src/content/ad-measurement.json`. Run
-`npm run i18n:extract`, translate the notice and the control text, then build and run the
-gates. **To switch it off:** empty both values and rebuild. The visitor's choice and the
-count are covered by `scripts/test_ad_measurement.mjs`.
+**Exercise completion** uses the three questions under `/learning/#how-to-start`.
+A wrong answer gives a hint. A visitor may retry or finish without allowing measurement.
+The script waits for a single supported ad click parameter on the canonical page,
+an explicit opt-in, and three correct answers before requesting a Google tag.
+Global Privacy Control overrides consent. No answers, outbound clicks, page visits,
+URL fragments, group requests or newsletter starts count as completions.
+The browser checks the interaction locally. Only Google Ads can validate attribution.
+Use a manual event set to count once per click and keep enhanced conversions off.
+
+To enable reporting, copy both public identifiers from that action's event snippet
+into `src/content/ad-measurement.json`. To disable reporting, clear both values.
+For either change, extract strings, check locale coverage, rebuild, run the full
+and browser gates and verify the deployed policy. The exercise remains usable
+when reporting is off. Test with `node --test scripts/test_ad_measurement.mjs`,
+which intercepts tag requests locally without sending an event to Google.
 
 **Failure messages:**
 ```

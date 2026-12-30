@@ -15,7 +15,7 @@ Parser installation is excluded from the recorded GNN arms.
 
 | Arm | Before (s) | Exit | After (s) | Exit |
 | --- | ---: | ---: | ---: | ---: |
-| lint | 0.539 | 0 | 0.401 | 0 |
+| lint | 0.539 | 0 | 0.955 | 0 |
 | fast | 17.481 | 0 | 3.474 | 0 |
 | full | 607.560 | 1 | 501.304 | 0 |
 | docs | 1.218 | 0 | 0.417 | 0 |

@@ -63,15 +63,15 @@ class UrlClassificationTests(unittest.TestCase):
 
 class AdMeasurementRouteTests(unittest.TestCase):
     def test_only_the_configured_page_may_relax_its_policy(self):
-        on = {"slug": "signup", "tagId": "AW-123456789", "conversionLabel": "AbCdEf"}
-        self.assertTrue(measured_route("signup/index.html", on))
-        self.assertTrue(measured_route("es/signup/index.html", on))
-        for route in ("index.html", "learning/index.html", "projects/signup/index.html", "signup/x/index.html"):
+        on = {"slug": "learning", "tagId": "AW-123456789", "conversionLabel": "AbCdEf"}
+        self.assertTrue(measured_route("learning/index.html", on))
+        self.assertFalse(measured_route("es/learning/index.html", on))
+        for route in ("index.html", "signup/index.html", "projects/learning/index.html", "learning/x/index.html"):
             self.assertFalse(measured_route(route, on), route)
 
     def test_no_page_may_relax_its_policy_without_both_ids(self):
         for ids in ({"tagId": "", "conversionLabel": ""}, {"tagId": "AW-123456789", "conversionLabel": ""}):
-            self.assertFalse(measured_route("signup/index.html", {"slug": "signup", **ids}))
+            self.assertFalse(measured_route("learning/index.html", {"slug": "learning", **ids}))
 
 
 class NewsletterAllowlistTests(unittest.TestCase):
