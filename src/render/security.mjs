@@ -6,6 +6,8 @@
 const TAG_HOST = "https://www.googletagmanager.com";
 const TAG_SCRIPTS = `${TAG_HOST} https://www.googleadservices.com https://www.google.com`;
 const TAG_REQUESTS = `${TAG_SCRIPTS} https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com`;
+// Google Ads lists this endpoint for connections only, never scripts or images.
+const TAG_CONNECTIONS = `${TAG_REQUESTS} https://ad.doubleclick.net`;
 
 export function cspContent({ frameSource = "", adMeasurement = false } = {}) {
   if (adMeasurement) frameSource = TAG_HOST;
@@ -15,7 +17,7 @@ export function cspContent({ frameSource = "", adMeasurement = false } = {}) {
     "style-src 'self'",
     `img-src 'self' data:${adMeasurement ? ` ${TAG_REQUESTS}` : ""}`,
     "font-src 'self'",
-    `connect-src ${adMeasurement ? TAG_REQUESTS : "'none'"}`,
+    `connect-src ${adMeasurement ? TAG_CONNECTIONS : "'none'"}`,
     "object-src 'none'",
     ...(frameSource ? [`frame-src ${frameSource}`] : []),
     "base-uri 'self'",
