@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- List the Active Inference Cycle Book for Self-Knowing under archived projects. Its page and
+  address stay. Correct the notice on archived projects in Japanese and Arabic, and
+  translate it into Korean, where it was still in English.
 - Refresh the public facts from the settings register: the number of active projects, the
   second edition of the partner terms, and the two working group notices.
 - Refresh the stars, languages, update dates, and archived state of the 35 listed
