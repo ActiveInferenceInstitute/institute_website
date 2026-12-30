@@ -65,17 +65,24 @@ function visit({ search = "?gclid=Test_1234", path = "/learning/", origin = "htt
     listener = fn;
   }};
   const elements = { "tapping-exercise": lesson, "ad-measurement": off ? null : box, "ad-measurement-status": off ? null : status };
+  const group = { hidden: true };
+  const code = { hidden: true, value: "", focus() {}, select() {} };
+  const makeButton = () => ({ addEventListener(_, fn) { this.fire = fn; }, setAttribute() {} });
+  const show = makeButton(), clear = makeButton();
+  Object.assign(elements, { "group-referral": group, "referral-code": code, "referral-show": show,
+    "referral-clear": clear, "group-request": { focus() {} } });
   const document = {
     getElementById: id => elements[id], createElement: () => ({}),
     head: {appendChild: script => requests.push(script.src)}
   };
-  const window = {location: {search, origin, pathname: path, hash: "#request-received"}};
+  const window = {crypto: {randomUUID: () => "c907a37d-8b38-4cbb-ba40-eaf74760bec5"},
+    addEventListener(type, fn) { this[type] = fn; }, location: {search, origin, pathname: path, hash: "#request-received"}};
   const navigator = {globalPrivacyControl: gpc};
   vm.runInNewContext(source, { window, document, navigator, URLSearchParams });
   assert.equal(lesson.hidden, false);
   const click = (button, isTrusted = true) => listener({target:{closest: () => button}, isTrusted});
   const answer = (step, answer = "yes", trusted = true) => click({step, dataset: {answer}}, trusted);
-  return {window, panels, box, status, requests, navigator, answer,
+  return {window, group, code, show, clear, panels, box, status, requests, navigator, answer,
     allow: trusted => click(buttons[0], trusted), deny: () => click(buttons[1]),
     finish: () => [0,1,2].forEach(i => answer(i)) };
 }
@@ -141,4 +148,49 @@ test("one result per completed opt-in, with no answers or unrelated parameters i
     assert.deepEqual(JSON.parse(JSON.stringify(commands.filter(cmd => cmd[0] === "event"))),
       [["event", "conversion", {send_to: ids.tagId + "/" + ids.conversionLabel}]]);
   }
+});
+
+test("group requests have a clean, independent link with no automatic conversion", () => {
+  const page = publicPage(pageBySlug.get("learning"));
+  assert.match(page, /id="group-request" href="https:\/\/textbookregister\.activeinference\.institute\/?" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"/);
+  assert.match(page, /id="group-referral" hidden/);
+  assert.match(page, /id="referral-code"[^>]*readonly hidden/);
+  assert.doesNotMatch(publicPage(pageBySlug.get("signup")), /id="group-referral"/);
+  const v = visit({search: "?gclid=OfflineExample_1234&email=private"});
+  assert.equal(v.group.hidden, false);
+  v.deny();
+  v.show.fire({isTrusted: false});
+  assert.equal(v.code.value, "");
+  v.show.fire({isTrusted: true});
+  assert.equal(v.code.value, "GROUP1.c907a37d-8b38-4cbb-ba40-eaf74760bec5.OfflineExample_1234");
+  v.clear.fire();
+  assert.equal(v.code.value, "");
+  v.finish();
+  v.show.fire({isTrusted: true});
+  assert.equal(v.code.hidden, false);
+  v.window.pagehide();
+  assert.equal(v.code.value, "");
+  v.navigator.globalPrivacyControl = true;
+  v.show.fire({isTrusted: true});
+  assert.equal(v.code.value, "");
+  assert.equal(v.window.dataLayer, undefined);
+  assert.deepEqual(v.requests, []);
+});
+
+test("no group measurement by default, with privacy control, on mixed IDs or on other routes", () => {
+  const search = "?gclid=OfflineExample_1234";
+  for (const options of [{search: ""}, {search: "?gclid=short"}, {search, gpc: true}, {search, off: true},
+    {search, path: "/signup/"}, {search, origin: "https://example.org"}, {search: search + "&gbraid=a"},
+    {search: search + "&gclid=second"}, {search: "?wbraid=OfflineExample_1234"},
+    {search: "?gclid=-OfflineExample_1234"}, {search: "?gclid=private@example.org"}]) {
+    const v = visit(options);
+    assert.equal(v.group.hidden, true);
+    assert.equal(v.show.fire, undefined);
+    assert.deepEqual(v.requests, []);
+  }
+  const v = visit({search});
+  v.allow();
+  v.finish();
+  assert.equal(v.code.value, "");
+  assert.equal(v.requests.length, 1);
 });
