@@ -1,0 +1,63 @@
+{
+  "slug": "project-after-the-apology",
+  "title": "After the Apology: Testing Active Inference and Quantum-Like Models of Trust Repair",
+  "subtitle": "Eva K. Déli will compare three models of how people decide whether to trust someone again after an apology.",
+  "audience": "Modelers, statisticians and researchers interested in how people rebuild trust.",
+  "lede": "How much trust returns when someone treats us unfairly, apologizes and makes up for it? Eva K. Déli plans to compare an Active Inference model, a quantum-like model and a classical model of trust repair. With collaborators, she will first run simulations to find cases where the models' predictions differ. If the predictions differ, the project will preregister them with the scoring rules and seek ethics approval before recruiting anyone for an online experiment. The quantum-like model uses probability theory to describe judgments without assuming quantum processes in the brain.",
+  "order": 107,
+  "primaryActions": [
+    {
+      "sourceId": "official-get-involved",
+      "label": "Contact the Institute"
+    },
+    {
+      "href": "/projects/",
+      "label": "Browse projects"
+    }
+  ],
+  "resourceGroups": [
+    "projects",
+    "research"
+  ],
+  "sections": [
+    {
+      "heading": "Where the work stands",
+      "body": "Eva has drafted the protocol. The first step is to build and compare the models in simulation. The team has no study results to report and is seeking collaborators only.",
+      "links": [
+        {
+          "label": "Browse research projects",
+          "href": "/projects/"
+        }
+      ]
+    },
+    {
+      "heading": "Join the project",
+      "body": "Eva welcomes one or two Active Inference modelers familiar with pymdp or RxInfer.jl, a Bayesian statistician, a researcher experienced in online experiments and an independent coordinator. Use the Contact section on the Institute’s Get Involved page. Put “After the Apology” in the subject line and include your background, the role you’d like to take and permission to introduce you to Eva.",
+      "links": [
+        {
+          "sourceId": "official-get-involved",
+          "label": "Ask for an introduction to Eva"
+        }
+      ]
+    },
+    {
+      "heading": "About this listing",
+      "body": "This independent Ecosystem project is listed under ReInference. Participation is voluntary. The listing carries no commitment of Institute funding or endorsement of the project’s claims.",
+      "links": [
+        {
+          "label": "Explore the Ecosystem",
+          "href": "/ecosystem/"
+        }
+      ]
+    }
+  ],
+  "cards": [],
+  "relatedSlugs": [
+    "reinference",
+    "projects",
+    "ecosystem"
+  ],
+  "externalSourceIds": [
+    "official-get-involved"
+  ]
+}
