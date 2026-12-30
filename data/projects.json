@@ -946,7 +946,6 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
-            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -967,8 +966,7 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors",
-            "Project facilitator"
+            "Board of Directors"
           ],
           "active": true
         },
@@ -1032,8 +1030,7 @@
           "id": "anna-pereira",
           "name": "Anna Pereira",
           "institute_roles": [
-            "Unit Member",
-            "Project facilitator"
+            "Unit Member"
           ],
           "active": true
         }
@@ -1735,7 +1732,6 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
-            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -2570,7 +2566,6 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
-            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -2582,8 +2577,7 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors",
-            "Project facilitator"
+            "Board of Directors"
           ],
           "active": true
         }
@@ -2628,8 +2622,7 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors",
-            "Project facilitator"
+            "Board of Directors"
           ],
           "active": true
         },

@@ -34,6 +34,12 @@ before selecting any of its terms for a new public projection.
   notes or sources. It refuses any other visibility, repeated keys, and blank values.
   Links in this file keep the exact registered destination.
 
+- `scripts/sync_repositories.py` refreshes the language, stars, last update, and archived
+  state in `src/content/repositories.json` from saved GitHub search answers. The list of
+  repositories, their names, and their summaries stay edited by hand. It stops when a
+  repository was renamed, is missing, or is not public. Run `npm run sync:instituteos` and
+  the build after it, because the project rows are derived from this file.
+
 - `scripts/sync_guide_pages.py` publishes `data/guide-pages.json`: the number, title,
   description, section, and address of every visible page of the public guide. It reads
   a reviewed capture and refuses hidden pages, repeated numbers, and blank text.
