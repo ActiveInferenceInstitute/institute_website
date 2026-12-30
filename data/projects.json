@@ -253,7 +253,8 @@
         "github": "https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology",
         "sumo": "https://www.ontologyportal.org/",
         "website": "project-active-inference-ontology.html",
-        "ontology": "https://ontology.activeinference.institute"
+        "ontology": "https://ontology.activeinference.institute",
+        "short": "https://ontology.activeinference.institute"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -417,7 +418,9 @@
       ],
       "summary": "Eva K. Déli will compare three models of how people decide whether to trust someone again after an apology.",
       "website_slug": "project-after-the-apology",
-      "links": {},
+      "links": {
+        "project": "https://activeinference.institute/projects/after-the-apology/"
+      },
       "tasks": [],
       "affiliation": "ecosystem",
       "people": []
@@ -1063,7 +1066,8 @@
         "courses": "https://www.activeinference.institute/courses",
         "github": "https://github.com/ActiveInferenceInstitute/courses",
         "knowledge_base": "https://obsidian.activeinference.institute",
-        "discord": "https://discord.activeinference.institute"
+        "discord": "https://discord.activeinference.institute",
+        "project": "https://activeinference.institute/projects/educational-course-development/"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -1319,11 +1323,11 @@
     {
       "id": "geo-infer",
       "title": "GEO-INFER",
-      "description": "GEO-INFER develops geospatial modeling methods grounded in Active Inference. The project integrates spatial data analysis with the Active Inference framework, opening applications in ecology, urban planning, resource management, and other domains where geographic context matters.",
+      "description": "GEO-INFER is a set of open source Python packages for modeling places with Active Inference. It divides a map into numbered hexagons, keeps beliefs about them, and updates those beliefs as observations arrive. Worked examples follow a simulated salmon up a real river in northern California, weigh the cost of a flood warning, and share a monitoring budget across the state. Participants also bring places of their own, such as a 3D map of Rotterdam. Every package is at an early stage, so its commands can still change. New participants are welcome.",
       "version": "0.1",
       "status": "active",
       "category": "research",
-      "repository_url": null,
+      "repository_url": "https://github.com/ActiveInferenceInstitute/GEO_INFER",
       "start_date": null,
       "end_date": null,
       "topics": [
@@ -1343,7 +1347,7 @@
         "spatial-temporal",
         "urban-planning"
       ],
-      "summary": "Geospatial modeling using Active Inference and spatial data analysis techniques.",
+      "summary": "GEO-INFER is open source Python software that brings Active Inference to maps, so that a model of a place can hold beliefs, take in observations, and choose what to do next.",
       "website_slug": "project-geo-infer",
       "links": {
         "github": "https://github.com/ActiveInferenceInstitute/GEO_INFER",
@@ -2357,7 +2361,8 @@
         "symposium_shortlink": "https://symposium.activeinference.institute/",
         "github_repository": "https://github.com/ActiveInferenceInstitute/Symposium",
         "project": "https://activeinference.institute/projects/symposium/",
-        "github": "https://github.com/ActiveInferenceInstitute/Symposium"
+        "github": "https://github.com/ActiveInferenceInstitute/Symposium",
+        "short": "https://symposium.activeinference.institute/"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -2414,7 +2419,8 @@
         "textbook_group_register": "https://www.activeinference.institute/textbook-group",
         "fundamentals_repository": "https://github.com/ActiveInferenceInstitute/fundamentals",
         "parr_textbook_repository": "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
-        "discord": "https://discord.activeinference.institute"
+        "discord": "https://discord.activeinference.institute",
+        "short": "https://textbook-group.activeinference.institute/"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -3193,7 +3199,8 @@
       "summary": "An open framework linking Active Inference with quantum thermodynamics and approximate quantum error correction.",
       "website_slug": "project-holographic-active-inference",
       "links": {
-        "paper": "https://zenodo.org/records/24732313"
+        "paper": "https://zenodo.org/records/24732313",
+        "project": "https://activeinference.institute/projects/holographic-active-inference/"
       },
       "tasks": [],
       "affiliation": "ecosystem",
@@ -3231,7 +3238,7 @@
     {
       "id": "alphadynamics-live-zone-test",
       "title": "One Operator, One Live Zone: A Preregistered Test of AlphaDynamics Against a Conventional Flow Model",
-      "description": "Tommie Shea of AlphaDynamics LLC proposes an independent, preregistered test of a single ratio, the AlphaDynamics Operator. The test asks whether the ratio can show when a water or power zone needs a flow adjustment. The plan fixes the measurements and failure criteria in advance and compares the result with a conventional flow model for the same zone and period. The outcome is published either way. The project seeks a cooperating zone operator and collaborators on the test design. The test has not yet been run.",
+      "description": "Tommie Shea of AlphaDynamics LLC proposes an independent, preregistered test of a single ratio, the AlphaDynamics Operator. The test asks whether the ratio can show when a water or power zone needs a flow adjustment. The plan fixes the measurements and failure criteria in advance and compares the result with a conventional flow model for the same zone and period. The outcome is published either way. The project seeks a cooperating zone operator and collaborators on the test design. The test has not yet been run. Shea sees a link to Active Inference in the role of the observer. Can an operator use the zone’s own measurements to tell whether the system is holding steady? Shea proposes a single balance ratio as a way to test that question.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -3249,7 +3256,8 @@
       "website_slug": "project-alphadynamics-live-zone-test",
       "links": {
         "website": "https://zenodo.org/communities/alphadynamics",
-        "protocol": "https://zenodo.org/records/25138920"
+        "protocol": "https://zenodo.org/records/25138920",
+        "project": "https://activeinference.institute/projects/alphadynamics-live-zone-test/"
       },
       "tasks": [],
       "affiliation": "ecosystem",
