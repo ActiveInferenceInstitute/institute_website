@@ -16,7 +16,7 @@
       ],
       "repoType": "Research/content repository",
       "sourceId": "repo-activeinferencejournal",
-      "stars": 43,
+      "stars": 48,
       "summary": "Public content repository for the Active Inference Journal and related publication infrastructure.",
       "tags": [
         "research",
@@ -24,8 +24,60 @@
         "html"
       ],
       "title": "ActiveInferenceJournal",
-      "updatedAt": "2026-05-25T11:33:09Z",
+      "updatedAt": "2026-12-30T12:18:26Z",
       "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal"
+    },
+    {
+      "audience": "learner",
+      "category": "learning",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/fundamentals",
+      "id": "repo-fundamentals",
+      "language": "Python",
+      "projectFamily": "Learning and implementations",
+      "relatedSlugs": [
+        "learning",
+        "active-inference"
+      ],
+      "repoType": "Code repository",
+      "sourceId": "repo-fundamentals",
+      "stars": 39,
+      "summary": "Materials and code for Fundamentals of Active Inference learning work.",
+      "tags": [
+        "learning",
+        "implementation",
+        "python"
+      ],
+      "title": "fundamentals",
+      "updatedAt": "2026-12-28T07:53:05Z",
+      "url": "https://github.com/ActiveInferenceInstitute/fundamentals"
+    },
+    {
+      "audience": "developer",
+      "category": "projects",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "id": "repo-generalizednotationnotation",
+      "language": "Python",
+      "projectFamily": "Open-source projects",
+      "relatedSlugs": [
+        "projects",
+        "ecosystem"
+      ],
+      "repoType": "Code repository",
+      "sourceId": "repo-generalizednotationnotation",
+      "stars": 37,
+      "summary": "Generalized Notation Notation project for text-based model specification and communication.",
+      "tags": [
+        "project",
+        "repository",
+        "pkl"
+      ],
+      "title": "GeneralizedNotationNotation",
+      "updatedAt": "2026-12-28T06:49:43Z",
+      "url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation"
     },
     {
       "audience": "developer",
@@ -34,7 +86,7 @@
       "docsUrl": "",
       "fullName": "ActiveInferenceInstitute/ActiveBlockference",
       "id": "repo-activeblockference",
-      "language": "Jupyter Notebook",
+      "language": "Python",
       "projectFamily": "Open-source projects",
       "relatedSlugs": [
         "projects",
@@ -50,7 +102,7 @@
         "jupyter-notebook"
       ],
       "title": "ActiveBlockference",
-      "updatedAt": "2026-05-27T20:44:48Z",
+      "updatedAt": "2026-12-29T23:08:29Z",
       "url": "https://github.com/ActiveInferenceInstitute/ActiveBlockference"
     },
     {
@@ -68,7 +120,7 @@
       ],
       "repoType": "Code repository",
       "sourceId": "repo-activeinferants",
-      "stars": 29,
+      "stars": 32,
       "summary": "Python models and materials for ant-inspired multiagent Active Inference.",
       "tags": [
         "project",
@@ -76,60 +128,8 @@
         "python"
       ],
       "title": "ActiveInferAnts",
-      "updatedAt": "2026-05-18T14:26:07Z",
+      "updatedAt": "2026-12-30T12:59:58Z",
       "url": "https://github.com/ActiveInferenceInstitute/Active_InferAnts"
-    },
-    {
-      "audience": "developer",
-      "category": "projects",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/Generalized_Notation_Notation",
-      "id": "repo-generalizednotationnotation",
-      "language": "Pkl",
-      "projectFamily": "Open-source projects",
-      "relatedSlugs": [
-        "projects",
-        "ecosystem"
-      ],
-      "repoType": "Code repository",
-      "sourceId": "repo-generalizednotationnotation",
-      "stars": 24,
-      "summary": "Generalized Notation Notation project for text-based model specification and communication.",
-      "tags": [
-        "project",
-        "repository",
-        "pkl"
-      ],
-      "title": "GeneralizedNotationNotation",
-      "updatedAt": "2026-05-25T17:03:46Z",
-      "url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation"
-    },
-    {
-      "audience": "learner",
-      "category": "learning",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/fundamentals",
-      "id": "repo-fundamentals",
-      "language": "Python",
-      "projectFamily": "Learning and implementations",
-      "relatedSlugs": [
-        "learning",
-        "active-inference"
-      ],
-      "repoType": "Code repository",
-      "sourceId": "repo-fundamentals",
-      "stars": 19,
-      "summary": "Materials and code for Fundamentals of Active Inference learning work.",
-      "tags": [
-        "learning",
-        "implementation",
-        "python"
-      ],
-      "title": "fundamentals",
-      "updatedAt": "2026-06-05T16:05:25Z",
-      "url": "https://github.com/ActiveInferenceInstitute/fundamentals"
     },
     {
       "audience": "developer",
@@ -146,15 +146,67 @@
       ],
       "repoType": "Code repository",
       "sourceId": "repo-cognitive",
-      "stars": 18,
+      "stars": 23,
       "summary": "Python codebase for cognitive and Active Inference-oriented modeling work.",
       "tags": [
         "repository",
         "python"
       ],
       "title": "cognitive",
-      "updatedAt": "2026-03-09T18:48:08Z",
+      "updatedAt": "2026-12-26T02:25:03Z",
       "url": "https://github.com/ActiveInferenceInstitute/cognitive"
+    },
+    {
+      "audience": "developer",
+      "category": "projects",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/GEO_INFER",
+      "id": "repo-geo-infer",
+      "language": "Python",
+      "projectFamily": "Open-source projects",
+      "relatedSlugs": [
+        "projects",
+        "ecosystem"
+      ],
+      "repoType": "Documentation/site repository",
+      "sourceId": "repo-geo-infer",
+      "stars": 20,
+      "summary": "Geospatial Active Inference and ecological/bioregional modeling work.",
+      "tags": [
+        "project",
+        "repository",
+        "html"
+      ],
+      "title": "GEO-INFER",
+      "updatedAt": "2026-12-29T17:08:14Z",
+      "url": "https://github.com/ActiveInferenceInstitute/GEO_INFER"
+    },
+    {
+      "audience": "developer",
+      "category": "projects",
+      "docsSourceId": "official-symposium-shortlink",
+      "docsUrl": "https://symposium.activeinference.institute/",
+      "fullName": "ActiveInferenceInstitute/Symposium",
+      "id": "repo-symposium",
+      "language": "Python",
+      "projectFamily": "Open-source projects",
+      "relatedSlugs": [
+        "projects",
+        "ecosystem"
+      ],
+      "repoType": "Code repository",
+      "sourceId": "repo-symposium",
+      "stars": 17,
+      "summary": "Public repository supporting Applied Active Inference Symposium materials and workflows.",
+      "tags": [
+        "project",
+        "repository",
+        "python"
+      ],
+      "title": "Symposium",
+      "updatedAt": "2026-12-28T09:58:47Z",
+      "url": "https://github.com/ActiveInferenceInstitute/Symposium"
     },
     {
       "audience": "researcher",
@@ -163,7 +215,7 @@
       "docsUrl": "",
       "fullName": "ActiveInferenceInstitute/Active_Inference_Ontology",
       "id": "repo-active-inference-ontology",
-      "language": "Unspecified",
+      "language": "Python",
       "projectFamily": "Research and publications",
       "relatedSlugs": [
         "learning",
@@ -171,7 +223,7 @@
       ],
       "repoType": "Project materials repository",
       "sourceId": "repo-active-inference-ontology",
-      "stars": 14,
+      "stars": 16,
       "summary": "Ontology-oriented repository for shared Active Inference concepts and decentralized science knowledge infrastructure.",
       "tags": [
         "research",
@@ -179,7 +231,7 @@
         "unclassified"
       ],
       "title": "Active_Inference_Ontology",
-      "updatedAt": "2026-05-18T14:25:53Z",
+      "updatedAt": "2026-12-29T07:21:58Z",
       "url": "https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology"
     },
     {
@@ -197,7 +249,7 @@
       ],
       "repoType": "Code repository",
       "sourceId": "repo-cerebrum",
-      "stars": 13,
+      "stars": 15,
       "summary": "Case-enabled Bayesian reasoning engine for unified modeling and cognitive representations.",
       "tags": [
         "research",
@@ -205,112 +257,8 @@
         "python"
       ],
       "title": "CEREBRUM",
-      "updatedAt": "2026-06-09T01:43:12Z",
+      "updatedAt": "2026-12-29T07:01:06Z",
       "url": "https://github.com/ActiveInferenceInstitute/CEREBRUM"
-    },
-    {
-      "audience": "developer",
-      "category": "projects",
-      "docsSourceId": "official-symposium-shortlink",
-      "docsUrl": "https://symposium.activeinference.institute/",
-      "fullName": "ActiveInferenceInstitute/Symposium",
-      "id": "repo-symposium",
-      "language": "Python",
-      "projectFamily": "Open-source projects",
-      "relatedSlugs": [
-        "projects",
-        "ecosystem"
-      ],
-      "repoType": "Code repository",
-      "sourceId": "repo-symposium",
-      "stars": 12,
-      "summary": "Public repository supporting Applied Active Inference Symposium materials and workflows.",
-      "tags": [
-        "project",
-        "repository",
-        "python"
-      ],
-      "title": "Symposium",
-      "updatedAt": "2026-03-18T01:56:27Z",
-      "url": "https://github.com/ActiveInferenceInstitute/Symposium"
-    },
-    {
-      "audience": "developer",
-      "category": "projects",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/GEO_INFER",
-      "id": "repo-geo-infer",
-      "language": "HTML",
-      "projectFamily": "Open-source projects",
-      "relatedSlugs": [
-        "projects",
-        "ecosystem"
-      ],
-      "repoType": "Documentation/site repository",
-      "sourceId": "repo-geo-infer",
-      "stars": 11,
-      "summary": "Geospatial Active Inference and ecological/bioregional modeling work.",
-      "tags": [
-        "project",
-        "repository",
-        "html"
-      ],
-      "title": "GEO-INFER",
-      "updatedAt": "2026-05-26T10:54:42Z",
-      "url": "https://github.com/ActiveInferenceInstitute/GEO_INFER"
-    },
-    {
-      "audience": "researcher",
-      "category": "research",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/Journal_Utilities",
-      "id": "repo-journal-utilities",
-      "language": "HTML",
-      "projectFamily": "Research and publications",
-      "relatedSlugs": [
-        "learning",
-        "ecosystem"
-      ],
-      "repoType": "Research/content repository",
-      "sourceId": "repo-journal-utilities",
-      "stars": 11,
-      "summary": "Utilities and documentation for producing Active Inference Journal content.",
-      "tags": [
-        "research",
-        "knowledge",
-        "html"
-      ],
-      "title": "Journal-Utilities",
-      "updatedAt": "2026-02-21T11:19:16Z",
-      "url": "https://github.com/ActiveInferenceInstitute/Journal_Utilities"
-    },
-    {
-      "audience": "researcher",
-      "category": "research",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
-      "id": "repo-activeinferencecategorytheory",
-      "language": "Unspecified",
-      "projectFamily": "Research and publications",
-      "relatedSlugs": [
-        "learning",
-        "ecosystem"
-      ],
-      "repoType": "Project materials repository",
-      "sourceId": "repo-activeinferencecategorytheory",
-      "stars": 10,
-      "summary": "Active Inference & Category Theory",
-      "tags": [
-        "research",
-        "knowledge",
-        "unclassified"
-      ],
-      "title": "ActiveInferenceCategoryTheory",
-      "updatedAt": "2025-02-03T16:45:08Z",
-      "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory"
     },
     {
       "audience": "learner",
@@ -327,7 +275,7 @@
       ],
       "repoType": "Documentation/site repository",
       "sourceId": "repo-courses",
-      "stars": 10,
+      "stars": 13,
       "summary": "Public course materials for learning Active Inference.",
       "tags": [
         "learning",
@@ -335,8 +283,86 @@
         "html"
       ],
       "title": "courses",
-      "updatedAt": "2026-05-18T14:26:32Z",
+      "updatedAt": "2026-12-30T10:49:41Z",
       "url": "https://github.com/ActiveInferenceInstitute/courses"
+    },
+    {
+      "audience": "researcher",
+      "category": "research",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/Journal_Utilities",
+      "id": "repo-journal-utilities",
+      "language": "Python",
+      "projectFamily": "Research and publications",
+      "relatedSlugs": [
+        "learning",
+        "ecosystem"
+      ],
+      "repoType": "Research/content repository",
+      "sourceId": "repo-journal-utilities",
+      "stars": 11,
+      "summary": "Utilities and documentation for producing Active Inference Journal content.",
+      "tags": [
+        "research",
+        "knowledge",
+        "html"
+      ],
+      "title": "Journal-Utilities",
+      "updatedAt": "2026-12-26T02:24:23Z",
+      "url": "https://github.com/ActiveInferenceInstitute/Journal_Utilities"
+    },
+    {
+      "audience": "researcher",
+      "category": "research",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/act_inf_metaanalysis",
+      "id": "repo-act-inf-metaanalysis",
+      "language": "Python",
+      "projectFamily": "Research and publications",
+      "relatedSlugs": [
+        "learning",
+        "ecosystem"
+      ],
+      "repoType": "Research/content repository",
+      "sourceId": "repo-act-inf-metaanalysis",
+      "stars": 9,
+      "summary": "Computational meta-analysis of Active Inference literature with nanopublication and knowledge-graph outputs.",
+      "tags": [
+        "research",
+        "knowledge",
+        "tex"
+      ],
+      "title": "act_inf_metaanalysis",
+      "updatedAt": "2026-12-30T15:02:35Z",
+      "url": "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis"
+    },
+    {
+      "audience": "researcher",
+      "category": "research",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
+      "id": "repo-activeinferencecategorytheory",
+      "language": "Python",
+      "projectFamily": "Research and publications",
+      "relatedSlugs": [
+        "learning",
+        "ecosystem"
+      ],
+      "repoType": "Project materials repository",
+      "sourceId": "repo-activeinferencecategorytheory",
+      "stars": 9,
+      "summary": "Active Inference & Category Theory",
+      "tags": [
+        "research",
+        "knowledge",
+        "unclassified"
+      ],
+      "title": "ActiveInferenceCategoryTheory",
+      "updatedAt": "2026-12-30T09:11:17Z",
+      "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceCategoryTheory"
     },
     {
       "audience": "researcher",
@@ -345,7 +371,7 @@
       "docsUrl": "",
       "fullName": "ActiveInferenceInstitute/AEOS",
       "id": "repo-aeos",
-      "language": "Unspecified",
+      "language": "HTML",
       "projectFamily": "Research and publications",
       "relatedSlugs": [
         "learning",
@@ -353,7 +379,7 @@
       ],
       "repoType": "Project materials repository",
       "sourceId": "repo-aeos",
-      "stars": 8,
+      "stars": 9,
       "summary": "Active Entity Ontology for Science",
       "tags": [
         "research",
@@ -361,34 +387,8 @@
         "unclassified"
       ],
       "title": "AEOS",
-      "updatedAt": "2025-05-27T08:14:04Z",
+      "updatedAt": "2026-12-30T10:05:37Z",
       "url": "https://github.com/ActiveInferenceInstitute/AEOS"
-    },
-    {
-      "audience": "learner",
-      "category": "learning",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
-      "id": "repo-parr-et-al-2022-actinf-textbook",
-      "language": "Julia",
-      "projectFamily": "Learning and implementations",
-      "relatedSlugs": [
-        "learning",
-        "active-inference"
-      ],
-      "repoType": "Code repository",
-      "sourceId": "repo-parr-et-al-2022-actinf-textbook",
-      "stars": 6,
-      "summary": "Active Inference Textbook Group",
-      "tags": [
-        "learning",
-        "implementation",
-        "julia"
-      ],
-      "title": "Parr_et_al_2022_ActInf_Textbook",
-      "updatedAt": "2024-07-24T15:26:37Z",
-      "url": "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook"
     },
     {
       "audience": "researcher",
@@ -405,7 +405,7 @@
       ],
       "repoType": "Documentation/site repository",
       "sourceId": "repo-research-discovery-engine",
-      "stars": 6,
+      "stars": 8,
       "summary": "Public Research-Discovery-Engine repository in the ActiveInferenceInstitute GitHub namespace.",
       "tags": [
         "research",
@@ -413,60 +413,8 @@
         "html"
       ],
       "title": "Research-Discovery-Engine",
-      "updatedAt": "2025-12-15T11:09:27Z",
+      "updatedAt": "2026-12-25T23:19:03Z",
       "url": "https://github.com/ActiveInferenceInstitute/Research-Discovery-Engine"
-    },
-    {
-      "audience": "developer",
-      "category": "projects",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/Biofirm",
-      "id": "repo-biofirm",
-      "language": "Python",
-      "projectFamily": "Open-source projects",
-      "relatedSlugs": [
-        "projects",
-        "ecosystem"
-      ],
-      "repoType": "Code repository",
-      "sourceId": "repo-biofirm",
-      "stars": 5,
-      "summary": "Public Biofirm repository in the ActiveInferenceInstitute GitHub namespace.",
-      "tags": [
-        "project",
-        "repository",
-        "python"
-      ],
-      "title": "Biofirm",
-      "updatedAt": "2025-06-15T22:34:50Z",
-      "url": "https://github.com/ActiveInferenceInstitute/Biofirm"
-    },
-    {
-      "audience": "developer",
-      "category": "projects",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/Knowledge-Engineering",
-      "id": "repo-knowledge-engineering",
-      "language": "Jupyter Notebook",
-      "projectFamily": "Open-source projects",
-      "relatedSlugs": [
-        "projects",
-        "ecosystem"
-      ],
-      "repoType": "Notebook repository",
-      "sourceId": "repo-knowledge-engineering",
-      "stars": 5,
-      "summary": "Knowledge engineering notebooks and infrastructure for public Institute projects.",
-      "tags": [
-        "project",
-        "repository",
-        "jupyter-notebook"
-      ],
-      "title": "Knowledge-Engineering",
-      "updatedAt": "2026-05-29T03:07:26Z",
-      "url": "https://github.com/ActiveInferenceInstitute/Knowledge-Engineering"
     },
     {
       "audience": "learner",
@@ -483,7 +431,7 @@
       ],
       "repoType": "Code repository",
       "sourceId": "repo-start",
-      "stars": 5,
+      "stars": 8,
       "summary": "START repository for scalable, tailored Active Inference research and training.",
       "tags": [
         "learning",
@@ -491,34 +439,34 @@
         "python"
       ],
       "title": "Start",
-      "updatedAt": "2026-01-19T12:05:46Z",
+      "updatedAt": "2026-12-30T10:05:15Z",
       "url": "https://github.com/ActiveInferenceInstitute/Start"
     },
     {
-      "audience": "researcher",
-      "category": "research",
+      "audience": "learner",
+      "category": "learning",
       "docsSourceId": "",
       "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/act_inf_metaanalysis",
-      "id": "repo-act-inf-metaanalysis",
-      "language": "TeX",
-      "projectFamily": "Research and publications",
+      "fullName": "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
+      "id": "repo-parr-et-al-2022-actinf-textbook",
+      "language": "Python",
+      "projectFamily": "Learning and implementations",
       "relatedSlugs": [
         "learning",
-        "ecosystem"
+        "active-inference"
       ],
-      "repoType": "Research/content repository",
-      "sourceId": "repo-act-inf-metaanalysis",
-      "stars": 4,
-      "summary": "Computational meta-analysis of Active Inference literature with nanopublication and knowledge-graph outputs.",
+      "repoType": "Code repository",
+      "sourceId": "repo-parr-et-al-2022-actinf-textbook",
+      "stars": 7,
+      "summary": "Active Inference Textbook Group",
       "tags": [
-        "research",
-        "knowledge",
-        "tex"
+        "learning",
+        "implementation",
+        "julia"
       ],
-      "title": "act_inf_metaanalysis",
-      "updatedAt": "2026-05-04T08:34:39Z",
-      "url": "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis"
+      "title": "Parr_et_al_2022_ActInf_Textbook",
+      "updatedAt": "2026-12-25T23:18:45Z",
+      "url": "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook"
     },
     {
       "audience": "researcher",
@@ -535,7 +483,7 @@
       ],
       "repoType": "Code repository",
       "sourceId": "repo-fep-lean",
-      "stars": 3,
+      "stars": 6,
       "summary": "Public fep_lean repository in the ActiveInferenceInstitute GitHub namespace.",
       "tags": [
         "research",
@@ -543,34 +491,111 @@
         "python"
       ],
       "title": "fep_lean",
-      "updatedAt": "2026-04-27T04:46:06Z",
+      "updatedAt": "2026-12-28T16:21:13Z",
       "url": "https://github.com/ActiveInferenceInstitute/fep_formal"
+    },
+    {
+      "audience": "newcomer",
+      "category": "institute",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/institute_website",
+      "id": "repo-institute-website",
+      "language": "HTML",
+      "projectFamily": "Public web infrastructure",
+      "relatedSlugs": [
+        "about"
+      ],
+      "repoType": "Documentation/site repository",
+      "sourceId": "repo-institute-website",
+      "stars": 6,
+      "summary": "Public institute_website repository in the ActiveInferenceInstitute GitHub namespace.",
+      "tags": [
+        "website",
+        "institute",
+        "html"
+      ],
+      "title": "institute_website",
+      "updatedAt": "2026-12-30T15:07:41Z",
+      "url": "https://github.com/ActiveInferenceInstitute/institute_website"
+    },
+    {
+      "audience": "developer",
+      "category": "projects",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/Knowledge-Engineering",
+      "id": "repo-knowledge-engineering",
+      "language": "Python",
+      "projectFamily": "Open-source projects",
+      "relatedSlugs": [
+        "projects",
+        "ecosystem"
+      ],
+      "repoType": "Notebook repository",
+      "sourceId": "repo-knowledge-engineering",
+      "stars": 6,
+      "summary": "Knowledge engineering notebooks and infrastructure for public Institute projects.",
+      "tags": [
+        "project",
+        "repository",
+        "jupyter-notebook"
+      ],
+      "title": "Knowledge-Engineering",
+      "updatedAt": "2026-12-25T23:18:33Z",
+      "url": "https://github.com/ActiveInferenceInstitute/Knowledge-Engineering"
     },
     {
       "audience": "learner",
       "category": "tools",
-      "docsSourceId": "shortlink-rxinfer",
-      "docsUrl": "https://rxinfer.activeinference.institute",
-      "fullName": "ActiveInferenceInstitute/ActInf_RxInfer",
-      "id": "repo-actinf-rxinfer",
-      "language": "Unspecified",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/pymcp",
+      "id": "repo-pymcp",
+      "language": "Python",
       "projectFamily": "Learning and implementations",
       "relatedSlugs": [
         "learning",
         "active-inference"
       ],
-      "repoType": "Project materials repository",
-      "sourceId": "repo-actinf-rxinfer",
-      "stars": 2,
-      "summary": "Active Inference and RxInfer.jl",
+      "repoType": "Code repository",
+      "sourceId": "repo-pymcp",
+      "stars": 5,
+      "summary": "PyMCP -- MCP for PyMDP",
       "tags": [
         "learning",
         "implementation",
-        "unclassified"
+        "python"
       ],
-      "title": "ActInf_RxInfer",
-      "updatedAt": "2025-04-03T16:05:29Z",
-      "url": "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer"
+      "title": "pymcp",
+      "updatedAt": "2026-12-26T01:25:17Z",
+      "url": "https://github.com/ActiveInferenceInstitute/pymcp"
+    },
+    {
+      "audience": "developer",
+      "category": "projects",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/Biofirm",
+      "id": "repo-biofirm",
+      "language": "Python",
+      "projectFamily": "Open-source projects",
+      "relatedSlugs": [
+        "projects",
+        "ecosystem"
+      ],
+      "repoType": "Code repository",
+      "sourceId": "repo-biofirm",
+      "stars": 4,
+      "summary": "Public Biofirm repository in the ActiveInferenceInstitute GitHub namespace.",
+      "tags": [
+        "project",
+        "repository",
+        "python"
+      ],
+      "title": "Biofirm",
+      "updatedAt": "2026-12-30T08:00:25Z",
+      "url": "https://github.com/ActiveInferenceInstitute/Biofirm"
     },
     {
       "audience": "researcher",
@@ -587,7 +612,7 @@
       ],
       "repoType": "Code repository",
       "sourceId": "repo-cogant",
-      "stars": 2,
+      "stars": 3,
       "summary": "Codebase-to-GNN translation research package with an accompanying manuscript.",
       "tags": [
         "research",
@@ -595,7 +620,7 @@
         "python"
       ],
       "title": "COGANT",
-      "updatedAt": "2026-06-30T20:43:51Z",
+      "updatedAt": "2026-12-29T23:16:11Z",
       "url": "https://github.com/ActiveInferenceInstitute/COGANT"
     },
     {
@@ -613,7 +638,7 @@
       ],
       "repoType": "Code repository",
       "sourceId": "repo-on-policy-distillation",
-      "stars": 2,
+      "stars": 3,
       "summary": "On-Policy Distillation as Active Inference in Finite Variational Models — reverse-KL free energy, student-induced sampling, and deterministic toy witnesses.",
       "tags": [
         "research",
@@ -621,34 +646,60 @@
         "python"
       ],
       "title": "on_policy_distillation",
-      "updatedAt": "2026-06-30T20:44:16Z",
+      "updatedAt": "2026-12-28T08:55:43Z",
       "url": "https://github.com/ActiveInferenceInstitute/on_policy_distillation"
+    },
+    {
+      "audience": "developer",
+      "category": "projects",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/policy_entanglement",
+      "id": "repo-policy-entanglement",
+      "language": "Python",
+      "projectFamily": "Open-source projects",
+      "relatedSlugs": [
+        "projects",
+        "ecosystem"
+      ],
+      "repoType": "Code repository",
+      "sourceId": "repo-policy-entanglement",
+      "stars": 3,
+      "summary": "Policy Entanglement in Active Inference v1.0.0",
+      "tags": [
+        "project",
+        "repository",
+        "python"
+      ],
+      "title": "policy_entanglement",
+      "updatedAt": "2026-12-29T07:02:14Z",
+      "url": "https://github.com/ActiveInferenceInstitute/policy_entanglement"
     },
     {
       "audience": "learner",
       "category": "tools",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/pymcp",
-      "id": "repo-pymcp",
+      "docsSourceId": "shortlink-rxinfer",
+      "docsUrl": "https://rxinfer.activeinference.institute",
+      "fullName": "ActiveInferenceInstitute/ActInf_RxInfer",
+      "id": "repo-actinf-rxinfer",
       "language": "Python",
       "projectFamily": "Learning and implementations",
       "relatedSlugs": [
         "learning",
         "active-inference"
       ],
-      "repoType": "Code repository",
-      "sourceId": "repo-pymcp",
+      "repoType": "Project materials repository",
+      "sourceId": "repo-actinf-rxinfer",
       "stars": 2,
-      "summary": "PyMCP -- MCP for PyMDP",
+      "summary": "Active Inference and RxInfer.jl",
       "tags": [
         "learning",
         "implementation",
-        "python"
+        "unclassified"
       ],
-      "title": "pymcp",
-      "updatedAt": "2025-07-28T06:19:15Z",
-      "url": "https://github.com/ActiveInferenceInstitute/pymcp"
+      "title": "ActInf_RxInfer",
+      "updatedAt": "2026-12-30T10:14:10Z",
+      "url": "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer"
     },
     {
       "audience": "learner",
@@ -673,34 +724,33 @@
         "python"
       ],
       "title": "pymdp",
-      "updatedAt": "2024-11-09T20:10:38Z",
+      "updatedAt": "2026-12-26T01:26:54Z",
       "url": "https://github.com/ActiveInferenceInstitute/pymdp"
     },
     {
-      "audience": "developer",
-      "category": "projects",
+      "audience": "newcomer",
+      "category": "institute",
       "docsSourceId": "",
       "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/GEN24",
-      "id": "repo-gen24",
-      "language": "Jupyter Notebook",
-      "projectFamily": "Open-source projects",
+      "fullName": "ActiveInferenceInstitute/aii-org",
+      "id": "repo-aii-org",
+      "language": "HTML",
+      "projectFamily": "Public web infrastructure",
       "relatedSlugs": [
-        "projects",
-        "ecosystem"
+        "about"
       ],
-      "repoType": "Notebook repository",
-      "sourceId": "repo-gen24",
+      "repoType": "Documentation/site repository",
+      "sourceId": "repo-aii-org",
       "stars": 1,
-      "summary": "GEN-24 project repository for active inference and Active Blockference exploration.",
+      "summary": "Active Inference Institute organizational website.",
       "tags": [
-        "project",
-        "repository",
-        "jupyter-notebook"
+        "website",
+        "institute",
+        "html"
       ],
-      "title": "GEN24",
-      "updatedAt": "2024-10-27T12:28:29Z",
-      "url": "https://github.com/ActiveInferenceInstitute/GEN24"
+      "title": "aii-org",
+      "updatedAt": "2026-12-27T02:40:26Z",
+      "url": "https://github.com/ActiveInferenceInstitute/aii-org"
     },
     {
       "audience": "developer",
@@ -709,7 +759,7 @@
       "docsUrl": "",
       "fullName": "ActiveInferenceInstitute/NoOrg",
       "id": "repo-noorg",
-      "language": "HTML",
+      "language": "TypeScript",
       "projectFamily": "Open-source projects",
       "relatedSlugs": [
         "projects",
@@ -724,34 +774,8 @@
         "html"
       ],
       "title": "NoOrg",
-      "updatedAt": "2026-01-31T16:18:01Z",
+      "updatedAt": "2026-12-30T10:05:26Z",
       "url": "https://github.com/ActiveInferenceInstitute/NoOrg"
-    },
-    {
-      "audience": "developer",
-      "category": "projects",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/policy_entanglement",
-      "id": "repo-policy-entanglement",
-      "language": "Python",
-      "projectFamily": "Open-source projects",
-      "relatedSlugs": [
-        "projects",
-        "ecosystem"
-      ],
-      "repoType": "Code repository",
-      "sourceId": "repo-policy-entanglement",
-      "stars": 1,
-      "summary": "Policy Entanglement in Active Inference v1.0.0",
-      "tags": [
-        "project",
-        "repository",
-        "python"
-      ],
-      "title": "policy_entanglement",
-      "updatedAt": "2026-05-30T05:04:34Z",
-      "url": "https://github.com/ActiveInferenceInstitute/policy_entanglement"
     },
     {
       "audience": "learner",
@@ -776,33 +800,8 @@
         "jupyter-notebook"
       ],
       "title": "ActiveInferenceImplementations",
-      "updatedAt": "2024-09-21T09:03:24Z",
+      "updatedAt": "2026-12-26T00:43:25Z",
       "url": "https://github.com/ActiveInferenceInstitute/ActiveInferenceImplementations"
-    },
-    {
-      "audience": "newcomer",
-      "category": "institute",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/aii-org",
-      "id": "repo-aii-org",
-      "language": "HTML",
-      "projectFamily": "Public web infrastructure",
-      "relatedSlugs": [
-        "about"
-      ],
-      "repoType": "Documentation/site repository",
-      "sourceId": "repo-aii-org",
-      "stars": 0,
-      "summary": "Active Inference Institute organizational website.",
-      "tags": [
-        "website",
-        "institute",
-        "html"
-      ],
-      "title": "aii-org",
-      "updatedAt": "2026-04-04T11:11:42Z",
-      "url": "https://github.com/ActiveInferenceInstitute/aii-org"
     },
     {
       "audience": "developer",
@@ -811,7 +810,7 @@
       "docsUrl": "",
       "fullName": "ActiveInferenceInstitute/ants",
       "id": "repo-ants",
-      "language": "Unspecified",
+      "language": "Python",
       "projectFamily": "Open-source projects",
       "relatedSlugs": [
         "projects",
@@ -827,7 +826,7 @@
         "unclassified"
       ],
       "title": "ants",
-      "updatedAt": "2021-08-29T20:21:33Z",
+      "updatedAt": "2026-12-26T02:14:23Z",
       "url": "https://github.com/ActiveInferenceInstitute/ants"
     },
     {
@@ -837,7 +836,7 @@
       "docsUrl": "",
       "fullName": "ActiveInferenceInstitute/ATLAS",
       "id": "repo-atlas",
-      "language": "Unspecified",
+      "language": "Python",
       "projectFamily": "Open-source projects",
       "relatedSlugs": [
         "projects",
@@ -852,8 +851,34 @@
         "unclassified"
       ],
       "title": "ATLAS",
-      "updatedAt": "2024-08-21T20:33:44Z",
+      "updatedAt": "2026-12-30T10:49:30Z",
       "url": "https://github.com/ActiveInferenceInstitute/ATLAS"
+    },
+    {
+      "audience": "developer",
+      "category": "projects",
+      "docsSourceId": "",
+      "docsUrl": "",
+      "fullName": "ActiveInferenceInstitute/GEN24",
+      "id": "repo-gen24",
+      "language": "Python",
+      "projectFamily": "Open-source projects",
+      "relatedSlugs": [
+        "projects",
+        "ecosystem"
+      ],
+      "repoType": "Notebook repository",
+      "sourceId": "repo-gen24",
+      "stars": 0,
+      "summary": "GEN-24 project repository for active inference and Active Blockference exploration.",
+      "tags": [
+        "project",
+        "repository",
+        "jupyter-notebook"
+      ],
+      "title": "GEN24",
+      "updatedAt": "2026-12-25T05:31:23Z",
+      "url": "https://github.com/ActiveInferenceInstitute/GEN24"
     },
     {
       "audience": "developer",
@@ -862,7 +887,7 @@
       "docsUrl": "",
       "fullName": "ActiveInferenceInstitute/gen25",
       "id": "repo-gen25",
-      "language": "Unspecified",
+      "language": "Python",
       "projectFamily": "Open-source projects",
       "relatedSlugs": [
         "projects",
@@ -877,33 +902,8 @@
         "unclassified"
       ],
       "title": "gen25",
-      "updatedAt": "2025-03-14T16:00:43Z",
+      "updatedAt": "2026-12-25T23:18:16Z",
       "url": "https://github.com/ActiveInferenceInstitute/gen25"
-    },
-    {
-      "audience": "newcomer",
-      "category": "institute",
-      "docsSourceId": "",
-      "docsUrl": "",
-      "fullName": "ActiveInferenceInstitute/institute_website",
-      "id": "repo-institute-website",
-      "language": "HTML",
-      "projectFamily": "Public web infrastructure",
-      "relatedSlugs": [
-        "about"
-      ],
-      "repoType": "Documentation/site repository",
-      "sourceId": "repo-institute-website",
-      "stars": 0,
-      "summary": "Public institute_website repository in the ActiveInferenceInstitute GitHub namespace.",
-      "tags": [
-        "website",
-        "institute",
-        "html"
-      ],
-      "title": "institute_website",
-      "updatedAt": "2026-06-09T00:57:24Z",
-      "url": "https://github.com/ActiveInferenceInstitute/institute_website"
     }
   ],
   "source": "src/content/repositories.json"

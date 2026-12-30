@@ -5,6 +5,13 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Refresh the public facts from the settings register: the number of active projects, the
+  second edition of the partner terms, and the two working group notices.
+- Refresh the stars, languages, update dates, and archived state of the 35 listed
+  repositories, which were from July. `scripts/sync_repositories.py` now does this from
+  saved GitHub answers and stops when a repository was renamed or is not public.
+- Bring the roles in the project data and the governance graph in line with current
+  appointments. Three people no longer carry the facilitator role. No role was added.
 - Update nine Institute project descriptions in the directory, project feed and detail pages.
   List Alexander Sabine as Seasonal School lead and describe the Textbook Group
   through its recorded discussions now that the first Fundamentals cohort has ended.
