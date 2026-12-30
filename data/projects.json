@@ -399,6 +399,30 @@
       ]
     },
     {
+      "id": "after-the-apology",
+      "title": "After the Apology: Testing Active Inference and Quantum-Like Models of Trust Repair",
+      "description": "How much trust returns when someone treats us unfairly, apologizes and makes up for it? Eva K. Déli plans to compare an Active Inference model, a quantum-like model and a classical model of trust repair. With collaborators, she will first run simulations to find cases where the models' predictions differ. If the predictions differ, the project will preregister them with the scoring rules and seek ethics approval before recruiting anyone for an online experiment. The quantum-like model uses probability theory to describe judgments without assuming quantum processes in the brain.",
+      "version": "0.1",
+      "status": "active",
+      "category": "research",
+      "repository_url": null,
+      "start_date": null,
+      "end_date": null,
+      "topics": [
+        "active-inference",
+        "behavioral-modeling",
+        "cognitive-science",
+        "probabilistic-models",
+        "reinference"
+      ],
+      "summary": "Eva K. Déli will compare three models of how people decide whether to trust someone again after an apology.",
+      "website_slug": "project-after-the-apology",
+      "links": {},
+      "tasks": [],
+      "affiliation": "ecosystem",
+      "people": []
+    },
+    {
       "id": "ai2c-active-inference-alignment-coalition",
       "title": "AI²C: Active Inference Alignment Coalition",
       "description": "AI²C is a multi-institution initiative led by Research Fellow Mahault Albarracin to address fragmented alignment research. The project builds a coalition where alignment is studied as a multi-agent, organizational, and embodied problem with governance built into the system. It produces governance frameworks, reusable proposal modules, alignment benchmarks grounded in Active Inference, embodied multi-agent experiments, and open-source tools to make alignment research replicable, fundable, and scalable.",
