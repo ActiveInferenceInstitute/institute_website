@@ -1,9 +1,9 @@
 {
   "slug": "project-rxinfer",
   "title": "RxInfer.jl Learning and Development Group",
-  "subtitle": "Learning, applying, and extending the RxInfer.jl reactive message-passing inference system.",
+  "subtitle": "The RxInfer.jl learning group explores Bayesian inference through worked examples of generative models in Julia.",
   "audience": "Julia programmers, probabilistic modelers, and Active Inference practitioners working with RxInfer.jl.",
-  "lede": "The RxInfer.jl Learning and Development Group supports learning and extending RxInfer.jl, a Julia package for reactive Bayesian inference. The group produces learning resources, code examples, and contributes to the broader development of RxInfer as a platform for Active Inference.",
+  "lede": "Participants build and run models with RxInfer.jl, a Julia package for Bayesian inference by reactive message passing. They compare how estimates change as observations arrive and share code that others can adapt to Active Inference problems.",
   "primaryActions": [
     {
       "label": "RxInfer shortlink",

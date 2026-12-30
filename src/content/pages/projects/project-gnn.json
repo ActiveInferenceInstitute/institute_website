@@ -1,9 +1,9 @@
 {
   "slug": "project-gnn",
   "title": "Generalized Notation Notation",
-  "subtitle": "A text-based notation system for communicating generative models and Active Inference systems.",
+  "subtitle": "Generalized Notation Notation (GNN) lets people and software read the same description of a generative model.",
   "audience": "Modelers, researchers, and developers working with generative models and wanting interoperable notation.",
-  "lede": "Generalized Notation Notation (GNN) is a text-based notation project for communicating and specifying generative models. It provides a shared language for describing Active Inference and related models in a way that is both human-readable and machine-processable, enabling interoperability across tools and codebases.",
+  "lede": "A GNN file describes what an agent can observe, what it must infer, which actions it can take and what it prefers. Researchers can inspect those assumptions together, then use software to check the model, draw a diagram or generate code.",
   "primaryActions": [
     {
       "label": "GNN repository",
