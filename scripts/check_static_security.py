@@ -269,7 +269,11 @@ VETTED_FILE_EMAILS = {
 _LOCALE_CONFIG = json.loads((PROJECT_ROOT / "src/i18n/locales.json").read_text(encoding="utf-8"))
 _PROJECT_CONTACT_PAGES = {
     Path("" if locale["code"] == _LOCALE_CONFIG["defaultLocale"] else locale["code"])
-    / "projects/holographic-active-inference/index.html": frozenset({"sametkaradag@gmail.com"})
+    / f"projects/{slug}/index.html": frozenset({address})
+    for slug, address in (
+        ("holographic-active-inference", "sametkaradag@gmail.com"),
+        ("alphadynamics-live-zone-test", "tommieshea@gmail.com"),
+    )
     for locale in _LOCALE_CONFIG["locales"]
 }
 

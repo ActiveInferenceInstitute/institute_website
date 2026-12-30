@@ -197,6 +197,16 @@ class PiiFindingTests(unittest.TestCase):
             self.assertTrue(find_pii(address, public_page_emails(page)))
         self.assertTrue(find_pii(address))
 
+    def test_zone_contact_is_specific_to_its_project(self):
+        address = "tommieshea@gmail.com"
+        detail = Path("projects/alphadynamics-live-zone-test/index.html")
+        for page in (detail, Path("ja") / detail):
+            self.assertEqual(find_pii(address, public_page_emails(page)), [])
+            self.assertTrue(find_pii("sametkaradag@gmail.com", public_page_emails(page)))
+        for page in (Path("projects/index.html"), Path("projects/holographic-active-inference/index.html"),
+                     Path("xx") / detail, Path("feed.xml"), Path("data/projects.json")):
+            self.assertTrue(find_pii(address, public_page_emails(page)))
+
     def test_allowlisted_public_address_is_not_reported(self):
         self.assertEqual(find_pii("write to blanket@activeinference.institute"), [])
 
