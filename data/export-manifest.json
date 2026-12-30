@@ -333,7 +333,7 @@
       "name": "projects.json",
       "output_path": "data/projects.json",
       "record_count": 77,
-      "sha256": "00b2c23cdb743743f47ba1b64bca7b8955c2c7553fd9ca94b4247535fc71169e",
+      "sha256": "38666543c8287106004e07b46b3b1089ac4943587b7012341ab6594d1ad6dc18",
       "target": "data"
     },
     {
@@ -352,6 +352,6 @@
     }
   ],
   "gate_version": "1.0.0",
-  "generated_at": "2026-12-30T21:58:53.901221+00:00",
-  "source_fingerprint": "c75e00de23f9"
+  "generated_at": "2026-12-30T22:39:02.004175+00:00",
+  "source_fingerprint": "49be6e8479d8"
 }

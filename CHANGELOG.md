@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- List five community-based projects with the Ecosystem projects: AI²C, Myth of Objectivity
+  Hypothesis, Perspective Architectures, The Foundations of Ideology, and Wave Hypothesis.
+  They were in the list of Institute-hosted projects. Their pages and addresses stay.
 - List the Active Inference Cycle Book for Self-Knowing under archived projects. Its page and
   address stay. Correct the notice on archived projects in Japanese and Arabic, and
   translate it into Korean, where it was still in English.

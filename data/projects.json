@@ -450,7 +450,9 @@
         "Active Inference Institute": "https://www.activeinference.institute/"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
+      "owner_entity_id": "mahault-albarracin",
+      "owner_name": "Mahault Albarracin",
       "people": []
     },
     {
@@ -1836,7 +1838,7 @@
         "substack": "https://shaggy.substack.com/"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
       "owner_entity_id": "shagor-shaggy-rahman",
       "owner_name": "Shagor (Shaggy) Rahman",
       "people": [
@@ -1963,7 +1965,9 @@
         "active-inference-institute": "https://activeinference.institute"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
+      "owner_entity_id": "hongju-pae",
+      "owner_name": "Hongju Pae",
       "people": []
     },
     {
@@ -2470,7 +2474,9 @@
         "talk": "https://www.youtube.com/live/aRT9n16N4J8"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
+      "owner_entity_id": "alexander-hemming",
+      "owner_name": "Alexander Hemming",
       "people": []
     },
     {
@@ -2786,7 +2792,7 @@
         "bayes_language_commentary": "http://www.bayeslanguage.org/bb/commentary.html"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
       "owner_entity_id": "robert-worden",
       "owner_name": "Robert Worden",
       "people": [
