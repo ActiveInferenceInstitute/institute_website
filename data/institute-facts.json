@@ -6,7 +6,7 @@
   "url": "https://activeinference.institute/data/institute-facts.json",
   "license": "CC-BY-4.0",
   "exportedAt": "2026-12-30",
-  "count": 394,
+  "count": 392,
   "facts": [
     {
       "key": "address/mailing/block",
@@ -1513,14 +1513,6 @@
       "lastVerified": "2026-12-10"
     },
     {
-      "key": "links/merch",
-      "setting": "Merch (short link)",
-      "category": "Links & channels",
-      "type": "Short link",
-      "value": "merch.activeinference.institute",
-      "lastVerified": "2026-12-10"
-    },
-    {
       "key": "links/newsletter",
       "setting": "Newsletter link",
       "category": "Links & channels",
@@ -1918,14 +1910,6 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://activeinferenceinstitute.substack.com/",
-      "lastVerified": "2026-12-10"
-    },
-    {
-      "key": "links/support",
-      "setting": "Support / donate via PayPal (short link)",
-      "category": "Links & channels",
-      "type": "Short link",
-      "value": "support.activeinference.institute",
       "lastVerified": "2026-12-10"
     },
     {
