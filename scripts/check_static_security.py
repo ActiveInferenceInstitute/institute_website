@@ -295,7 +295,7 @@ REQUIRED_CSP_DIRECTIVES = {
     "upgrade-insecure-requests",
 }
 
-# Google Ads conversion measurement (src/render/ad-measurement.mjs): the sign-up
+# Google Ads conversion measurement (src/render/ad-measurement.mjs): the English learning
 # page only, and only while ad-measurement.json holds both IDs. Any other page,
 # and that page while measurement is off, keeps REQUIRED_CSP_DIRECTIVES.
 _TAG_HOST = "https://www.googletagmanager.com"
@@ -312,10 +312,10 @@ MEASUREMENT_CSP_DIRECTIVES = (
 
 
 def measured_route(route: str, config: dict[str, str]) -> bool:
-    """True for the page, in any language, that may carry the conversion tag."""
+    """Only the English exercise route can carry the conversion tag."""
     if not (config["tagId"] and config["conversionLabel"]):
         return False
-    return re.fullmatch(rf"(?:[a-z]{{2}}/)?{re.escape(config['slug'])}/index\.html", route) is not None
+    return config["slug"] == "learning" and route == "learning/index.html"
 
 
 class StaticHtmlParser(HTMLParser):

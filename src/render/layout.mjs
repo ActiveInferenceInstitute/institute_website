@@ -157,7 +157,7 @@ export function layout({ title, description, currentDir = "", canonicalPath, bod
   const videoTableScript = hasVideoTable ? `\n  <script src="${prefix}assets/js/video-table.js" defer></script>` : "";
   const newsletterScript = normalizedBody.includes('id="newsletter-controls"') ? `\n  <script src="${prefix}assets/js/newsletter.js" defer></script>` : "";
   const adMeasurement = measurementFor(slug);
-  const measurementScript = adMeasurement ? `\n  <script src="${prefix}assets/js/ad-measurement.js" defer></script>` : "";
+  const measurementScript = normalizedBody.includes('id="tapping-exercise"') ? `\n  <script src="${prefix}assets/js/ad-measurement.js" defer></script>` : "";
   // Alias stubs load the shared redirect runtime synchronously; the 404
   // fallback defers it. An ABSOLUTE base path means it
   // resolves even when the unmatched request is several segments deep (relative

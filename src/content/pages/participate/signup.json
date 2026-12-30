@@ -68,8 +68,7 @@
     {
       "heading": "Privacy on This Page",
       "body": "This page sets no cookies and loads nothing from advertisers. GitHub hosts the site and keeps standard server logs, which include IP addresses. The form opens on Superhuman and the newsletter opens on Substack. Each service receives what you type there and has its own privacy terms.\n\nIn future, some visitors may arrive from a Google ad. We will ask those visitors whether Google may count their sign-up. Nothing will be sent to Google unless they choose to allow it.\n\nTo ask about your data or have it removed, write to blanket@activeinference.institute.",
-      "links": [],
-      "adMeasurement": true
+      "links": []
     }
   ],
   "order": 7,

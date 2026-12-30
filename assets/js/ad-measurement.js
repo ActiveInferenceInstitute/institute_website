@@ -1,97 +1,76 @@
-// Counts a sign-up for the Institute's Google Ads grant, on the sign-up page only.
-// Nothing here contacts Google until the visitor chooses Allow.
+// Self-contained learning exercise. The optional Google request is deferred
+// until a real ad visitor both opts in and finishes all three steps.
 (function () {
   "use strict";
+  var lesson = document.getElementById("tapping-exercise");
+  if (!lesson) return;
+  var steps = lesson.querySelectorAll("[data-step]");
+  if (steps.length !== 4) return;
   var box = document.getElementById("ad-measurement");
-  if (!box) return;
-
-  var CHOICE = "aii-ad-measurement";
-  var COUNTED = "aii-ad-counted";
-  var CONFIRMED = "#request-received";
   var status = document.getElementById("ad-measurement-status");
-  var adClick = /[?&](gclid|gbraid|wbraid)=/.test(window.location.search);
-  var loaded = false;
+  var query = new URLSearchParams(window.location.search);
+  var keys = ["gclid", "wbraid", "gbraid"].filter(function (key) { return query.has(key); });
+  var key = keys[0];
+  var clickId = query.get(key);
+  var eligible = box && status && window.location.origin === "https://activeinference.institute" &&
+    window.location.pathname === "/learning/" && !navigator.globalPrivacyControl &&
+    keys.length === 1 && query.getAll(key).length === 1 && /^[A-Za-z0-9_-]{8,512}$/.test(clickId);
+  var step = 0;
+  var allowed = false;
+  var sent = false;
 
-  function read(key) {
-    try { return localStorage.getItem(key); } catch (error) { return null; }
-  }
-  function write(key, value) {
-    try {
-      if (value === null) localStorage.removeItem(key);
-      else localStorage.setItem(key, value);
-    } catch (error) { /* Storage is blocked: the choice lasts for this visit only. */ }
-  }
-  function gtag() { window.dataLayer.push(arguments); }
-
-  function load() {
-    if (loaded) return;
-    loaded = true;
+  function report() {
+    if (sent || !eligible || !allowed || navigator.globalPrivacyControl || step !== 3) return;
+    sent = true;
+    // The browser stores no answers. Only the named exercise result is sent.
+    // Google Ads also uses Count = One to deduplicate the same ad interaction.
     window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
     gtag("consent", "default", {
       ad_storage: "granted", ad_user_data: "granted",
       ad_personalization: "denied", analytics_storage: "denied"
     });
     gtag("js", new Date());
-    gtag("config", box.dataset.tagId, { allow_ad_personalization_signals: false });
+    gtag("config", box.dataset.tagId, {
+      allow_ad_personalization_signals: false, allow_enhanced_conversions: false,
+      send_page_view: false, page_referrer: "", cookie_expires: 2592000,
+      page_location: window.location.origin + "/learning/?" + key + "=" + encodeURIComponent(clickId)
+    });
+    gtag("event", "conversion", { send_to: box.dataset.tagId + "/" + box.dataset.conversionLabel });
     var script = document.createElement("script");
     script.async = true;
+    script.referrerPolicy = "no-referrer";
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(box.dataset.tagId);
     document.head.appendChild(script);
   }
 
-  function count() {
-    if (!loaded || window.location.hash !== CONFIRMED || read(COUNTED)) return;
-    write(COUNTED, "1");
-    gtag("event", "conversion", { send_to: box.dataset.tagId + "/" + box.dataset.conversionLabel });
-  }
-
-  function forget() {
-    document.cookie.split(";").forEach(function (pair) {
-      var name = pair.split("=")[0].trim();
-      if (name.indexOf("_gcl") !== 0) return;
-      ["", "; domain=" + window.location.hostname, "; domain=." + window.location.hostname].forEach(function (domain) {
-        document.cookie = name + "=; path=/; max-age=0" + domain;
+  lesson.addEventListener("click", function (event) {
+    if (!event.isTrusted || step >= 3) return;
+    var button = event.target.closest("button");
+    if (!button) return;
+    if (eligible && button.dataset.choice && box.contains(button)) {
+      allowed = button.dataset.choice === "allow";
+      status.textContent = status.dataset[allowed ? "allow" : "deny"];
+      box.querySelectorAll("[data-choice]").forEach(function (control) {
+        control.setAttribute("aria-pressed", String(control === button));
       });
-    });
-    ["_gcl_ls", COUNTED].forEach(function (key) { write(key, null); });
-  }
-
-  function show(choice) {
-    box.hidden = false;
-    status.textContent = status.dataset[choice === "allow" ? "on" : choice === "deny" ? "off" : "ask"];
-    box.querySelectorAll("[data-choice]").forEach(function (button) {
-      button.setAttribute("aria-pressed", String(button.dataset.choice === choice));
-    });
-  }
-
-  function choose(choice) {
-    write(CHOICE, choice);
-    show(choice);
-    if (choice === "allow") {
-      load();
-      count();
       return;
     }
-    forget();
-    if (loaded) window.location.reload();
-  }
-
-  var choice = read(CHOICE);
-  // A browser that signals Global Privacy Control has already said no.
-  if (navigator.globalPrivacyControl) {
-    if (choice === "allow") { write(CHOICE, null); forget(); }
-    return;
-  }
-  if (!choice && !adClick) return;
-  if (adClick) write(COUNTED, null);
-  show(choice);
-  if (choice === "allow") {
-    load();
-    count();
-  }
-  window.addEventListener("hashchange", count);
-  box.addEventListener("click", function (event) {
-    var button = event.target.closest("[data-choice]");
-    if (button) choose(button.dataset.choice);
+    var panel = steps[step];
+    if (!panel.contains(button)) return;
+    if (button.dataset.answer === "retry") {
+      var hint = panel.querySelector("[data-hint]");
+      hint.textContent = hint.dataset.hint;
+      return;
+    }
+    if (button.dataset.answer !== "yes") return;
+    panel.hidden = true;
+    step += 1;
+    steps[step].hidden = false;
+    if (step === 3 && box) box.hidden = true;
+    steps[step].querySelector("h4").focus();
+    report();
   });
+  lesson.hidden = false;
+  if (eligible) box.hidden = false;
 })();
