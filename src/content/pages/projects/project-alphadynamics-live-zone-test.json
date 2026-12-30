@@ -20,8 +20,12 @@
   "sections": [
     {
       "heading": "Participate",
-      "body": "Discuss the proposed scope, review available artifacts and agree on a bounded first milestone with the project facilitator. Progress and open questions can be shared through the Institute's project forms.",
+      "body": "Shea sees a link to Active Inference in the role of the observer. Can an operator use the zone’s own measurements to tell whether the system is holding steady? Shea proposes a single balance ratio as a way to test that question.",
       "links": [
+        {
+          "label": "tommieshea@gmail.com",
+          "href": "mailto:tommieshea@gmail.com"
+        },
         {
           "sourceId": "discord"
         },
