@@ -306,7 +306,7 @@ MEASUREMENT_CSP_DIRECTIVES = (
 ) | {
     f"script-src 'self' {_TAG_SCRIPTS}",
     f"img-src 'self' data: {_TAG_REQUESTS}",
-    f"connect-src {_TAG_REQUESTS}",
+    f"connect-src {_TAG_REQUESTS} https://ad.doubleclick.net",
     f"frame-src {_TAG_HOST}",
 }
 

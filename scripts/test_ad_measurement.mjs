@@ -11,6 +11,16 @@ import { cspContent } from "../src/render/security.mjs";
 const source = readFileSync(new URL("../assets/js/ad-measurement.js", import.meta.url), "utf8");
 const ids = { tagId: "AW-123456789", conversionLabel: "AbCdEf123" };
 
+test("the additional Ads host is confined to measured lesson connections", () => {
+  const host = "https://ad.doubleclick.net";
+  const directives = cspContent({ adMeasurement: true }).split("; ");
+  const matching = directives.filter(line => line.split(" ").includes(host));
+  assert.equal(matching.length, 1);
+  assert.ok(matching[0].startsWith("connect-src "));
+  assert.ok(!cspContent().includes(host));
+  assert.ok(!cspContent({ frameSource: "https://www.youtube-nocookie.com" }).includes(host));
+});
+
 test("measurement needs both IDs and applies to the English lesson only", () => {
   assert.equal(measurementFor("learning", { slug: "learning", tagId: "", conversionLabel: "" }), null);
   assert.ok(measurementFor("learning", { slug: "learning", ...ids }));
