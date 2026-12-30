@@ -19,6 +19,38 @@
   var allowed = false;
   var sent = false;
 
+  // A separate opt-in. No forwarding parameters, storage, clipboard access,
+  // signup tag or success inferred from a link. Only a submitted form with
+  // this code can be considered for review by the group organizer.
+  var group = document.getElementById("group-referral");
+  var reveal = document.getElementById("referral-show");
+  var clear = document.getElementById("referral-clear");
+  var code = document.getElementById("referral-code");
+  if (eligible && key === "gclid" && /^[A-Za-z0-9][A-Za-z0-9_-]{15,255}$/.test(clickId) &&
+      group && reveal && clear && code && window.crypto && typeof window.crypto.randomUUID === "function") {
+    var reference;
+    function resetCode() {
+      code.value = "";
+      code.hidden = true;
+      reveal.setAttribute("aria-expanded", "false");
+    }
+    group.hidden = false;
+    reveal.addEventListener("click", function (event) {
+      if (!event.isTrusted || navigator.globalPrivacyControl) return resetCode();
+      if (!reference) reference = window.crypto.randomUUID();
+      code.value = "GROUP1." + reference + "." + clickId;
+      code.hidden = false;
+      reveal.setAttribute("aria-expanded", "true");
+      code.focus();
+      code.select();
+    });
+    clear.addEventListener("click", function () {
+      resetCode();
+      document.getElementById("group-request").focus();
+    });
+    window.addEventListener("pagehide", resetCode);
+  }
+
   function report() {
     if (sent || !eligible || !allowed || navigator.globalPrivacyControl || step !== 3) return;
     sent = true;
