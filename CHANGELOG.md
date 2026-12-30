@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Say on the AI²C page that AI²C is an Ecosystem project. The page still said that the
+  Institute hosts it, and called AICACP the Institute's other alignment project. The two
+  texts change in all twelve languages. They are now in Korean, where they were in English,
+  and the opening is complete in Chinese, where it broke off after one sentence.
 - List five community-based projects with the Ecosystem projects: AI²C, Myth of Objectivity
   Hypothesis, Perspective Architectures, The Foundations of Ideology, and Wave Hypothesis.
   They were in the list of Institute-hosted projects. Their pages and addresses stay.
