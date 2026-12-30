@@ -1,9 +1,9 @@
 {
   "slug": "project-geo-infer",
   "title": "GEO-INFER",
-  "subtitle": "Geospatial modeling using Active Inference and spatial data analysis techniques.",
+  "subtitle": "GEO-INFER is open source Python software that brings Active Inference to maps, so that a model of a place can hold beliefs, take in observations, and choose what to do next.",
   "audience": "Geospatial researchers, data scientists, and modelers interested in spatial Active Inference applications.",
-  "lede": "GEO-INFER develops geospatial modeling methods grounded in Active Inference. The project integrates spatial data analysis with the Active Inference framework, opening applications in ecology, urban planning, resource management, and other domains where geographic context matters.",
+  "lede": "GEO-INFER is a set of open source Python packages for modeling places with Active Inference. It divides a map into numbered hexagons, keeps beliefs about them, and updates those beliefs as observations arrive. Worked examples follow a simulated salmon up a real river in northern California, weigh the cost of a flood warning, and share a monitoring budget across the state. Participants also bring places of their own, such as a 3D map of Rotterdam. Every package is at an early stage, so its commands can still change. New participants are welcome.",
   "primaryActions": [
     {
       "label": "GEO-INFER",

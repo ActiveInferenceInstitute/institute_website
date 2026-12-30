@@ -749,8 +749,8 @@
       "setting": "GEO-INFER: one-sentence description",
       "category": "Events & programs",
       "type": "Text",
-      "value": "GEO-INFER is open source Python software that brings Active Inference to maps: it turns places and dates into models that hold beliefs, take in observations, and choose what to do next.",
-      "lastVerified": "2026-12-25"
+      "value": "GEO-INFER is open source Python software that brings Active Inference to maps, so that a model of a place can hold beliefs, take in observations, and choose what to do next.",
+      "lastVerified": "2026-12-30"
     },
     {
       "key": "geo_infer/doi",
