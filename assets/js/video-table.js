@@ -18,6 +18,17 @@
   var total = rows.length;
   var sortButtons = Array.prototype.slice.call(mount.querySelectorAll("button.th-sort"));
 
+  // Localized sentences travel as data attributes; the English text is a fallback.
+  function msg(name, fallback, values) {
+    return (status.getAttribute(name) || fallback).replace(/\{(\w+)\}/g, function (slot, key) {
+      return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : slot;
+    });
+  }
+
+  function joinList(items) {
+    return new Intl.ListFormat(document.documentElement.lang || "en", { type: "conjunction" }).format(items);
+  }
+
   function normalize(value) {
     return String(value || "").toLowerCase();
   }
@@ -54,20 +65,24 @@
       }
     }
     if (terms.length === 0 && !type && !topic) {
-      status.textContent = total + " videos";
+      status.textContent = msg("data-msg-count", "{n} videos", { n: total });
     } else {
-      var suffix = [];
+      var filters = [];
       if (type) {
-        suffix.push("type “" + type + "”");
+        filters.push(msg("data-msg-type", "type “{value}”", { value: type }));
       }
       if (topic && topicSelect) {
         var opt = topicSelect.options[topicSelect.selectedIndex];
-        suffix.push("topic “" + (opt ? opt.text.replace(/\s*\(\d+\)\s*$/, "") : topic) + "”");
+        filters.push(msg("data-msg-topic", "topic “{value}”", { value: opt ? opt.text.replace(/\s*\(\d+\)\s*$/, "") : topic }));
       }
       if (terms.length) {
-        suffix.push("“" + input.value + "”");
+        filters.push(msg("data-msg-text", "text “{value}”", { value: input.value.trim() }));
       }
-      status.textContent = visible + " of " + total + " videos match " + suffix.join(" and ");
+      status.textContent = msg("data-msg-match", "{n} of {total} videos match: {filters}", {
+        n: visible,
+        total: total,
+        filters: joinList(filters),
+      });
     }
   }
 

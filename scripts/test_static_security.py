@@ -25,6 +25,7 @@ from check_static_security import (
     frame_errors,
     jsonld_blocks,
     local_url,
+    measured_route,
     newsletter_anchor_allowed,
     newsletter_host_allowed,
     parse_html,
@@ -58,6 +59,19 @@ class UrlClassificationTests(unittest.TestCase):
             "",
         ):
             self.assertFalse(vetted_anchor_host(value), value)
+
+
+class AdMeasurementRouteTests(unittest.TestCase):
+    def test_only_the_configured_page_may_relax_its_policy(self):
+        on = {"slug": "learning", "tagId": "AW-123456789", "conversionLabel": "AbCdEf"}
+        self.assertTrue(measured_route("learning/index.html", on))
+        self.assertFalse(measured_route("es/learning/index.html", on))
+        for route in ("index.html", "signup/index.html", "projects/learning/index.html", "learning/x/index.html"):
+            self.assertFalse(measured_route(route, on), route)
+
+    def test_no_page_may_relax_its_policy_without_both_ids(self):
+        for ids in ({"tagId": "", "conversionLabel": ""}, {"tagId": "AW-123456789", "conversionLabel": ""}):
+            self.assertFalse(measured_route("learning/index.html", {"slug": "learning", **ids}))
 
 
 class NewsletterAllowlistTests(unittest.TestCase):
@@ -182,6 +196,26 @@ class PiiFindingTests(unittest.TestCase):
                      Path("xx") / detail, Path("data/projects.json")):
             self.assertTrue(find_pii(address, public_page_emails(page)))
         self.assertTrue(find_pii(address))
+
+    def test_zone_contact_is_specific_to_its_project(self):
+        address = "tommieshea@gmail.com"
+        detail = Path("projects/alphadynamics-live-zone-test/index.html")
+        for page in (detail, Path("ja") / detail):
+            self.assertEqual(find_pii(address, public_page_emails(page)), [])
+            self.assertTrue(find_pii("sametkaradag@gmail.com", public_page_emails(page)))
+        for page in (Path("projects/index.html"), Path("projects/holographic-active-inference/index.html"),
+                     Path("xx") / detail, Path("feed.xml"), Path("data/projects.json")):
+            self.assertTrue(find_pii(address, public_page_emails(page)))
+
+    def test_officer_contact_is_limited_to_the_localized_officers_page(self):
+        address = "admin@activeinference.institute"
+        detail = Path("structure/officers/index.html")
+        for page in (detail, Path("es") / detail, Path("ar") / detail):
+            self.assertEqual(find_pii(address, public_page_emails(page)), [])
+            self.assertTrue(find_pii("another@example.org", public_page_emails(page)))
+        for page in (Path("index.html"), Path("structure/index.html"), Path("officers/index.html"),
+                     Path("structure/board-of-directors/index.html"), Path("programs/fellowship/index.html")):
+            self.assertTrue(find_pii(address, public_page_emails(page)))
 
     def test_allowlisted_public_address_is_not_reported(self):
         self.assertEqual(find_pii("write to blanket@activeinference.institute"), [])

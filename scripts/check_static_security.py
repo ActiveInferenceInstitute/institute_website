@@ -269,13 +269,24 @@ VETTED_FILE_EMAILS = {
 _LOCALE_CONFIG = json.loads((PROJECT_ROOT / "src/i18n/locales.json").read_text(encoding="utf-8"))
 _PROJECT_CONTACT_PAGES = {
     Path("" if locale["code"] == _LOCALE_CONFIG["defaultLocale"] else locale["code"])
-    / "projects/holographic-active-inference/index.html": frozenset({"sametkaradag@gmail.com"})
+    / f"projects/{slug}/index.html": frozenset({address})
+    for slug, address in (
+        ("holographic-active-inference", "sametkaradag@gmail.com"),
+        ("alphadynamics-live-zone-test", "tommieshea@gmail.com"),
+    )
+    for locale in _LOCALE_CONFIG["locales"]
+}
+# An Officer's published address, with that Officer's consent, on the Officers
+# page in each language only. Every other page keeps the general address.
+_OFFICER_CONTACT_PAGES = {
+    Path("" if locale["code"] == _LOCALE_CONFIG["defaultLocale"] else locale["code"])
+    / "structure/officers/index.html": frozenset({"admin@activeinference.institute"})
     for locale in _LOCALE_CONFIG["locales"]
 }
 
 
 def public_page_emails(relative: Path) -> frozenset[str]:
-    return _PROJECT_CONTACT_PAGES.get(relative, frozenset())
+    return _PROJECT_CONTACT_PAGES.get(relative, frozenset()) | _OFFICER_CONTACT_PAGES.get(relative, frozenset())
 
 
 REQUIRED_CSP_DIRECTIVES = {
@@ -290,6 +301,28 @@ REQUIRED_CSP_DIRECTIVES = {
     "form-action 'none'",
     "upgrade-insecure-requests",
 }
+
+# Google Ads conversion measurement (src/render/ad-measurement.mjs): the English learning
+# page only, and only while ad-measurement.json holds both IDs. Any other page,
+# and that page while measurement is off, keeps REQUIRED_CSP_DIRECTIVES.
+_TAG_HOST = "https://www.googletagmanager.com"
+_TAG_SCRIPTS = f"{_TAG_HOST} https://www.googleadservices.com https://www.google.com"
+_TAG_REQUESTS = f"{_TAG_SCRIPTS} https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com"
+MEASUREMENT_CSP_DIRECTIVES = (
+    REQUIRED_CSP_DIRECTIVES - {"script-src 'self'", "img-src 'self' data:", "connect-src 'none'"}
+) | {
+    f"script-src 'self' {_TAG_SCRIPTS}",
+    f"img-src 'self' data: {_TAG_REQUESTS}",
+    f"connect-src {_TAG_REQUESTS} https://ad.doubleclick.net",
+    f"frame-src {_TAG_HOST}",
+}
+
+
+def measured_route(route: str, config: dict[str, str]) -> bool:
+    """Only the English exercise route can carry the conversion tag."""
+    if not (config["tagId"] and config["conversionLabel"]):
+        return False
+    return config["slug"] == "learning" and route == "learning/index.html"
 
 
 class StaticHtmlParser(HTMLParser):
@@ -556,6 +589,7 @@ def check_security() -> int:
     known_institute_hosts = {urlparse(url).hostname for url in allowed_live_urls}
     known_institute_hosts.update({"activeinference.institute", "activeinference.org"})
     known_institute_hosts.update(json.loads((CONTENT_DIR / "inbound-forwards.json").read_text())["knownExternalHosts"])
+    ad_measurement = json.loads((CONTENT_DIR / "ad-measurement.json").read_text(encoding="utf-8"))
     html_files = generated_html_files()
     instituteos_asset_dir = PROJECT_ROOT / "assets" / "img" / "instituteos"
     if instituteos_asset_dir.exists():
@@ -593,11 +627,15 @@ def check_security() -> int:
             errors.append(f"{relative}: missing Content-Security-Policy meta tag")
         else:
             csp_parts = {part.strip() for part in csp_values[0].split(";") if part.strip()}
-            missing = REQUIRED_CSP_DIRECTIVES - csp_parts
-            if missing:
-                errors.append(f"{relative}: CSP missing directives {sorted(missing)}")
             frames = [attrs for tag, attrs in parser.tags if tag == "iframe"]
-            errors.extend(f"{relative}: {error}" for error in frame_errors(relative.as_posix(), frames, csp_parts))
+            if measured_route(relative.as_posix(), ad_measurement):
+                if csp_parts != MEASUREMENT_CSP_DIRECTIVES or frames:
+                    errors.append(f"{relative}: CSP is not the approved ad measurement policy")
+            else:
+                missing = REQUIRED_CSP_DIRECTIVES - csp_parts
+                if missing:
+                    errors.append(f"{relative}: CSP missing directives {sorted(missing)}")
+                errors.extend(f"{relative}: {error}" for error in frame_errors(relative.as_posix(), frames, csp_parts))
 
         referrers = [attrs.get("content", "") for attrs in parser.metas if attrs.get("name", "").lower() == "referrer"]
         if "strict-origin-when-cross-origin" not in referrers:

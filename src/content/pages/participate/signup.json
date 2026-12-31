@@ -1,0 +1,88 @@
+{
+  "slug": "signup",
+  "title": "Sign Up for Updates",
+  "subtitle": "Hear about the next Textbook Group, or get the monthly newsletter.",
+  "audience": "Learn with the Institute",
+  "lede": "We are a volunteer-led nonprofit that makes active inference easier to learn, test and use. Choose what you want to hear about. Both lists are free. You can also start with the free recordings now, without signing up.",
+  "primaryActions": [
+    {
+      "label": "Request group updates",
+      "sourceId": "textbookregister"
+    },
+    {
+      "label": "Subscribe to the newsletter",
+      "sourceId": "official-newsletter"
+    },
+    {
+      "label": "Start learning",
+      "href": "/learning/"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Textbook Group Updates",
+      "body": "In the Textbook Group, people read an active inference textbook together over several months and meet online to discuss it. The last cohort finished in December 2026, and the next one has no dates yet. Fill in the form to hear about future groups. It does not reserve a place or subscribe you to the newsletter.",
+      "links": [
+        {
+          "label": "Request group updates",
+          "sourceId": "textbookregister"
+        },
+        {
+          "label": "Textbook Group",
+          "href": "/projects/textbook-group/"
+        }
+      ]
+    },
+    {
+      "heading": "Monthly Newsletter",
+      "body": "The newsletter covers events, projects and research once a month. It is sent through Substack, and every issue has a link to unsubscribe.",
+      "links": [
+        {
+          "label": "Subscribe to the newsletter",
+          "sourceId": "official-newsletter"
+        },
+        {
+          "label": "Newsletter",
+          "href": "/newsletter/"
+        }
+      ]
+    },
+    {
+      "heading": "Request Received",
+      "body": "If you have just sent the Textbook Group form, thank you. We have your request and will write to you when the next group has dates. Until then, you can watch the recordings of past sessions or join a public event.",
+      "links": [
+        {
+          "label": "Recordings",
+          "sourceId": "youtube-fundamentals-cohort-1-playlist"
+        },
+        {
+          "label": "Try a short exercise",
+          "href": "/learning/#how-to-start"
+        },
+        {
+          "label": "Calendar",
+          "href": "/calendar/"
+        }
+      ]
+    },
+    {
+      "heading": "Privacy on This Page",
+      "body": "This page sets no cookies and loads nothing from advertisers. GitHub hosts the site and keeps standard server logs, which include IP addresses. The form opens on Superhuman and the newsletter opens on Substack. Each service receives what you type there and has its own privacy terms.\n\nIn future, some visitors may arrive from a Google ad. We will ask those visitors whether Google may count their sign-up. Nothing will be sent to Google unless they choose to allow it.\n\nTo ask about your data or have it removed, write to blanket@activeinference.institute.",
+      "links": []
+    }
+  ],
+  "order": 7,
+  "relatedSlugs": [
+    "project-textbook-group",
+    "learning",
+    "get-involved"
+  ],
+  "externalSourceIds": [
+    "textbookregister",
+    "official-newsletter",
+    "youtube-fundamentals-cohort-1-playlist"
+  ],
+  "resourceGroups": [
+    "learning"
+  ]
+}

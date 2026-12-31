@@ -28,6 +28,7 @@ import { slugToHref, resolveInternalHref, relPrefix } from "./urls.mjs";
 import { instituteosFeatureSections } from "./feature-sections.mjs";
 import { autolinkInternal } from "./autolink.mjs";
 import { knowledgePreview } from "./knowledge.mjs";
+import { exercise } from "./ad-measurement.mjs";
 import {
   relatedProjectsSection,
   projectCatalogSection,
@@ -158,9 +159,9 @@ export function homePage() {
   const body = `
   <section class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">${escapeHtml(tr("Comprehensive public resource hub"))}</p>
+      <p class="eyebrow">${escapeHtml(tr("501(c)(3) nonprofit"))}</p>
       <h1>${escapeHtml(siteData.site.name)}</h1>
-      <p class="hero-copy">${escapeHtml(tr(siteData.site.description))}</p>
+      <p class="hero-copy">${escapeHtml(tr("We are a volunteer-led nonprofit making active inference easier to learn, test and use. Start with a free lesson, explore open research or join a public event."))}</p>
       ${actionButtons([
         { label: tr("Start learning"), href: "learning.html" },
         { label: tr("Explore projects"), href: "projects.html" },
@@ -299,6 +300,7 @@ export function publicPage(page) {
           const chips = links ? `\n            ${links}` : "";
           const heading = `<h2>${escapeHtml(tr(section.heading))}</h2>`;
           const para = autolinkInternal(renderNarrativeBody(tr(section.body)), currentDir);
+          const activity = exercise(page.slug, section.heading, hrefForSlug("signup", currentDir));
           // The DOM id stays English-stable (anchors must match across locales);
           // only the visible heading and body are translated.
           if (section.image && section.image.src) {
@@ -312,7 +314,7 @@ export function publicPage(page) {
           }
           return `<article class="article-block" id="${escapeHtml(contentSectionId(section.heading))}">
             ${heading}
-            ${para}${chips}
+            ${para}${activity}${chips}
           </article>`;
         })
         .join("")}

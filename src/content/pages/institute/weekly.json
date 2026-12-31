@@ -54,10 +54,11 @@
     },
     {
       "heading": "Full materials",
-      "body": "The detailed weekly schedule and cadence are maintained on the weekly hub and are being migrated onto this site; the public Calendar above is the live, authoritative view of what is happening week to week.",
+      "body": "The public Calendar is the live, authoritative view of what is happening week to week.",
       "links": [
         {
-          "sourceId": "weekly"
+          "label": "Open the calendar",
+          "href": "/calendar/"
         }
       ]
     }

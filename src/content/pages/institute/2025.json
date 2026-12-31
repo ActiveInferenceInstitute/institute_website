@@ -3,7 +3,7 @@
   "title": "2025",
   "subtitle": "Completed 2025 year in review — roundtables, the 5th Symposium, new groups and partnerships, and the transition to 2026 governance.",
   "audience": "Members, participants, collaborators, and the public who want a consolidated view of the Institute's year in 2025.",
-  "lede": "2025 was the Active Inference Institute's fifth full year: four Quarterly Roundtables, the 5th Applied Active Inference Symposium (November 12–14), the Theoretical Neurobiology Group joining the Institute, a new RxInfer.jl partnership, completion of the Project ~ Measurement system, and selection of the 2026 Board — a completed year in review, organized month by month. The detailed record continues to be maintained on the 2025 hub.",
+  "lede": "2025 was the Active Inference Institute's fifth full year: four Quarterly Roundtables, the 5th Applied Active Inference Symposium (November 12–14), the Theoretical Neurobiology Group joining the Institute, a new RxInfer.jl partnership, completion of the Project ~ Measurement system, and selection of the 2026 Board — a completed year in review, organized month by month.",
   "order": 87,
   "relatedSlugs": [
     "history",
@@ -14,7 +14,6 @@
     "institute"
   ],
   "externalSourceIds": [
-    "shortlink-2025",
     "official-newsletter",
     "ecosystem"
   ],
@@ -105,12 +104,8 @@
     },
     {
       "heading": "Full materials",
-      "body": "The complete archival record of 2025 goals, milestones, and events — as they were tracked during the year — is maintained on the 2025 hub and is being migrated onto this site.",
-      "links": [
-        {
-          "sourceId": "shortlink-2025"
-        }
-      ]
+      "body": "This page is the Institute's month-by-month record of 2025.",
+      "links": []
     }
   ],
   "cards": [
@@ -158,9 +153,6 @@
     {
       "label": "History",
       "href": "/history/"
-    },
-    {
-      "sourceId": "shortlink-2025"
     }
   ]
 }

@@ -43,6 +43,7 @@ Every page object supports these fields (string fields are display copy):
 | `primaryActions[]` | link[] | Non-empty. Hero call-to-action buttons (max 3 rendered). |
 | `sections[]` | object[] | Body: `{ heading, body, links[] }`. |
 | `cards[]` | object[] | Card grid: `{ title, text, links[] }`. |
+| `rosterDetails[]` | object[] | Officers page only: `{ personId, note, email }`, an extra line and a published address in that person's roster entry. Needs the person's consent. The address must also be listed for the page in `scripts/check_static_security.py` and `scripts/test_institute_facts.mjs`. |
 | `order` | number | Sort position within nav listings. |
 | `relatedSlugs[]` | string[] | Slugs of related pages (cross-links + pager). |
 | `externalSourceIds[]` | string[] | All `sourceId`s referenced on the page. |

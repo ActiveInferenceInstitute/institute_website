@@ -47,6 +47,8 @@ test("year summaries contain the latest monthly issues from that year only", () 
     const hrefs = [...section.matchAll(/<h3><a href="([^"]+)"/g)].map(match => new URL(match[1], `https://activeinference.institute/years/${year}/`).pathname);
     assert.deepEqual(hrefs, expected.map(record => `/newsletter/${record.route}/`));
     assert.match(section, new RegExp("year=" + year));
+    // A closed year has no "latest" newsletters, so the heading names the year.
+    assert.match(section, new RegExp(`<h2>Newsletters from ${year}</h2>`));
   }
   assert.equal(newsletterYearSection("2100", "years/2100"), "");
 });

@@ -278,17 +278,17 @@
     },
     {
       "sourceId": "shortlink-2025",
-      "title": "2025 planning shortlink",
+      "title": "2025 at the Institute",
       "type": "official",
       "group": "Activities",
       "category": "community",
       "audience": "contributor",
       "tags": [
         "2025",
-        "planning",
+        "overview",
         "updates"
       ],
-      "summary": "Public 2025 planning shortlink. Superseded by shortlink-2026 as the promoted current-year surface; retained here for the 2025 retrospective page but no longer shown in Official Institute surfaces listings.",
+      "summary": "Short link to the 2025 annual overview.",
       "relatedSlugs": [
         "activities",
         "programs"
@@ -299,17 +299,17 @@
     },
     {
       "sourceId": "shortlink-2026",
-      "title": "2026 planning shortlink",
+      "title": "2026 at the Institute",
       "type": "official",
       "group": "Activities",
       "category": "community",
       "audience": "contributor",
       "tags": [
         "2026",
-        "planning",
+        "overview",
         "updates"
       ],
-      "summary": "Public 2026 planning shortlink.",
+      "summary": "Short link to the 2026 annual overview.",
       "relatedSlugs": [
         "activities",
         "programs"

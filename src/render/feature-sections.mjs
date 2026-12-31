@@ -4,6 +4,7 @@ import { knowledgeRowTotal } from "../lib/instituteos.mjs";
 import { narrativeSection } from "./narrative.mjs";
 import { videoTableSection } from "./video-table.mjs";
 import { renderBibliographyList } from "../pages/bibliography.mjs";
+import { eventCutoff } from "../pages/calendar.mjs";
 import { ecosystemTopicsSection, TOPIC_NARRATIVE_SECTION } from "../pages/ecosystem.mjs";
 import { EXPORT_PROVENANCE, siteData, loadProjectsData } from "../data.mjs";
 import { escapeHtml, sanitizePublicProse } from "../lib/text.mjs";
@@ -242,7 +243,8 @@ function formatActivityDate(start) {
 function activitiesFeatureSection(currentDir = "") {
   // (1) Upcoming activities: calendar events on/after the public export date,
   // sorted ascending and capped. Reference date is the export stamp (data, not
-  // Date.now()) so the build stays deterministic.
+  // Date.now()) so the build stays deterministic. site.js hides the rows whose
+  // cutoff has passed, by the same rule as the calendar page.
   const ref = String(EXPORT_PROVENANCE.generated_at || "").slice(0, 10);
   const records = (siteData.instituteos && siteData.instituteos.calendar && siteData.instituteos.calendar.records) || [];
   const upcoming = records
@@ -251,14 +253,15 @@ function activitiesFeatureSection(currentDir = "") {
     .slice(0, 12);
   const calRows = upcoming
     .map(
-      (e) => `<tr><td class="activity-when">${escapeHtml(formatActivityDate(e.start))}</td><td>${escapeHtml(e.title)}</td></tr>`,
+      (e) => `<tr data-upcoming-cutoff="${eventCutoff(e)}"><td class="activity-when">${escapeHtml(formatActivityDate(e.start))}</td><td>${escapeHtml(e.title)}</td></tr>`,
     )
     .join("");
   const calendarBlock = `<section class="content-band" id="upcoming-activities">
     ${sectionHeading({ eyebrow: "Calendar", title: "Upcoming public activities", text: "Recurring meetings, learning sessions, and streams from the Institute calendar. Browse the full schedule and subscribe on the calendar page." })}
     ${
       calRows
-        ? `<div class="table-wrap"><table class="activities-table"><thead><tr><th scope="col">When (UTC)</th><th scope="col">Activity</th></tr></thead><tbody>${calRows}</tbody></table></div>`
+        ? `<div class="table-wrap" data-upcoming-table><table class="activities-table"><thead><tr><th scope="col">When (UTC)</th><th scope="col">Activity</th></tr></thead><tbody>${calRows}</tbody></table></div>
+    <p data-upcoming-empty hidden>${escapeHtml(tr("No upcoming activities are listed here right now. Open the full calendar for the complete schedule."))}</p>`
         : `<p>See the full calendar for upcoming activities.</p>`
     }
     <p class="section-link"><a href="${hrefForSlug("calendar", currentDir)}">Open the full calendar &amp; subscribe</a></p>
@@ -325,7 +328,7 @@ function externalHostLabel(url) {
     return url;
   }
 }
-function governanceRosterSection(slug, currentDir = "") {
+function governanceRosterSection(slug, currentDir = "", details = []) {
   const config = GOVERNANCE_ROSTERS[slug];
   if (!config) {
     return "";
@@ -349,7 +352,14 @@ function governanceRosterSection(slug, currentDir = "") {
       const link = site && isVerifiedExternalUrl(site)
         ? `<a class="roster-link" href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer">${escapeHtml(externalHostLabel(site))}</a>`
         : "";
-      return `<li class="roster-member"><a href="${href}">${escapeHtml(person.name)}</a>${role}${link}</li>`;
+      // A line and an address that the page itself publishes for this person
+      // (rosterDetails in the page file). check_static_security.py lists the pages.
+      const detail = details.find((entry) => entry.personId === person.id) || {};
+      const note = detail.note ? `<span class="roster-role">${escapeHtml(tr(detail.note))}</span>` : "";
+      const email = detail.email
+        ? `<a class="roster-link" href="mailto:${escapeHtml(detail.email)}">${escapeHtml(detail.email)}</a>`
+        : "";
+      return `<li class="roster-member"><a href="${href}">${escapeHtml(person.name)}</a>${role}${note}${email}${link}</li>`;
     })
     .join("");
   // Preserve existing fragment links. Only the dated articles establish who serves.
@@ -460,7 +470,7 @@ function ecosystemOrganizationsSection(currentDir = "") {
     ${sectionHeading({
       eyebrow: "Organizations",
       title: "Ecosystem organizations",
-      text: "External peer and community organizations the Institute participates in as part of the open Active Inference ecosystem — open-access research infrastructure, knowledge-commons platforms, and current ecosystem partners.",
+      text: "External peer and community organizations the Institute participates in as part of the open Active Inference ecosystem — open-access research infrastructure, knowledge-commons platforms, and current and past ecosystem partners.",
     })}
     <div class="card-grid">${cards}</div>
   </section>`;
@@ -468,7 +478,7 @@ function ecosystemOrganizationsSection(currentDir = "") {
 
 export function instituteosFeatureSections(page, currentDir = "") {
   if (GOVERNANCE_ROSTERS[page.slug]) {
-    return governanceRosterSection(page.slug, currentDir) + sabCohortHistorySection(page.slug, currentDir);
+    return governanceRosterSection(page.slug, currentDir, page.rosterDetails) + sabCohortHistorySection(page.slug, currentDir);
   }
   switch (page.slug) {
     case "instituteos":

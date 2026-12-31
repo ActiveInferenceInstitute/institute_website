@@ -17,6 +17,13 @@
       "links": []
     }
   ],
+  "rosterDetails": [
+    {
+      "personId": "daniel-friedman",
+      "note": "Principal Investigator, Research Fellows program",
+      "email": "admin@activeinference.institute"
+    }
+  ],
   "order": 13,
   "relatedSlugs": [
     "structure",

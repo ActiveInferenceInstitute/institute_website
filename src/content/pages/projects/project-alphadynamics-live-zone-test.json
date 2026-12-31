@@ -3,7 +3,7 @@
   "title": "One Operator, One Live Zone: A Preregistered Test of AlphaDynamics Against a Conventional Flow Model",
   "subtitle": "A proposed preregistered comparison of the AlphaDynamics Operator with a conventional flow model in one water or power zone.",
   "audience": "Researchers and contributors interested in independent, open collaboration.",
-  "lede": "Tommie Shea of AlphaDynamics LLC proposes an independent, preregistered test of a single ratio, the AlphaDynamics Operator. The test asks whether the ratio can show when a water or power zone needs a flow adjustment. The plan fixes the measurements and failure criteria in advance and compares the result with a conventional flow model for the same zone and period. The outcome is published either way. The project seeks a cooperating zone operator and collaborators on the test design. The test has not yet been run.",
+  "lede": "Tommie Shea of AlphaDynamics LLC proposes an independent, preregistered test of a single ratio, the AlphaDynamics Operator. The test asks whether the ratio can show when a water or power zone needs a flow adjustment. The plan fixes the measurements and failure criteria in advance and compares the result with a conventional flow model for the same zone and period. The outcome is published either way. The project seeks a cooperating zone operator and collaborators on the test design. The test has not yet been run. Shea sees a link to Active Inference in the role of the observer. Can an operator use the zone’s own measurements to tell whether the system is holding steady? Shea proposes a single balance ratio as a way to test that question.",
   "order": 105,
   "primaryActions": [
     {
@@ -20,8 +20,12 @@
   "sections": [
     {
       "heading": "Participate",
-      "body": "Discuss the proposed scope, review available artifacts and agree on a bounded first milestone with the project facilitator. Progress and open questions can be shared through the Institute's project forms.",
+      "body": "The project seeks a cooperating zone operator and collaborators on the test design.",
       "links": [
+        {
+          "label": "tommieshea@gmail.com",
+          "href": "mailto:tommieshea@gmail.com"
+        },
         {
           "sourceId": "discord"
         },

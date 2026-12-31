@@ -34,6 +34,7 @@ npm run check:instituteos  # sync_instituteos_public_data.py --check
 npm run check:export       # export-manifest, indexing and localized calendar tests
 npm run check:design-system  # check_design_system_export.mjs
 npm run check:site         # check_site_contract.py
+npm run check:release      # check_release_metadata.py
 npm run check:feeds        # check_feeds.py -- feed.xml/feed.json structure + sitemap target existence
 npm run check:security     # check_static_security.py
 npm run check:redirects    # check_redirects.py
@@ -545,6 +546,23 @@ The strict **Content Security Policy (CSP)** and static-asset safety contract. A
   - `form-action 'none'` — no form submissions
   - `upgrade-insecure-requests` — auto-upgrade `http://` to `https://`
 - `frame-src https://www.youtube-nocookie.com` appears on the pages that hold the video player, and on no others
+- Only the English `/learning/` page can carry the Google Ads policy. It does so only with both identifiers configured. All translations and `/signup/` retain their normal policies.
+
+**Exercise completion** uses the three questions under `/learning/#how-to-start`.
+A wrong answer gives a hint. A visitor may retry or finish without allowing measurement.
+The script waits for a single supported ad click parameter on the canonical page,
+an explicit opt-in, and three correct answers before requesting a Google tag.
+Global Privacy Control overrides consent. No answers, outbound clicks, page visits,
+URL fragments, group requests or newsletter starts count as completions.
+The browser checks the interaction locally. Only Google Ads can validate attribution.
+Use a manual event set to count once per click and keep enhanced conversions off.
+
+To enable reporting, copy both public identifiers from that action's event snippet
+into `src/content/ad-measurement.json`. To disable reporting, clear both values.
+For either change, extract strings, check locale coverage, rebuild, run the full
+and browser gates and verify the deployed policy. The exercise remains usable
+when reporting is off. Test with `node --test scripts/test_ad_measurement.mjs`,
+which intercepts tag requests locally without sending an event to Google.
 
 **Failure messages:**
 ```
@@ -937,6 +955,8 @@ The gate order matters because earlier gates set state for later ones. This mirr
 ```
 build (generates HTML)
   ↓
+check:syntax (parses the build and gate scripts)
+  ↓
 check:links (validates generated HTML has no broken refs)
   ↓
 check:md-links (validates relative links in tracked Markdown docs)
@@ -954,6 +974,8 @@ check:export:node (validates export provenance, indexing policy and calendar mar
 check:design-system (validates CSS exports)
   ↓
 check:site (validates content model, external links, structure)
+  ↓
+check:release (validates version metadata and tags against the release ledger)
   ↓
 check:feeds (validates feed.xml/feed.json structure + feed/sitemap target existence)
   ↓

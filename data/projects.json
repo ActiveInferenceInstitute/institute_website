@@ -161,7 +161,7 @@
     {
       "id": "active-inference-journal",
       "title": "Active Inference Journal",
-      "description": "The Active Inference Journal is an Institute publication and community knowledge channel. It supports the development and dissemination of Active Inference research, discussion, and learning through volunteer-led editorial work and open publishing.",
+      "description": "Volunteers edit automated transcripts of Institute presentations, livestreams and discussions. Readers can find a passage by topic, compare it with the recording and suggest a correction through the public repository.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -184,7 +184,7 @@
         "research",
         "transcription"
       ],
-      "summary": "A community publication and knowledge channel for Active Inference research and discussion.",
+      "summary": "The Active Inference Journal turns recorded talks and discussions into searchable transcripts that readers can cite.",
       "website_slug": "project-active-inference-journal",
       "links": {
         "github_main": "https://github.com/ActiveInferenceInstitute/ActiveInferenceJournal",
@@ -225,7 +225,7 @@
     {
       "id": "active-inference-ontology",
       "title": "Active Inference Ontology",
-      "description": "The Active Inference Ontology project maintains and extends the public ontology for the Active Inference framework. It provides structured, machine-readable definitions of concepts and their relationships, supporting decentralized science, reproducibility, and knowledge reuse.",
+      "description": "Learners can look up a term, compare examples of correct and incorrect usage and find translations. The project also records relationships between concepts in a machine-readable form so researchers and software can use a shared vocabulary.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -247,13 +247,14 @@
         "terminology",
         "translation"
       ],
-      "summary": "Maintains and develops the public ontology for Active Inference and decentralized science with structured, machine-readable definitions.",
+      "summary": "The Active Inference Ontology connects technical terms with definitions, examples, translations and related concepts.",
       "website_slug": "project-active-inference-ontology",
       "links": {
         "github": "https://github.com/ActiveInferenceInstitute/Active_Inference_Ontology",
         "sumo": "https://www.ontologyportal.org/",
         "website": "project-active-inference-ontology.html",
-        "ontology": "https://ontology.activeinference.institute"
+        "ontology": "https://ontology.activeinference.institute",
+        "short": "https://ontology.activeinference.institute"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -399,6 +400,32 @@
       ]
     },
     {
+      "id": "after-the-apology",
+      "title": "After the Apology: Testing Active Inference and Quantum-Like Models of Trust Repair",
+      "description": "How much trust returns when someone treats us unfairly, apologizes and makes up for it? Eva K. Déli plans to compare an Active Inference model, a quantum-like model and a classical model of trust repair. With collaborators, she will first run simulations to find cases where the models' predictions differ. If the predictions differ, the project will preregister them with the scoring rules and seek ethics approval before recruiting anyone for an online experiment. The quantum-like model uses probability theory to describe judgments without assuming quantum processes in the brain.",
+      "version": "0.1",
+      "status": "active",
+      "category": "research",
+      "repository_url": null,
+      "start_date": null,
+      "end_date": null,
+      "topics": [
+        "active-inference",
+        "behavioral-modeling",
+        "cognitive-science",
+        "probabilistic-models",
+        "reinference"
+      ],
+      "summary": "Eva K. Déli will compare three models of how people decide whether to trust someone again after an apology.",
+      "website_slug": "project-after-the-apology",
+      "links": {
+        "project": "https://activeinference.institute/projects/after-the-apology/"
+      },
+      "tasks": [],
+      "affiliation": "ecosystem",
+      "people": []
+    },
+    {
       "id": "ai2c-active-inference-alignment-coalition",
       "title": "AI²C: Active Inference Alignment Coalition",
       "description": "AI²C is a multi-institution initiative led by Research Fellow Mahault Albarracin to address fragmented alignment research. The project builds a coalition where alignment is studied as a multi-agent, organizational, and embodied problem with governance built into the system. It produces governance frameworks, reusable proposal modules, alignment benchmarks grounded in Active Inference, embodied multi-agent experiments, and open-source tools to make alignment research replicable, fundable, and scalable.",
@@ -423,7 +450,9 @@
         "Active Inference Institute": "https://www.activeinference.institute/"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
+      "owner_entity_id": "mahault-albarracin",
+      "owner_name": "Mahault Albarracin",
       "people": []
     },
     {
@@ -548,7 +577,7 @@
     {
       "id": "audio-visual-production",
       "title": "Audio-Visual Production",
-      "description": "Audio-Visual Production is a sustained Institute project responsible for planning, recording, and publishing the Institute's livestreams, podcasts, video events, and educational recordings. The project has produced a continuously updated table of all livestreams and videos from 2020 onward.",
+      "description": "The team works with speakers to plan, record and publish livestreams, podcasts and educational videos. Its catalog helps viewers find a discussion by topic, revisit a demonstration or follow a series from the beginning.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -564,7 +593,7 @@
         "podcasts",
         "video-recording"
       ],
-      "summary": "Audio-Visual Production is a sustained Institute project responsible for planning, recording, and publishing the Institute's livestreams, podcasts, video events, and educational recordings.",
+      "summary": "Audio-Visual Production makes Active Inference talks, paper discussions and modeling demonstrations available live and on demand.",
       "website_slug": "project-audio-visual-production",
       "links": {
         "website": "project-audio-visual-production.html",
@@ -707,7 +736,7 @@
     {
       "id": "cognarn",
       "title": "CogNarr Ecosystem",
-      "description": "CogNarr (Cognitive Narrative) is an Ecosystem project developing infrastructure for facilitating group cognition at scale. It builds tools and frameworks that enable communities to coordinate shared understanding through structured narrative and cognitive scaffolding, with an initial focus on minimal viable incubation.",
+      "description": "CogNarr is envisioned as an ecosystem of software and tools for representing narrative meaning in a form that groups can share and reason over, aided by computation. A first version of the core, open-source CogNarr software will be released publicly in 2027 at cognarr.org. That software parses natural-language narrative text into structured, dynamic, queryable, and inspectable semantic graphs called story graphs. A story graph conveys the meaning of a narrative, including the people and objects involved, the timing of events, and the relations, reasons, and claims that connect them. In essence, it is a representation of an individual's belief model on a topic, as conveyed through narrative. Sharing and reasoning over transparent, evolving, semantically accurate story graphs can facilitate group cognition, and large-group cognition in particular. The approach draws on active inference, carrying its models of perception and action beyond the individual into large-group settings. The work is still early. The first release serves both as a proof-of-concept demonstration and as a tool ready for research use, laying the foundation the larger vision will depend on.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -730,8 +759,8 @@
         "sense-making",
         "story-graphs"
       ],
-      "summary": "Facilitating group cognition at scale through cognitive narrative infrastructure.",
-      "website_slug": "project-cognarn",
+      "summary": "The CogNarr project aims to facilitate large-group cognition by representing people's narratives about a shared topic as structured, dynamic, queryable, and inspectable semantic graphs that both humans and computers can understand.",
+      "website_slug": "project-cognarr",
       "links": {
         "arxiv": "https://arxiv.org/abs/2407.18945",
         "osf": "https://osf.io/preprints/osf/muc29",
@@ -741,8 +770,9 @@
         "mdpi-2": "https://www.mdpi.com/2071-1050/12/19/8047",
         "mdpi-3": "https://www.mdpi.com/2071-1050/13/2/726",
         "ijccr": "https://www.ijccr.net/article/view/9186",
-        "website": "project-cognarn.html",
-        "ecosystem": "https://ecosystem.activeinference.institute/"
+        "website": "project-cognarr.html",
+        "ecosystem": "https://ecosystem.activeinference.institute/",
+        "project": "https://cognarr.org/"
       },
       "tasks": [],
       "affiliation": "ecosystem",
@@ -921,7 +951,6 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
-            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -942,8 +971,7 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors",
-            "Project facilitator"
+            "Board of Directors"
           ],
           "active": true
         },
@@ -976,7 +1004,7 @@
       "title": "Active Inference Cycle Book for Self-Knowing",
       "description": "The Active Inference Cycle Book for Self-Knowing develops a practical framework for personal growth and self-knowledge grounded in Active Inference. It uses the inference cycle — perceiving, modeling, acting, learning — as a scaffold for reflective practice and long-term personal development.",
       "version": "0.1",
-      "status": "active",
+      "status": "archived",
       "category": "research",
       "repository_url": null,
       "start_date": null,
@@ -1007,8 +1035,7 @@
           "id": "anna-pereira",
           "name": "Anna Pereira",
           "institute_roles": [
-            "Unit Member",
-            "Project facilitator"
+            "Unit Member"
           ],
           "active": true
         }
@@ -1017,7 +1044,7 @@
     {
       "id": "educational-course-development",
       "title": "Educational Course Development",
-      "description": "Educational Course Development is a sustained Institute project producing structured courses in Active Inference and related topics. It maintains an Obsidian repository and course catalog, developing educational materials for a range of backgrounds and learning goals.",
+      "description": "The team organizes Active Inference concepts, examples and exercises into courses for learners with different backgrounds. Instructors can use individual lessons to introduce an idea or combine them into a sequence that builds toward a modeling exercise.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -1034,14 +1061,15 @@
         "learning-materials",
         "obsidian"
       ],
-      "summary": "Educational Course Development is a sustained Institute project producing structured courses in Active Inference and related topics, maintaining an Obsidian repository and course catalog for diverse learning backgrounds.",
+      "summary": "Educational Course Development turns Active Inference theory and practice into courses and reusable lessons.",
       "website_slug": "project-educational-course-development",
       "links": {
         "website": "project-educational-course-development.html",
         "courses": "https://www.activeinference.institute/courses",
         "github": "https://github.com/ActiveInferenceInstitute/courses",
         "knowledge_base": "https://obsidian.activeinference.institute",
-        "discord": "https://discord.activeinference.institute"
+        "discord": "https://discord.activeinference.institute",
+        "project": "https://activeinference.institute/projects/educational-course-development/"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -1297,11 +1325,11 @@
     {
       "id": "geo-infer",
       "title": "GEO-INFER",
-      "description": "GEO-INFER develops geospatial modeling methods grounded in Active Inference. The project integrates spatial data analysis with the Active Inference framework, opening applications in ecology, urban planning, resource management, and other domains where geographic context matters.",
+      "description": "GEO-INFER is a set of open source Python packages for modeling places with Active Inference. It divides a map into numbered hexagons, keeps beliefs about them, and updates those beliefs as observations arrive. Worked examples follow a simulated salmon up a real river in northern California, weigh the cost of a flood warning, and share a monitoring budget across the state. Participants also bring places of their own, such as a 3D map of Rotterdam. Every package is at an early stage, so its commands can still change. New participants are welcome.",
       "version": "0.1",
       "status": "active",
       "category": "research",
-      "repository_url": null,
+      "repository_url": "https://github.com/ActiveInferenceInstitute/GEO_INFER",
       "start_date": null,
       "end_date": null,
       "topics": [
@@ -1321,7 +1349,7 @@
         "spatial-temporal",
         "urban-planning"
       ],
-      "summary": "Geospatial modeling using Active Inference and spatial data analysis techniques.",
+      "summary": "GEO-INFER is open source Python software that brings Active Inference to maps, so that a model of a place can hold beliefs, take in observations, and choose what to do next.",
       "website_slug": "project-geo-infer",
       "links": {
         "github": "https://github.com/ActiveInferenceInstitute/GEO_INFER",
@@ -1385,7 +1413,7 @@
     {
       "id": "gnn",
       "title": "Generalized Notation Notation",
-      "description": "Generalized Notation Notation (GNN) is a text-based notation project for communicating and specifying generative models. It provides a shared language for describing Active Inference and related models in a way that is both human-readable and machine-processable, enabling interoperability across tools and codebases.",
+      "description": "A GNN file describes what an agent can observe, what it must infer, which actions it can take and what it prefers. Researchers can inspect those assumptions together, then use software to check the model, draw a diagram or generate code.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -1405,7 +1433,7 @@
         "notation",
         "reinference"
       ],
-      "summary": "A text-based notation system for communicating generative models and Active Inference systems that provides a shared language for describing models in a human-readable and machine-processable way.",
+      "summary": "Generalized Notation Notation (GNN) lets people and software read the same description of a generative model.",
       "website_slug": "project-gnn",
       "links": {
         "github": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
@@ -1710,7 +1738,6 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
-            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -1811,7 +1838,7 @@
         "substack": "https://shaggy.substack.com/"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
       "owner_entity_id": "shagor-shaggy-rahman",
       "owner_name": "Shagor (Shaggy) Rahman",
       "people": [
@@ -1938,7 +1965,9 @@
         "active-inference-institute": "https://activeinference.institute"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
+      "owner_entity_id": "hongju-pae",
+      "owner_name": "Hongju Pae",
       "people": []
     },
     {
@@ -2025,7 +2054,7 @@
     {
       "id": "rxinfer",
       "title": "RxInfer.jl Learning and Development Group",
-      "description": "The RxInfer.jl Learning and Development Group supports learning and extending RxInfer.jl, a Julia package for reactive Bayesian inference. The group produces learning resources, code examples, and contributes to the broader development of RxInfer as a platform for Active Inference.",
+      "description": "Participants build and run models with RxInfer.jl, a Julia package for Bayesian inference by reactive message passing. They compare how estimates change as observations arrive and share code that others can adapt to Active Inference problems.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -2045,7 +2074,7 @@
         "reactive-systems",
         "reinference"
       ],
-      "summary": "The RxInfer.jl Learning and Development Group supports learning and extending RxInfer.jl, a Julia package for reactive Bayesian inference.",
+      "summary": "The RxInfer.jl learning group explores Bayesian inference through worked examples of generative models in Julia.",
       "website_slug": "project-rxinfer",
       "links": {
         "learnableloop": "https://learnableloop.com/",
@@ -2123,7 +2152,7 @@
     {
       "id": "seasonal-school",
       "title": "Seasonal School",
-      "description": "The Seasonal School is an Institute educational program providing intensive, structured, and in-depth engagement with Active Inference theory, modeling, and applications. It has run multiple cohorts and developed a track record as a concentrated learning experience for participants from varied backgrounds.",
+      "description": "The school brings learners together online or in person for lectures, modeling exercises and discussion. Participants can try out a model, compare approaches with others and ask how a theoretical idea applies to a practical problem.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -2143,7 +2172,7 @@
         "seasonal-programs",
         "structured-curriculum"
       ],
-      "summary": "An intensive in-person or online school for deep engagement with Active Inference theory, modeling, and applications.",
+      "summary": "The Seasonal School offers intensive workshops where participants put Active Inference theory into practice.",
       "website_slug": "project-seasonal-school",
       "links": {
         "website": "project-seasonal-school.html",
@@ -2155,20 +2184,16 @@
       },
       "tasks": [],
       "affiliation": "institute",
-      "owner_entity_id": "daniel-friedman",
-      "owner_name": "Daniel Friedman",
+      "owner_entity_id": "alexander-sabine",
+      "owner_name": "Alexander Sabine",
       "people": [
         {
-          "id": "daniel-friedman",
-          "name": "Daniel Friedman",
+          "id": "alexander-sabine",
+          "name": "Alexander Sabine",
           "institute_roles": [
             "Board Member",
-            "Unit Member",
-            "Board of Directors",
-            "Member",
-            "Officer",
-            "President",
-            "Treasurer"
+            "Director",
+            "Board of Directors"
           ],
           "active": true
         }
@@ -2340,7 +2365,8 @@
         "symposium_shortlink": "https://symposium.activeinference.institute/",
         "github_repository": "https://github.com/ActiveInferenceInstitute/Symposium",
         "project": "https://activeinference.institute/projects/symposium/",
-        "github": "https://github.com/ActiveInferenceInstitute/Symposium"
+        "github": "https://github.com/ActiveInferenceInstitute/Symposium",
+        "short": "https://symposium.activeinference.institute/"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -2366,7 +2392,7 @@
     {
       "id": "textbook-group",
       "title": "Textbook Group",
-      "description": "The Textbook Group is a sustained Institute educational program running structured cohort-based learning through Active Inference textbooks. Since 2022 it has completed 9 cohorts on the 2022 textbook 'Active Inference: The Free Energy Principle in Mind, Brain, and Behavior' (Parr, Pezzulo & Friston), and as of mid-2026 is live in its first, separate cohort on the 2026 textbook 'Fundamentals of Active Inference: Principles, Algorithms, and Applications of the Free Energy Principle for Engineers' (Namjoshi).",
+      "description": "Readers study a chapter together, compare interpretations and work through examples. Recordings let people follow earlier groups at their own pace, including discussions of Active Inference by Parr, Pezzulo and Friston and Fundamentals of Active Inference by Sanjeev Namjoshi.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -2386,7 +2412,7 @@
         "textbook-study",
         "textbooks"
       ],
-      "summary": "Structured cohort-based learning through Active Inference textbooks: 9 completed cohorts on the 2022 textbook since 2022, plus a first cohort now live on the 2026 Fundamentals textbook.",
+      "summary": "The Textbook Group helps readers study Active Inference together and revisit difficult passages through recorded discussions.",
       "website_slug": "project-textbook-group",
       "links": {
         "2026-textbook": "https://mitpress.mit.edu/9780262050951/fundamentals-of-active-inference/",
@@ -2397,7 +2423,8 @@
         "textbook_group_register": "https://www.activeinference.institute/textbook-group",
         "fundamentals_repository": "https://github.com/ActiveInferenceInstitute/fundamentals",
         "parr_textbook_repository": "https://github.com/ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
-        "discord": "https://discord.activeinference.institute"
+        "discord": "https://discord.activeinference.institute",
+        "short": "https://textbook-group.activeinference.institute/"
       },
       "tasks": [],
       "affiliation": "institute",
@@ -2447,13 +2474,15 @@
         "talk": "https://www.youtube.com/live/aRT9n16N4J8"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
+      "owner_entity_id": "alexander-hemming",
+      "owner_name": "Alexander Hemming",
       "people": []
     },
     {
       "id": "theoretical-neurobiology",
       "title": "Theoretical Neurobiology Group",
-      "description": "The Theoretical Neurobiology Group (TNB) supports theoretical work connecting Active Inference to neurobiology. It hosts regular meetings and discussions for participants working on mathematical and conceptual models of neural systems, bridging the free energy principle with empirical neuroscience.",
+      "description": "Founded by Karl Friston, the group hosts research talks and discussions across disciplines. Speakers bring experimental findings, simulations and mathematical models for others to examine. The Institute supports these meetings through ReInference.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -2476,7 +2505,7 @@
         "reinference",
         "theoretical-neurobiology"
       ],
-      "summary": "The Theoretical Neurobiology Group (TNB) supports theoretical work connecting Active Inference to neurobiology with regular meetings and discussions for mathematical and conceptual models of neural systems.",
+      "summary": "The Theoretical Neurobiology Group brings researchers together to discuss active inference and the free energy principle.",
       "website_slug": "project-theoretical-neurobiology",
       "links": {
         "youtube": "https://youtube.com/c/ActiveInference",
@@ -2549,7 +2578,6 @@
           "institute_roles": [
             "Scientific Advisor",
             "Unit Member",
-            "Project facilitator",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -2561,8 +2589,7 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors",
-            "Project facilitator"
+            "Board of Directors"
           ],
           "active": true
         }
@@ -2607,8 +2634,7 @@
             "Board Member",
             "Director",
             "Unit Member",
-            "Board of Directors",
-            "Project facilitator"
+            "Board of Directors"
           ],
           "active": true
         },
@@ -2766,7 +2792,7 @@
         "bayes_language_commentary": "http://www.bayeslanguage.org/bb/commentary.html"
       },
       "tasks": [],
-      "affiliation": "institute",
+      "affiliation": "ecosystem",
       "owner_entity_id": "robert-worden",
       "owner_name": "Robert Worden",
       "people": [
@@ -3179,7 +3205,8 @@
       "summary": "An open framework linking Active Inference with quantum thermodynamics and approximate quantum error correction.",
       "website_slug": "project-holographic-active-inference",
       "links": {
-        "paper": "https://zenodo.org/records/24732313"
+        "paper": "https://zenodo.org/records/24732313",
+        "project": "https://activeinference.institute/projects/holographic-active-inference/"
       },
       "tasks": [],
       "affiliation": "ecosystem",
@@ -3217,7 +3244,7 @@
     {
       "id": "alphadynamics-live-zone-test",
       "title": "One Operator, One Live Zone: A Preregistered Test of AlphaDynamics Against a Conventional Flow Model",
-      "description": "Tommie Shea of AlphaDynamics LLC proposes an independent, preregistered test of a single ratio, the AlphaDynamics Operator. The test asks whether the ratio can show when a water or power zone needs a flow adjustment. The plan fixes the measurements and failure criteria in advance and compares the result with a conventional flow model for the same zone and period. The outcome is published either way. The project seeks a cooperating zone operator and collaborators on the test design. The test has not yet been run.",
+      "description": "Tommie Shea of AlphaDynamics LLC proposes an independent, preregistered test of a single ratio, the AlphaDynamics Operator. The test asks whether the ratio can show when a water or power zone needs a flow adjustment. The plan fixes the measurements and failure criteria in advance and compares the result with a conventional flow model for the same zone and period. The outcome is published either way. The project seeks a cooperating zone operator and collaborators on the test design. The test has not yet been run. Shea sees a link to Active Inference in the role of the observer. Can an operator use the zone’s own measurements to tell whether the system is holding steady? Shea proposes a single balance ratio as a way to test that question.",
       "version": "0.1",
       "status": "active",
       "category": "research",
@@ -3235,7 +3262,8 @@
       "website_slug": "project-alphadynamics-live-zone-test",
       "links": {
         "website": "https://zenodo.org/communities/alphadynamics",
-        "protocol": "https://zenodo.org/records/25138920"
+        "protocol": "https://zenodo.org/records/25138920",
+        "project": "https://activeinference.institute/projects/alphadynamics-live-zone-test/"
       },
       "tasks": [],
       "affiliation": "ecosystem",

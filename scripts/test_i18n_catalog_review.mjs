@@ -79,6 +79,12 @@ function reviewedCatalog(code) {
   return { ...catalog, ...copy };
 }
 
+// "Type" labels a filter and table columns. A machine draft had read it as the verb.
+test("the Type label is a noun in every language", () => {
+  const nouns = { ar: "النوع", de: "Typ", es: "Tipo", fr: "Type", hi: "प्रकार", it: "Tipo", ja: "タイプ", ko: "유형", pt: "Tipo", ru: "Тип", zh: "类型" };
+  for (const { code } of NON_DEFAULT_LOCALES) assert.equal(reviewedCatalog(code).Type, nouns[code], code);
+});
+
 // Strings left in English on purpose until a speaker reviews a translation.
 const heldForReview = reviewFallbacks();
 const held = Object.fromEntries(NON_DEFAULT_LOCALES.map(({ code }) => [code, new Set(heldForReview[code])]));

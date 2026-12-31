@@ -1,9 +1,9 @@
 {
   "slug": "project-seasonal-school",
   "title": "Seasonal School",
-  "subtitle": "An intensive in-person or online school for deep engagement with Active Inference.",
+  "subtitle": "The Seasonal School offers intensive workshops where participants put Active Inference theory into practice.",
   "audience": "Students, researchers, and practitioners seeking an immersive Active Inference learning experience.",
-  "lede": "The Seasonal School is an Institute educational program providing intensive, structured, and in-depth engagement with Active Inference theory, modeling, and applications. It has run multiple cohorts and developed a track record as a concentrated learning experience for participants from varied backgrounds.",
+  "lede": "The school brings learners together online or in person for lectures, modeling exercises and discussion. Participants can try out a model, compare approaches with others and ask how a theoretical idea applies to a practical problem.",
   "primaryActions": [
     {
       "label": "YouTube channel",
@@ -31,12 +31,12 @@
     },
     {
       "heading": "Upcoming Edition",
-      "body": "The Institute is planning a five-day, in-person edition — Active Inference Summer School: Foundations and Applications — organized by Daniel Friedman and Luca Possati. The Institute is seeking co-organizers, a hosting venue, sponsors, and session presenters to help bring the program to life.",
+      "body": "Alexander Sabine leads the Seasonal School. The Institute will announce dates, format and participation details for the next edition through its newsletter and community channels.",
       "links": []
     },
     {
       "heading": "Participate",
-      "body": "The Seasonal School accepts applications from students, researchers, and practitioners. Follow the Institute's communications for upcoming editions.",
+      "body": "Students, researchers and practitioners can follow the newsletter or join the community on Discord for updates about future schools.",
       "links": [
         {
           "sourceId": "official-newsletter"

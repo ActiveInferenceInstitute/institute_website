@@ -7,6 +7,68 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Describe the 2026 Board in the past tense on the Structure and Board pages, in all
   12 languages, now that its term ended on 31 December 2026.
+- Remove statements about separate hubs and content still being migrated. The 2025 overview,
+  Strategy, Project Preparation, Affordances, and Wave Hypothesis pages now say that their short
+  link leads to the page itself, or simply what the page holds, and no longer link back to
+  themselves. The new texts are machine-drafted in eleven languages.
+- Say on the EduActive page which of its 12 Ecosystem projects are active and which are archived.
+- Tag the short links to 2025 and 2026 *overview* instead of *planning*.
+- Word the pages so that they stay true after the end of 2026. The 2026 overview, the
+  History page, the list of annual reports, and the short links to 2025 and 2026 no longer
+  speak of an ongoing year, a year ahead, or a separate hub that forwards to the same page.
+  Year pages say *Newsletters from 2026* instead of *Latest newsletters*. The Scientific
+  Advisory Board page says when applications for 2027 closed.
+- Hide events that have ended from the table on the Activities page, by the rule that the
+  calendar uses. Before, the table kept every row until the next data refresh.
+- Say on the EduActive page which of its 11 projects are active and which are archived.
+- Say on the Directory page what it lists, and where recordings and newsletter issues are.
+- Correct the *Type* label of filters and tables. Seven languages showed the verb *to type*.
+- Keep the space between emphasized words in the public introductions. The Structure,
+  Education, and PyMDP pages ran words together, such as *ManagesGrants* and *byandto*.
+- Nest the headings inside an introduction under its title. They stood at the level of
+  the title or skipped a level, which made the page outline wrong for screen readers.
+- Say on the Sitemap page what it lists. It claimed every public page, but recordings
+  and newsletter issues are only in the video library, the newsletter archive, and the
+  XML sitemap. The new text links both, in all twelve languages.
+- Report the result of the video filter in the language of the page. The line changed to
+  English as soon as the page loaded.
+- Close the filter box on the Open Source Map page, which left its HTML incomplete.
+- Name all 19 checks of the full gate in the guides. A test compares the lists with
+  `package.json`.
+- Show on the Officers page that Daniel Friedman is Principal Investigator of the Research
+  Fellows program, with a contact address for him. Every other page keeps the general address.
+- Say on the AI²C page that AI²C is an Ecosystem project. The page still said that the
+  Institute hosts it, and called AICACP the Institute's other alignment project. The two
+  texts change in all twelve languages. They are now in Korean, where they were in English,
+  and the opening is complete in Chinese, where it broke off after one sentence.
+- List five community-based projects with the Ecosystem projects: AI²C, Myth of Objectivity
+  Hypothesis, Perspective Architectures, The Foundations of Ideology, and Wave Hypothesis.
+  They were in the list of Institute-hosted projects. Their pages and addresses stay.
+- List the Active Inference Cycle Book for Self-Knowing under archived projects. Its page and
+  address stay. Correct the notice on archived projects in Japanese and Arabic, and
+  translate it into Korean, where it was still in English.
+- Refresh the public facts from the settings register: the number of active projects, the
+  second edition of the partner terms, and the two working group notices.
+- Refresh the stars, languages, update dates, and archived state of the 35 listed
+  repositories, which were from July. `scripts/sync_repositories.py` now does this from
+  saved GitHub answers and stops when a repository was renamed or is not public.
+- Bring the roles in the project data and the governance graph in line with current
+  appointments. Three people no longer carry the facilitator role. No role was added.
+- Update nine Institute project descriptions in the directory, project feed and detail pages.
+  List Alexander Sabine as Seasonal School lead and describe the Textbook Group
+  through its recorded discussions now that the first Fundamentals cohort has ended.
+
+- Add a sign-up page at `/signup/`. It explains the Textbook Group form and the newsletter
+  before a visitor leaves the site, says what happens after the form is sent, and has a
+  plain privacy notice. The page can count sign-ups for the Institute's Google ad grant.
+  This is off: no tag, cookie or Google request is on the site. If it is switched on, only
+  visitors who come from an ad are asked, and nothing loads unless they choose Allow.
+- Correct the address of the CogNarr page. It is now `/projects/cognarr/`, and the misspelled
+  `/projects/cognarn/` redirects there in every language. The project list also shows the
+  facilitator's new descriptions, and the project data links cognarr.org.
+- Describe the CogNarr project in its facilitator's own words, and link the project's site,
+  cognarr.org. Both descriptions are new for 2027, and all 12 languages have them. The old
+  sentence about a *minimal viable incubation platform* is gone.
 - Say on the Fellowship page how a Research Fellow asks for computing resources, facilities, and
   training workshops: by email, with each request handled individually. The Programs page no
   longer promises these to every Fellow. The new section is in English in every language until a

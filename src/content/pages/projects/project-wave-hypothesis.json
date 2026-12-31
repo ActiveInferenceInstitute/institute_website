@@ -15,7 +15,6 @@
     "research"
   ],
   "externalSourceIds": [
-    "shortlink-wave-hypothesis",
     "paper-worden-projective-wave-2024",
     "paper-worden-assessing-bwh-2024",
     "paper-worden-testing-bwh-2024",
@@ -95,13 +94,9 @@
       ]
     },
     {
-      "heading": "Full materials",
-      "body": "Further materials for the Wave Hypothesis are maintained on the wave-hypothesis hub and are being migrated onto this site. The papers above on arXiv and the recorded GuestStream sessions are the primary public record.",
-      "links": [
-        {
-          "sourceId": "shortlink-wave-hypothesis"
-        }
-      ]
+      "heading": "About this page",
+      "body": "This is the Institute's public page for the Wave Hypothesis. The short link wave-hypothesis.activeinference.institute leads here. The papers above on arXiv and the recorded GuestStream sessions are the primary public record.",
+      "links": []
     }
   ],
   "cards": [
@@ -136,9 +131,6 @@
   "primaryActions": [
     {
       "sourceId": "paper-worden-projective-wave-2024"
-    },
-    {
-      "sourceId": "shortlink-wave-hypothesis"
     }
   ]
 }

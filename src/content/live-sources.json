@@ -686,6 +686,16 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "cognarr-org",
+      "label": "CogNarr project site",
+      "category": "Projects",
+      "url": "https://cognarr.org/",
+      "sourceBasis": "Address supplied by the project facilitator, and the live home page opened and read on 29 December 2026.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2026-12-29T22:19:38Z"
+    },
+    {
       "id": "cognarr-osf",
       "label": "CogNarr Ecosystem: Preliminary Thoughts on a Story Graph Meaning Representation (OSF)",
       "category": "Research",
@@ -2641,7 +2651,7 @@
     },
     {
       "id": "shortlink-2025",
-      "label": "2025 planning shortlink",
+      "label": "2025 at the Institute",
       "category": "Activities",
       "url": "https://2025.activeinference.institute",
       "sourceBasis": "Public URL verified directly.",
@@ -2651,7 +2661,7 @@
     },
     {
       "id": "shortlink-2026",
-      "label": "2026 planning shortlink",
+      "label": "2026 at the Institute",
       "category": "Activities",
       "url": "https://2026.activeinference.institute",
       "sourceBasis": "Public Institute shortlink forwarding to its on-site page; observed 2026-10-12.",

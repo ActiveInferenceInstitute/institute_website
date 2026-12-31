@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { siteData } from "../data.mjs";
-import { escapeHtml, sanitizePublicProse, slugifyAnchor } from "../lib/text.mjs";
+import { escapeHtml, sanitizePublicProse, slugifyAnchor, stripEmptyEmphasis } from "../lib/text.mjs";
 import { sectionHeading } from "./components.mjs";
 import { autolinkInternal } from "./autolink.mjs";
 
@@ -8,8 +8,7 @@ import { autolinkInternal } from "./autolink.mjs";
 // structure is then converted, and empty emphasis left behind by entity/link
 // scrubbing (e.g. "** **") is removed. No raw HTML from the source ever passes.
 function inlineMarkdown(text) {
-  let t = escapeHtml(String(text));
-  t = t.replace(/\*\*\s*\*\*/g, ""); // empty bold "** **" from scrubbed entities
+  let t = stripEmptyEmphasis(escapeHtml(String(text)));
   t = t.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
   t = t.replace(/\*([^*\s][^*]*?)\*/g, "<em>$1</em>");
   t = t.replace(/\*+/g, ""); // strip any leftover stray asterisks
@@ -44,15 +43,23 @@ function renderNarrativeTable(rows) {
 // ordered/unordered lists, bold/italic, paragraphs) into safe, structured HTML.
 // Replaces the previous behaviour of dumping each markdown line into an escaped
 // <p>.
-export function renderNarrativeBody(rawBody) {
+//
+// `headingLevel` is the level for the outermost headings in the body: one below the
+// heading that encloses it (3 under an <h2>, 4 under an <h3>). Deeper markers nest
+// below it by depth, not by their number of hashes, because some bodies start at
+// "#" and others at "###". The page outline therefore never skips a level.
+export function renderNarrativeBody(rawBody, { headingLevel = 3 } = {}) {
   const clean = sanitizePublicProse(String(rawBody || ""))
     // Put a heading marker that runs on mid-line onto its own line so it parses
     // as a heading instead of leaking "## Title" into a paragraph. Requires a
     // space after the hashes, so inline references like "#1"/"#001.1" are kept.
-    .replace(/(\S)[ \t]*(#{1,6}[ \t]+)/g, "$1\n\n$2");
+    // The character before the marker must not be a hash itself, or a heading that
+    // already starts its line would lose its first one.
+    .replace(/([^\s#])[ \t]*(#{1,6}[ \t]+)/g, "$1\n\n$2");
   const lines = clean.split("\n");
   const out = [];
   const lists = [];
+  const openHeadings = [];
   let table = [];
   const closeList = () => {
     const context = lists.pop();
@@ -115,9 +122,14 @@ export function renderNarrativeBody(rawBody) {
     const heading = line.match(/^(#{1,6})\s+(.*)$/);
     if (heading) {
       flushLists();
-      const level = Math.min(heading[1].length + 2, 6); // ## -> h4, ### -> h5
       const txt = inlineMarkdown(heading[2]);
       if (txt) {
+        const depth = heading[1].length;
+        while (openHeadings.length && openHeadings[openHeadings.length - 1] >= depth) {
+          openHeadings.pop();
+        }
+        const level = Math.min(headingLevel + openHeadings.length, 6);
+        openHeadings.push(depth);
         out.push(`<h${level}>${txt}</h${level}>`);
       }
       continue;
@@ -158,14 +170,15 @@ const GUIDE_PAGES = [{ name: "Weekly Update", slug: "weekly" }];
 
 // Narrative entries sanitized and grouped for a given target page. Bodies are
 // transposed public Institute prose; markdown is rendered to safe HTML, and
-// links/PII are scrubbed by sanitizePublicProse.
-export function narrativesForTarget(targetPage) {
+// links/PII are scrubbed by sanitizePublicProse. `headingLevel` as in
+// renderNarrativeBody.
+export function narrativesForTarget(targetPage, { headingLevel = 3 } = {}) {
   return (siteData.instituteos.narratives.narratives || [])
     .filter((entry) => entry.target_page === targetPage)
     .map((entry) => ({
       section: entry.section,
       title: sanitizePublicProse(entry.title || entry.section || ""),
-      html: renderNarrativeBody(correctedNarrativeBody(entry)),
+      html: renderNarrativeBody(correctedNarrativeBody(entry), { headingLevel }),
     }))
     .filter((entry) => entry.html);
 }
@@ -175,7 +188,8 @@ export function narrativesForTarget(targetPage) {
 // per-topic ecosystem narratives, which each own a page under /ecosystem/).
 export function narrativeSection({ id, eyebrow, title, text, targetPage, currentDir = "", excludeSections = [] }) {
   const excluded = new Set(excludeSections);
-  const entries = narrativesForTarget(targetPage).filter((entry) => !excluded.has(entry.section));
+  // Each body sits under its own <h3> title.
+  const entries = narrativesForTarget(targetPage, { headingLevel: 4 }).filter((entry) => !excluded.has(entry.section));
   if (!entries.length) {
     return "";
   }

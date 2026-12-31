@@ -5,8 +5,8 @@
   "publisher": "Active Inference Institute",
   "url": "https://activeinference.institute/data/institute-facts.json",
   "license": "CC-BY-4.0",
-  "exportedAt": "2026-12-27",
-  "count": 394,
+  "exportedAt": "2026-12-30",
+  "count": 392,
   "facts": [
     {
       "key": "address/mailing/block",
@@ -749,8 +749,8 @@
       "setting": "GEO-INFER: one-sentence description",
       "category": "Events & programs",
       "type": "Text",
-      "value": "GEO-INFER is open source Python software that brings Active Inference to maps: it turns places and dates into models that hold beliefs, take in observations, and choose what to do next.",
-      "lastVerified": "2026-12-25"
+      "value": "GEO-INFER is open source Python software that brings Active Inference to maps, so that a model of a place can hold beliefs, take in observations, and choose what to do next.",
+      "lastVerified": "2026-12-30"
     },
     {
       "key": "geo_infer/doi",
@@ -1166,7 +1166,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dhwI_xbGzuD/_suqSnmEh",
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-30"
     },
     {
       "key": "links/course_physics_playlist",
@@ -1174,7 +1174,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://www.youtube.com/playlist?list=PLNm0u2n1Iwdq0UnnnnkUr446lUz00x6E7",
-      "lastVerified": "2026-12-24"
+      "lastVerified": "2026-12-30"
     },
     {
       "key": "links/course_physics_syllabus",
@@ -1182,7 +1182,7 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://docs.superhuman.com/d/_dhwI_xbGzuD/_su7VtWW6",
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-30"
     },
     {
       "key": "links/course_social_home",
@@ -1510,14 +1510,6 @@
       "category": "Links & channels",
       "type": "Short link",
       "value": "mentorship-form.activeinference.institute",
-      "lastVerified": "2026-12-10"
-    },
-    {
-      "key": "links/merch",
-      "setting": "Merch (short link)",
-      "category": "Links & channels",
-      "type": "Short link",
-      "value": "merch.activeinference.institute",
       "lastVerified": "2026-12-10"
     },
     {
@@ -1918,14 +1910,6 @@
       "category": "Links & channels",
       "type": "URL",
       "value": "https://activeinferenceinstitute.substack.com/",
-      "lastVerified": "2026-12-10"
-    },
-    {
-      "key": "links/support",
-      "setting": "Support / donate via PayPal (short link)",
-      "category": "Links & channels",
-      "type": "Short link",
-      "value": "support.activeinference.institute",
       "lastVerified": "2026-12-10"
     },
     {
@@ -2389,7 +2373,7 @@
       "setting": "Active projects",
       "category": "Metrics",
       "type": "Number",
-      "value": "56",
+      "value": "57",
       "lastVerified": "2026-12-10"
     },
     {
@@ -2838,7 +2822,7 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "6–12 months",
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-28"
     },
     {
       "key": "programs/partners_references",
@@ -2854,15 +2838,15 @@
       "category": "Events & programs",
       "type": "Text",
       "value": "One calendar year",
-      "lastVerified": "2026-12-25"
+      "lastVerified": "2026-12-28"
     },
     {
       "key": "programs/partners_terms_edition",
       "setting": "Partnership Terms: edition",
       "category": "Events & programs",
       "type": "Text",
-      "value": "version 1, April 2024",
-      "lastVerified": "2026-12-25"
+      "value": "version 2, 28 December 2026",
+      "lastVerified": "2026-12-28"
     },
     {
       "key": "programs/wg_active_member_rule",
@@ -2925,8 +2909,8 @@
       "setting": "Working groups: IP terms notice, text for pages",
       "category": "Events & programs",
       "type": "Text",
-      "value": "Nothing here is confidential, contributors keep ownership of what they contribute, and adopted outputs are published under CC BY 4.0. By contributing here, you reaffirm your agreement to the IP Handbook.",
-      "lastVerified": "2026-12-26"
+      "value": "Contributors keep ownership of their own work. Shared material is non-confidential. You may cite earlier work without submitting it for inclusion. Adopted written outputs are generally published under CC BY 4.0. Contributions are subject to Charter Article VIII and the Working Group IP Handbook.",
+      "lastVerified": "2026-12-28"
     },
     {
       "key": "programs/wg_participation_terms",
@@ -2973,8 +2957,8 @@
       "setting": "Working groups: meeting and recording notice, text for pages",
       "category": "Events & programs",
       "type": "Text",
-      "value": "Our meetings are recorded and transcribed by an AI notetaker, and the records are kept for members only. Consenting to recording is a condition of participating. Nothing said here is confidential, so don’t share anything you need to keep private, and tell the Chair about any patent you know of that may cover what we’re discussing. The Chair can pause recording for sensitive matters. By taking part in a meeting, you reaffirm your agreement to the IP Handbook.",
-      "lastVerified": "2026-12-26"
+      "value": "Working Group meetings are recorded and transcribed by an AI notetaker. Only Institute Officers and the Board may access recordings and transcripts. Members receive minutes and action items. Participation requires consent to recording. What you share is non-confidential. Keep private material out of the discussion and tell the Chair about any relevant patent. The Chair may pause recording for sensitive matters. Participation reaffirms the IP Handbook.",
+      "lastVerified": "2026-12-28"
     },
     {
       "key": "programs/wg_sunset_years",

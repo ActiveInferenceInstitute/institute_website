@@ -1,9 +1,9 @@
 {
   "slug": "project-educational-course-development",
   "title": "Educational Course Development",
-  "subtitle": "Developing structured Active Inference courses, curricula, and educational resources.",
+  "subtitle": "Educational Course Development turns Active Inference theory and practice into courses and reusable lessons.",
   "audience": "Educators, curriculum designers, instructors, and learners interested in formal Active Inference course work.",
-  "lede": "Educational Course Development is a sustained Institute project producing structured courses in Active Inference and related topics. It maintains an Obsidian repository and course catalog, developing educational materials for a range of backgrounds and learning goals.",
+  "lede": "The team organizes Active Inference concepts, examples and exercises into courses for learners with different backgrounds. Instructors can use individual lessons to introduce an idea or combine them into a sequence that builds toward a modeling exercise.",
   "primaryActions": [
     {
       "label": "Repository",
