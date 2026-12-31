@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { siteData } from "../src/data.mjs";
 import { DEFAULT_LOCALE, setActiveLocale } from "../src/i18n/index.mjs";
+import { videoSitemapEntry } from "../src/render/youtube.mjs";
 import { videoDetailPage } from "../src/pages/video-detail.mjs";
 
 // The fixture is listed in this test process only. No publisher request.
@@ -93,5 +94,23 @@ test("Chinese watch links keep their URL and never display an unrestored transla
     }
   } finally {
     setActiveLocale(DEFAULT_LOCALE);
+  }
+});
+
+test("the video sitemap escapes text and requires a listed, matching player", () => {
+  const videos = siteData.youtubePublication.videos;
+  assert.equal(videoSitemapEntry(record, "About"), "");
+  videos[youtubeId] = entry;
+  try {
+    const xml = videoSitemapEntry(record, "Q & A");
+    assert.ok(xml.includes("<video:title>A &lt;session&gt; &lt;/script&gt;</video:title>"));
+    assert.ok(xml.includes("<video:description>Q &amp; A</video:description>"));
+    assert.ok(xml.includes(`<video:player_loc>${embedUrl}</video:player_loc>`));
+    assert.ok(xml.includes(`<video:thumbnail_loc>${entry.thumbnailUrl}</video:thumbnail_loc>`));
+    assert.equal(videoSitemapEntry({ ...record, title: " " }, "About"), "");
+    assert.equal(videoSitemapEntry({ ...record, youtubeUrl: "https://youtu.be/synthetic02" }, "About"), "");
+    assert.equal(videoSitemapEntry(record, ""), "");
+  } finally {
+    delete videos[youtubeId];
   }
 });

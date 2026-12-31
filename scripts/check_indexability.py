@@ -335,6 +335,7 @@ def audit(root: Path) -> Audit:
     tree = ET.parse(root / "sitemap.xml").getroot()
     if tree.tag != f"{{{ns['s']}}}urlset":
         result.errors.append("sitemap: invalid namespace or root")
+    ns["v"] = "http://www.google.com/schemas/sitemap-video/1.1"
     entries = tree.findall("s:url", ns)
     advertised = set()
     if len(entries) > 50000 or (root / "sitemap.xml").stat().st_size > 52428800:
@@ -362,6 +363,19 @@ def audit(root: Path) -> Audit:
         advertised.update(alternates.values())
         if alternates and page and alternates != page.alternates:
             result.errors.append(f"sitemap: alternates disagree with page head: {loc}")
+        # Each catalogued player belongs only on its canonical watch page.
+        videos = entry.findall("v:video", ns)
+        nodes = page.videos if page else []
+        if len(videos) != len(nodes) or len(videos) > 1:
+            result.errors.append(f"sitemap: video count disagrees with watch page: {loc}")
+        elif videos:
+            for tag, field_name in (
+                ("thumbnail_loc", "thumbnailUrl"), ("title", "name"),
+                ("description", "description"), ("player_loc", "embedUrl"),
+            ):
+                values = [v.text for v in videos[0].findall(f"v:{tag}", ns)]
+                if not nodes[0].get(field_name) or values != [nodes[0][field_name]]:
+                    result.errors.append(f"sitemap: video {tag} differs from watch page: {loc}")
         lastmod = entry.findtext("s:lastmod", namespaces=ns)
         if lastmod:
             try:

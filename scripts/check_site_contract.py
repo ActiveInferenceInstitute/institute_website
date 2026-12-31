@@ -186,6 +186,7 @@ def href_for_slug(target_slug: str, current_dir: str = "", anchor: str = "") -> 
 
 ALLOWED_TEMPLATE_EXTERNAL_URLS = {
     "http://www.sitemaps.org/schemas/sitemap/0.9",
+    "http://www.google.com/schemas/sitemap-video/1.1",  # XML namespace
     "https://schema.org",  # JSON-LD @context (structured data; non-fetched identifier)
     "https://schema.org/NGO",  # Organization additionalType (non-fetched schema.org identifier)
     "http://www.w3.org/2005/Atom",  # RSS atom:link namespace (feed.xml)
