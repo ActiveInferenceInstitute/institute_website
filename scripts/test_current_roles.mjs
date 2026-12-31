@@ -57,6 +57,24 @@ test("the current officer roster requires the canonical Officer membership", () 
   }
 });
 
+test("an officer entry shows the line and address that its page publishes, and no others", () => {
+  siteData.instituteos.entities.people = [
+    person("first-officer", "First Officer Person", ["Officer"], { title: "Curated Public Title" }),
+    person("second-officer", "Second Officer Person", ["Officer"]),
+  ];
+  const rosterDetails = [
+    { personId: "first-officer", note: "Leads an example program", email: "officer@example.org" },
+    { personId: "former-officer", note: "Not in office", email: "former@example.org" },
+  ];
+  const html = instituteosFeatureSections({ slug: "officers", rosterDetails });
+  const [first, second] = html.split('<li class="roster-member">').slice(1);
+  assert.match(first, /Curated Public Title<\/span><span class="roster-role">Leads an example program<\/span>/);
+  assert.match(first, /<a class="roster-link" href="mailto:officer@example\.org">officer@example\.org<\/a>/);
+  assert.doesNotMatch(second, /mailto:|roster-role/);
+  assert.doesNotMatch(html, /former@example\.org|Not in office/);
+  assert.doesNotMatch(instituteosFeatureSections({ slug: "officers" }), /mailto:/);
+});
+
 test("the advisory directory accepts the public canonical label only", () => {
   siteData.instituteos.entities.people = [
     person("current-advisor", "Current Advisor Person", ["SAB membership"]),

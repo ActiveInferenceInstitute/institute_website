@@ -276,10 +276,17 @@ _PROJECT_CONTACT_PAGES = {
     )
     for locale in _LOCALE_CONFIG["locales"]
 }
+# An Officer's published address, with that Officer's consent, on the Officers
+# page in each language only. Every other page keeps the general address.
+_OFFICER_CONTACT_PAGES = {
+    Path("" if locale["code"] == _LOCALE_CONFIG["defaultLocale"] else locale["code"])
+    / "structure/officers/index.html": frozenset({"admin@activeinference.institute"})
+    for locale in _LOCALE_CONFIG["locales"]
+}
 
 
 def public_page_emails(relative: Path) -> frozenset[str]:
-    return _PROJECT_CONTACT_PAGES.get(relative, frozenset())
+    return _PROJECT_CONTACT_PAGES.get(relative, frozenset()) | _OFFICER_CONTACT_PAGES.get(relative, frozenset())
 
 
 REQUIRED_CSP_DIRECTIVES = {

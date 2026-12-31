@@ -207,6 +207,16 @@ class PiiFindingTests(unittest.TestCase):
                      Path("xx") / detail, Path("feed.xml"), Path("data/projects.json")):
             self.assertTrue(find_pii(address, public_page_emails(page)))
 
+    def test_officer_contact_is_limited_to_the_localized_officers_page(self):
+        address = "admin@activeinference.institute"
+        detail = Path("structure/officers/index.html")
+        for page in (detail, Path("es") / detail, Path("ar") / detail):
+            self.assertEqual(find_pii(address, public_page_emails(page)), [])
+            self.assertTrue(find_pii("another@example.org", public_page_emails(page)))
+        for page in (Path("index.html"), Path("structure/index.html"), Path("officers/index.html"),
+                     Path("structure/board-of-directors/index.html"), Path("programs/fellowship/index.html")):
+            self.assertTrue(find_pii(address, public_page_emails(page)))
+
     def test_allowlisted_public_address_is_not_reported(self):
         self.assertEqual(find_pii("write to blanket@activeinference.institute"), [])
 

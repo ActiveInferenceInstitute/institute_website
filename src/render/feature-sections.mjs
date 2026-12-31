@@ -325,7 +325,7 @@ function externalHostLabel(url) {
     return url;
   }
 }
-function governanceRosterSection(slug, currentDir = "") {
+function governanceRosterSection(slug, currentDir = "", details = []) {
   const config = GOVERNANCE_ROSTERS[slug];
   if (!config) {
     return "";
@@ -349,7 +349,14 @@ function governanceRosterSection(slug, currentDir = "") {
       const link = site && isVerifiedExternalUrl(site)
         ? `<a class="roster-link" href="${escapeHtml(site)}" target="_blank" rel="noopener noreferrer">${escapeHtml(externalHostLabel(site))}</a>`
         : "";
-      return `<li class="roster-member"><a href="${href}">${escapeHtml(person.name)}</a>${role}${link}</li>`;
+      // A line and an address that the page itself publishes for this person
+      // (rosterDetails in the page file). check_static_security.py lists the pages.
+      const detail = details.find((entry) => entry.personId === person.id) || {};
+      const note = detail.note ? `<span class="roster-role">${escapeHtml(tr(detail.note))}</span>` : "";
+      const email = detail.email
+        ? `<a class="roster-link" href="mailto:${escapeHtml(detail.email)}">${escapeHtml(detail.email)}</a>`
+        : "";
+      return `<li class="roster-member"><a href="${href}">${escapeHtml(person.name)}</a>${role}${note}${email}${link}</li>`;
     })
     .join("");
   // Preserve existing fragment links. Only the dated articles establish who serves.
@@ -468,7 +475,7 @@ function ecosystemOrganizationsSection(currentDir = "") {
 
 export function instituteosFeatureSections(page, currentDir = "") {
   if (GOVERNANCE_ROSTERS[page.slug]) {
-    return governanceRosterSection(page.slug, currentDir) + sabCohortHistorySection(page.slug, currentDir);
+    return governanceRosterSection(page.slug, currentDir, page.rosterDetails) + sabCohortHistorySection(page.slug, currentDir);
   }
   switch (page.slug) {
     case "instituteos":

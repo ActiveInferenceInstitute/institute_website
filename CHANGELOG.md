@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Show on the Officers page that Daniel Friedman leads the Research Fellows program, with a
+  contact address for him. Every other page keeps the general address.
 - Say on the AI²C page that AI²C is an Ecosystem project. The page still said that the
   Institute hosts it, and called AICACP the Institute's other alignment project. The two
   texts change in all twelve languages. They are now in Korean, where they were in English,
