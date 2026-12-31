@@ -3,7 +3,7 @@
   "title": "AI²C",
   "subtitle": "The Active Inference Alignment Coalition — a multi-institution initiative building a coalition, funding pipeline, and shared infrastructure for AI alignment.",
   "audience": "Alignment researchers and labs, robotics and multi-agent researchers, governance-minded organizations, and funders interested in AI alignment work grounded in Active Inference.",
-  "lede": "AI²C — the Active Inference Alignment Coalition — is a multi-institution initiative led by Research Fellow Mahault Albarracin and hosted by the Active Inference Institute. It is a separate project from AICACP (the AI Capabilities & Alignment Consensus Project, led by Adam Safron): the two share an alignment focus and a name-adjacent acronym, but different leads, teams, and scope. AI²C aims to turn Active Inference research into a platform for AI alignment, governance, and embodied experimentation, and is building a research coalition, a funding pipeline, and shared infrastructure for alignment work.",
+  "lede": "AI²C — the Active Inference Alignment Coalition — is an Ecosystem project and multi-institution initiative led by Research Fellow Mahault Albarracin. It is a separate project from AICACP (the AI Capabilities & Alignment Consensus Project, led by Adam Safron): the two share an alignment focus and a name-adjacent acronym, but different leads, teams, and scope. AI²C aims to turn Active Inference research into a platform for AI alignment, governance, and embodied experimentation, and is building a research coalition, a funding pipeline, and shared infrastructure for alignment work.",
   "primaryActions": [
     {
       "label": "Research Fellows",
@@ -65,7 +65,7 @@
     },
     {
       "heading": "Learn more and get in touch",
-      "body": "AI²C is a separate effort from AICACP, the Institute's other alignment-focused project. For details on joining the coalition, contributing, or supporting the work, contact the project directly.",
+      "body": "AI²C is a separate effort from AICACP, an alignment-focused project of the Institute. For details on joining the coalition, contributing, or supporting the work, contact the project directly.",
       "links": [
         {
           "label": "Email blanket@activeinference.institute",
