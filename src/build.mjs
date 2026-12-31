@@ -29,7 +29,8 @@ import { GUIDE_SITEMAP_FILE, buildGuideSitemap } from "./lib/guide-pages.mjs";
 import { calendarPage } from "./pages/calendar.mjs";
 import { sitemapPage } from "./pages/sitemap.mjs";
 import { newsletterIssuePages, newsletterPage, newsletterIssueOutputPath } from "./pages/newsletter.mjs";
-import { videoDetailPage, videoRecordBySlug, allVideoSlugs } from "./pages/video-detail.mjs";
+import { videoSitemapEntry } from "./render/youtube.mjs";
+import { videoDetailPage, videoSearchDescription, videoRecordBySlug, allVideoSlugs } from "./pages/video-detail.mjs";
 
 // Fail when the committed string list no longer matches the rendered text.
 function reportExtraction({ missing, outdated }) {
@@ -176,13 +177,18 @@ function build() {
   // dropped from the XML sitemap's <url> list entirely: a sitemap entry
   // advertising a noindex page is a conflicting signal.
   const SITEMAP_EXCLUDED_SLUG_PATHS = new Set(["search/index.html", "sitemap/index.html"]);
+  const watchPages = new Map();
+  for (const slug of allVideoSlugs()) {
+    const record = videoRecordBySlug(slug);
+    watchPages.set(outputPathForSlug(slug), videoSitemapEntry(record, videoSearchDescription(record)));
+  }
   const sitemapUrls = urls.filter((url) => !SITEMAP_EXCLUDED_SLUG_PATHS.has(url));
   writeFile(
     "sitemap.xml",
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapUrls
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${sitemapUrls
       .map(
         (url) =>
-          `  <url><loc>${absoluteUrl(url)}</loc><changefreq>${sitemapChangefreq(url)}</changefreq><priority>${sitemapPriority(url)}</priority>\n${localeAlternatesFor(url)}  </url>`,
+          `  <url><loc>${absoluteUrl(url)}</loc><changefreq>${sitemapChangefreq(url)}</changefreq><priority>${sitemapPriority(url)}</priority>\n${localeAlternatesFor(url)}${watchPages.get(url) || ""}  </url>`,
       )
       .join("\n")}\n</urlset>\n`,
   );
