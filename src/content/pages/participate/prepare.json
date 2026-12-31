@@ -15,8 +15,7 @@
     "projects"
   ],
   "externalSourceIds": [
-    "prepareform",
-    "shortlink-prepare"
+    "prepareform"
   ],
   "sections": [
     {
@@ -73,11 +72,11 @@
     },
     {
       "heading": "More on preparation",
-      "body": "Further materials on Project Preparation are maintained on the preparation hub and are being migrated onto this site.",
+      "body": "This is the Institute's public page on Project Preparation. The short link prepare.activeinference.institute leads here. To share progress or results later, see Project Measurement.",
       "links": [
         {
-          "label": "Project Preparation materials",
-          "sourceId": "shortlink-prepare"
+          "label": "Project Measurement",
+          "href": "/measure/"
         }
       ]
     }

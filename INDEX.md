@@ -36,9 +36,10 @@ generates the 404 fallback script. On-site registrar forwards are pinned in
 ./run.sh full              # complete offline gate, including lint/docs
 ```
 
-`npm run check` runs 17 offline sub-gates: `check:links`, `check:md-links`,
-`check:source-controls`, `check:sources:offline`, `check:citations`,
-`check:instituteos`, `check:export`, `check:design-system`, `check:site`,
+`npm run check` runs 19 offline sub-gates in this order: `check:syntax`,
+`check:links`, `check:md-links`, `check:source-controls`,
+`check:sources:offline`, `check:citations`, `check:instituteos`,
+`check:export:node`, `check:design-system`, `check:site`, `check:release`,
 `check:feeds`, `check:security`, `check:redirects`, `check:indexability`,
 `check:projects`, `check:catalog`, `check:i18n`, and `check:standalone`. See
 [the gate reference](docs/operations/GATES_AND_VALIDATION.md) for contracts and failures.

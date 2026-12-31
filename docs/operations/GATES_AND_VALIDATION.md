@@ -34,6 +34,7 @@ npm run check:instituteos  # sync_instituteos_public_data.py --check
 npm run check:export       # export-manifest, indexing and localized calendar tests
 npm run check:design-system  # check_design_system_export.mjs
 npm run check:site         # check_site_contract.py
+npm run check:release      # check_release_metadata.py
 npm run check:feeds        # check_feeds.py -- feed.xml/feed.json structure + sitemap target existence
 npm run check:security     # check_static_security.py
 npm run check:redirects    # check_redirects.py
@@ -954,6 +955,8 @@ The gate order matters because earlier gates set state for later ones. This mirr
 ```
 build (generates HTML)
   ↓
+check:syntax (parses the build and gate scripts)
+  ↓
 check:links (validates generated HTML has no broken refs)
   ↓
 check:md-links (validates relative links in tracked Markdown docs)
@@ -971,6 +974,8 @@ check:export:node (validates export provenance, indexing policy and calendar mar
 check:design-system (validates CSS exports)
   ↓
 check:site (validates content model, external links, structure)
+  ↓
+check:release (validates version metadata and tags against the release ledger)
   ↓
 check:feeds (validates feed.xml/feed.json structure + feed/sitemap target existence)
   ↓

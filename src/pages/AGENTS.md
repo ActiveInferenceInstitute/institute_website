@@ -15,7 +15,7 @@ These are the dynamic, list-driven pages of the site.
 | `resources.mjs` | `/resources/` | resources + live-sources registries |
 | `search.mjs` | `/search/` | build search index (`render/search.mjs`) |
 | `simulations.mjs` | `/simulations/` index | simulation list |
-| `sitemap.mjs` | `/sitemap/` + `sitemap.xml` | `ALL_ROUTED_SLUGS` |
+| `sitemap.mjs` | `/sitemap/` | `siteData.pages`, `ALL_ROUTED_SLUGS`, `ecosystemTopics()`; its text says that recordings and newsletter issues are listed elsewhere |
 
 ## Rules
 

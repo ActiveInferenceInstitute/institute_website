@@ -180,7 +180,7 @@ function icsDownloadLink(event) {
 // Timed events stay upcoming through their published end, using the start if
 // no valid end is available. Date-only events end at local midnight after
 // their last day, with the iCal end date already exclusive.
-function eventCutoff(event) {
+export function eventCutoff(event) {
   const start = String(event.start);
   if (event.allDay || start.length === 10) {
     const day = start.slice(0, 10);

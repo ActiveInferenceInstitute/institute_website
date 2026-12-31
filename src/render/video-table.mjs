@@ -166,6 +166,18 @@ export function videoTableSection(videos, currentDir = "") {
         </select>
       </div>`
     : "";
+  // assets/js/video-table.js rewrites the status line while a visitor filters. It
+  // cannot translate, so every sentence it needs is handed over here.
+  const countPattern = tr("{n} videos");
+  const statusMessages = Object.entries({
+    count: countPattern,
+    match: tr("{n} of {total} videos match: {filters}"),
+    type: tr("type “{value}”"),
+    topic: tr("topic “{value}”"),
+    text: tr("text “{value}”"),
+  })
+    .map(([name, message]) => ` data-msg-${name}="${escapeHtml(message)}"`)
+    .join("");
   const filterBar = `
     <div class="table-filter" role="search" aria-label="${escapeHtml(tr("Video filters"))}">
       <div class="table-filter-field">
@@ -179,7 +191,7 @@ export function videoTableSection(videos, currentDir = "") {
           ${typeOptions}
         </select>
       </div>${topicField}
-      <p id="video-table-filter-status" class="table-filter-status" role="status" aria-live="polite">${rows.length} ${escapeHtml(tr("videos"))}</p>
+      <p id="video-table-filter-status" class="table-filter-status" role="status" aria-live="polite"${statusMessages}>${escapeHtml(countPattern.replace("{n}", String(rows.length)))}</p>
     </div>`;
   return `<section class="content-band" id="video-library">
     ${sectionHeading({

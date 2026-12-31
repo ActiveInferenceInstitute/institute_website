@@ -5,8 +5,36 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-- Show on the Officers page that Daniel Friedman leads the Research Fellows program, with a
-  contact address for him. Every other page keeps the general address.
+- Remove statements about separate hubs and content still being migrated. The 2025 overview,
+  Strategy, Project Preparation, Affordances, and Wave Hypothesis pages now say that their short
+  link leads to the page itself, or simply what the page holds, and no longer link back to
+  themselves. The new texts are machine-drafted in eleven languages.
+- Say on the EduActive page which of its 12 Ecosystem projects are active and which are archived.
+- Tag the short links to 2025 and 2026 *overview* instead of *planning*.
+- Word the pages so that they stay true after the end of 2026. The 2026 overview, the
+  History page, the list of annual reports, and the short links to 2025 and 2026 no longer
+  speak of an ongoing year, a year ahead, or a separate hub that forwards to the same page.
+  Year pages say *Newsletters from 2026* instead of *Latest newsletters*. The Scientific
+  Advisory Board page says when applications for 2027 closed.
+- Hide events that have ended from the table on the Activities page, by the rule that the
+  calendar uses. Before, the table kept every row until the next data refresh.
+- Say on the EduActive page which of its 11 projects are active and which are archived.
+- Say on the Directory page what it lists, and where recordings and newsletter issues are.
+- Correct the *Type* label of filters and tables. Seven languages showed the verb *to type*.
+- Keep the space between emphasized words in the public introductions. The Structure,
+  Education, and PyMDP pages ran words together, such as *ManagesGrants* and *byandto*.
+- Nest the headings inside an introduction under its title. They stood at the level of
+  the title or skipped a level, which made the page outline wrong for screen readers.
+- Say on the Sitemap page what it lists. It claimed every public page, but recordings
+  and newsletter issues are only in the video library, the newsletter archive, and the
+  XML sitemap. The new text links both, in all twelve languages.
+- Report the result of the video filter in the language of the page. The line changed to
+  English as soon as the page loaded.
+- Close the filter box on the Open Source Map page, which left its HTML incomplete.
+- Name all 19 checks of the full gate in the guides. A test compares the lists with
+  `package.json`.
+- Show on the Officers page that Daniel Friedman is Principal Investigator of the Research
+  Fellows program, with a contact address for him. Every other page keeps the general address.
 - Say on the AI²C page that AI²C is an Ecosystem project. The page still said that the
   Institute hosts it, and called AICACP the Institute's other alignment project. The two
   texts change in all twelve languages. They are now in Korean, where they were in English,

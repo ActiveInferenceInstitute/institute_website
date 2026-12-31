@@ -15,7 +15,6 @@
     "institute"
   ],
   "externalSourceIds": [
-    "shortlink-strategy",
     "ecosystem"
   ],
   "sections": [
@@ -116,11 +115,12 @@
       ]
     },
     {
-      "heading": "Full materials",
-      "body": "This page presents the Institute's standing strategy across Education, Research, Outreach & Engagement, and Methods. Time-specific priorities and planning — and the periodic review of Strategy, Mission, Vision, Values, and Principles — are maintained on the strategy hub and are progressively migrated onto this site.",
+      "heading": "About this page",
+      "body": "This page presents the Institute's standing strategy across Education, Research, Outreach & Engagement, and Methods. The short link strategy.activeinference.institute leads here. Reviews and plans for individual years are listed under Annual Reports on the Communications page.",
       "links": [
         {
-          "sourceId": "shortlink-strategy"
+          "label": "Communications",
+          "href": "/communications/"
         }
       ]
     }
@@ -171,9 +171,6 @@
     {
       "label": "Institute structure",
       "href": "/structure/"
-    },
-    {
-      "sourceId": "shortlink-strategy"
     }
   ]
 }

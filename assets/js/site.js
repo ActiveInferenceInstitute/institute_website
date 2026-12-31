@@ -300,6 +300,15 @@ const calendarKind = document.querySelector("#calendar-kind");
 const calendarCount = document.querySelector("#calendar-count");
 const calendarRows = [...document.querySelectorAll("[data-calendar-row]")];
 
+// A cutoff is the instant an event ends, in milliseconds, or the date on which an
+// all-day event is over, which starts at the visitor's own midnight.
+function calendarCutoffPassed(cutoff, now) {
+  if (!cutoff) return false;
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part, index) => String(part).padStart(index === 0 ? 4 : 2, "0")).join("-");
+  return cutoff.includes("-") && cutoff.length === 10 ? today >= cutoff : now.getTime() >= Number(cutoff);
+}
+
 function reclassifyCalendarRows() {
   if (!calendarRows.length) return;
 
@@ -310,14 +319,11 @@ function reclassifyCalendarRows() {
   // The snapshot orders upcoming oldest-first and the archive newest-first.
   const chronological = [...[...pastList.children].reverse(), ...upcomingList.children];
   const now = new Date(Date.now());
-  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
-    .map((part, index) => String(part).padStart(index === 0 ? 4 : 2, "0")).join("-");
   const groups = { upcoming: [], past: [] };
   for (const row of chronological) {
     const cutoff = row.dataset.calendarCutoff;
     if (cutoff) {
-      const isPast = cutoff.includes("-") && cutoff.length === 10 ? today >= cutoff : now.getTime() >= Number(cutoff);
-      row.dataset.calendarKind = isPast ? "past" : "upcoming";
+      row.dataset.calendarKind = calendarCutoffPassed(cutoff, now) ? "past" : "upcoming";
     }
     groups[row.dataset.calendarKind].push(row);
   }
@@ -386,6 +392,19 @@ sortRepositories();
 updateKnowledgeFilters();
 reclassifyCalendarRows();
 updateCalendarFilters();
+
+// Activities page — the upcoming table is built at the export date, so hide the
+// rows that have ended since, and say so when none is left.
+const upcomingActivityRows = [...document.querySelectorAll("[data-upcoming-cutoff]")];
+if (upcomingActivityRows.length) {
+  const now = new Date(Date.now());
+  for (const row of upcomingActivityRows) {
+    row.hidden = calendarCutoffPassed(row.dataset.upcomingCutoff, now);
+  }
+  const noneLeft = upcomingActivityRows.every((row) => row.hidden);
+  document.querySelector("[data-upcoming-table]").hidden = noneLeft;
+  document.querySelector("[data-upcoming-empty]").hidden = !noneLeft;
+}
 
 // Activities page — filter the searchable "active projects" table.
 const activitiesProjectSearch = document.querySelector("#activities-project-search");
