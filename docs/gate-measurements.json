@@ -39,26 +39,26 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-31T05:50:05.006781+00:00",
-  "command_source_sha256": "36b0570a94c73342c63df08b406e326be7f66d6de9a9e8c68f52717f0a7341a6",
+  "refreshed_at": "2026-12-31T06:16:16.138087+00:00",
+  "command_source_sha256": "d9e9f17c489c960f05c260d0de1a11642585e5cdf3689d27bf6aa0e47e58ec8e",
   "after": {
     "lint": {
-      "seconds": 0.29,
+      "seconds": 0.207,
       "exit_code": 0,
       "command": "./run.sh lint"
     },
     "fast": {
-      "seconds": 2.77,
+      "seconds": 2.731,
       "exit_code": 0,
       "command": "./run.sh fast"
     },
     "docs": {
-      "seconds": 0.369,
+      "seconds": 0.316,
       "exit_code": 0,
       "command": "./run.sh docs"
     },
     "build": {
-      "seconds": 14.757,
+      "seconds": 14.63,
       "exit_code": 0,
       "command": "./run.sh build"
     },
@@ -68,7 +68,7 @@
       "command": "./run.sh browser"
     },
     "full": {
-      "seconds": 424.156,
+      "seconds": 428.783,
       "exit_code": 0,
       "command": "./run.sh full"
     },
