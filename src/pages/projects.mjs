@@ -327,7 +327,7 @@ export function syllabusGrid(entry, currentDir = "") {
       return `<article class="resource-card" id="${escapeHtml(slugifyAnchor(item.title))}">
         ${meta}
         <h3>${escapeHtml(tr(item.title))}</h3>
-        ${autolinkInternal(renderNarrativeBody(tr(item.body)), currentDir)}
+        ${autolinkInternal(renderNarrativeBody(tr(item.body), { headingLevel: 4 }), currentDir)}
         ${links}
       </article>`;
     })

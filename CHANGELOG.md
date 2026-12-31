@@ -5,6 +5,18 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Keep the space between emphasized words in the public introductions. The Structure,
+  Education, and PyMDP pages ran words together, such as *ManagesGrants* and *byandto*.
+- Nest the headings inside an introduction under its title. They stood at the level of
+  the title or skipped a level, which made the page outline wrong for screen readers.
+- Say on the Sitemap page what it lists. It claimed every public page, but recordings
+  and newsletter issues are only in the video library, the newsletter archive, and the
+  XML sitemap. The new text links both, in all twelve languages.
+- Report the result of the video filter in the language of the page. The line changed to
+  English as soon as the page loaded.
+- Close the filter box on the Open Source Map page, which left its HTML incomplete.
+- Name all 19 checks of the full gate in the guides. A test compares the lists with
+  `package.json`.
 - Show on the Officers page that Daniel Friedman is Principal Investigator of the Research
   Fellows program, with a contact address for him. Every other page keeps the general address.
 - Say on the AI²C page that AI²C is an Ecosystem project. The page still said that the

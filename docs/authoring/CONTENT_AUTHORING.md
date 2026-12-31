@@ -180,7 +180,8 @@ import('./src/data.mjs').then(({ siteData }) => {
 });
 "
 
-# Or via the generated HTML sitemap, which lists every routed page with its title:
+# Or via the generated HTML sitemap, which lists curated pages, sections and ecosystem
+# topics by title (not the generated video and newsletter issue pages):
 open sitemap/index.html   # after npm run build
 ```
 

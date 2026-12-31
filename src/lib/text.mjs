@@ -10,6 +10,15 @@ export const escapeHtml = (value = "") =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+// Remove the empty emphasis ("** **", "* *") that is left when an entity name or a
+// link was redacted upstream. The markers must stand on their own: in
+// "**Board** **(BoD)**" the same characters close one span and open the next, and
+// removing them would join the two words.
+export const stripEmptyEmphasis = (text) =>
+  text
+    .replace(/(^|[\s(|])\*\*[ \t]*\*\*(?=[\s.,;:!?)|]|$)/g, "$1")
+    .replace(/(^|[\s(|])\*[ \t]+\*(?=[\s.,;:!?)|]|$)/g, "$1");
+
 // Public-safe prose normalizer for free-text sourced from registries/narratives.
 // Strips markdown link syntax to its label, removes raw URLs, drops redacted
 // email placeholders, and neutralizes private-channel/document tokens so the
@@ -42,9 +51,7 @@ export function sanitizePublicProse(value = "") {
   // redacted upstream (empty emphasis, orphaned connectors, stray punctuation).
   // All rules are conservative — they only remove never-grammatical fragments,
   // never invent words.
-  text = text
-    .replace(/\*\*\s*\*\*/g, "") // empty bold "** **" from a stripped entity name
-    .replace(/(^|[^*])\*[ \t]+\*(?!\*)/g, "$1") // empty italic "* *"
+  text = stripEmptyEmphasis(text)
     .replace(/\bthe\s+and\b/gi, "the") // "guidance to the and People" -> "...to the People"
     .replace(/\b(and|the|of|to)\s+\1\b/gi, "$1") // de-dupe "and and" / "the the"
     .replace(/\(\s*\)/g, "") // empty parens
