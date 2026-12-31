@@ -1928,7 +1928,8 @@ body{transition:background-color 200ms,color 200ms}
 .narrative-table td { text-align: start; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12)); vertical-align: top; }
 .narrative-table th { font-weight: 600; color: var(--muted); }
 .article-block h4 { margin: 1.1rem 0 0.4rem; font-size: 1.05rem; }
-.article-block h5 { margin: 0.9rem 0 0.3rem; font-size: 0.95rem; }
+.article-block h5,
+.article-block h6 { margin: 0.9rem 0 0.3rem; font-size: 0.95rem; }
 .article-block ul { margin: 0.4rem 0 0.8rem; padding-inline-start: 1.2rem; }
 .article-block li { margin: 0.2rem 0; }
 

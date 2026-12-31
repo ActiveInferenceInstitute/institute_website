@@ -244,7 +244,7 @@ when external links need live verification. [Gate run guide](docs/RUN_GUIDE.md)
 ## Status
 
 What works **offline, today, with no install** (`node` ≥ 20 and `python3` only):
-`npm run build` renders the complete site, and `npm run check` runs all 17
+`npm run build` renders the complete site, and `npm run check` runs all 19
 offline sub-gates. `python3 -m http.server 4173` serves the committed output for
 local review.
 

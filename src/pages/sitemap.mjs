@@ -10,8 +10,10 @@ import { ecosystemTopics, topicProjectCount } from "./ecosystem.mjs";
 
 // Human-readable HTML sitemap (/sitemap/). Emitted programmatically like the
 // search/directory pages (NOT a curated src/content/pages JSON), so it is not
-// subject to the curated-page contract. It lists every routed slug, drawing the
-// same slug source the XML sitemap uses so the two cannot drift. All links go
+// subject to the curated-page contract. It lists curated pages, sections, and
+// ecosystem topics, drawing the same slug source the XML sitemap uses so the two
+// cannot drift. The XML sitemap also carries the generated page of each recording
+// and newsletter issue; here the lead points to the two pages that list those. All links go
 // through hrefForSlug (caller-relative, CSP-safe) — no hardcoded paths.
 const SITEMAP_SECTION_LABELS = {
   index: "Home",
@@ -51,12 +53,19 @@ export function sitemapPage() {
   }));
   const linkColumn = { label: tr("Page"), render: (item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>` };
   const summaryColumn = { label: tr("Summary"), render: (item) => escapeHtml(item.summary) };
+  const inlineLink = (slug, label) => `<a href="${hrefForSlug(slug, currentDir)}">${escapeHtml(label)}</a>`;
+  const scope = escapeHtml(tr("A human-readable index of the curated pages, sections, and ecosystem topics on the Active Inference Institute website. The {directory} lists the same pages."))
+    .replace("{directory}", inlineLink("directory", tr("directory")));
+  const elsewhere = escapeHtml(tr("Each recording and each newsletter issue also has its own page. Those are listed in the {videos} and the {newsletters}, and in the XML sitemap for crawlers."))
+    .replace("{videos}", inlineLink("video", tr("video library")))
+    .replace("{newsletters}", inlineLink("newsletter", tr("newsletter archive")));
   const body = `
   <section class="page-hero compact">
     <nav class="breadcrumb" aria-label="${escapeHtml(tr("Breadcrumb"))}"><a href="${hrefForSlug("index", currentDir)}">${escapeHtml(tr("Home"))}</a><span aria-hidden="true">/</span><span>${escapeHtml(tr("Sitemap"))}</span></nav>
     <p class="eyebrow">${escapeHtml(tr("Site index"))}</p>
     <h1>${escapeHtml(tr("Sitemap"))}</h1>
-    <p>${escapeHtml(tr("A human-readable index of every public Active Inference Institute page. The same set of pages is published in the"))} <a href="${hrefForSlug("directory", currentDir)}">${escapeHtml(tr("directory"))}</a> ${escapeHtml(tr("and as a machine-readable XML sitemap for crawlers."))}</p>
+    <p>${scope}</p>
+    <p>${elsewhere}</p>
   </section>
   <section class="content-band" id="sitemap-sections">
     ${sectionHeading({ eyebrow: "Sections", title: "Sections and tools" })}
@@ -72,7 +81,7 @@ export function sitemapPage() {
   </section>`;
   return layout({
     title: tr("Sitemap"),
-    description: tr("Human-readable index of every public Active Inference Institute page."),
+    description: tr("Human-readable index of the curated pages, sections, and ecosystem topics on the Active Inference Institute website."),
     currentDir,
     body,
     slug: "sitemap",

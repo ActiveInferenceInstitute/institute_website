@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 import shlex
 import unittest
 
@@ -35,3 +36,25 @@ class IndexingSelectionTests(unittest.TestCase):
                 # A Node test used to start a second, hidden Python unittest run.
                 for file in files:
                     self.assertNotIn("test_indexing_controls", (ROOT / file).read_text(), file)
+
+    def test_documented_gate_list_matches_the_full_gate(self):
+        scripts = json.loads((ROOT / "package.json").read_text())["scripts"]
+        gates = [part.removeprefix("npm run ") for part in scripts["check"].split(" && ")]
+        code = re.compile(r"`(check:[\w:-]+)`")
+
+        index = (ROOT / "INDEX.md").read_text()
+        listed = re.search(r"`npm run check` runs (\d+) offline sub-gates[^:]*:(.*?)\. See", index, re.S)
+        self.assertEqual((int(listed[1]), code.findall(listed[2])), (len(gates), gates))
+
+        readme = re.search(r"`npm run check` runs all (\d+)\s+offline sub-gates", (ROOT / "README.md").read_text())
+        self.assertEqual(int(readme[1]), len(gates))
+
+        reference = (ROOT / "docs/operations/GATES_AND_VALIDATION.md").read_text()
+        chain = reference.split("## Gate Chaining", 1)[1].split("```")[1]
+        self.assertEqual(re.findall(r"^(check:[\w:-]+) ", chain, re.M), gates)
+
+        # These two tables have their own order and describe check:syntax in the text above them.
+        for path in ("AGENTS.md", ".agents/skills/institute-website/Workflows/RunGates.md"):
+            with self.subTest(path=path):
+                table = re.findall(r"^\| `(check:[\w:-]+)` \|", (ROOT / path).read_text(), re.M)
+                self.assertEqual(sorted(["check:syntax", *table]), sorted(gates))

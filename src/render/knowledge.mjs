@@ -182,6 +182,7 @@ export function knowledgePage() {
         </select>
       </label>
       <p id="knowledge-count" class="result-count" aria-live="polite" data-msg-count-rows="${escapeHtml(tr("{n} rows shown"))}">${escapeHtml(tr("{n} rows shown").replace("{n}", String(knowledgeRowTotal())))}</p>
+    </div>
   </section>
   ${tableSection({
     id: "projects-table",

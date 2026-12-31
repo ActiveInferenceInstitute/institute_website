@@ -56,9 +56,10 @@ generated separately, not maintained in this table):
 | `check:sources:offline` | Source registry integrity without network |
 | `check:citations` | Citation identity |
 | `check:instituteos` | Public-data parity/safety |
-| `check:export` | Export, indexing, browser-process and rendering controls |
+| `check:export:node` | Export, indexing, browser-process and rendering controls |
 | `check:design-system` | Token fallbacks and export parity |
 | `check:site` | Generated content/structure contract |
+| `check:release` | Version metadata and tags match the release ledger |
 | `check:feeds` | Feed/sitemap structure and targets |
 | `check:security` | CSP, public-link and privacy policy |
 | `check:redirects` | Redirect map/output parity |
