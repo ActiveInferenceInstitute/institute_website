@@ -16,7 +16,7 @@ import { searchPage } from "../src/pages/search.mjs";
 import { sitemapPage } from "../src/pages/sitemap.mjs";
 import { siteData } from "../src/data.mjs";
 import { DEFAULT_LOCALE, LOCALES, setActiveLocale, tr } from "../src/i18n/index.mjs";
-import { hrefForSlug } from "../src/url-taxonomy.mjs";
+import { hrefForSlug, urlDirForSlug } from "../src/url-taxonomy.mjs";
 
 test("HTML alias preserves URL tails without racing a JS-enabled meta refresh", () => {
   const html = layout({ title: "Page moved", refreshPath: "/programs/internship/", body: "<p>Continue</p>" });
@@ -179,6 +179,41 @@ test("the EduActive page lists its active and archived projects as the registry 
   assert.match(archived, /^Four are archived/);
   assert.deepEqual([named(active).length, named(archived).length], [7, 4]);
   for (const project of own.filter(({ topics }) => topics.includes("eduactive"))) assert.ok(body.includes(project.title), project.title);
+});
+
+test("the EduActive page tells active Ecosystem projects from archived ones, as the registry does", () => {
+  const { projects } = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8"));
+  const { body } = siteData.pages.find(({ slug }) => slug === "eduactive").sections.find(({ heading }) => heading === "Ecosystem Projects");
+  const [active, archived] = body.split("\n\n");
+  const listed = projects.filter(({ affiliation, topics }) => affiliation === "ecosystem" && topics.includes("eduactive"));
+  for (const { title, status } of listed) {
+    assert.equal(active.includes(title), status === "active", title);
+    assert.equal(archived.includes(title), status === "archived", title);
+  }
+  const count = (status) => listed.filter((project) => project.status === status).length;
+  assert.deepEqual([listed.length, count("active"), count("archived")], [12, 4, 8]);
+  assert.match(active, /^EduActive lists 12 Ecosystem projects .*\. Four are active:/);
+  assert.match(archived, /^Eight are archived/);
+});
+
+test("no page claims a separate hub for content that its own short link serves here", () => {
+  const { forwards } = JSON.parse(readFileSync(new URL("../src/content/inbound-forwards.json", import.meta.url), "utf8"));
+  const stated = [];
+  for (const page of siteData.pages) {
+    const texts = [page.lede, ...(page.sections || []).map(({ body }) => body)].filter(Boolean);
+    for (const text of texts) {
+      assert.doesNotMatch(text, /migrated onto this site|maintained (?:on|at) the [^.]*\bhub\b/, page.slug);
+      for (const [, name] of text.matchAll(/The short link ([a-z-]+)\.activeinference\.institute leads here/g)) {
+        assert.equal(forwards[name], `/${urlDirForSlug(page.slug)}/`, page.slug);
+        stated.push(name);
+      }
+    }
+  }
+  assert.deepEqual(stated.sort(), ["affordances", "prepare", "strategy", "wave-hypothesis"]);
+  // These pages no longer send a visitor through a short link back to the same page.
+  for (const [slug, sourceId] of [["2025", "shortlink-2025"], ["strategy", "shortlink-strategy"], ["prepare", "shortlink-prepare"], ["project-affordances", "shortlink-affordances"], ["project-wave-hypothesis", "shortlink-wave-hypothesis"]]) {
+    assert.ok(!JSON.stringify(siteData.pages.find((page) => page.slug === slug)).includes(sourceId), slug);
+  }
 });
 
 // Runs assets/js/video-table.js on the attributes of the rendered section, with

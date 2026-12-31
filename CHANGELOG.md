@@ -5,6 +5,12 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Remove statements about separate hubs and content still being migrated. The 2025 overview,
+  Strategy, Project Preparation, Affordances, and Wave Hypothesis pages now say that their short
+  link leads to the page itself, or simply what the page holds, and no longer link back to
+  themselves. The new texts are machine-drafted in eleven languages.
+- Say on the EduActive page which of its 12 Ecosystem projects are active and which are archived.
+- Tag the short links to 2025 and 2026 *overview* instead of *planning*.
 - Word the pages so that they stay true after the end of 2026. The 2026 overview, the
   History page, the list of annual reports, and the short links to 2025 and 2026 no longer
   speak of an ongoing year, a year ahead, or a separate hub that forwards to the same page.

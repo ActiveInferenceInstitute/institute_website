@@ -57,13 +57,9 @@
       ]
     },
     {
-      "heading": "Full materials",
-      "body": "The complete, authoritative materials for this research thread — including detailed notes, working references, and supporting discussion — are maintained at the linked Affordances hub and are being migrated onto this site. Until that migration is complete, the hub remains the canonical source for the most current and detailed content on this topic.",
-      "links": [
-        {
-          "sourceId": "shortlink-affordances"
-        }
-      ]
+      "heading": "About this page",
+      "body": "This is the Institute's public page for the Affordances research thread. The short link affordances.activeinference.institute leads here.",
+      "links": []
     }
   ],
   "cards": [
@@ -92,7 +88,8 @@
       "text": "An Active Inference agent selects action sequences over available affordances by minimizing expected free energy.",
       "links": [
         {
-          "sourceId": "shortlink-affordances"
+          "label": "Active Inference",
+          "href": "/active-inference/"
         }
       ]
     },
@@ -108,9 +105,6 @@
     }
   ],
   "primaryActions": [
-    {
-      "sourceId": "shortlink-affordances"
-    },
     {
       "label": "All projects",
       "href": "/projects/"
@@ -130,6 +124,6 @@
     "research"
   ],
   "externalSourceIds": [
-    "shortlink-affordances"
+    "github-org"
   ]
 }
