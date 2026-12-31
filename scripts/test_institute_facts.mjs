@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -51,6 +51,10 @@ test("the site's addresses and wording match the public facts", () => {
   assert.deepEqual(factBindingProblems(repository), []);
 });
 
+// The Officers page publishes one Officer's address with that Officer's consent.
+// check_static_security.py keeps it off every other page.
+const PAGE_CONTACTS = { "pages/institute/officers.json": ["admin@activeinference.institute"] };
+
 test("every Institute email address on the site is a public contact", () => {
   const { facts } = readInstituteFacts(repository);
   const contacts = new Set(facts.filter((fact) => fact.key.startsWith("contact/")).map((fact) => fact.value));
@@ -60,8 +64,9 @@ test("every Institute email address on the site is a public contact", () => {
     .filter((file) => file.endsWith(".json") && !/^(?:instituteos|video-transcripts)/.test(file));
   const found = new Set();
   for (const file of files) {
+    const published = PAGE_CONTACTS[file.split(sep).join("/")] || [];
     for (const [address] of readFileSync(join(content, file), "utf8").matchAll(/[\w.+-]+@activeinference\.institute/g)) {
-      found.add(address);
+      if (!published.includes(address)) found.add(address);
     }
   }
   assert.ok(found.size);

@@ -1,5 +1,5 @@
 {
-  "host": "Darwin 27.0.0 arm64 (historical before), Darwin 27.3.0 arm64 (fast and GNN, 25 Dec 2026), Linux x86_64 (lint, build, docs, full and browser, 30 Dec 2026)",
+  "host": "Darwin 27.0.0 arm64 (historical before), Darwin 27.3.0 arm64 (fast and GNN, 25 Dec 2026), Linux aarch64 (lint, build, docs and full, 30 Dec 2026), Linux x86_64 (browser, 30 Dec 2026)",
   "node": "v26.13.0 (historical before); v24.22.3 (current measurements)",
   "python": "3.15.2 (historical before); 3.14.10 (current measurements); 3.12.16 (gnn)",
   "before": {
@@ -39,11 +39,11 @@
       "command": "npm run check"
     }
   },
-  "refreshed_at": "2026-12-30T17:46:42.646863+00:00",
-  "command_source_sha256": "3e200a5e97280fcbcf3ad73dba712b3073a236bbebfec2169f4d2daac5fe6736",
+  "refreshed_at": "2026-12-31T03:16:11.179624+00:00",
+  "command_source_sha256": "2f9e86c571483f5d2c3436f85782885eaf96e0fdaef7cb9e9ede4ac52a64fd51",
   "after": {
     "lint": {
-      "seconds": 0.841,
+      "seconds": 0.211,
       "exit_code": 0,
       "command": "./run.sh lint"
     },
@@ -53,12 +53,12 @@
       "command": "./run.sh fast"
     },
     "docs": {
-      "seconds": 0.825,
+      "seconds": 0.238,
       "exit_code": 0,
       "command": "./run.sh docs"
     },
     "build": {
-      "seconds": 44.41,
+      "seconds": 15.022,
       "exit_code": 0,
       "command": "./run.sh build"
     },
@@ -68,7 +68,7 @@
       "command": "./run.sh browser"
     },
     "full": {
-      "seconds": 534.985,
+      "seconds": 462.819,
       "exit_code": 0,
       "command": "./run.sh full"
     },
