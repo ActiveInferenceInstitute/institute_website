@@ -5,6 +5,16 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Word the pages so that they stay true after the end of 2026. The 2026 overview, the
+  History page, the list of annual reports, and the short links to 2025 and 2026 no longer
+  speak of an ongoing year, a year ahead, or a separate hub that forwards to the same page.
+  Year pages say *Newsletters from 2026* instead of *Latest newsletters*. The Scientific
+  Advisory Board page says when applications for 2027 closed.
+- Hide events that have ended from the table on the Activities page, by the rule that the
+  calendar uses. Before, the table kept every row until the next data refresh.
+- Say on the EduActive page which of its 11 projects are active and which are archived.
+- Say on the Directory page what it lists, and where recordings and newsletter issues are.
+- Correct the *Type* label of filters and tables. Seven languages showed the verb *to type*.
 - Keep the space between emphasized words in the public introductions. The Structure,
   Education, and PyMDP pages ran words together, such as *ManagesGrants* and *byandto*.
 - Nest the headings inside an introduction under its title. They stood at the level of

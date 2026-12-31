@@ -22,7 +22,7 @@
     },
     {
       "heading": "Institute Projects",
-      "body": "EduActive hosts Institute-operated educational projects with sustained maintenance, regular outputs, and defined participation pathways. These include the Textbook Group, Active Inference Ontology, Active Entity Ontology for Science (AEOS), Active Inference Journal, Educational Course Development, Audio-Visual Production, Applied Active Inference Symposium, Seasonal School, Physics Course, Active Inference for Social Sciences, and the Video Improvement Project.",
+      "body": "EduActive hosts 11 Institute-operated projects. Seven are active: the Active Inference Journal, the Active Inference Ontology, the Applied Active Inference Symposium, Audio-Visual Production, Educational Course Development, the Seasonal School, and the Textbook Group.\n\nFour are archived past initiatives: Active Entity Ontology for Science (AEOS), Active Inference for Social Sciences, the Physics Course, and the Video Improvement Project.",
       "links": [
         {
           "label": "Textbook Group",
@@ -74,7 +74,7 @@
     },
     {
       "heading": "Participate in EduActive",
-      "body": "EduActive projects welcome learners, developers, writers, instructors, artists, and organizers at all stages. Join a Textbook Group cohort, contribute to ontology work, help produce audio-visual content, or join an ecosystem education project.\n\nNo prior expertise is required.",
+      "body": "EduActive projects welcome learners, developers, writers, instructors, artists, and organizers at all stages. Ask to hear about the next Textbook Group, contribute to ontology work, help produce audio-visual content, or join an ecosystem education project.\n\nNo prior expertise is required.",
       "links": [
         {
           "sourceId": "discord"

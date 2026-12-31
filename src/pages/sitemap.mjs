@@ -26,6 +26,15 @@ const SITEMAP_SECTION_LABELS = {
   newsletter: "Newsletter",
 };
 
+// Recordings and newsletter issues have generated pages that neither this page nor
+// the Directory lists. Both leads say so with this sentence.
+export function generatedPagesNote(currentDir) {
+  const link = (slug, label) => `<a href="${hrefForSlug(slug, currentDir)}">${escapeHtml(label)}</a>`;
+  return escapeHtml(tr("Each recording and each newsletter issue also has its own page. Those are listed in the {videos} and the {newsletters}, and in the XML sitemap for crawlers."))
+    .replace("{videos}", link("video", tr("video library")))
+    .replace("{newsletters}", link("newsletter", tr("newsletter archive")));
+}
+
 export function sitemapPage() {
   const currentDir = urlDirForSlug("sitemap");
   const curatedRows = siteData.pages.map((page) => ({
@@ -53,19 +62,15 @@ export function sitemapPage() {
   }));
   const linkColumn = { label: tr("Page"), render: (item) => `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>` };
   const summaryColumn = { label: tr("Summary"), render: (item) => escapeHtml(item.summary) };
-  const inlineLink = (slug, label) => `<a href="${hrefForSlug(slug, currentDir)}">${escapeHtml(label)}</a>`;
   const scope = escapeHtml(tr("A human-readable index of the curated pages, sections, and ecosystem topics on the Active Inference Institute website. The {directory} lists the same pages."))
-    .replace("{directory}", inlineLink("directory", tr("directory")));
-  const elsewhere = escapeHtml(tr("Each recording and each newsletter issue also has its own page. Those are listed in the {videos} and the {newsletters}, and in the XML sitemap for crawlers."))
-    .replace("{videos}", inlineLink("video", tr("video library")))
-    .replace("{newsletters}", inlineLink("newsletter", tr("newsletter archive")));
+    .replace("{directory}", `<a href="${hrefForSlug("directory", currentDir)}">${escapeHtml(tr("directory"))}</a>`);
   const body = `
   <section class="page-hero compact">
     <nav class="breadcrumb" aria-label="${escapeHtml(tr("Breadcrumb"))}"><a href="${hrefForSlug("index", currentDir)}">${escapeHtml(tr("Home"))}</a><span aria-hidden="true">/</span><span>${escapeHtml(tr("Sitemap"))}</span></nav>
     <p class="eyebrow">${escapeHtml(tr("Site index"))}</p>
     <h1>${escapeHtml(tr("Sitemap"))}</h1>
     <p>${scope}</p>
-    <p>${elsewhere}</p>
+    <p>${generatedPagesNote(currentDir)}</p>
   </section>
   <section class="content-band" id="sitemap-sections">
     ${sectionHeading({ eyebrow: "Sections", title: "Sections and tools" })}
