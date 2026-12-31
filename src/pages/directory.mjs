@@ -17,6 +17,7 @@ import { PROFILE_NOTE, sectionHeading, cardGrid } from "../render/components.mjs
 import { layout } from "../render/layout.mjs";
 import { governanceLinks, knowledgeDirectoryRows } from "../render/knowledge.mjs";
 import { ecosystemTopics } from "./ecosystem.mjs";
+import { generatedPagesNote } from "./sitemap.mjs";
 import { dataTable } from "../render/tables.mjs";
 import { slugToHref } from "../render/urls.mjs";
 import { tr } from "../i18n/index.mjs";
@@ -30,8 +31,8 @@ export function directoryPage() {
   const shortlinks = official.filter((item) => item.shortlink);
   const knowledgeRows = knowledgeDirectoryRows(currentDir);
   // Topic pages are routed programmatically, so siteData.pages never sees them.
-  // The Directory claims to index "every public page", so it has to read them
-  // from the generator that emits them.
+  // The Directory says that it lists the ecosystem topics, so it has to read
+  // them from the generator that emits them.
   const topics = ecosystemTopics();
   const officialColumns = [
     { label: tr("Official page"), render: (item) => `<a href="${escapeHtml(item.href)}"${linkAttrs(item.href)}>${escapeHtml(lookupTranslation(item.label))}</a>` },
@@ -62,7 +63,8 @@ export function directoryPage() {
     <nav class="breadcrumb" aria-label="${escapeHtml(tr("Breadcrumb"))}"><a href="${hrefForSlug("index", currentDir)}">${escapeHtml(tr("Home"))}</a><span aria-hidden="true">/</span><span>${escapeHtml(tr("Directory"))}</span></nav>
     <p class="eyebrow">${escapeHtml(tr("Global index"))}</p>
     <h1>${escapeHtml(tr("Directory"))}</h1>
-    <p>${escapeHtml(tr("Every public page, section, resource group, verified external link, official page, and public repository indexed by this site."))}</p>
+    <p>${escapeHtml(tr("The curated pages, sections, and ecosystem topics of this site, together with its resource groups, verified external links, official pages, and public repositories."))}</p>
+    <p>${generatedPagesNote(currentDir)}</p>
     ${actionButtons([{ label: tr("Filter resources"), href: "resources.html" }, { label: tr("Open Source Map"), href: "knowledge.html" }, { label: tr("Project map"), href: "projects.html" }], currentDir)}
   </section>
   <section class="metrics-band" aria-label="${escapeHtml(tr("Directory summary"))}">

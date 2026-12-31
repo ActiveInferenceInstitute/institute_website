@@ -102,7 +102,7 @@ export function newsletterYearSection(year, currentDir) {
   const recent = records().filter(record => record.type === "newsletter" && record.date.startsWith(`${year}-`)).slice(0, 3);
   if (!recent.length) return "";
   return `<section class="content-band muted" id="latest-newsletters">
-    ${sectionHeading({ eyebrow: "Newsletter", title: "Latest newsletters", text: "Browse the newsletter series from newest to oldest." })}
+    ${sectionHeading({ eyebrow: "Newsletter", title: "Newsletters from {year}", titleValues: { year }, text: "The latest issues of the year, newest first. The newsletter archive holds the rest." })}
     <div class="card-grid">${recent.map(record => issueCard(record, currentDir)).join("\n")}</div>
     <p><a href="${escapeHtml(hrefForSlug("newsletter", currentDir))}?year=${escapeHtml(year)}">${escapeHtml(tr("View newsletter archive"))}</a></p>
   </section>`;

@@ -90,6 +90,97 @@ test("the HTML sitemap says what it leaves out and links the pages that list it"
   }
 });
 
+test("the Directory says what it leaves out, in the words of the sitemap page", () => {
+  try {
+    for (const { code } of LOCALES) {
+      setActiveLocale(code);
+      const lead = (html) => [...html.slice(html.indexOf("<h1>"), html.indexOf("</section>", html.indexOf("<h1>"))).matchAll(/<p>(.*?)<\/p>/g)].map(([, text]) => text);
+      const directory = lead(directoryPage());
+      assert.equal(directory.at(-1), lead(sitemapPage()).at(-1), code);
+      for (const slug of ["video", "newsletter"]) assert.match(directory.at(-1), new RegExp(`<a href="\\.\\./${slug}/">[^<]+</a>`), code);
+      assert.doesNotMatch(directory.join(""), /[{}]|every public page/i, code);
+    }
+  } finally {
+    setActiveLocale(DEFAULT_LOCALE);
+  }
+});
+
+// Runs assets/js/site.js at a fixed time on the rows of the upcoming table. Every
+// other element of the page is missing, which the script has to accept anyway.
+const siteScript = readFileSync(new URL("../assets/js/site.js", import.meta.url), "utf8");
+
+function upcomingTableAt(html, now) {
+  class FixedDate extends Date {
+    static now() { return now; }
+  }
+  const rows = [...html.matchAll(/<tr data-upcoming-cutoff="([^"]*)">/g)].map(([, upcomingCutoff]) => ({ dataset: { upcomingCutoff }, hidden: false }));
+  const parts = { "[data-upcoming-table]": { hidden: false }, "[data-upcoming-empty]": { hidden: true } };
+  const element = () => ({ setAttribute() {}, addEventListener() {}, appendChild() {}, classList: { toggle() {} } });
+  const document = {
+    documentElement: { lang: "en" }, body: { getAttribute: () => null, appendChild() {} },
+    addEventListener() {}, createElement: element, getElementById: () => null,
+    querySelector: (selector) => parts[selector] ?? null,
+    querySelectorAll: (selector) => (selector === "[data-upcoming-cutoff]" ? rows : []),
+  };
+  runInNewContext(siteScript, { document, Date: FixedDate, window: { addEventListener() {} } });
+  return {
+    shown: rows.filter((row) => !row.hidden).length,
+    table: !parts["[data-upcoming-table]"].hidden,
+    message: !parts["[data-upcoming-empty]"].hidden,
+  };
+}
+
+test("the upcoming activities table drops the rows that have ended, by the calendar's rule", () => {
+  const page = siteData.pages.find(({ slug }) => slug === "activities");
+  const calendar = siteData.instituteos.calendar;
+  const published = calendar.records;
+  const records = [
+    { id: "a", title: "Morning session", start: "2099-01-01T10:00:00", end: "2099-01-01T11:00:00", timeZone: "UTC" },
+    { id: "b", title: "Next session", start: "2099-01-02T10:00:00", end: "2099-01-02T11:00:00", timeZone: "UTC" },
+    { id: "c", title: "All-day meeting", start: "2099-01-05", end: "2099-01-06", allDay: true, timeZone: "UTC" },
+  ];
+  try {
+    calendar.records = records;
+    const html = publicPage(page);
+    const cutoffs = (text, name) => [...text.matchAll(new RegExp(`data-${name}-cutoff="([^"]*)"`, "g"))].map(([, cutoff]) => cutoff);
+    assert.deepEqual(cutoffs(html, "upcoming"), [String(Date.UTC(2099, 0, 1, 11)), String(Date.UTC(2099, 0, 2, 11)), "2099-01-06"]);
+    assert.deepEqual(cutoffs(html, "upcoming"), cutoffs(calendarPage({ calendar: { records } }), "calendar"));
+    for (const [now, shown] of [
+      [Date.UTC(2099, 0, 1, 10, 59), 3],
+      [Date.UTC(2099, 0, 1, 11), 2],
+      [Date.UTC(2099, 0, 2, 11), 1],
+      // An all-day event is over at the visitor's own midnight.
+      [new Date(2099, 0, 5, 23, 59).getTime(), 1],
+      [new Date(2099, 0, 6, 0, 0).getTime(), 0],
+    ]) {
+      assert.deepEqual(upcomingTableAt(html, now), { shown, table: shown > 0, message: shown === 0 });
+    }
+    for (const { code } of LOCALES) {
+      setActiveLocale(code);
+      const message = publicPage(page).match(/<p data-upcoming-empty hidden>([^<]+)<\/p>/)?.[1];
+      assert.ok(message, code);
+      assert.equal(message.startsWith("No upcoming"), code === DEFAULT_LOCALE, code);
+    }
+  } finally {
+    calendar.records = published;
+    setActiveLocale(DEFAULT_LOCALE);
+  }
+});
+
+test("the EduActive page lists its active and archived projects as the registry does", () => {
+  const { projects } = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8"));
+  const { body } = siteData.pages.find(({ slug }) => slug === "eduactive").sections.find(({ heading }) => heading === "Institute Projects");
+  const [active, archived] = body.split("\n\n");
+  const own = projects.filter(({ affiliation }) => affiliation === "institute");
+  const named = (text) => own.filter(({ title }) => text.includes(title));
+  assert.deepEqual([...new Set(named(active).map(({ status }) => status))], ["active"]);
+  assert.deepEqual([...new Set(named(archived).map(({ status }) => status))], ["archived"]);
+  assert.match(active, new RegExp(`hosts ${named(body).length} Institute-operated projects\\. Seven are active:`));
+  assert.match(archived, /^Four are archived/);
+  assert.deepEqual([named(active).length, named(archived).length], [7, 4]);
+  for (const project of own.filter(({ topics }) => topics.includes("eduactive"))) assert.ok(body.includes(project.title), project.title);
+});
+
 // Runs assets/js/video-table.js on the attributes of the rendered section, with
 // just enough of a page for the filter: three rows, the controls, and the status.
 const filterScript = readFileSync(new URL("../assets/js/video-table.js", import.meta.url), "utf8");
