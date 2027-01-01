@@ -7,6 +7,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Describe the 2026 Board in the past tense on the Structure and Board pages, in all
   12 languages, now that its term ended on 31 December 2026.
+- Add an advisory pull-request smoke workflow (`.github/workflows/pr-smoke.yml`) that runs only
+  `./run.sh lint` and `./run.sh fast` on path-filtered changes. The full build, browser checks
+  and manual Pages staging stay in `ci.yml` and `pages-manual.yml`.
 - Remove statements about separate hubs and content still being migrated. The 2025 overview,
   Strategy, Project Preparation, Affordances, and Wave Hypothesis pages now say that their short
   link leads to the page itself, or simply what the page holds, and no longer link back to

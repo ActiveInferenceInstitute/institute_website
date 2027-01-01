@@ -1020,7 +1020,8 @@ white-on-bright-fill pairing must fail. These measurements are scoped checks,
 not whole-site accessibility certification. `check:browser:archive` runs only
 the newsletter scenarios while developing that surface.
 The optional hosted primary job calls this same browser suite after its full
-offline gate. Compatibility jobs run lint and fast tests.
+offline gate. Compatibility jobs run lint and fast tests, and the advisory
+pull-request smoke workflow runs only lint and fast.
 
 The optional `check:sources` probe is deliberately outside this deterministic
 chain: network outages must not make a reproducible local build hang or fail.

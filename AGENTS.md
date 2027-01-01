@@ -281,6 +281,8 @@ file and `site.json` `baseUrl`. The cutover is complete; DNS and registrar updat
 
 Merges are gated by this repository's local checks, run on the exact commit
 being merged using the [pinned local runtime](docs/RUN_GUIDE.md#pinned-local-runtime).
-CI and manual Pages workflows use `workflow_dispatch`. The shortlink monitor
+CI and manual Pages workflows use `workflow_dispatch`. An advisory
+[PR smoke workflow](.github/workflows/pr-smoke.yml) runs only `./run.sh lint`
+and `./run.sh fast` on path-filtered pull requests. The shortlink monitor
 also runs weekly. Hosted jobs are optional for merging. The [source check](GATING.md#checking-just-the-sources-in-a-content-change)
 can target registered IDs while preserving the full periodic audit.
