@@ -96,7 +96,11 @@ The optional [`ci.yml`](../.github/workflows/ci.yml) checks its separate hosted
 runtime combinations when manually dispatched. Its `build-and-check` job runs
 the build, full check, browser check and committed-output parity. Other runtime
 combinations run lint and fast checks, and `gnn-conformance` uses an isolated
-parser environment.
+parser environment. On pull requests, the advisory
+[`pr-smoke.yml`](../.github/workflows/pr-smoke.yml) workflow runs only
+`./run.sh lint` and `./run.sh fast` for changes under the site inputs and
+build scripts; it never builds, runs browser checks or stages Pages, and it is
+not required for merging.
 
 The interaction audit waits up to five seconds for ordinary pages to reach
 `document.readyState === "complete"`. Standalone simulation HTML files can

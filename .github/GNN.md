@@ -28,6 +28,6 @@ receipt. The verified bytes are used directly, without reopening the input.
 Pin updates require reviewing the new immutable upstream exemplar and recording
 its digest. Without `--exemplar`, the no-sketch path downloads from the pinned revision.
 
-Both workflows use pinned `actions/setup-python`, not the
+The hosted workflows use pinned `actions/setup-python`, not the
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv` composite.
 See the [run guide](../docs/RUN_GUIDE.md) for local commands.
