@@ -5,6 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Describe the 2026 Board in the past tense on the Structure and Board pages, in all
+  12 languages, now that its term ended on 31 December 2026.
 - Add an advisory pull-request smoke workflow (`.github/workflows/pr-smoke.yml`) that runs only
   `./run.sh lint` and `./run.sh fast` on path-filtered changes. The full build, browser checks
   and manual Pages staging stay in `ci.yml` and `pages-manual.yml`.
