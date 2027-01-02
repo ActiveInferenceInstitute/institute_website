@@ -18,7 +18,9 @@ def worker_count() -> int:
     """Processors to use. CHECK_JOBS=1 runs every check in one process."""
     requested = os.environ.get("CHECK_JOBS", "")
     if not requested:
-        return os.process_cpu_count() or 1
+        # Python 3.12 lacks the affinity-aware count added in 3.13.
+        count = getattr(os, "process_cpu_count", os.cpu_count)
+        return count() or 1
     if not requested.isascii() or not requested.isdigit() or int(requested) < 1:
         raise ValueError("CHECK_JOBS must be a whole number of at least 1")
     return int(requested)

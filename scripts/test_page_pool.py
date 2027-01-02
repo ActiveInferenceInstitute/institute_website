@@ -38,6 +38,16 @@ class PagePoolTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "page 500 cannot be read"):
                     page_pool.map_batches(refuse, list(range(page_pool.SMALL_SITE + 300)))
 
+    def test_worker_count_on_legacy_and_recent_python(self):
+        with mock.patch.dict(os.environ, {"CHECK_JOBS": ""}):
+            with mock.patch.object(os, "cpu_count", return_value=6):
+                if not hasattr(os, "process_cpu_count"):
+                    self.assertEqual(page_pool.worker_count(), 6)
+                with mock.patch.object(os, "process_cpu_count", return_value=2, create=True):
+                    self.assertEqual(page_pool.worker_count(), 2)
+                with mock.patch.object(os, "process_cpu_count", return_value=None, create=True):
+                    self.assertEqual(page_pool.worker_count(), 1)
+
     def test_job_count_is_a_positive_whole_number(self):
         for value in ("0", "-1", "two", "1.5", "²"):
             with self.subTest(value=value), mock.patch.dict(os.environ, {"CHECK_JOBS": value}):
