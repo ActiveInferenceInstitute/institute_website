@@ -61,6 +61,14 @@ test("built coverage requires a catalog row in every configured locale", t => {
 
   write("es/projects/index.html", "<table>" + row + "</table>");
   assert.deepEqual(catalogCoverage(root), { errors: [], projects: 1, locales: 2 });
+
+  const oldRow = row.replace("fixture/", "former-project/");
+  write("es/projects/index.html", "<table>" + row + oldRow + "</table>");
+  assert.deepEqual(catalogCoverage(root).errors, [
+    "es/projects/index.html has unlisted project links in its catalog rows: former-project/",
+  ]);
+  write("es/projects/index.html", '<a href="former-project/">Resource</a><table>' + row + "</table>");
+  assert.deepEqual(catalogCoverage(root).errors, []);
 });
 
 test("Spanish catalog translates static labels, accessible names, captions and empty states", () => {
