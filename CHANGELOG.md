@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Keep pymdp in the computational tools guide and send former project links there.
+  Check each language's project list for links left behind after a listing is removed.
+
 - Make the full check faster. The five checks that read every generated page now use all
   processors, read each page once and remember the files that links point to. The quick
   checks run first, so most mistakes show within a minute. On one machine with two processors

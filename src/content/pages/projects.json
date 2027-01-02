@@ -244,10 +244,6 @@
       ]
     },
     {
-      "title": "pymdp",
-      "text": "An open-source Python package for discrete-state Active Inference, widely used across the research community."
-    },
-    {
       "title": "Ed4All",
       "text": "An open, locally deployable framework for grounded educational agents operating within explicit knowledge boundaries."
     },

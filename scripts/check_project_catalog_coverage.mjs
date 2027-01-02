@@ -25,6 +25,7 @@ export function catalogCoverage(root = ROOT) {
   const expected = projects
     .filter((project) => project.website_slug)
     .map((project) => project.website_slug.replace(/^project-/, ""));
+  const expectedLinks = new Set(expected.map((slug) => slug + "/"));
   const errors = [];
 
   for (const { code } of locales) {
@@ -36,6 +37,12 @@ export function catalogCoverage(root = ROOT) {
     }
 
     const links = catalogLinks(readFileSync(file, "utf8"));
+    // Only direct project paths in catalog rows count. Resource links may
+    // legitimately mention software that is no longer a listed project.
+    const stale = [...links].filter((link) => /^[a-z0-9-]+\/$/.test(link) && !expectedLinks.has(link));
+    if (stale.length) {
+      errors.push(relative + " has unlisted project links in its catalog rows: " + stale.join(", "));
+    }
     const missing = expected.filter((slug) => !links.has(slug + "/"));
     if (missing.length) {
       errors.push(relative + " is missing " + missing.length + " of " + expected.length
