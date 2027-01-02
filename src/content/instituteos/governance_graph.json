@@ -19,7 +19,6 @@
         "roles": [
           "Board Member",
           "Unit Member",
-          "Board of Directors",
           "Member",
           "Officer",
           "President",
@@ -215,8 +214,7 @@
         "roles": [
           "Board Member",
           "Director",
-          "Unit Member",
-          "Board of Directors"
+          "Unit Member"
         ]
       },
       "href": "knowledge.html#member-vladimir-baulin"
@@ -286,8 +284,7 @@
         "entity_type": "",
         "roles": [
           "Board Member",
-          "Director",
-          "Board of Directors"
+          "Director"
         ]
       },
       "href": "knowledge.html#member-ann-stapleton"
@@ -313,8 +310,7 @@
         "entity_type": "",
         "roles": [
           "Board Member",
-          "Director",
-          "Board of Directors"
+          "Director"
         ]
       },
       "href": "knowledge.html#member-austin-cook"
@@ -327,8 +323,7 @@
         "entity_type": "",
         "roles": [
           "Board Member",
-          "Director",
-          "Board of Directors"
+          "Director"
         ]
       },
       "href": "knowledge.html#member-ellynne-dec"
@@ -459,6 +454,7 @@
         "entity_type": "",
         "roles": [
           "Scientific Advisor",
+          "Board of Directors",
           "Scientific Advisory Board"
         ]
       },

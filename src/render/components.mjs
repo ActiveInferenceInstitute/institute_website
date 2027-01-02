@@ -11,32 +11,35 @@ export const PROFILE_NOTE = "These are selected public profiles. See Institute S
 // site across the site (dozens of literal eyebrows/titles) becomes localized
 // from a single place. Each input is the English source string; tr() returns the
 // active-locale translation or falls back to English.
-// `titleValues` fills the placeholders of an English title after it is translated,
-// so a changing count needs no new translation.
-export function sectionHeading({ eyebrow, title, titleValues = {}, text }) {
+// `titleValues` and `textValues` fill the placeholders of an English title or text after
+// it is translated, so a changing count or year needs no new translation.
+export function sectionHeading({ eyebrow, title, titleValues = {}, text, textValues = {} }) {
   const parts = ['<div class="section-heading">'];
   if (eyebrow) {
     parts.push(`    <p class="eyebrow">${escapeHtml(tr(eyebrow))}</p>`);
   }
-  const heading = Object.entries(titleValues).reduce((filled, [name, value]) => filled.replace(`{${name}}`, value), tr(title));
-  parts.push(`    <h2>${escapeHtml(heading)}</h2>`);
+  const fill = (source, values) =>
+    Object.entries(values).reduce((filled, [name, value]) => filled.replace(`{${name}}`, value), tr(source));
+  parts.push(`    <h2>${escapeHtml(fill(title, titleValues))}</h2>`);
   if (text) {
-    parts.push(`    <p>${escapeHtml(tr(text))}</p>`);
+    parts.push(`    <p>${escapeHtml(fill(text, textValues))}</p>`);
   }
   parts.push("  </div>");
   return parts.join("\n");
 }
 
+// `count` adds a number after the translated title of a card, as in "Programs (9)".
 export function cardGrid(cards = [], currentDir = "") {
   return `<div class="card-grid">${cards
     .map((card) => {
+      const title = `${tr(card.title)}${card.count === undefined ? "" : ` (${card.count})`}`;
       const links = linkChips(card.links, currentDir);
       const icon = cardIcon(card.icon);
       // Icon (when present) and heading share a flex header row so the glyph
       // sits in a small accent badge to the left of the title.
       const header = icon
-        ? `<div class="card-head"><span class="card-icon-badge">${icon}</span><h3>${escapeHtml(tr(card.title))}</h3></div>`
-        : `<h3>${escapeHtml(tr(card.title))}</h3>`;
+        ? `<div class="card-head"><span class="card-icon-badge">${icon}</span><h3>${escapeHtml(title)}</h3></div>`
+        : `<h3>${escapeHtml(title)}</h3>`;
       return `<article class="info-card${icon ? " has-icon" : ""}">
         ${header}
         <p>${escapeHtml(tr(card.text))}</p>${links ? `\n        ${links}` : ""}

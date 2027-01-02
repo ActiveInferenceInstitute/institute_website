@@ -516,10 +516,11 @@
       "orgId": "active-inference-institute",
       "policyRoles": [],
       "roles": [
+        "Board of Directors",
         "SAB membership"
       ],
       "tags": [],
-      "title": "",
+      "title": "Board Member",
       "website": "https://github.com/apashea"
     },
     {
@@ -528,11 +529,9 @@
       "name": "Ann Stapleton",
       "orgId": "active-inference-institute",
       "policyRoles": [],
-      "roles": [
-        "Board of Directors"
-      ],
+      "roles": [],
       "tags": [],
-      "title": "Board Member",
+      "title": "Board Member (through 2026)",
       "website": "https://www.linkedin.com/in/ann-stapleton-4473717/"
     },
     {
@@ -578,11 +577,9 @@
       "name": "Austin Cook",
       "orgId": "active-inference-institute",
       "policyRoles": [],
-      "roles": [
-        "Board of Directors"
-      ],
+      "roles": [],
       "tags": [],
-      "title": "Board Member",
+      "title": "Board Member (through 2026)",
       "website": ""
     },
     {
@@ -675,7 +672,6 @@
         }
       ],
       "roles": [
-        "Board of Directors",
         "Member",
         "Officer"
       ],
@@ -731,11 +727,9 @@
       "name": "Ellynne Dec",
       "orgId": "active-inference-institute",
       "policyRoles": [],
-      "roles": [
-        "Board of Directors"
-      ],
+      "roles": [],
       "tags": [],
-      "title": "Board Member",
+      "title": "Board Member (through 2026)",
       "website": "https://linkedin.com/ellynne"
     },
     {
@@ -987,6 +981,19 @@
     },
     {
       "active": true,
+      "id": "pablo-fernandez-maquieira",
+      "name": "Pablo Fernandez-Maquieira",
+      "orgId": "active-inference-institute",
+      "policyRoles": [],
+      "roles": [
+        "Board of Directors"
+      ],
+      "tags": [],
+      "title": "Board Member",
+      "website": "https://numen.games/en/"
+    },
+    {
+      "active": true,
       "id": "pablofm",
       "name": "PabloFM",
       "orgId": "eduactive",
@@ -1112,11 +1119,9 @@
       "name": "Vladimir Baulin",
       "orgId": "active-inference-institute",
       "policyRoles": [],
-      "roles": [
-        "Board of Directors"
-      ],
+      "roles": [],
       "tags": [],
-      "title": "Board Member",
+      "title": "Board Member (through 2026)",
       "website": "https://vbaulin.softmat.net/"
     }
   ],

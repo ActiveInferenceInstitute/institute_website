@@ -77,11 +77,11 @@ export function sitemapPage() {
     ${dataTable({ caption: tr("Top-level sections and site tools."), columns: [linkColumn], rows: sectionRows })}
   </section>
   <section class="content-band muted" id="sitemap-pages">
-    ${sectionHeading({ eyebrow: "Pages", title: tr("{n} curated public pages").replace("{n}", curatedRows.length) })}
+    ${sectionHeading({ eyebrow: "Pages", title: "{n} curated public pages", titleValues: { n: curatedRows.length } })}
     ${dataTable({ caption: tr("Every curated public page."), columns: [linkColumn, summaryColumn], rows: curatedRows })}
   </section>
   <section class="content-band" id="sitemap-topics">
-    ${sectionHeading({ eyebrow: "Topics", title: tr("{n} ecosystem topic pages").replace("{n}", topicRows.length) })}
+    ${sectionHeading({ eyebrow: "Topics", title: "{n} ecosystem topic pages", titleValues: { n: topicRows.length } })}
     ${dataTable({ caption: tr("Every ecosystem topic page."), columns: [linkColumn, summaryColumn], rows: topicRows })}
   </section>`;
   return layout({

@@ -47,7 +47,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -92,7 +91,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -148,7 +146,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -203,7 +200,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -267,7 +263,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -325,7 +320,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -389,7 +383,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -613,7 +606,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -830,7 +822,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -904,7 +895,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -989,7 +979,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1082,7 +1071,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1124,7 +1112,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1219,8 +1206,7 @@
           "institute_roles": [
             "Board Member",
             "Director",
-            "Unit Member",
-            "Board of Directors"
+            "Unit Member"
           ],
           "active": true
         },
@@ -1229,6 +1215,7 @@
           "name": "Andrew Pashea",
           "institute_roles": [
             "Scientific Advisor",
+            "Board of Directors",
             "Scientific Advisory Board"
           ],
           "active": true
@@ -1312,7 +1299,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1366,7 +1352,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1456,7 +1441,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1504,7 +1488,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1551,7 +1534,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1657,7 +1639,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -1748,7 +1729,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -2008,7 +1988,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -2095,7 +2074,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -2238,7 +2216,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -2379,7 +2356,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -2437,7 +2413,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -2531,7 +2506,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -2753,7 +2727,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",
@@ -2903,7 +2876,6 @@
           "institute_roles": [
             "Board Member",
             "Unit Member",
-            "Board of Directors",
             "Member",
             "Officer",
             "President",

@@ -68,13 +68,13 @@ export function resourcesPage() {
   <section class="content-band" id="resource-views">
     ${sectionHeading({ eyebrow: "Resource views", title: "Use the directory by intent", text: "Start with a focused view, then use the full directory when you need precise filtering across every rendered resource." })}
     ${cardGrid([
-      { title: `${tr("Featured")} (${featured.length})`, text: "High-signal public entry points for first-time visitors and frequent contributors.", links: [{ label: tr("Open featured"), href: "#featured" }] },
-      { title: `${tr("Official pages")} (${official.length})`, text: "Reachable official Institute pages, domains, programs, and public subdomains.", links: [{ label: tr("Open official pages"), href: "#official-pages" }] },
-      { title: `${tr("Repositories")} (${repositories.length})`, text: "All reachable public ActiveInferenceInstitute repositories with metadata and sort controls.", links: [{ label: tr("Open repositories"), href: "#repositories-view" }] },
-      { title: `${tr("Learning / Research")} (${learningResearch.length})`, text: "START, education, textbook, research, ontology, and technical learning references.", links: [{ label: tr("Open learning and research"), href: "#learning-research" }] },
-      { title: `${tr("Participation")} (${participation.length})`, text: "Community, contribution, mentorship, volunteer, support, and social routes.", links: [{ label: tr("Open participation"), href: "#participation-view" }] },
+      { title: "Featured", count: featured.length, text: "High-signal public entry points for first-time visitors and frequent contributors.", links: [{ label: tr("Open featured"), href: "#featured" }] },
+      { title: "Official pages", count: official.length, text: "Reachable official Institute pages, domains, programs, and public subdomains.", links: [{ label: tr("Open official pages"), href: "#official-pages" }] },
+      { title: "Repositories", count: repositories.length, text: "All reachable public ActiveInferenceInstitute repositories with metadata and sort controls.", links: [{ label: tr("Open repositories"), href: "#repositories-view" }] },
+      { title: "Learning / Research", count: learningResearch.length, text: "START, education, textbook, research, ontology, and technical learning references.", links: [{ label: tr("Open learning and research"), href: "#learning-research" }] },
+      { title: "Participation", count: participation.length, text: "Community, contribution, mentorship, volunteer, support, and social routes.", links: [{ label: tr("Open participation"), href: "#participation-view" }] },
       { title: tr("Open Source Map"), text: "Structured tables for public people, repositories, research links, ideas, and ontology relationships.", links: [{ label: tr("Open Source Map"), href: "knowledge.html" }] },
-      { title: `${tr("Full directory")} (${resources.length})`, text: "Search and filter every rendered resource by type, group, audience, and popular tags.", links: [{ label: tr("Open full directory"), href: "#full-directory" }] },
+      { title: "Full directory", count: resources.length, text: "Search and filter every rendered resource by type, group, audience, and popular tags.", links: [{ label: tr("Open full directory"), href: "#full-directory" }] },
     ], currentDir)}
   </section>
   <section class="content-band muted" id="featured">

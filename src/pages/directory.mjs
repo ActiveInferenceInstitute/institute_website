@@ -89,7 +89,7 @@ export function directoryPage() {
     </div>
   </section>
   <section class="content-band muted" id="ecosystem-topics">
-    ${sectionHeading({ eyebrow: "Ecosystem topics", title: tr("{n} ecosystem topic pages").replace("{n}", String(topics.length)) })}
+    ${sectionHeading({ eyebrow: "Ecosystem topics", title: "{n} ecosystem topic pages", titleValues: { n: topics.length } })}
     ${dataTable({
       caption: tr("Every ecosystem topic page, with the public projects mapped to it."),
       columns: [
@@ -103,21 +103,22 @@ export function directoryPage() {
   <section class="content-band muted" id="resource-groups">
     ${sectionHeading({ eyebrow: "Resource groups", title: "Directory groups" })}
     ${cardGrid((siteData.resources.categories || []).map((category) => ({
-      title: `${lookupTranslation(category.label)} (${resources.filter((resource) => resource.category === category.id).length})`,
+      title: category.label,
+      count: resources.filter((resource) => resource.category === category.id).length,
       text: lookupTranslation(category.description),
       links: [{ label: tr("Open group"), href: `resources.html#${category.id}` }],
     })), currentDir)}
   </section>
   <section class="content-band" id="official-pages">
-    ${sectionHeading({ eyebrow: "Official pages", title: tr("{n} official Institute surfaces").replace("{n}", String(official.length)) })}
+    ${sectionHeading({ eyebrow: "Official pages", title: "{n} official Institute surfaces", titleValues: { n: official.length } })}
     ${dataTable({ caption: tr("Official Institute pages and public destinations."), columns: officialColumns, rows: official })}
   </section>
   <section class="content-band muted" id="official-shortlinks">
-    ${sectionHeading({ eyebrow: "Official shortlinks", title: tr("{n} compact official destinations").replace("{n}", String(shortlinks.length)) })}
+    ${sectionHeading({ eyebrow: "Official shortlinks", title: "{n} compact official destinations", titleValues: { n: shortlinks.length } })}
     ${dataTable({ caption: tr("Official public shortlinks."), columns: officialColumns, rows: shortlinks })}
   </section>
   <section class="content-band" id="repositories">
-    ${sectionHeading({ eyebrow: "Repositories", title: tr("{n} public repositories").replace("{n}", String(repositories.length)) })}
+    ${sectionHeading({ eyebrow: "Repositories", title: "{n} public repositories", titleValues: { n: repositories.length } })}
     ${dataTable({ caption: tr("Public ActiveInferenceInstitute repositories."), columns: repoColumns, rows: repositories })}
   </section>
   <section class="content-band muted" id="verified-links">
@@ -127,18 +128,18 @@ export function directoryPage() {
   <section class="content-band" id="open-source-map">
     ${sectionHeading({
       eyebrow: "Open Source Map",
-      title: tr("{n} structured public rows").replace("{n}", String(knowledgeRows.length)),
+      title: "{n} structured public rows", titleValues: { n: knowledgeRows.length },
       text: "Public-safe table rows for repositories, ideas, ontology relationships, governance, publications, policies, programs, and literature.",
     })}
     ${cardGrid([
-      { title: `${tr("Repositories")} (${siteData.instituteos.projects.records.length})`, text: "Public repository rows derived from the ActiveInferenceInstitute GitHub namespace.", links: [{ label: tr("Open repository table"), href: "knowledge.html#projects-table" }] },
-      { title: `${tr("Ideas")} (${siteData.instituteos.ideas.records.length})`, text: "Concept, method, tool, value, and application rows from the concept graph.", links: [{ label: tr("Open ideas table"), href: "knowledge.html#ideas-table" }] },
-      { title: `${tr("Ontology")} (${siteData.instituteos.ontology.edges.length})`, text: "Directed relationship rows from the concept graph.", links: [{ label: tr("Open ontology table"), href: "knowledge.html#ontology-table" }] },
-      { title: `${tr("Governance Members")} (${(siteData.instituteos.entities.people || []).length})`, text: PROFILE_NOTE, links: [{ label: tr("Open governance table"), href: "knowledge.html#members-table" }, ...governanceLinks()] },
-      { title: `${tr("Publications")} (${publicationRows().length})`, text: "Approved public communications including reports, announcements, and newsletters.", links: [{ label: tr("Open publications table"), href: "knowledge.html#publications-table" }] },
-      { title: `${tr("Governance Policies")} (${(siteData.instituteos.policies.records || []).length})`, text: "Public governance policy registry with category, status, version, and description.", links: [{ label: tr("Open policies table"), href: "knowledge.html#policies-table" }] },
-      { title: `${tr("Programs")} (${(siteData.instituteos.programs.records || []).length})`, text: "Public participation and support pathways for volunteers, interns, fellows, mentors, partners, and supporters.", links: [{ label: tr("Open programs table"), href: "knowledge.html#programs-table" }] },
-      { title: `${tr("Literature")} (${(siteData.instituteos.citations.records || []).length})`, text: "Public bibliographic records grounding the research-domain pages.", links: [{ label: tr("Open literature table"), href: "knowledge.html#citations-table" }] },
+      { title: "Repositories", count: siteData.instituteos.projects.records.length, text: "Public repository rows derived from the ActiveInferenceInstitute GitHub namespace.", links: [{ label: tr("Open repository table"), href: "knowledge.html#projects-table" }] },
+      { title: "Ideas", count: siteData.instituteos.ideas.records.length, text: "Concept, method, tool, value, and application rows from the concept graph.", links: [{ label: tr("Open ideas table"), href: "knowledge.html#ideas-table" }] },
+      { title: "Ontology", count: siteData.instituteos.ontology.edges.length, text: "Directed relationship rows from the concept graph.", links: [{ label: tr("Open ontology table"), href: "knowledge.html#ontology-table" }] },
+      { title: "Governance Members", count: (siteData.instituteos.entities.people || []).length, text: PROFILE_NOTE, links: [{ label: tr("Open governance table"), href: "knowledge.html#members-table" }, ...governanceLinks()] },
+      { title: "Publications", count: publicationRows().length, text: "Approved public communications including reports, announcements, and newsletters.", links: [{ label: tr("Open publications table"), href: "knowledge.html#publications-table" }] },
+      { title: "Governance Policies", count: (siteData.instituteos.policies.records || []).length, text: "Public governance policy registry with category, status, version, and description.", links: [{ label: tr("Open policies table"), href: "knowledge.html#policies-table" }] },
+      { title: "Programs", count: (siteData.instituteos.programs.records || []).length, text: "Public participation and support pathways for volunteers, interns, fellows, mentors, partners, and supporters.", links: [{ label: tr("Open programs table"), href: "knowledge.html#programs-table" }] },
+      { title: "Literature", count: (siteData.instituteos.citations.records || []).length, text: "Public bibliographic records grounding the research-domain pages.", links: [{ label: tr("Open literature table"), href: "knowledge.html#citations-table" }] },
     ], currentDir)}
     ${dataTable({ caption: tr("Every Open Source Map row anchor."), columns: knowledgeColumns, rows: knowledgeRows })}
   </section>`;

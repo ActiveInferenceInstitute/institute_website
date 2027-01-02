@@ -435,10 +435,9 @@ def sanitize_sab_cohorts(cohorts_data: dict[str, Any]) -> dict[str, Any]:
     roster. Only the published shape crosses -- name, that one public URL, and
     the entity id when the member is on record, which lets the rendered roster
     link a past member to their public directory entry. No contact of any other
-    kind, and no membership claim about the CURRENT cohort: directory roles
-    select the current profiles rather than this archive, while the dated
-    articles establish the annual appointments and the site reads the current
-    cohort from the person's institute role instead.
+    kind, and no membership claim about the CURRENT cohort: the dated articles
+    establish the annual appointments, and directory roles only select the
+    profiles shown beside them.
 
     Cohorts and members arrive already ordered (newest year first, members by
     name) and that order is preserved so the rendered page is deterministic.
@@ -496,6 +495,12 @@ def sanitize_entities(entities_data: dict[str, Any]) -> dict[str, Any]:
         "alianna-j-maren": ("alianna-maren", "Alianna Maren", "Alianna J. Maren"),
         "edward-ober": ("ed-ober", "Ed Ober", "Edward Ober"),
     }
+    # A Director whose only record is a private roster import has no public anchor to
+    # reuse. The approved card holds the name, the Board role and one registered link.
+    # Every other field of the record stays private.
+    board_cards = {
+        "pablo-fernandez-maquieira": ("Pablo Fernandez-Maquieira", "https://numen.games/en/"),
+    }
 
     def public_website(entity: dict[str, Any]) -> str:
         """Return the person's own public web presence, or "".
@@ -543,16 +548,34 @@ def sanitize_entities(entities_data: dict[str, Any]) -> dict[str, Any]:
                 normalized.append(public_role)
         return normalized
 
+    def serves_on_board(entity: dict[str, Any], display_name: str) -> bool:
+        """Confirm that a private roster record still is this named, current Director."""
+        return (entity.get("entity_type") == "person" and entity.get("name") == display_name
+                and entity.get("active") is True and not entity.get("role_placeholder")
+                and "roster-import" in (entity.get("tags") or [])
+                and board_role in current_membership_roles(entity.get("institute_roles")))
+
     approved_board_names = {}
     for entity in entities:
-        appointment = board_appointments.get(entity.get("id"))
+        entity_id = entity.get("id")
+        if entity_id in board_cards and serves_on_board(entity, board_cards[entity_id][0]):
+            name, website = board_cards[entity_id]
+            people.append({
+                "id": entity_id,
+                "name": name,
+                "title": "Board Member",
+                "roles": [board_role],
+                "website": website,
+                "orgId": "active-inference-institute",
+                "active": True,
+                "tags": [],
+                "policyRoles": [],
+            })
+        appointment = board_appointments.get(entity_id)
         if appointment is None:
             continue
         public_id, previous_name, display_name = appointment
-        if (entity.get("entity_type") == "person" and entity.get("name") == display_name
-                and entity.get("active") is True and not entity.get("role_placeholder")
-                and "roster-import" in (entity.get("tags") or [])
-                and board_role in current_membership_roles(entity.get("institute_roles"))):
+        if serves_on_board(entity, display_name):
             approved_board_names[public_id] = (previous_name, display_name)
 
     for entity in entities:

@@ -30,8 +30,8 @@ const archiveOnly = process.argv.includes("--archive");
 const governanceOnly = process.argv.includes("--governance");
 const focused = quick || controlsOnly || zoomOnly || tabletOnly || archiveOnly || governanceOnly;
 const boardDirectoryNames = [
-  "Alexander Sabine", "Alianna J. Maren", "Ana Magdalena Hurtado", "Ann Stapleton",
-  "Austin Cook", "Daniel Friedman", "Edward Ober", "Ellynne Dec", "V. Bleu Knight", "Vladimir Baulin",
+  "Alexander Sabine", "Alianna J. Maren", "Ana Magdalena Hurtado", "Andrew Pashea",
+  "Edward Ober", "Pablo Fernandez-Maquieira", "V. Bleu Knight",
 ];
 const boardPath = "/structure/board-of-directors/";
 const mime = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json" };

@@ -149,6 +149,26 @@ class CurrentMembershipProjectionTests(unittest.TestCase):
                 result = sanitize_entities({"entities": [aliases[0], {**donors[0], **change}]})["people"]
                 self.assertEqual(result, [self.project(aliases[0])])
 
+    def test_approved_board_card_publishes_only_name_role_and_registered_link(self):
+        director = self.person(
+            id="pablo-fernandez-maquieira", name="Pablo Fernandez-Maquieira", tags=["roster-import"],
+            institute_roles=["Board of Directors", "Project facilitator"], title="PRIVATE-TITLE",
+            email="PRIVATE-CONTACT-CANARY", notes="PRIVATE-NOTE-CANARY",
+            contacts=[{"method": "website", "value": "https://private.example"}],
+        )
+        self.assertEqual(self.project(director), {
+            "id": "pablo-fernandez-maquieira", "name": "Pablo Fernandez-Maquieira", "title": "Board Member",
+            "roles": ["Board of Directors"], "website": "https://numen.games/en/",
+            "orgId": "active-inference-institute", "active": True, "tags": [], "policyRoles": [],
+        })
+        sources = Path(__file__).resolve().parents[1] / "src/content/live-sources.json"
+        registered = {s["url"] for s in json.loads(sources.read_text(encoding="utf-8"))["sources"] if s["ok"]}
+        self.assertIn(self.project(director)["website"], registered)
+        for change in ({"active": False}, {"institute_roles": ["Director"]}, {"name": "Different Person"},
+                       {"role_placeholder": True}, {"entity_type": "organization"}):
+            with self.subTest(change=change):
+                self.assertEqual(sanitize_entities({"entities": [{**director, **change}]})["people"], [])
+
     def test_active_state_curated_title_and_private_field_exclusions_are_preserved(self):
         person = self.person(
             active=False, title="Research Lead", institute_roles=["Fellow"],

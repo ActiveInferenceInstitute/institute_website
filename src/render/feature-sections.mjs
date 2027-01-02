@@ -412,7 +412,7 @@ function sabCohortHistorySection(slug, currentDir = "") {
         })
         .join("");
       return `<div class="cohort-block" id="sab-${cohort.year}">
-      <div class="catalog-subhead"><h3>${cohort.year} cohort</h3><span class="catalog-subcount">${cohort.members.length} member${cohort.members.length === 1 ? "" : "s"}</span></div>
+      <div class="catalog-subhead"><h3>${escapeHtml(tr("{year} cohort").replace("{year}", cohort.year))}</h3><span class="catalog-subcount">${escapeHtml(tr("{n} members").replace("{n}", cohort.members.length))}</span></div>
       <ul class="roster-grid">${items}</ul>
     </div>`;
     })
@@ -423,7 +423,8 @@ function sabCohortHistorySection(slug, currentDir = "") {
     ${sectionHeading({
       eyebrow: "History",
       title: "Past cohorts",
-      text: `The Scientific Advisory Board is re-formed each year. These are the ${span} cohorts as the Institute recorded them; members are listed under every year they served, and are not current members by virtue of appearing here.`,
+      text: "The Scientific Advisory Board is formed anew each year. These are the cohorts of {span}, as the Institute recorded them. People are listed under every year they served. A name here does not mean that the person serves today.",
+      textValues: { span },
     })}
     ${blocks}
   </section>`;
