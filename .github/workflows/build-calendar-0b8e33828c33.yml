@@ -1,0 +1,42 @@
+name: Reproduce the January calendar build
+on:
+  push:
+    branches: [build/calendar-0b8e33828c33]
+permissions:
+  contents: write
+jobs:
+  reproduce:
+    if: github.repository == 'ActiveInferenceInstitute/institute_website'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 33ddb4bfa0a105d5f777a7342c7d8dccd0c1cb8e
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version-file: .python-version
+      - name: Rebuild the reviewed input and compare every file with the local build
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 33ddb4bfa0a105d5f777a7342c7d8dccd0c1cb8e
+          ./run.sh runtime
+          ./run.sh build
+          git add -A
+          tree="$(git write-tree)"
+          echo "Generated tree $tree"
+          test "$tree" = a7a58abb118abf7c13a7969b54195e3251aad141
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Regenerate the site from the reviewed calendar export"
+      - name: Publish the identical tree to a new review branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 33ddb4bfa0a105d5f777a7342c7d8dccd0c1cb8e
+          test "$(git rev-parse HEAD^{tree})" = a7a58abb118abf7c13a7969b54195e3251aad141
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/calendar/refresh-20270102
