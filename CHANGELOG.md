@@ -5,6 +5,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Refresh the public calendar and its downloads. The January through March
+  schedule now includes later RxInfer sessions, After the Apology and GuestStream #138.1.
+
 - Make the full check faster. The five checks that read every generated page now use all
   processors, read each page once and remember the files that links point to. The quick
   checks run first, so most mistakes show within a minute. On one machine with two processors
