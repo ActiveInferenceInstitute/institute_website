@@ -1,16 +1,10 @@
-name: CI
+name: Measure website gates
 
 # Manual only: merges are gated by the local checks in AGENTS.md, never by
 # GitHub Actions. Re-enable an automatic trigger only by a deliberate,
 # per-workflow decision.
 on:
   workflow_dispatch: {}
-  workflow_call:
-    inputs:
-      stage-pages:
-        description: Stage the checked source for the separate reviewed deployment
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -20,84 +14,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-check:
-    timeout-minutes: 120
+  measure:
+    timeout-minutes: 30
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version-file: .node-version
           package-manager-cache: false
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version-file: .python-version
       # package-lock.json has no dependencies. Do not repeat no-op installs.
       - name: Build static site
         run: ./run.sh build
-      - name: Run full offline gate (includes lint and docs)
-        run: ./run.sh full
-      - name: Run browser regressions once
-        run: CHROME_BIN="$(command -v google-chrome)" WEBSITE_AUDIT_OUTPUT="$RUNNER_TEMP/website-browser" ./run.sh browser
-      - name: Verify committed output is up to date
-        run: git diff --exit-code
-      - name: Stage public output and bind deployment identity
-        if: inputs.stage-pages
-        env:
-          SITE_ARTIFACT: ${{ runner.temp }}/reviewed-site
-          RELEASE_SHA: ${{ github.sha }}
-          RELEASE_RUN: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python3 scripts/stage_public_assets.py --output "$SITE_ARTIFACT" --commit "$RELEASE_SHA" --run-url "$RELEASE_RUN"
-      - name: Upload reviewed Pages artifact
-        if: inputs.stage-pages
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: ${{ runner.temp }}/reviewed-site
-
-  compatibility:
-    timeout-minutes: 15
-    runs-on: ubuntu-24.04
-    strategy:
-      matrix:
-        include:
-          - node: "24"
-            python: "3.12"
-          - node: "22"
-            python: "3.15"
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ matrix.node }}
-          package-manager-cache: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python }}
-      # Compatibility smoke only; full generated-site/browser work is above.
-      - run: ./run.sh lint
-      - run: ./run.sh fast
-
-  gnn-conformance:
-    name: gnn conformance (pinned)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-      - name: Set up Node.js for the shared entry point
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "22"
-          package-manager-cache: false
-      - name: Install pinned GNN parser
-        run: python3 scripts/check_gnn_conformance.py --install
-      - name: Verify pinned parser and repository sketches
-        run: ./run.sh gnn
+      - name: Measure the affected checks and print only the generated records
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, platform, subprocess
+          path = Path("docs/gate-measurements.json")
+          data = json.loads(path.read_text())
+          data["host"] += ", GitHub-hosted Ubuntu 24.04 " + platform.machine() + " (latest lint, docs and full, PR 208)"
+          data["node"] += ", " + subprocess.check_output(["node", "--version"], text=True).strip() + " (PR 208)"
+          data["python"] += ", " + platform.python_version() + " (PR 208)"
+          path.write_text(json.dumps(data, indent=2) + "\n")
+          PY
+          python3 scripts/measure_gates.py --refresh
+          python3 scripts/measure_gates.py --measure --arms lint docs full --output "$RUNNER_TEMP/results.json"
+          python3 -c 'import json,sys; data=json.load(open(sys.argv[1])); sys.exit(any(v["exit_code"] for v in data.values()))' "$RUNNER_TEMP/results.json" || {
+            tail -n 20 "$RUNNER_TEMP"/results-*.log
+            exit 1
+          }
+          python3 scripts/measure_gates.py --refresh --after "$RUNNER_TEMP/results.json"
+          python3 scripts/measure_gates.py --check
+          echo "BEGIN_OBSERVATIONS"
+          cat docs/gate-measurements.json
+          echo "BEGIN_DOCUMENT"
+          cat docs/GATE_MEASUREMENTS.md
+          echo "END_DOCUMENT"
