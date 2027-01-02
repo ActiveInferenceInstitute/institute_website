@@ -2536,16 +2536,6 @@
     },
     {
       "allDay": false,
-      "end": "2025-12-24T19:15:00",
-      "id": "4d080bdf7ce4dcfc",
-      "start": "2025-12-24T18:15:00",
-      "status": "CONFIRMED",
-      "timeZone": "UTC",
-      "title": "CogNarr Ecosystem project",
-      "url": ""
-    },
-    {
-      "allDay": false,
       "end": "2026-01-07T19:15:00",
       "id": "9a8796a25e2977bc",
       "start": "2026-01-07T18:15:00",
@@ -3547,7 +3537,7 @@
     {
       "allDay": false,
       "end": "2026-08-04T18:00:00",
-      "id": "f79720fd9f54d924",
+      "id": "d9ce7fac723334db",
       "start": "2026-08-04T17:00:00",
       "status": "CONFIRMED",
       "timeZone": "UTC",
@@ -4376,6 +4366,16 @@
     },
     {
       "allDay": false,
+      "end": "2027-01-14T18:00:00",
+      "id": "17f3713db836ac62",
+      "start": "2027-01-14T17:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "Europe/Budapest",
+      "title": "After the Apology · Comparing models of trust repair",
+      "url": ""
+    },
+    {
+      "allDay": false,
       "end": "2027-01-20T21:30:00",
       "id": "5d2c8c5ccc78b6ac",
       "start": "2027-01-20T20:30:00",
@@ -4406,12 +4406,52 @@
     },
     {
       "allDay": false,
+      "end": "2027-02-03T00:30:00+00:00",
+      "id": "3d26eb55789f4227",
+      "start": "2027-02-02T23:00:00+00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "GuestStream #138.1 ~ Which Need Does a Choice Reveal?",
+      "url": "https://www.youtube.com/watch?v=m5MYqVKyH5g"
+    },
+    {
+      "allDay": false,
       "end": "2027-02-03T21:30:00",
       "id": "6989c3df286281b8",
       "start": "2027-02-03T20:30:00",
       "status": "CONFIRMED",
       "timeZone": "UTC",
       "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-02-04T14:00:00",
+      "id": "72868b9dc0ebc594",
+      "start": "2027-02-04T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-02-11T14:00:00",
+      "id": "b47da9ec8b472d76",
+      "start": "2027-02-11T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-02-11T18:00:00",
+      "id": "4d148890bfd7c8dc",
+      "start": "2027-02-11T17:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "Europe/Budapest",
+      "title": "After the Apology · Comparing models of trust repair",
       "url": ""
     },
     {
@@ -4426,6 +4466,26 @@
     },
     {
       "allDay": false,
+      "end": "2027-02-18T14:00:00",
+      "id": "d07b3bd833562bd5",
+      "start": "2027-02-18T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-02-25T14:00:00",
+      "id": "6fe3bdeb3fc5b5c4",
+      "start": "2027-02-25T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
       "end": "2027-03-03T21:30:00",
       "id": "6d4f18a5f605c599",
       "start": "2027-03-03T20:30:00",
@@ -4436,12 +4496,162 @@
     },
     {
       "allDay": false,
+      "end": "2027-03-04T14:00:00",
+      "id": "05cb7162a7d51f8a",
+      "start": "2027-03-04T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-03-11T14:00:00",
+      "id": "4bf6872ed738970c",
+      "start": "2027-03-11T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-03-11T18:00:00",
+      "id": "545d94398a2da4a1",
+      "start": "2027-03-11T17:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "Europe/Budapest",
+      "title": "After the Apology · Comparing models of trust repair",
+      "url": ""
+    },
+    {
+      "allDay": false,
       "end": "2027-03-17T21:30:00",
       "id": "1553ee45c3cb6ddc",
       "start": "2027-03-17T20:30:00",
       "status": "CONFIRMED",
       "timeZone": "UTC",
       "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-03-18T14:00:00",
+      "id": "c16e29a3ac7dc844",
+      "start": "2027-03-18T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-03-23T15:00:00+00:00",
+      "id": "99a480eb13829df2",
+      "start": "2027-03-23T14:00:00+00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "GuestStream #137.1 ~ The Pixel Board: A Decidedly Unspiritual Exploration of the Spirit",
+      "url": "https://www.youtube.com/live/FBgTv4ISQFc"
+    },
+    {
+      "allDay": false,
+      "end": "2027-03-25T14:00:00",
+      "id": "748c9784db2a8c10",
+      "start": "2027-03-25T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-03-31T21:30:00",
+      "id": "47ed03201c52a452",
+      "start": "2027-03-31T20:30:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-04-01T14:00:00",
+      "id": "adc00fc342b041af",
+      "start": "2027-04-01T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-04-08T14:00:00",
+      "id": "869c30f4ae2f2e52",
+      "start": "2027-04-08T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-04-08T18:00:00",
+      "id": "7207933ea391d090",
+      "start": "2027-04-08T17:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "Europe/Budapest",
+      "title": "After the Apology · Comparing models of trust repair",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-04-14T21:30:00",
+      "id": "0d4c058297a084d4",
+      "start": "2027-04-14T20:30:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-04-15T14:00:00",
+      "id": "bd322c4da735050e",
+      "start": "2027-04-15T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-04-22T14:00:00",
+      "id": "b6629cf10641f0e0",
+      "start": "2027-04-22T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-04-28T21:30:00",
+      "id": "a5ace4a751408e05",
+      "start": "2027-04-28T20:30:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "CogNarr Ecosystem project",
+      "url": ""
+    },
+    {
+      "allDay": false,
+      "end": "2027-04-29T14:00:00",
+      "id": "b625ca2075fc0e8d",
+      "start": "2027-04-29T13:00:00",
+      "status": "CONFIRMED",
+      "timeZone": "UTC",
+      "title": "RxInfer.jl ~ Learning session",
       "url": ""
     }
   ],
