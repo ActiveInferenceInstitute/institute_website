@@ -25,8 +25,10 @@ arms, pinned GNN setup and generated measurements.
 ## What `npm run check` runs
 
 `check` first syntax-checks `src/build.mjs` (`node --check`) and `py_compile`s the
-checker scripts, then runs these sub-checks in order. Any non-zero exit fails the whole
-chain.
+checker scripts, then runs these sub-checks, the quick ones first. Any non-zero exit fails the
+whole chain. The five checks that read every generated page (`check:links`,
+`check:redirects`, `check:security`, `check:indexability` and `check:site`) use every
+processor; `CHECK_JOBS=1` keeps them in one process.
 
 | Sub-check | Command | Enforces |
 | --- | --- | --- |

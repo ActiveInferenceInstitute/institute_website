@@ -52,8 +52,8 @@ def render(data: dict) -> str:
              "Source observations: [gate-measurements.json](gate-measurements.json).", "",
              f"Host: {data['host']}. Node {data['node']}; Python {data['python']}.", "",
              "One local run per phase/arm; seconds are wall time, including command startup but excluding dependency acquisition.",
-             "Before/after failures are partial runs, not comparable full-suite timings. No speedup is claimed.",
-             "The historical baseline build/full used the default temporary directory.",
+             "A run with a nonzero exit stopped early, so its time is not a full-suite time. Compare two runs only when they used the same host.",
+             "The historical baseline build used the default temporary directory.",
              "Current observations use the selected local environments listed above.",
              *notes, "",
              "| Arm | Before (s) | Exit | After (s) | Exit |", "| --- | ---: | ---: | ---: | ---: |"]

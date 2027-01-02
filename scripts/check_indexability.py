@@ -12,7 +12,7 @@ import csv
 import json
 import re
 from collections import Counter, defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from html.parser import HTMLParser
@@ -21,6 +21,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree as ET
 
+from page_pool import map_batches
 from public_link_policy import email_as_page
 from site_paths import newsletter_originals, site_paths
 from sync_video_transcripts import YOUTUBE_ID, extract_youtube_id, load_videos
@@ -157,6 +158,16 @@ class Page(HTMLParser):
         return bool(tokens & {"noindex", "none"})
 
 
+def read_pages(paths: Sequence[Path]) -> list[Page]:
+    pages = []
+    for path in paths:
+        page = Page()
+        page.feed(path.read_text(encoding="utf-8"))
+        page.close()
+        pages.append(page)
+    return pages
+
+
 @dataclass
 class Audit:
     pages: dict[str, Page] = field(default_factory=dict)
@@ -194,14 +205,10 @@ def audit(root: Path) -> Audit:
         if p.is_file()
     ]
     exact_files = {p.relative_to(root).as_posix() for p in paths}
-    for path in paths:
-        if path.suffix != ".html":
-            continue
+    html_paths = [path for path in paths if path.suffix == ".html"]
+    for path, page in zip(html_paths, map_batches(read_pages, html_paths), strict=True):
         relative = path.relative_to(root).as_posix()
         url = page_url(relative, base)
-        page = Page()
-        page.feed(path.read_text(encoding="utf-8"))
-        page.close()
         result.pages[url] = page
         result.files[url] = relative
     videos = publications = None

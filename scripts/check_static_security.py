@@ -7,9 +7,11 @@ import hashlib
 import json
 import re
 import sys
+from collections.abc import Sequence
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+from page_pool import map_batches
 from public_link_policy import normalized_external_url, institute_link_errors, institute_host
 
 from public_privacy import PHONE_RE
@@ -583,40 +585,20 @@ def newsletter_anchor_allowed(relative: Path, anchor: dict[str, str]) -> bool:
     )
 
 
-def check_security() -> int:
+def page_errors(
+    pages: Sequence[Path], allowed_live_urls: set[str], known_institute_hosts: set[str], ad_measurement: dict[str, str]
+) -> list[str]:
+    """Check each generated page on its own, and return the errors in page order."""
     errors: list[str] = []
-    allowed_live_urls = live_urls()
-    known_institute_hosts = {urlparse(url).hostname for url in allowed_live_urls}
-    known_institute_hosts.update({"activeinference.institute", "activeinference.org"})
-    known_institute_hosts.update(json.loads((CONTENT_DIR / "inbound-forwards.json").read_text())["knownExternalHosts"])
-    ad_measurement = json.loads((CONTENT_DIR / "ad-measurement.json").read_text(encoding="utf-8"))
-    html_files = generated_html_files()
-    instituteos_asset_dir = PROJECT_ROOT / "assets" / "img" / "instituteos"
-    if instituteos_asset_dir.exists():
-        disk_assets = {path.name for path in instituteos_asset_dir.iterdir() if path.is_file()}
-        if disk_assets != ALLOWED_INSTITUTEOS_ASSETS:
-            errors.append(
-                f"assets/img/instituteos must contain only brand assets {sorted(ALLOWED_INSTITUTEOS_ASSETS)}, found {sorted(disk_assets)}"
-            )
-    if not html_files:
-        errors.append("no generated HTML files found")
-
-    for svg_path in shipped_svg_files():
-        errors.extend(check_svg(svg_path))
-    simulation_dir = PROJECT_ROOT / "simulations"
-    if simulation_dir.exists():
-        for simulation in sorted(simulation_dir.glob("*.html")):
-            if simulation.name == "index.html":
-                continue
-            errors.extend(check_simulation_demo(simulation))
-
-    for html_path in html_files:
+    for html_path in pages:
         relative = html_path.relative_to(PROJECT_ROOT)
-        raw_html = html_path.read_text(encoding="utf-8").lower()
+        html = html_path.read_text(encoding="utf-8")
+        lower_html = html.lower()
         for tracker_host in NEWSLETTER_TRACKER_HOSTS:
-            if tracker_host in raw_html:
+            if tracker_host in lower_html:
                 errors.append(f"{relative}: click tracker host is published in generated HTML: {tracker_host}")
-        parser = parse_html(html_path)
+        parser = StaticHtmlParser()
+        parser.feed(html)
 
         csp_values = [
             attrs.get("content", "")
@@ -750,6 +732,37 @@ def check_security() -> int:
                 "vet the source content; if this is a genuine, intentional public contact point, "
                 "add it to VETTED_PUBLIC_EMAILS, otherwise remove it"
             )
+    return errors
+
+
+def check_security() -> int:
+    errors: list[str] = []
+    allowed_live_urls = live_urls()
+    known_institute_hosts = {urlparse(url).hostname for url in allowed_live_urls}
+    known_institute_hosts.update({"activeinference.institute", "activeinference.org"})
+    known_institute_hosts.update(json.loads((CONTENT_DIR / "inbound-forwards.json").read_text())["knownExternalHosts"])
+    ad_measurement = json.loads((CONTENT_DIR / "ad-measurement.json").read_text(encoding="utf-8"))
+    html_files = generated_html_files()
+    instituteos_asset_dir = PROJECT_ROOT / "assets" / "img" / "instituteos"
+    if instituteos_asset_dir.exists():
+        disk_assets = {path.name for path in instituteos_asset_dir.iterdir() if path.is_file()}
+        if disk_assets != ALLOWED_INSTITUTEOS_ASSETS:
+            errors.append(
+                f"assets/img/instituteos must contain only brand assets {sorted(ALLOWED_INSTITUTEOS_ASSETS)}, found {sorted(disk_assets)}"
+            )
+    if not html_files:
+        errors.append("no generated HTML files found")
+
+    for svg_path in shipped_svg_files():
+        errors.extend(check_svg(svg_path))
+    simulation_dir = PROJECT_ROOT / "simulations"
+    if simulation_dir.exists():
+        for simulation in sorted(simulation_dir.glob("*.html")):
+            if simulation.name == "index.html":
+                continue
+            errors.extend(check_simulation_demo(simulation))
+
+    errors.extend(map_batches(page_errors, html_files, allowed_live_urls, known_institute_hosts, ad_measurement))
 
     for data_path in pii_data_files():
         findings = find_pii(

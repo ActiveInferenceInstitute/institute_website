@@ -950,48 +950,51 @@ on-site forwarding hosts must be replaced with internal URLs.
 
 ## Gate Chaining: What Gates Depend on Each Other
 
-The gate order matters because earlier gates set state for later ones. This mirrors the `check` script order in `package.json`:
+The build must run first. After it, no gate needs another one. The chain stops at the
+first failure, so the gates that take a second or less come first, then the test suites,
+and last the five gates that read every generated page. This mirrors the `check` script
+order in `package.json`:
 
 ```
 build (generates HTML)
   ↓
 check:syntax (parses the build and gate scripts)
   ↓
-check:links (validates generated HTML has no broken refs)
-  ↓
 check:md-links (validates relative links in tracked Markdown docs)
   ↓
-check:source-controls (offline Python/Node control + public-link-policy tests)
-  ↓
 check:sources:offline (validates live-source registry integrity without network)
-  ↓
-check:citations (validates citation/DOI identity + rendered bibliography)
-  ↓
-check:instituteos (validates public data sync)
-  ↓
-check:export:node (validates export provenance, indexing policy and calendar markup)
-  ↓
-check:design-system (validates CSS exports)
-  ↓
-check:site (validates content model, external links, structure)
   ↓
 check:release (validates version metadata and tags against the release ledger)
   ↓
 check:feeds (validates feed.xml/feed.json structure + feed/sitemap target existence)
   ↓
-check:security (validates CSP, no disallowed tags, external anchors backed)
-  ↓
-check:redirects (validates legacy-URL redirect coverage)
-  ↓
-check:indexability (validates canonical/robots policy + hreflang/sitemap coverage)
-  ↓
 check:projects (validates backend project ↔ website page discoverability)
+  ↓
+check:design-system (validates CSS exports)
+  ↓
+check:citations (validates citation/DOI identity + rendered bibliography)
+  ↓
+check:instituteos (validates public data sync)
+  ↓
+check:standalone (validates the CI-only fallback branch of the sync check)
   ↓
 check:catalog (validates every public project page is linked from the built catalog)
   ↓
 check:i18n (validates translation helpers, catalog coverage and the extracted string list)
   ↓
-check:standalone (validates the CI-only fallback branch of the sync check)
+check:export:node (validates export provenance, indexing policy and calendar markup)
+  ↓
+check:source-controls (offline Python/Node control + public-link-policy tests)
+  ↓
+check:links (validates generated HTML has no broken refs)
+  ↓
+check:redirects (validates legacy-URL redirect coverage)
+  ↓
+check:security (validates CSP, no disallowed tags, external anchors backed)
+  ↓
+check:indexability (validates canonical/robots policy + hreflang/sitemap coverage)
+  ↓
+check:site (validates content model, external links, structure)
 ```
 
 `check:browser` runs the focused calendar control separately from the offline

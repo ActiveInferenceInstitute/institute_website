@@ -32,6 +32,10 @@ the comparison of Python and JavaScript URL normalization. To focus on
 the file fixtures alone, run `python3 -m unittest scripts.test_indexing_controls`.
 Individual `npm run check:*` commands remain available.
 
+The quick gates run first, so most mistakes show within a minute. The five gates that
+read every generated page share the work between all processors. Set `CHECK_JOBS=1` to
+keep them in one process, for example to debug a check.
+
 ## Pinned local runtime
 
 Use Node `24.22.3` and CPython `3.14.10` for local merge qualification. The

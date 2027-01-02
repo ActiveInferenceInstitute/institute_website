@@ -7,12 +7,15 @@ import hashlib
 import json
 import re
 import sys
+from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import date
 from xml.etree import ElementTree
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse, urljoin
+from page_pool import map_batches
 from public_link_policy import normalized_external_url
 from site_paths import newsletter_originals, site_paths
 from source_identity import website_source_fingerprint
@@ -315,15 +318,17 @@ OBSOLETE_PATHS = [
     "src/content/pdf-pages.json",
     "scripts/extract_pdf.py",
 ]
-OBSOLETE_TEXT_PATTERNS = [
-    r"AII\.pdf",
-    r"Source Atlas",
-    r"Source Manifest",
-    r"source-page",
-    r"pdf-pages",
-    r"Pages\s+[0-9]",
-    r"atlas/",
-]
+# A pattern can match only where the casefolded text holds its word, so the slower
+# case-insensitive search runs on those files alone.
+OBSOLETE_TEXT_PATTERNS = {
+    r"AII\.pdf": "aii.pdf",
+    r"Source Atlas": "source atlas",
+    r"Source Manifest": "source manifest",
+    r"source-page": "source-page",
+    r"pdf-pages": "pdf-pages",
+    r"Pages\s+[0-9]": "pages",
+    r"atlas/": "atlas/",
+}
 OLD_THEME_PATTERNS = [
     "docxology.github.io",
     "docxology/institute_website",
@@ -1304,7 +1309,60 @@ def check_knowledge_page(root: Path, errors: list[str]) -> None:
             errors.append(f"knowledge.html missing internal signpost {required_href}")
 
 
-def check_directory_page(root: Path, errors: list[str]) -> None:
+@dataclass(frozen=True)
+class PageFacts:
+    """What the site-wide checks need from one generated page."""
+
+    path: Path
+    directory: str
+    canonicals: tuple[str, ...]
+    og_urls: tuple[str, ...]
+    advertises_languages: bool
+    noindex: bool
+    stylesheets: tuple[str, ...]
+    links_directory: bool
+    links_knowledge: bool
+    external_anchors: tuple[str, ...]
+
+
+def read_page_facts(pages: Sequence[Path], root: Path) -> list[PageFacts]:
+    """Parse each page once for all checks that look at every page."""
+    facts = []
+    for path in pages:
+        info = parse_html(path)
+        hrefs = {href for href, _class_name in info.anchors}
+        page_dir = dir_for_html_path(root, path)
+        # The 404 page starts at the site root. Every other link is relative to its page.
+        start = "/" if served_at_any_depth(root, path) else ""
+
+        def links_to(slug: str) -> bool:
+            target = start + href_for_slug(slug, page_dir)
+            return target in hrefs or any(href.startswith(target + "#") for href in hrefs)
+
+        facts.append(PageFacts(
+            path=path,
+            directory=page_dir,
+            canonicals=tuple(attrs.get("href", "") for rel, attrs in info.links if rel.lower() == "canonical"),
+            og_urls=tuple(attrs.get("content", "") for attrs in info.metas if attrs.get("property") == "og:url"),
+            advertises_languages=any(attrs.get("hreflang") for _rel, attrs in info.links),
+            noindex=any(
+                "noindex" in attrs.get("content", "").lower()
+                for attrs in info.metas
+                if attrs.get("name", "").lower() == "robots"
+            ),
+            stylesheets=tuple(attrs.get("href", "") for rel, attrs in info.links if "stylesheet" in rel.lower().split()),
+            links_directory=links_to("directory"),
+            links_knowledge=links_to("knowledge"),
+            external_anchors=tuple(
+                href
+                for href, _class_name in info.anchors
+                if not href.startswith("mailto:") and external_href(href) and not internal_site_href(href)
+            ),
+        ))
+    return facts
+
+
+def check_directory_page(root: Path, pages: list[PageFacts], errors: list[str]) -> None:
     directory_dir = url_dir_for_slug("directory")
     directory_html = html_path_for_slug(root, "directory")
     if not directory_html.exists():
@@ -1328,22 +1386,16 @@ def check_directory_page(root: Path, errors: list[str]) -> None:
     # Every generated page must link to the directory and knowledge pages using a
     # caller-relative clean URL computed from that page's own output directory. The
     # 404 page starts at the site root instead.
-    for html_path in generated_html_files(root):
-        page_dir = dir_for_html_path(root, html_path)
-        if page_dir == directory_dir:
+    for facts in pages:
+        if facts.directory == directory_dir:
             continue
-        hrefs = {href for href, _class_name in parse_html(html_path).anchors}
-        start = "/" if served_at_any_depth(root, html_path) else ""
-        directory_href = start + href_for_slug("directory", page_dir)
-        if directory_href not in hrefs and not any(href.startswith(directory_href + "#") for href in hrefs):
-            errors.append(f"{html_path.relative_to(root)} does not link to directory")
-        if page_dir != url_dir_for_slug("knowledge"):
-            knowledge_href = start + href_for_slug("knowledge", page_dir)
-            if knowledge_href not in hrefs and not any(href.startswith(knowledge_href + "#") for href in hrefs):
-                errors.append(f"{html_path.relative_to(root)} does not link to knowledge")
+        if not facts.links_directory:
+            errors.append(f"{facts.path.relative_to(root)} does not link to directory")
+        if facts.directory != url_dir_for_slug("knowledge") and not facts.links_knowledge:
+            errors.append(f"{facts.path.relative_to(root)} does not link to knowledge")
 
-    pages = [load_json(path) for path in sorted((root / "src" / "content" / "pages").rglob("*.json"))]
-    for page in pages:
+    content_pages = [load_json(path) for path in sorted((root / "src" / "content" / "pages").rglob("*.json"))]
+    for page in content_pages:
         page_href = href_for_slug(page["slug"], directory_dir)
         if f'href="{page_href}"' not in html:
             errors.append(f"directory.html missing page {page['slug']}")
@@ -1404,26 +1456,21 @@ def check_navigation(root: Path, errors: list[str]) -> None:
             errors.append(f"{html_path.relative_to(root)} lacks accessible navigation disclosure attributes")
 
 
-def check_design_system_contract(root: Path, errors: list[str]) -> None:
+def check_design_system_contract(root: Path, pages: list[PageFacts], errors: list[str]) -> None:
     styles = (root / "assets" / "css" / "styles.css").read_text(encoding="utf-8")
     for local_name, ds_name in REQUIRED_STYLE_ALIASES.items():
         if not re.search(rf"{re.escape(local_name)}\s*:\s*var\({re.escape(ds_name)}[,\)]", styles):
             errors.append(f"styles.css does not alias {local_name} to {ds_name}")
 
-    for html_path in generated_html_files(root):
-        page_dir = dir_for_html_path(root, html_path)
-        prefix = "/" if served_at_any_depth(root, html_path) else rel_prefix(page_dir)
+    for facts in pages:
+        prefix = "/" if served_at_any_depth(root, facts.path) else rel_prefix(facts.directory)
         expected = [f"{prefix}{href}" for href in REQUIRED_CSS_LINK_ORDER]
-        stylesheets = [
-            attrs.get("href", "")
-            for rel, attrs in parse_html(html_path).links
-            if "stylesheet" in rel.lower().split()
-        ]
+        stylesheets = facts.stylesheets
         positions = [stylesheets.index(href) if href in stylesheets else -1 for href in expected]
         if -1 in positions:
-            errors.append(f"{html_path.relative_to(root)} missing required CSS links {expected}")
+            errors.append(f"{facts.path.relative_to(root)} missing required CSS links {expected}")
         elif positions != sorted(positions):
-            errors.append(f"{html_path.relative_to(root)} must link instituteos-ds.css before styles.css")
+            errors.append(f"{facts.path.relative_to(root)} must link instituteos-ds.css before styles.css")
 
 
 def check_sitemap_dates(sitemap: str, errors: list[str]) -> None:
@@ -1457,7 +1504,7 @@ def check_domain_config(root: Path, errors: list[str]) -> None:
         errors.append("CNAME must match the host of site.json baseUrl")
 
 
-def check_canonical_outputs(root: Path, errors: list[str]) -> None:
+def check_canonical_outputs(root: Path, pages: list[PageFacts], errors: list[str]) -> None:
     check_domain_config(root, errors)
     redirects = {entry["file"]: entry["to"] for entry in load_json(root / "data/redirects.json")}
     site = load_json(root / "src" / "content" / "site.json")
@@ -1501,6 +1548,7 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
     # partial /<locale>/ tree that the <loc> set comparison cannot see (locale
     # subtrees are excluded from the sitemap by the build).
     locale_targets: set[str] = set()
+    facts_by_path = {facts.path: facts for facts in pages}
     for html_path in routed_html_files(root):
         relative = html_path.relative_to(root).as_posix()
         if relative == "404.html" or relative in redirects:
@@ -1511,8 +1559,8 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
         if locale_of_dir(page_dir):
             continue
         locale_targets.add(page_dir)
-        info = parse_html(html_path)
-        if any("noindex" in attrs.get("content", "").lower() for attrs in info.metas if attrs.get("name", "").lower() == "robots"):
+        facts = facts_by_path.get(html_path) or read_page_facts([html_path], root)[0]
+        if facts.noindex:
             continue
         if page_dir in originals:
             continue
@@ -1533,13 +1581,13 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
                 missing_locale_pages.append(target.relative_to(root).as_posix())
     if missing_locale_pages:
         errors.append(f"locale subtrees are missing generated pages: {missing_locale_pages[:10]}")
-    for html_path in generated_html_files(root):
-        info = parse_html(html_path)
+    for facts in pages:
+        html_path = facts.path
         relative = html_path.relative_to(root).as_posix()
         # Canonical URL must be exactly base + this page's clean dir + trailing
         # slash. The flat 404 file keeps its flat canonical (an existing
         # exception: it is not a clean-URL directory page).
-        page_dir = dir_for_html_path(root, html_path)
+        page_dir = facts.directory
         expected_canonical = f"{CANONICAL_BASE}404.html" if relative == "404.html" else (
             f"{CANONICAL_BASE}{page_dir}/" if page_dir else CANONICAL_BASE
         )
@@ -1554,29 +1602,26 @@ def check_canonical_outputs(root: Path, errors: list[str]) -> None:
             else:
                 english_dir = page_dir
             expected_canonical = originals.get(english_dir, expected_canonical)
-        canonical = [attrs.get("href", "") for rel, attrs in info.links if rel.lower() == "canonical"]
+        canonical = facts.canonicals
         if not canonical or not canonical[0].startswith((CANONICAL_BASE, *originals.values())):
-            errors.append(f"{html_path.relative_to(root)} has invalid canonical URL {canonical[:1]}")
+            errors.append(f"{html_path.relative_to(root)} has invalid canonical URL {list(canonical[:1])}")
         elif canonical[0] != expected_canonical:
             errors.append(
                 f"{html_path.relative_to(root)} canonical URL {canonical[0]} does not equal "
                 f"the exact clean URL {expected_canonical}"
             )
         if page_dir.startswith("newsletter/") or page_dir.startswith("video/") or "/newsletter/" in page_dir or "/video/" in page_dir:
-            if any(attrs.get("hreflang") for _rel, attrs in info.links):
+            if facts.advertises_languages:
                 errors.append(f"{relative}: untranslated detail body must not advertise hreflang")
-        og_urls = [attrs.get("content", "") for attrs in info.metas if attrs.get("property") == "og:url"]
-        if not og_urls or not og_urls[0].startswith(CANONICAL_BASE):
-            errors.append(f"{html_path.relative_to(root)} has invalid og:url {og_urls[:1]}")
+        if not facts.og_urls or not facts.og_urls[0].startswith(CANONICAL_BASE):
+            errors.append(f"{html_path.relative_to(root)} has invalid og:url {list(facts.og_urls[:1])}")
 
 
-def check_external_anchors(root: Path, errors: list[str]) -> None:
+def check_external_anchors(root: Path, pages: list[PageFacts], errors: list[str]) -> None:
     allowed_live_urls = live_source_urls(live_manifest(root))
     allowed_newsletter_urls = newsletter_urls(root)
-    for html_path in generated_html_files(root):
-        for href, _class_name in parse_html(html_path).anchors:
-            if href.startswith("mailto:") or not external_href(href) or internal_site_href(href):
-                continue
+    for facts in pages:
+        for href in facts.external_anchors:
             if (
                 href not in allowed_live_urls
                 and href.rstrip("/") not in allowed_live_urls
@@ -1584,19 +1629,26 @@ def check_external_anchors(root: Path, errors: list[str]) -> None:
                 and href.rstrip("/") not in allowed_newsletter_urls
                 and not vetted_anchor_host(href)
             ):
-                errors.append(f"{html_path.relative_to(root)} external anchor is not in live-sources.json: {href}")
+                errors.append(f"{facts.path.relative_to(root)} external anchor is not in live-sources.json: {href}")
 
 
-def check_stale_references(root: Path, errors: list[str]) -> None:
-    for path in generated_public_files(root):
+def stale_references(paths: Sequence[Path], root: Path) -> list[str]:
+    errors = []
+    for path in paths:
         text = path.read_text(encoding="utf-8", errors="ignore")
         lower = text.lower()
         for pattern in OLD_THEME_PATTERNS:
             if pattern.lower() in lower:
                 errors.append(f"{path.relative_to(root)} contains stale reference {pattern}")
-        for pattern in OBSOLETE_TEXT_PATTERNS:
-            if re.search(pattern, text, flags=re.IGNORECASE):
+        folded = text.casefold()
+        for pattern, word in OBSOLETE_TEXT_PATTERNS.items():
+            if word in folded and re.search(pattern, text, flags=re.IGNORECASE):
                 errors.append(f"{path.relative_to(root)} contains obsolete public reference matching {pattern}")
+    return errors
+
+
+def check_stale_references(root: Path, errors: list[str]) -> None:
+    errors.extend(map_batches(stale_references, generated_public_files(root), root))
 
 
 # Public-by-construction phrases containing the bare word "workspace" that are
@@ -1622,17 +1674,9 @@ _PUBLIC_PROJECT_HREFS = (
 )
 
 
-def check_no_public_coda_links(root: Path, errors: list[str]) -> None:
-    public_paths = [
-        *generated_html_files(root),
-        root / "assets" / "css" / "styles.css",
-        root / "assets" / "js" / "site.js",
-        root / "robots.txt",
-        root / "sitemap.xml",
-        root / "README.md",
-        root / "AGENTS.md",
-    ]
-    for path in public_paths:
+def coda_references(paths: Sequence[Path], root: Path) -> list[str]:
+    errors = []
+    for path in paths:
         if not path.exists():
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
@@ -1648,6 +1692,20 @@ def check_no_public_coda_links(root: Path, errors: list[str]) -> None:
                 scrubbed = scrubbed.replace(allowed, "")
             if "coda.io" in scrubbed or "coda " in scrubbed or "workspace" in scrubbed:
                 errors.append(f"{path.relative_to(root)} contains visible Coda/workspace wording")
+    return errors
+
+
+def check_no_public_coda_links(root: Path, errors: list[str]) -> None:
+    public_paths = [
+        *generated_html_files(root),
+        root / "assets" / "css" / "styles.css",
+        root / "assets" / "js" / "site.js",
+        root / "robots.txt",
+        root / "sitemap.xml",
+        root / "README.md",
+        root / "AGENTS.md",
+    ]
+    errors.extend(map_batches(coda_references, public_paths, root))
 
 
 def check_template_external_urls(root: Path, errors: list[str]) -> None:
@@ -1974,6 +2032,7 @@ def check_fellowship_page(root: Path, errors: list[str]) -> None:
 
 def check_site_contract(root: Path) -> int:
     errors: list[str] = []
+    pages = map_batches(read_page_facts, generated_html_files(root), root)
     check_version(root, errors)
     check_i18n_catalogs(root, errors)
     check_no_obsolete_public_artifacts(root, errors)
@@ -1981,14 +2040,14 @@ def check_site_contract(root: Path) -> int:
     check_curated_pages(root, errors)
     check_resource_directory(root, errors)
     check_knowledge_page(root, errors)
-    check_directory_page(root, errors)
+    check_directory_page(root, pages, errors)
     check_ecosystem_topic_pages(root, errors)
     check_fellowship_page(root, errors)
     check_instituteos_interface(root, errors)
     check_navigation(root, errors)
-    check_design_system_contract(root, errors)
-    check_canonical_outputs(root, errors)
-    check_external_anchors(root, errors)
+    check_design_system_contract(root, pages, errors)
+    check_canonical_outputs(root, pages, errors)
+    check_external_anchors(root, pages, errors)
     check_stale_references(root, errors)
     check_no_public_coda_links(root, errors)
     check_template_external_urls(root, errors)
