@@ -1,6 +1,6 @@
 {
   "owner": "Institute website maintainers",
-  "observedAt": "2026-12-12",
+  "observedAt": "2027-01-01",
   "forwards": {
     "2022symposium": {
       "redirectStatus": 302,
@@ -55,8 +55,10 @@
       "lastCheckedAt": "2026-12-12"
     },
     "newsletter": {
+      "destination": "https://activeinferenceinstitute.substack.com/",
       "redirectStatus": 301,
-      "lastCheckedAt": "2026-12-12"
+      "knownBotBlocked": true,
+      "lastCheckedAt": "2027-01-01"
     },
     "obsidian": {
       "redirectStatus": 301,
