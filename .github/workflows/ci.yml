@@ -16,7 +16,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-          ref: '04ae4c361d96e9a3367f63e81058e144477aff7a'
+          ref: '71ff314d616821a42005044bb11fed8090d8bf04'
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -28,7 +28,7 @@ jobs:
           python-version-file: .python-version
       - name: Confirm source and exact interpreter versions
         run: |
-          test "$(git rev-parse HEAD)" = "04ae4c361d96e9a3367f63e81058e144477aff7a"
+          test "$(git rev-parse HEAD)" = "71ff314d616821a42005044bb11fed8090d8bf04"
           ./run.sh runtime
       - name: Build from the reviewed revision
         run: ./run.sh build
