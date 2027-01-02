@@ -3,6 +3,171 @@
     {
       "members": [
         {
+          "entityId": "adam-safron",
+          "name": "Adam Safron",
+          "url": "https://www.adamsafron.com/"
+        },
+        {
+          "entityId": "adeel-razi",
+          "name": "Adeel Razi",
+          "url": "https://www.adeelrazi.org/"
+        },
+        {
+          "entityId": "alexander-ororbia",
+          "name": "Alexander Ororbia",
+          "url": "https://www.cs.rit.edu/~ago/"
+        },
+        {
+          "entityId": "ali-rahmjoo",
+          "name": "Ali Rahmjoo",
+          "url": ""
+        },
+        {
+          "entityId": "andrew-pashea",
+          "name": "Andrew Pashea",
+          "url": "https://github.com/apashea"
+        },
+        {
+          "entityId": "antonio-lucas-alba",
+          "name": "Antonio Lucas-Alba",
+          "url": "https://www.unizar.es/"
+        },
+        {
+          "entityId": "arun-niranjan",
+          "name": "Arun Niranjan",
+          "url": "https://www.linkedin.com/in/arun-niranjan/"
+        },
+        {
+          "entityId": "avel-guenin-carlut",
+          "name": "Avel Guénin-Carlut",
+          "url": "https://avelguenin.github.io/"
+        },
+        {
+          "entityId": "bradly-alicea",
+          "name": "Bradly Alicea",
+          "url": "https://bradly-alicea.weebly.com/"
+        },
+        {
+          "entityId": "candice-pattisapu",
+          "name": "Candice Pattisapu",
+          "url": "https://labs.utdallas.edu/coinslab/current/"
+        },
+        {
+          "entityId": "chris-fields",
+          "name": "Chris Fields",
+          "url": "https://chrisfieldsresearch.com/"
+        },
+        {
+          "entityId": "christo-kurisummoottil-thomas",
+          "name": "Christo Kurisummoottil Thomas",
+          "url": "https://users.wpi.edu/~cthomas2"
+        },
+        {
+          "entityId": "cory-slater",
+          "name": "Cory Slater",
+          "url": "https://linkedin.com/in/coryslater"
+        },
+        {
+          "entityId": "elliott-hauser",
+          "name": "Elliott Hauser",
+          "url": "https://elliotthauser.com/"
+        },
+        {
+          "entityId": "haris-neophytou",
+          "name": "Haris Neophytou",
+          "url": "https://scholar.google.com/citations?user=yc1GJRMAAAAJ"
+        },
+        {
+          "entityId": "hector-manrique",
+          "name": "Héctor Manrique",
+          "url": "https://sideral.unizar.es/sideral/CV/hector-marin-manrique"
+        },
+        {
+          "entityId": "holly-grimm",
+          "name": "Holly Grimm",
+          "url": "https://www.linkedin.com/in/hollygrimm/"
+        },
+        {
+          "entityId": "ian-tennant",
+          "name": "Ian Tennant",
+          "url": "https://www.linkedin.com/in/ian-tennant-phd/"
+        },
+        {
+          "entityId": "jana-lumi",
+          "name": "Jana Lumi",
+          "url": "https://janalumi.substack.com/"
+        },
+        {
+          "entityId": "joel-dietz",
+          "name": "Joel Dietz",
+          "url": "https://collaborativefutures.org/"
+        },
+        {
+          "entityId": "john-clippinger",
+          "name": "John Clippinger",
+          "url": "https://www.linkedin.com/in/john-henry-clippinger-5ab1b/"
+        },
+        {
+          "entityId": "joshua-shane",
+          "name": "Joshua Shane",
+          "url": "https://www.linkedin.com/in/joshua-shane/"
+        },
+        {
+          "entityId": "karl-john-friston",
+          "name": "Karl John Friston",
+          "url": "https://www.ae-info.org/ae/Member/Friston_Karl"
+        },
+        {
+          "entityId": "luca-possati",
+          "name": "Luca Possati",
+          "url": ""
+        },
+        {
+          "entityId": "matt-brown",
+          "name": "Matt Brown",
+          "url": "https://www.thoughtforge.ai/"
+        },
+        {
+          "entityId": "maxwell-j-d-ramstead",
+          "name": "Maxwell J D Ramstead",
+          "url": ""
+        },
+        {
+          "entityId": "michael-lennon",
+          "name": "Michael Lennon",
+          "url": "https://www.linkedin.com/in/mikelennon/"
+        },
+        {
+          "entityId": "mike-smith",
+          "name": "Mike Smith",
+          "url": "https://altana.ai/"
+        },
+        {
+          "entityId": "scott-david",
+          "name": "Scott David",
+          "url": "https://www.linkedin.com/in/scott-david-35a5887/"
+        },
+        {
+          "entityId": "sebastian-alvarado",
+          "name": "Sebastian Alvarado",
+          "url": "https://www.alvaradolab.com"
+        },
+        {
+          "entityId": "shady-el-damaty",
+          "name": "Shady El Damaty",
+          "url": "https://opscientia.com"
+        },
+        {
+          "entityId": "thomas-kehler",
+          "name": "Thomas Kehler",
+          "url": "https://crowdsmart.ai"
+        }
+      ],
+      "year": 2026
+    },
+    {
+      "members": [
+        {
           "entityId": "adeel-razi",
           "name": "Adeel Razi",
           "url": "https://www.adeelrazi.org/"

@@ -11,17 +11,18 @@ export const PROFILE_NOTE = "These are selected public profiles. See Institute S
 // site across the site (dozens of literal eyebrows/titles) becomes localized
 // from a single place. Each input is the English source string; tr() returns the
 // active-locale translation or falls back to English.
-// `titleValues` fills the placeholders of an English title after it is translated,
-// so a changing count needs no new translation.
-export function sectionHeading({ eyebrow, title, titleValues = {}, text }) {
+// `titleValues` and `textValues` fill the placeholders of an English title or text after
+// it is translated, so a changing count or year needs no new translation.
+export function sectionHeading({ eyebrow, title, titleValues = {}, text, textValues = {} }) {
   const parts = ['<div class="section-heading">'];
   if (eyebrow) {
     parts.push(`    <p class="eyebrow">${escapeHtml(tr(eyebrow))}</p>`);
   }
-  const heading = Object.entries(titleValues).reduce((filled, [name, value]) => filled.replace(`{${name}}`, value), tr(title));
-  parts.push(`    <h2>${escapeHtml(heading)}</h2>`);
+  const fill = (source, values) =>
+    Object.entries(values).reduce((filled, [name, value]) => filled.replace(`{${name}}`, value), tr(source));
+  parts.push(`    <h2>${escapeHtml(fill(title, titleValues))}</h2>`);
   if (text) {
-    parts.push(`    <p>${escapeHtml(tr(text))}</p>`);
+    parts.push(`    <p>${escapeHtml(fill(text, textValues))}</p>`);
   }
   parts.push("  </div>");
   return parts.join("\n");

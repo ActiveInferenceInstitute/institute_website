@@ -3275,6 +3275,8 @@
   "{n} stars": "스타 {n}개",
   "{n} structured public rows": "구조화된 공개 행 {n}개",
   "{n} videos": "비디오 {n}개",
+  "{n} members": "{n}명",
+  "{year} cohort": "{year}년",
   "Partner": "파트너",
   "Supporter": "후원자",
   "Updates": "업데이트",
@@ -3317,5 +3319,7 @@
   "This page is the Institute's month-by-month record of 2025.": "이 페이지는 연구소의 2025년 월별 기록입니다.",
   "This is the Institute's public page for the Affordances research thread. The short link affordances.activeinference.institute leads here.": "이 페이지는 연구 주제 Affordances에 관한 연구소의 공개 페이지입니다. affordances.activeinference.institute 짧은 링크는 이곳으로 연결됩니다.",
   "This is the Institute's public page for the Wave Hypothesis. The short link wave-hypothesis.activeinference.institute leads here. The papers above on arXiv and the recorded GuestStream sessions are the primary public record.": "이 페이지는 파동 가설에 관한 연구소의 공개 페이지입니다. wave-hypothesis.activeinference.institute 짧은 링크는 이곳으로 연결됩니다. 위의 arXiv 논문과 녹화된 GuestStream 세션이 주요 공개 기록입니다.",
-  "This page presents the Institute's standing strategy across Education, Research, Outreach & Engagement, and Methods. The short link strategy.activeinference.institute leads here. Reviews and plans for individual years are listed under Annual Reports on the Communications page.": "이 페이지는 교육, 연구, 홍보와 참여, 방법 분야에서 연구소가 지속적으로 추진하는 전략을 소개합니다. strategy.activeinference.institute 짧은 링크는 이곳으로 연결됩니다. 연도별 회고와 계획은 Communications 페이지의 \"연차 보고서\"에 정리되어 있습니다."
+  "This page presents the Institute's standing strategy across Education, Research, Outreach & Engagement, and Methods. The short link strategy.activeinference.institute leads here. Reviews and plans for individual years are listed under Annual Reports on the Communications page.": "이 페이지는 교육, 연구, 홍보와 참여, 방법 분야에서 연구소가 지속적으로 추진하는 전략을 소개합니다. strategy.activeinference.institute 짧은 링크는 이곳으로 연결됩니다. 연도별 회고와 계획은 Communications 페이지의 \"연차 보고서\"에 정리되어 있습니다.",
+  "The Scientific Advisory Board is formed anew each year. These are the cohorts of {span}, as the Institute recorded them. People are listed under every year they served. A name here does not mean that the person serves today.": "과학 자문 위원회는 매년 새로 구성됩니다. 다음은 연구소가 기록한 {span}년 기수입니다. 각 위원은 활동한 모든 해에 표시됩니다. 여기에 이름이 있다고 해서 현재 위원이라는 뜻은 아닙니다.",
+  "Past cohorts": "이전 기수"
 }

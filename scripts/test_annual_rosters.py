@@ -117,6 +117,21 @@ class AnnualRosterTests(unittest.TestCase):
                     self.assertIn("Daniel Friedman (President and Treasurer)", nonvoting)
                     self.assertIn("Alexandra Mikhailova (Vice-President and Secretary)", nonvoting)
 
+    def test_board_directory_shows_the_elected_directors_in_every_locale(self):
+        elected = {
+            "alexander-sabine", "alianna-maren", "ana-magdalena-hurtado", "andrew-pashea",
+            "bleu-knight", "ed-ober", "pablo-fernandez-maquieira",
+        }
+        languages = json.loads((ROOT / "src/i18n/locales.json").read_text())
+        for locale in languages["locales"]:
+            code = locale["code"]
+            base = ROOT if code == languages["defaultLocale"] else ROOT / code
+            with self.subTest(locale=code):
+                html = (base / "structure/board-of-directors/index.html").read_text()
+                directory = html.split('id="current-members"', 1)[1].split("</section>", 1)[0]
+                cards = re.findall(r'<li class="roster-member"><a href="[^"]*#member-([^"]+)"', directory)
+                self.assertEqual(Counter(cards), Counter(elected))
+
     def test_past_cohort_description_names_roles_and_dated_appointments(self):
         description = json.loads(
             (ROOT / "src/content/instituteos/sab_cohorts.json").read_text(encoding="utf-8")
@@ -131,7 +146,7 @@ class AnnualRosterTests(unittest.TestCase):
         years = [year for year, _ in expected]
         self.assertEqual(years, sorted(set(years), reverse=True))
         counts = {year: len(members) for year, members in expected}
-        self.assertEqual({y: counts[y] for y in range(2022, 2026)}, {2022: 16, 2023: 15, 2024: 35, 2025: 42})
+        self.assertEqual({y: counts[y] for y in range(2022, 2027)}, {2022: 16, 2023: 15, 2024: 35, 2025: 42, 2026: 32})
         languages = json.loads((ROOT / "src/i18n/locales.json").read_text())
         for locale in languages["locales"]:
             code = locale["code"]

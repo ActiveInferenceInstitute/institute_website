@@ -179,7 +179,7 @@
       "name": "governance_graph.json",
       "output_path": "src/content/instituteos/governance_graph.json",
       "record_count": 85,
-      "sha256": "df9066afaaa5d145eb1e9b5f779d1f4f1cc325bf5ee8eaf141b90778dfbae265",
+      "sha256": "d5404da7ccc3c268dbfee9cfb4e7b208fea0831dca657259f8333c345425e677",
       "target": "content"
     },
     {
@@ -333,7 +333,7 @@
       "name": "projects.json",
       "output_path": "data/projects.json",
       "record_count": 77,
-      "sha256": "38666543c8287106004e07b46b3b1089ac4943587b7012341ab6594d1ad6dc18",
+      "sha256": "4e2eaf55aed708f78fed5c413a56c5552669f39d9260546d2058faae4354757a",
       "target": "data"
     },
     {
@@ -352,6 +352,6 @@
     }
   ],
   "gate_version": "1.0.0",
-  "generated_at": "2026-12-30T22:39:02.004175+00:00",
-  "source_fingerprint": "49be6e8479d8"
+  "generated_at": "2027-01-02T00:05:01.736825+00:00",
+  "source_fingerprint": "37e91a24e611"
 }

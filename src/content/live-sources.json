@@ -2070,6 +2070,16 @@
       "checkedAt": "2026-11-02T16:46:09Z"
     },
     {
+      "id": "person-pablo-fernandez-maquieira",
+      "label": "Pablo Fernandez-Maquieira public page",
+      "category": "People",
+      "url": "https://numen.games/en/",
+      "sourceBasis": "Public studio page approved as the link for this Director's directory card.",
+      "statusCode": 200,
+      "ok": true,
+      "checkedAt": "2027-01-02T00:00:00Z"
+    },
+    {
       "id": "prepareform",
       "label": "Preparation form",
       "category": "Participate",
