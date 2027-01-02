@@ -17,7 +17,7 @@ local runtime pins and the measurement producer. No separate Python/JavaScript t
 | Command | Runs |
 | --- | --- |
 | `npm run build` | `node src/build.mjs` — render HTML + crawler files |
-| `npm run check` | Complete offline pipeline declared in `package.json:scripts.check` |
+| `npm run check` | Complete offline pipeline declared in `package.json:scripts.check`, the quick gates first |
 | `npm run check:export` | Python indexing controls followed by `check:export:node` |
 | `npm run check:export:node` | Node export tests used by the full gate after Python discovery |
 | `npm run check:browser` | [`check_calendar_browser.mjs`](check_calendar_browser.mjs) — actual Chrome calendar filters/counts in all locales; requires `CHROME_BIN`, runs separately in CI |
@@ -67,6 +67,10 @@ canonical item over duplicate index rows, and uses only transcripts declared
 in that item.
 
 ## The check gates
+
+A check that reads every generated page uses [`page_pool.py`](page_pool.py):
+`map_batches(check, pages, *shared)` splits the pages between all processors and returns
+the results in page order. `check` must be a module-level function that returns a list.
 
 ### [`check_internal_links.py`](check_internal_links.py) (`check:links`)
 Parses generated `*.html` (skipping source/tooling and vendored simulation bodies,

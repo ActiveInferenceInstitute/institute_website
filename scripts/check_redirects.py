@@ -4,9 +4,12 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections.abc import Sequence
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+from page_pool import map_batches
 from site_paths import site_paths
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +42,31 @@ def parse(path):
     parser = RedirectParser()
     parser.feed(path.read_text())
     return parser
+
+
+def is_stub(path):
+    """True for a redirect stub. Only a page that names the attribute needs parsing."""
+    return "data-redirect-stub" in path.read_text().lower() and parse(path).stub
+
+
+def forwarding_links(pages: Sequence[Path], root: Path, forward_hosts: set[str]) -> list[str]:
+    """Report links to a forwarding subdomain, in page order.
+
+    A link can name such a host only when the unescaped page holds it, so every other
+    page is ruled out without parsing. URL parsers drop tabs and line breaks.
+    """
+    named = re.compile("|".join(map(re.escape, sorted(forward_hosts))))
+    errors = []
+    for path in pages:
+        text = path.read_text()
+        if not forward_hosts or not named.search(re.sub(r"[\t\r\n]", "", unescape(text)).lower()):
+            continue
+        parser = RedirectParser()
+        parser.feed(text)
+        for href in parser.anchors:
+            if urlparse(href).hostname in forward_hosts:
+                errors.append(f"{path.relative_to(root)}: on-site forwarding shortlink must render an internal URL: {href}")
+    return errors
 
 
 def expected_redirects(root):
@@ -83,7 +111,7 @@ def check_redirects(root):
     for file, target in expected.items():
         path = root / file
         destination = root / (target if target.endswith(".html") else target + "index.html")
-        if not destination.is_file() or parse(destination).stub:
+        if not destination.is_file() or is_stub(destination):
             errors.append(f"{file}: destination is missing or another redirect: {target}")
         if not path.is_file():
             errors.append(f"{file}: missing static redirect stub")
@@ -110,18 +138,13 @@ def check_redirects(root):
     forwards = json.loads((root / "src/content/inbound-forwards.json").read_text())["forwards"]
     for host, target in forwards.items():
         page = root / target.lstrip("/") / "index.html"
-        if not page.is_file() or parse(page).canonical != [base.rstrip("/") + target] or parse(page).stub:
+        info = parse(page) if page.is_file() else None
+        if info is None or info.canonical != [base.rstrip("/") + target] or info.stub:
             errors.append(f"{host}: pinned forwarding target must remain a real self-canonical page: {target}")
     forward_hosts = {f"{host}.activeinference.institute" for host in forwards}
-    for path in site_paths(root, {".git", ".cache", "node_modules", "src", "scripts"}):
-        if path.name != "index.html":
-            continue
-        if any(part in {".git", "node_modules", "src", "scripts"} for part in path.relative_to(root).parts):
-            continue
-        for href in parse(path).anchors:
-            url = urlparse(href)
-            if url.hostname in forward_hosts:
-                errors.append(f"{path.relative_to(root)}: on-site forwarding shortlink must render an internal URL: {href}")
+    excluded = {".git", ".cache", "node_modules", "src", "scripts"}
+    pages = [path for path in site_paths(root, excluded) if path.name == "index.html"]
+    errors.extend(map_batches(forwarding_links, pages, root, forward_hosts))
     rows = "\n".join(f"| `{host}` | `{target}` |" for host, target in sorted(forwards.items()))
     doc = (root / "docs/MIGRATION_AND_REDIRECTS.md").read_text()
     block = "<!-- inbound-forwards:start -->\n| Subdomain | On-site destination |\n|---|---|\n" + rows + "\n<!-- inbound-forwards:end -->"

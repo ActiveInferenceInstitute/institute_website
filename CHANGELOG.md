@@ -5,6 +5,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Make the full check faster. The five checks that read every generated page now use all
+  processors, read each page once and remember the files that links point to. The quick
+  checks run first, so most mistakes show within a minute. On one machine with two processors
+  the full check went from 533 to 215 seconds. No check, rule or message changed.
+  `CHECK_JOBS=1` runs everything in one process.
+- Correct headings and introductions of the Board, Officers, and Scientific Advisory Board
+  pages in ten languages. Several called the Officers military officers, and some were cut
+  off or mixed two scripts. The new texts are machine-drafted.
 - Show the seven Directors of the term from 1 January 2027 in the Board directory. Andrew
   Pashea and Pablo Fernandez-Maquieira are new. The four Directors whose term ended keep
   their entry in the public directory as *Board Member (through 2026)*. Project and
