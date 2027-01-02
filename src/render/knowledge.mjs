@@ -187,7 +187,8 @@ export function knowledgePage() {
   ${tableSection({
     id: "projects-table",
     eyebrow: "Repositories",
-    title: `${counts.projects} public repository rows`,
+    title: "{n} public repository rows",
+    titleValues: { n: counts.projects },
     text: "Open-source project rows derived from the public ActiveInferenceInstitute GitHub namespace.",
     countLabel: tr("{n} repositories shown").replace("{n}", String(counts.projects)),
     countPattern: tr("{n} repositories shown"),
@@ -196,7 +197,8 @@ export function knowledgePage() {
   ${tableSection({
     id: "ideas-table",
     eyebrow: "Ideas",
-    title: `${counts.ideas} idea rows`,
+    title: "{n} idea rows",
+    titleValues: { n: counts.ideas },
     text: "Deduplicated concepts, methods, tools, values, and applications from the public-safe concept graph.",
     countLabel: tr("{n} ideas shown").replace("{n}", String(counts.ideas)),
     countPattern: tr("{n} ideas shown"),
@@ -206,7 +208,8 @@ export function knowledgePage() {
   ${tableSection({
     id: "ontology-table",
     eyebrow: "Ontology",
-    title: `${counts.ontology} relationship rows`,
+    title: "{n} relationship rows",
+    titleValues: { n: counts.ontology },
     text: "Directed relationships from the Active Inference and Free Energy Principle tech trees.",
     countLabel: tr("{n} relationships shown").replace("{n}", String(counts.ontology)),
     countPattern: tr("{n} relationships shown"),
@@ -215,7 +218,8 @@ export function knowledgePage() {
   ${tableSection({
     id: "members-table",
     eyebrow: "Governance",
-    title: `${counts.members} governance member rows`,
+    title: "{n} governance member rows",
+    titleValues: { n: counts.members },
     text: PROFILE_NOTE,
     countLabel: tr("{n} governance members shown").replace("{n}", String(counts.members)),
     countPattern: tr("{n} governance members shown"),
@@ -224,7 +228,8 @@ export function knowledgePage() {
   ${tableSection({
     id: "publications-table",
     eyebrow: "Publications",
-    title: `${counts.publications} publication rows`,
+    title: "{n} publication rows",
+    titleValues: { n: counts.publications },
     text: "Approved public communications — reports, announcements, and newsletters.",
     countLabel: tr("{n} publications shown").replace("{n}", String(counts.publications)),
     countPattern: tr("{n} publications shown"),
@@ -233,7 +238,8 @@ export function knowledgePage() {
   ${tableSection({
     id: "policies-table",
     eyebrow: "Policies",
-    title: `${counts.policies} governance policy rows`,
+    title: "{n} governance policy rows",
+    titleValues: { n: counts.policies },
     text: "Public governance policy registry with category, current status, version, and description.",
     countLabel: tr("{n} policies shown").replace("{n}", String(counts.policies)),
     countPattern: tr("{n} policies shown"),
@@ -242,7 +248,8 @@ export function knowledgePage() {
   ${tableSection({
     id: "programs-table",
     eyebrow: "Programs",
-    title: `${counts.programs} public program rows`,
+    title: "{n} public program rows",
+    titleValues: { n: counts.programs },
     text: "Structured participation and support pathways derived from the Institute program registry.",
     countLabel: tr("{n} programs shown").replace("{n}", String(counts.programs)),
     countPattern: tr("{n} programs shown"),
@@ -251,7 +258,8 @@ export function knowledgePage() {
   ${tableSection({
     id: "citations-table",
     eyebrow: "Literature",
-    title: `${counts.citations} public citation rows`,
+    title: "{n} public citation rows",
+    titleValues: { n: counts.citations },
     text: "Bibliographic records used to ground the public Active Inference research-domain pages.",
     countLabel: tr("{n} citations shown").replace("{n}", String(counts.citations)),
     countPattern: tr("{n} citations shown"),

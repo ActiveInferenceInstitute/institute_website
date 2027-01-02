@@ -12,8 +12,11 @@ This project follows [Semantic Versioning](https://semver.org/).
   serves as an Officer.
 - Add the 2026 Scientific Advisory Board with 32 advisors to the past cohorts. The cohorts
   of 2022 to 2025 are unchanged. The introduction, the year headings and the member counts of
-  that section are now in all twelve languages, and a new year no longer undoes their
-  translation. The new texts are machine-drafted.
+  that section are now in all twelve languages.
+- Keep translated headings when a number in them changes. The headings of the Directory,
+  Resources, Open Source Map, Sitemap and past-cohort sections hold the number apart from the
+  text, so a new person, project or year needs no new translation. The new headings are
+  machine-drafted in eleven languages.
 - Describe the 2026 Board in the past tense on the Structure and Board pages, in all
   12 languages, now that its term ended on 31 December 2026.
 - Add an advisory pull-request smoke workflow (`.github/workflows/pr-smoke.yml`) that runs only
